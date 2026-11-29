@@ -330,16 +330,22 @@ page({
   lastmod: lastmod('scripts/lib/api-files.js', 'data', 'schema'),
 });
 
-const home = page({
-  url: '/',
+// The home page is a placeholder until launch. The registry overview is at /registry.
+page({
+  url: '/', title: 'canimcp.io', description: 'Pardon our dust! Come back soon! canimcp.io is a personal project, not an official Model Context Protocol site.',
+  md: read('web', 'index.md'), html: read('web', 'construction.html'), lastmod: lastmod('web/index.md', 'web/construction.html'),
+});
+
+const registry = page({
+  url: '/registry',
   title: SITE_NAME,
   description: TAGLINE,
   type: 'website',
-  md: `${read('web', 'index.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/): ${notes.length} notes on behaviour a matrix cannot express.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
-  lastmod: lastmod('web/index.md'),
+  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/): ${notes.length} notes on behaviour a matrix cannot express.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
+  lastmod: lastmod('web/registry.md'),
 });
-// The home page lists every other page, so it is as new as the newest of them.
-home.lastmod = newest(pages.map((p) => p.lastmod));
+// The registry overview lists every other page, so it is as new as the newest of them.
+registry.lastmod = newest(pages.map((p) => p.lastmod));
 
 // --- render -----------------------------------------------------------------
 
@@ -373,11 +379,12 @@ const PROVISIONAL = 'Alpha: work in progress. canimcp is an alpha, built by one 
 const PROVISIONAL_MD = `> **${PROVISIONAL.replace('contact page', `[contact page](${ORIGIN}/contact)`)}**\n`;
 
 function renderHtml(p, { robots } = {}) {
+  if (p.html) return p.html;
   slugs = new Map();
   const body = marked.parse(p.md).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
   const canonical = `${ORIGIN}${p.url}`;
-  const title = p.url === '/' ? `${SITE_NAME}: MCP client support, with evidence` : `${p.title} · ${SITE_NAME}`;
-  const jsonLd = p.url !== '/' ? '' : `<script type="application/ld+json">${JSON.stringify({
+  const title = p.url === '/registry' ? `${SITE_NAME}: MCP client support, with evidence` : `${p.title} · ${SITE_NAME}`;
+  const jsonLd = p.url !== '/registry' ? '' : `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -427,7 +434,7 @@ ${jsonLd}</head>
 <main>
 ${body}</main>
 <nav aria-label="Site">
-<a href="/">canimcp</a><a href="/capabilities/">Capabilities</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
+<a href="/registry">canimcp</a><a href="/capabilities/">Capabilities</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
 </nav>
 <footer>
 <p>Updated ${p.lastmod}.${robots ? '' : ` <a href="${mdPath(p.url)}">This page as Markdown</a>.`} <a href="/llms.txt">llms.txt</a>. <a href="${REPO}">Source on GitHub</a>. Data and writing under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/contact">Contact</a>. <a href="/privacy">Privacy</a>.</p>
@@ -452,7 +459,7 @@ for (const p of pages) {
   write('404.html', renderHtml({ url: '/404', title: h1(md), description: 'There is no page at this URL.', md, lastmod: lastmod('web/404.md') }, { robots: 'noindex' }));
   write('404.md', markdownLinks(md));
 }
-for (const f of ['style.css', 'icon.svg', 'og.png']) copyFileSync(join(root, 'web', f), join(out, f));
+for (const f of ['style.css', 'icon.svg', 'og.png', 'mascot.gif', 'webring-ola.gif', 'webring-mcp.gif']) copyFileSync(join(root, 'web', f), join(out, f));
 
 // --- data and schemas -------------------------------------------------------
 

@@ -14,6 +14,10 @@ const MOVED = {
   '/capabilities/extensions-io-modelcontextprotocol-tasks.md': '/capabilities/tasks.md',
   '/data/capabilities/extensions-io-modelcontextprotocol-tasks.json': '/data/capabilities/tasks.json',
 };
+// Short links to projects hosted elsewhere. The rest of the path and the query carry over.
+const ELSEWHERE = {
+  '/kitchen': 'https://olaservo-mcp-events-test-kitchen.hf.space',
+};
 
 /** The highest q-value the Accept header gives a media type matching `pattern`, or 0. */
 function quality(accept, pattern) {
@@ -72,6 +76,9 @@ export default {
       url.pathname = MOVED[url.pathname];
       return Response.redirect(url.toString(), 301);
     }
+
+    const prefix = Object.keys(ELSEWHERE).find((p) => url.pathname === p || url.pathname.startsWith(`${p}/`));
+    if (prefix) return Response.redirect(`${ELSEWHERE[prefix]}${url.pathname.slice(prefix.length) || '/'}${url.search}`, 307);
 
     if (url.pathname === SERVER.path || url.pathname === SERVER.cardPath) return handleMcp(request, env, url);
 

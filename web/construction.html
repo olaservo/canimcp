@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>canimcp.io: pardon our dust</title>
+<meta name="description" content="Pardon our dust! Come back soon! canimcp.io is a personal project, not an official Model Context Protocol site.">
+<link rel="canonical" href="https://canimcp.io/">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<style>
+body {
+  margin: 0;
+  padding: 24px 12px 48px;
+  color: #ffff66;
+  background-color: #000033;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, #fff, transparent),
+    radial-gradient(1px 1px at 150px 60px, #ccf, transparent),
+    radial-gradient(2px 2px at 60px 160px, #fff, transparent),
+    radial-gradient(1px 1px at 180px 180px, #fcf, transparent);
+  background-size: 200px 200px;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive;
+  text-align: center;
+}
+.page { max-width: 720px; margin: 0 auto; }
+.mascot { margin: 0; }
+.mascot img { display: inline-block; max-width: 100%; height: auto; image-rendering: pixelated; }
+.dust { font-size: 22px; }
+.soon { font-size: 28px; font-weight: bold; color: #00ff66; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { visibility: hidden; } }
+.banners { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0 8px; }
+.banners img { display: block; image-rendering: pixelated; }
+.disclaimer { max-width: 480px; margin: 12px auto; padding: 8px 12px; font-size: 15px; color: #ffffff; }
+@media (prefers-reduced-motion: reduce) {
+  .soon { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<figure class="mascot">
+<img src="/mascot.gif" width="399" height="348" alt="The unofficial MCP mascot in pixel art, a looping black line with three eyes, wearing a yellow hard hat and holding a shovel.">
+</figure>
+<p class="dust">Pardon our dust! This site is being built by one person with a hard hat and a shovel.</p>
+<p class="soon">Come back soon!</p>
+<nav class="banners" aria-label="Links">
+<a href="https://olahungerford.com/"><img src="/webring-ola.gif" width="176" height="62" alt="olahungerford.com, Ola's homepage"></a>
+<a href="https://modelcontextprotocol.io/"><img src="/webring-mcp.gif" width="176" height="62" alt="modelcontextprotocol.io, the official MCP site"></a>
+</nav>
+<p class="disclaimer">canimcp.io is a personal project. It is not an official Model Context Protocol site.</p>
+</div>
+</body>
+</html>
