@@ -11878,7 +11878,7 @@
       "pi"
     ],
     "url": "https://pi.dev",
-    "description": "TypeScript coding agent CLI from Earendil Works, formerly badlogic/pi-mono. Its README said \"No MCP\" until September 2026. Since 0.99.0 it ships its own hand-written MCP client, @earendil-works/pi-mcp, as a built-in extension that is on by default and loads when a server is configured. By default MCP tools are not declared to the model: scripts the model writes for the codemode tool call them.",
+    "description": "TypeScript coding agent CLI from Earendil Works, formerly badlogic/pi-mono. Its README said \"No MCP\" until September 2026. Since 0.99.0 it ships its own hand-written MCP client, @earendil-works/pi-mcp, as a built-in extension that is on by default and loads when a server is configured. By default MCP tools are not declared to the model: scripts the model writes for the codemode tool call them. Since 1.8.0 it also speaks the stateless 2026-07-28 revision, with servers that reject initialize or when an entry sets protocol.",
     "category": "cli",
     "kind": "host",
     "platforms": [
@@ -11890,29 +11890,39 @@
       "2024-11-05",
       "2025-03-26",
       "2025-06-18",
-      "2025-11-25"
+      "2025-11-25",
+      "2026-07-28"
     ],
     "preferredProtocolVersion": "2025-11-25",
     "transports": {
       "stdio": {
         "status": "full",
-        "notes": "A command entry is spawned through cross-spawn with the parent environment plus the entry's env, in its own process group on POSIX. env values may reference ${NAME} or run a command with !cmd. stderr is piped, and its last 2000 characters are shown when a connect fails or the connection drops. Close ends stdin, sends SIGTERM to the group after 500 ms and SIGKILL 2 s later; on Windows it runs taskkill /T /F. A dropped connection reconnects on the next call.",
+        "notes": "A command entry is spawned through cross-spawn with the parent environment plus the entry's env, in its own process group on POSIX. env values may reference ${NAME} or run a command with !cmd. stderr is piped, and its last 2000 characters are shown when a connect fails or the connection drops. Close ends stdin, sends SIGTERM to the group after 500 ms and SIGKILL 2 s later; on Windows it runs taskkill /T /F. A dropped connection reconnects on the next call. A server that rejects initialize is asked with server/discover on the same process. If it exits or refuses that, it is started once more and spoken to with 2026-07-28, unless the entry sets protocol.",
         "evidence": [
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/transports/stdio.ts:StdioTransport"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:createDefaultTransport,McpServerConnection"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.open",
+            "note": "The restart with 2026-07-28 after a rejected initialize."
           }
         ]
       },
@@ -11924,38 +11934,57 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/config.ts:validateMcpServerConfig"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/README.md:Supported protocol surface"
           }
         ]
       },
       "streamableHttp": {
         "status": "full",
-        "notes": "The only remote transport. A response may be JSON or SSE. After notifications/initialized the client opens the GET stream and treats 405 as no stream. A dropped GET stream, or a response stream that carried event ids, is resumed with Last-Event-ID under exponential backoff, five attempts by default. MCP-Protocol-Version carries the negotiated version on every request after initialize, and Mcp-Session-Id is echoed. Close sends DELETE with a one second limit. A connect is retried twice after a network error or a 408, 429 or 5xx other than 501.",
+        "notes": "The only remote transport. A response may be JSON or SSE. A 2026-07-28 connection has no session and no GET stream. Every request carries MCP-Protocol-Version, Mcp-Method and, when it names a tool, prompt or resource, Mcp-Name. A response stream that breaks fails its request and is not resumed. A cancel closes the request's response stream, and notifications/cancelled is not sent. A 4xx other than 401 with a JSON-RPC error in its body is delivered as that request's error. A connect is retried twice after a network error or a 408, 429 or 5xx other than 501. The session behaviour after initialize is under byProtocolVersion.",
         "evidence": [
           {
             "tier": "read",
-            "at": "2025-11-25",
+            "at": "2026-07-28",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
-            "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport"
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.send",
+            "note": "Mcp-Method and Mcp-Name on requests, no notifications/cancelled, and a 4xx JSON-RPC error body delivered as the request's error."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.setProtocolVersion,StreamableHttpTransport.captureSession",
+            "note": "No session id is kept on 2026-07-28."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.consumeResponseStream",
+            "note": "No resumption on 2026-07-28."
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.buildHeaders",
             "note": "Header construction: configured headers, Mcp-Session-Id, MCP-Protocol-Version, Authorization."
           },
@@ -11963,17 +11992,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
-            "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport",
-            "note": "Response stream resumption, the GET stream and its reconnect loop."
-          },
-          {
-            "tier": "read",
-            "at": "2025-11-25",
-            "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.open",
             "note": "Connect retry delays and the transient error test."
           }
@@ -12000,8 +12020,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:usesOAuth,McpServerConnection",
             "note": "Which servers use OAuth, and when a connection is marked needs-auth."
           },
@@ -12009,8 +12029,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/flow.ts:pkce,startAuthorization",
             "note": "pkce and resourceIndicators: S256 only, refused when the server lists challenge methods without S256. The resource parameter goes on the authorization URL, and on token requests at line 222."
           },
@@ -12018,8 +12038,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/flow.ts:registerClient",
             "note": "dynamicRegistration, with application_type native for loopback redirect URIs."
           },
@@ -12027,8 +12047,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/flow.ts:runFlow",
             "note": "issuerIdentification: the iss parameter of the authorization response is compared with the metadata issuer before the code is exchanged, and is required when the server advertises authorization_response_iss_parameter_supported."
           },
@@ -12036,8 +12056,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/discovery.ts",
             "note": "protectedResourceMetadata and openIdConnectDiscovery: path-suffixed then root oauth-protected-resource, then oauth-authorization-server and two openid-configuration locations, with the issuer checked against the URL it was found through."
           },
@@ -12045,8 +12065,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/discovery.ts:selectResource",
             "note": "The resource value is the one in the protected resource metadata, and is sent only when that metadata was found."
           },
@@ -12054,8 +12074,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/client-settings.ts:offersClientMetadataDocument,clientMetadataDocument",
             "note": "clientIdMetadataDocument: when it is offered and which document is used."
           },
@@ -12063,8 +12083,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/oauth.ts:PI_CLIENT_METADATA_DOCUMENTS,PI_CLIENT,piSettings",
             "note": "The documents live under https://pi.dev/oauth. A rebranded build registers dynamically."
           },
@@ -12072,8 +12092,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/auth-provider.ts:createMcpAuthProvider",
             "note": "Refresh before expiry and after 401, shared between requests and locked across processes."
           },
@@ -12081,8 +12101,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/provider.ts:McpOAuthProvider",
             "note": "grantTypes as registered: authorization_code and refresh_token."
           }
@@ -12099,24 +12119,24 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:createDefaultTransport,McpServerConnection"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.buildHeaders"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/core/mcp-servers.ts:checkAuth",
             "note": "The auth.provider check."
           },
@@ -12124,8 +12144,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/config.ts:readConfigFile",
             "note": "auth is refused in a project file."
           },
@@ -12133,8 +12153,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/cli.ts:add"
           }
         ]
@@ -12142,25 +12162,33 @@
     },
     "tools": {
       "status": "full",
-      "notes": "tools/list is called only when the server declares the tools capability. Every page is followed, with a duplicate-cursor guard and a cap of 1000 pages. Tools are registered as mcp__<server>__<tool>, with characters outside letters, digits and _ replaced by _ and a hash suffix past 64 characters or on a collision. The default exposure is codemode, so the model gets no declaration for an MCP tool. tools/call carries a progress token, a progress notification resets the per-request timeout of 60 s, and an abort or timeout sends notifications/cancelled. The four annotation hints are passed to permission extensions.",
+      "notes": "tools/list is called only when the server declares the tools capability. Every page is followed, with a duplicate-cursor guard and a cap of 1000 pages. Tools are registered as mcp__<server>__<tool>, with characters outside letters, digits and _ replaced by _ and a hash suffix past 64 characters or on a collision. The default exposure is codemode, so the model gets no declaration for an MCP tool. tools/call carries a progress token, a progress notification resets the per-request timeout of 60 s, and an abort or timeout sends notifications/cancelled, or on 2026-07-28 over HTTP closes the request's response stream. On 2026-07-28 every request carries the protocol version, client info and capabilities in _meta. Over HTTP a tool whose x-mcp-header annotations are invalid is left out, a call sends Mcp-Param-* headers for the annotated arguments, and a header mismatch error lists the tools again and sends the call once more. The four annotation hints are passed to permission extensions.",
       "listChanged": {
         "status": "full",
-        "notes": "A listener added after connect calls tools/list again. New tools are registered. Tools the server dropped are re-registered as hidden, because pi cannot unregister a tool. The listener is added whether or not the server declared tools.listChanged.",
+        "notes": "On 2026-07-28, when the server declares tools.listChanged, the connection opens a subscriptions/listen stream for toolsListChanged and calls tools/list again on each notification. A stream that ends is reopened after 1 s, 5 s and 30 s, and the tools are listed again after a reopen. A fourth end in a row stops following changes until the next connection. New tools are registered. Tools the server dropped are re-registered as hidden, because pi cannot unregister a tool.",
         "evidence": [
           {
             "tier": "read",
-            "at": "2025-11-25",
+            "at": "2026-07-28",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
-            "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce,McpServerConnection.refreshTools"
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.watchToolChanges,LISTEN_RETRY_DELAYS_MS"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/client.ts:McpClient.listen"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/index.ts:registerTools"
           }
         ]
@@ -12183,8 +12211,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/core/mcp-servers.ts:getMcpToolExposure",
             "note": "Default exposure checked at this commit."
           }
@@ -12223,8 +12251,8 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/client.ts:McpClient.listTools,McpClient",
           "note": "listTools, listAll and callTool."
         },
@@ -12232,8 +12260,8 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce",
           "note": "tools/list is skipped when the server did not declare tools."
         },
@@ -12241,16 +12269,16 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/naming.ts:createMcpToolName"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/tools.ts",
           "note": "The tool definition, with the progress callback."
         },
@@ -12258,10 +12286,28 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/client.ts:McpClient.requestInternal,McpClient",
           "note": "Progress token, timeout renewal and notifications/cancelled."
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/mcp/src/client.ts:McpClient.callTool,McpClient.listTools",
+          "note": "Mcp-Param-* headers, the tools left out and the retry after a header mismatch."
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/mcp/src/protocol/stateless.ts:withStatelessMeta",
+          "note": "The _meta keys of every 2026-07-28 request."
         }
       ],
       "research": [
@@ -12270,7 +12316,7 @@
     },
     "resources": {
       "status": "full",
-      "notes": "Reached through three tools, list_mcp_resources, list_mcp_resource_templates and read_mcp_resource, registered when a connected server declares the resources capability. Nothing is listed at connect. With a server argument a list call returns one page and hands nextCursor to the caller; without one it follows every page of every server. Resources with ui:// URIs or the mcp-app profile, _meta and icons are left out of listings. Text and images reach the model, text-like blobs are decoded, and other blobs are saved to a temp file. A server that answers resources/templates/list with method not found is treated as having no templates. No command or mention syntax for a person to attach a resource was found.",
+      "notes": "Reached through three tools, list_mcp_resources, list_mcp_resource_templates and read_mcp_resource, registered when a connected server declares the resources capability. Nothing is listed at connect. With a server argument a list call returns one page and hands nextCursor to the caller; without one it follows every page of every server. Resources with ui:// URIs or the mcp-app profile, _meta and icons are left out of listings. Text and images reach the model, text-like blobs are decoded, and other blobs are saved to a temp file. A server that answers resources/templates/list with method not found is treated as having no templates. No command or mention syntax for a person to attach a resource was found. Listing and reading are retried once after a 408, 429 or 5xx.",
       "listChanged": {
         "status": "unsupported",
         "notes": "No listener for notifications/resources/list_changed. The connection listens for notifications/message and notifications/tools/list_changed only.",
@@ -12279,22 +12325,22 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
           }
         ]
       },
       "subscribe": {
         "status": "unsupported",
-        "notes": "No resources/subscribe request and no listener for notifications/resources/updated.",
+        "notes": "No resources/subscribe request and no listener for notifications/resources/updated. McpClient.listen takes resourceSubscriptions in its filter, and the coding agent asks for toolsListChanged only.",
         "evidence": [
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient",
             "note": "The request helpers McpClient has: ping, tools/list, resources/list, resources/templates/list, resources/read."
           },
@@ -12302,9 +12348,17 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.watchToolChanges"
           }
         ]
       },
@@ -12313,16 +12367,16 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/resources.ts:createMcpResourceToolDefinitions"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/resources.ts:isMcpAppResource,listed",
           "note": "MCP App resources, _meta and icons are removed from listings."
         },
@@ -12330,8 +12384,8 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:withoutTemplates,listTemplates,McpServerConnection.connectOnce",
           "note": "hasResources comes from the server capability, and the templates fallback."
         },
@@ -12339,9 +12393,18 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/client.ts:McpClient"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.withClient",
+          "note": "The one retry of read-only requests after a transient HTTP error."
         }
       ],
       "research": [
@@ -12350,7 +12413,7 @@
     },
     "prompts": {
       "status": "unsupported",
-      "notes": "No prompts/list or prompts/get request in pi-mcp or in the extension. McpClient has helpers for ping, tools and resources only.",
+      "notes": "No prompts/list or prompts/get request in pi-mcp or in the extension. McpClient has helpers for ping, tools, resources and subscriptions/listen, and none for prompts.",
       "listChanged": {
         "status": "unsupported",
         "notes": "No listener for notifications/prompts/list_changed.",
@@ -12359,8 +12422,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
           }
         ]
@@ -12370,16 +12433,16 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/client.ts:McpClient"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp"
         }
       ]
@@ -12392,53 +12455,61 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/client.ts:McpClient"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp"
         }
       ]
     },
     "sampling": {
       "status": "unsupported",
-      "notes": "Not declared. The client registers handlers for ping and roots/list only, so sampling/createMessage is answered with -32601 Method not found. The pi-mcp README lists sampling as outside the initial core.",
+      "notes": "Not declared. The client registers handlers for ping and roots/list only, so sampling/createMessage is answered with -32601 Method not found. On 2026-07-28 a tool call whose result asks for sampling as input fails, because no handler answers it. The pi-mcp README lists sampling as outside the initial core.",
       "evidence": [
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/client.ts:McpClient,McpClient.handleRequest"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/README.md:Supported protocol surface"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/mcp/src/client.ts:McpClient.answerInputRequests"
         }
       ]
     },
     "elicitation": {
       "status": "unsupported",
-      "notes": "Not declared, and no handler: elicitation/create is answered with -32601 Method not found. pi's conformance README lists the elicitation scenario as a known failure with the reason that pi does not support elicitation.",
+      "notes": "Not declared, and no handler: elicitation/create is answered with -32601 Method not found, and on 2026-07-28 a tool call whose result asks for elicitation as input fails. pi's conformance README lists the elicitation scenario as a known failure with the reason that pi does not support elicitation, and sep-2322-client-request-state at 2026-07-28 for the same reason.",
       "form": {
         "status": "unsupported",
         "notes": "No elicitation capability is declared and no elicitation/create handler is registered.",
@@ -12447,38 +12518,38 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient,McpClient.handleRequest"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
           }
         ]
       },
       "url": {
         "status": "unsupported",
-        "notes": "Same as form: nothing is declared and the request is answered with -32601.",
+        "notes": "Same as form: nothing is declared and the request is answered with -32601. On 2026-07-28 the tool call that asked for it fails.",
         "evidence": [
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient,McpClient.handleRequest"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
           }
         ]
@@ -12488,24 +12559,40 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/client.ts:McpClient,McpClient.handleRequest"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/coding-agent/test/mcp-conformance/README.md:Known failures"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/mcp/src/client.ts:McpClient.answerInputRequests"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/test/mcp-conformance/README.md:Known failures"
         }
       ],
@@ -12515,7 +12602,7 @@
     },
     "roots": {
       "status": "full",
-      "notes": "The only capability the coding agent declares, as roots: {}. roots/list returns one root, the file URL of the session working directory, named after its last path segment.",
+      "notes": "The only capability the coding agent declares, as roots: {}, in initialize and in the _meta of every 2026-07-28 request. roots/list returns one root, the file URL of the session working directory, named after its last path segment. On 2026-07-28 it is answered as an input request of an input_required result, and the request is sent again with the answer, for up to 16 rounds.",
       "listChanged": {
         "status": "unsupported",
         "notes": "listChanged is not declared and nothing sends notifications/roots/list_changed. The root is fixed when the connection opens.",
@@ -12524,16 +12611,16 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient.connect"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
           }
         ]
@@ -12543,39 +12630,65 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/client.ts:McpClient,McpClient.connect"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/mcp/src/client.ts:McpClient.requestConnected,McpClient.answerInputRequests",
+          "note": "roots/list answered as an input request, and the round limit."
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/mcp/src/protocol/stateless.ts:withStatelessMeta"
         }
       ]
     },
     "logging": {
       "status": "partial",
-      "notes": "notifications/message is appended to mcp.log in the agent directory, one line per message with time, server, level and logger, and the file rotates to mcp.log.1 past 5 MB. Nothing is shown in the session. logging/setLevel is never sent.",
+      "notes": "notifications/message is appended to mcp.log in the agent directory, one line per message with time, server, level and logger, and the file rotates to mcp.log.1 past 5 MB. Nothing is shown in the session. logging/setLevel is never sent. On 2026-07-28 every request asks for level info in its _meta.",
       "evidence": [
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/log.ts:formatMcpLogMessage,McpServerLog,McpServerLog.write"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "earendil-works/pi",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
+          "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce",
+          "note": "logLevel info when the log file is on."
         }
       ]
     },
@@ -12587,32 +12700,32 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/index.ts"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/naming.ts:mcpServerSummary"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/index.ts:registerTools",
           "note": "Instructions are attached to the tool namespace."
         },
@@ -12620,16 +12733,16 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/codemode/execute.ts:execute"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/tool-search/tool.ts:createToolSearchDocument"
         }
       ],
@@ -12645,16 +12758,16 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/resources.ts:listed"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/protocol/types.ts:Tool"
         }
       ]
@@ -12671,24 +12784,24 @@
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/mcp/src/input-schema.ts:normalizeMcpInputSchema"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/ai/src/utils/validation.ts:getValidator"
         },
         {
           "tier": "read",
           "at": "2025-11-25",
           "source": "earendil-works/pi",
-          "date": "2026-11-27",
-          "commit": "cdf74062",
+          "date": "2026-12-06",
+          "commit": "2989ae11",
           "path": "packages/schema/src/types.ts:CompileOptions"
         }
       ]
@@ -12696,31 +12809,48 @@
     "extensions": {
       "io.modelcontextprotocol/ui": {
         "status": "unsupported",
-        "notes": "No extensions or experimental capability is declared. Resources with ui:// URIs or the mcp-app profile are filtered out of resource listings because pi does not render them. _meta.ui is not read, so a tool marked app-only is registered like any other.",
+        "notes": "The coding agent declares no extensions or experimental capability. pi-mcp takes capabilities.extensions from its caller since 1.8.0. Resources with ui:// URIs or the mcp-app profile are filtered out of resource listings because pi does not render them. _meta.ui is not read, so a tool marked app-only is registered like any other.",
         "evidence": [
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/resources.ts:isMcpAppResource"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/docs/mcp.md:Use resources"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/README.md:Extensions"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce",
+            "note": "The McpClient options: no capabilities are passed."
           }
         ]
       },
@@ -12732,24 +12862,24 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/protocol/types.ts:ToolExecution,Tool"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient.callTool"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/README.md:Supported protocol surface"
           }
         ]
@@ -12762,8 +12892,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient.connect",
             "note": "capabilities is the options object plus roots when roots are given."
           },
@@ -12771,8 +12901,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce",
             "note": "The coding agent passes name, version, timeout and roots, and no capabilities."
           },
@@ -12780,8 +12910,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "apps/p2/plugins/mcp/instances.ts:Connection.initialize",
             "note": "The p2 plugin builds the same client with no capabilities."
           },
@@ -12789,8 +12919,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient",
             "note": "Typed requests cover tools, resources, resource templates and tools/call."
           }
@@ -12813,8 +12943,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient.connect",
             "note": "capabilities is the options object plus roots when roots are given."
           },
@@ -12822,8 +12952,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce",
             "note": "The coding agent passes name, version, timeout and roots, and no capabilities."
           },
@@ -12831,8 +12961,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "apps/p2/plugins/mcp/instances.ts:Connection.initialize",
             "note": "The p2 plugin builds the same client with no capabilities."
           }
@@ -12848,24 +12978,24 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/resources.ts"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/index.ts:createMcpExtension"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/core/mcp-servers.ts"
           }
         ],
@@ -12882,32 +13012,32 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/core/mcp-servers.ts:McpExposure,MCP_EXPOSURES,MCP_EXPOSURE_ALIASES,getMcpToolExposure"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/index.ts:createMcpExtension"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/tools.ts:toToolExposure"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/codemode/tool.ts:describeGlobals"
           }
         ],
@@ -12923,16 +13053,16 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/tool-search/tool.ts"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/index.ts:createMcpExtension"
           }
         ],
@@ -12940,26 +13070,70 @@
           "pi-keeps-mcp-tools-out-of-the-models-tool-list"
         ]
       },
-      "sessionRecovery": {
-        "status": "full",
-        "notes": "A 404 on a request that carried a session id raises McpSessionExpiredError. The connection opens a new session and retries the request once, tool calls included, on the reasoning that the server did not run it. Listing and reading resources are also retried once after a 408, 429 or 5xx; tool calls are not.",
+      "protocolEraForcing": {
+        "status": "partial",
+        "notes": "protocol on a server entry takes 2026-07-28, which skips initialize and speaks only that revision, or auto, the default, which sends initialize first and turns to server/discover only when the server rejects it. Nothing restricts a connection to the handshake revisions.",
         "evidence": [
           {
             "tier": "read",
-            "at": "2025-11-25",
+            "at": "2026-07-28",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
-            "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.checkResponse"
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/config.ts:validateBaseFields"
           },
           {
             "tier": "read",
-            "at": "2025-11-25",
+            "at": "2026-07-28",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
-            "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection"
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/client.ts:McpClient.connect,McpClient.initializeOrDiscover"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/coding-agent/docs/mcp.md:Protocol versions"
           }
+        ],
+        "research": [
+          "pi-sends-initialize-first-and-turns-to-2026-07-28-only-when-rejected"
+        ]
+      },
+      "standardRequestHeaders": {
+        "status": "full",
+        "notes": "On 2026-07-28 over HTTP: Mcp-Method on every request, Mcp-Name on a request that names a tool, prompt or resource, and Mcp-Param-* headers from a tool's x-mcp-header annotations, with values outside printable ASCII sent in the =?base64?...?= form. A tool with an invalid annotation is left out of the list. A server that answers initialize gets none of them, which pi's conformance README records as the http-standard-headers failure.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/protocol/http-headers.ts:standardRequestHeaders,toolHeaderBindings,toolParamHeaders,encodeHeaderValue"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/client.ts:McpClient.callTool,McpClient.listTools"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/coding-agent/test/mcp-conformance/README.md:Known failures"
+          }
+        ],
+        "research": [
+          "pi-sends-initialize-first-and-turns-to-2026-07-28-only-when-rejected"
         ]
       },
       "projectConfigTrustGate": {
@@ -12970,8 +13144,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/config.ts"
           }
         ]
@@ -12984,24 +13158,24 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/index.ts:builtInExtensions"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/src/main.ts:main"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/docs/mcp.md:Extensions and SDK"
           }
         ],
@@ -13011,31 +13185,39 @@
       },
       "conformanceSuiteInCi": {
         "status": "full",
-        "notes": "CI runs the client scenarios of @modelcontextprotocol/conformance 0.2.0-alpha.11 against pi's HTTP connection and sign-in code at three revisions and compares every check with a committed baseline.",
+        "notes": "CI runs the client scenarios of @modelcontextprotocol/conformance 0.2.0-alpha.11 against pi's HTTP connection and sign-in code at four revisions, the stateless 2026-07-28 among them, and compares every check with a committed baseline.",
         "evidence": [
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/test/mcp-conformance/README.md"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/test/mcp-conformance/baseline.json"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": ".github/workflows/ci.yml"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/coding-agent/test/mcp-conformance/run.ts:MODES"
           }
         ],
         "research": [
@@ -13047,23 +13229,136 @@
       "pi-dropped-no-mcp-and-shipped-its-own-client",
       "pi-keeps-mcp-tools-out-of-the-models-tool-list",
       "pi-uses-a-per-server-client-id-document-without-iss",
-      "pi-runs-the-official-conformance-suite-in-ci"
+      "pi-runs-the-official-conformance-suite-in-ci",
+      "pi-sends-initialize-first-and-turns-to-2026-07-28-only-when-rejected"
     ],
+    "byProtocolVersion": {
+      "2025-11-25": {
+        "transports": {
+          "streamableHttp": {
+            "status": "full",
+            "notes": "The only remote transport. A response may be JSON or SSE. After notifications/initialized the client opens the GET stream and treats 405 as no stream. A dropped GET stream, or a response stream that carried event ids, is resumed with Last-Event-ID under exponential backoff, five attempts by default. MCP-Protocol-Version carries the negotiated version on every request after initialize, and Mcp-Session-Id is echoed. Close sends DELETE with a one second limit. A connect is retried twice after a network error or a 408, 429 or 5xx other than 501.",
+            "evidence": [
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport"
+              },
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.buildHeaders",
+                "note": "Header construction: configured headers, Mcp-Session-Id, MCP-Protocol-Version, Authorization."
+              },
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport",
+                "note": "Response stream resumption, the GET stream and its reconnect loop."
+              }
+            ]
+          }
+        },
+        "tools": {
+          "listChanged": {
+            "status": "full",
+            "notes": "A listener added after connect calls tools/list again. New tools are registered. Tools the server dropped are re-registered as hidden, because pi cannot unregister a tool. The listener is added whether or not the server declared tools.listChanged.",
+            "evidence": [
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce,McpServerConnection.refreshTools"
+              },
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/coding-agent/src/extensions/mcp/index.ts:registerTools"
+              }
+            ]
+          }
+        },
+        "bonusFeatures": {
+          "sessionRecovery": {
+            "status": "full",
+            "notes": "A 404 on a request that carried a session id raises McpSessionExpiredError. The connection opens a new session and retries the request once, tool calls included, on the reasoning that the server did not run it. Listing and reading resources are also retried once after a 408, 429 or 5xx; tool calls are not.",
+            "evidence": [
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.checkResponse"
+              },
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection"
+              }
+            ]
+          },
+          "standardRequestHeaders": {
+            "status": "unsupported",
+            "notes": "After initialize the transport sends MCP-Protocol-Version and Mcp-Session-Id, and no Mcp-Method, Mcp-Name or Mcp-Param-* header.",
+            "evidence": [
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.send"
+              },
+              {
+                "tier": "read",
+                "at": "2025-11-25",
+                "source": "earendil-works/pi",
+                "date": "2026-12-06",
+                "commit": "2989ae11",
+                "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.buildHeaders",
+                "note": "Header construction: configured headers, Mcp-Session-Id, MCP-Protocol-Version, Authorization."
+              }
+            ]
+          }
+        }
+      }
+    },
     "metadata": {
       "vendor": "Earendil Works",
       "openSource": true,
       "license": "MIT",
       "sourceUrl": "https://github.com/earendil-works/pi",
-      "lastVerified": "2026-11-27",
+      "lastVerified": "2026-12-06",
       "source": {
         "repo": "https://github.com/earendil-works/pi.git",
         "ref": "main",
-        "checkedCommit": "cdf7406254b72e22efd9150d6f4339792701eca4",
-        "commitDate": "2026-11-27T18:17:18+01:00",
-        "checkedAt": "2026-11-27",
+        "checkedCommit": "2989ae11897a5071c915e56f7ba0d2bbff36be50",
+        "commitDate": "2026-12-06T13:36:04Z",
+        "checkedAt": "2026-12-06",
         "paths": [
           "packages/mcp/src/client.ts",
           "packages/mcp/src/protocol/types.ts",
+          "packages/mcp/src/protocol/stateless.ts",
+          "packages/mcp/src/protocol/http-headers.ts",
+          "packages/mcp/src/config-schema.ts",
           "packages/mcp/src/config.ts",
           "packages/mcp/src/naming.ts",
           "packages/mcp/src/transports/",
@@ -13083,14 +13378,14 @@
       "sdk": {
         "name": "none",
         "patched": false,
-        "notes": "Hand-written client, published as @earendil-works/pi-mcp (1.7.0 at this commit, declared 1.7.0). pi's own client, a workspace package in the same repo, published to npm at the version of the coding agent. It is hand-written and has one runtime dependency, cross-spawn; nothing in the repo imports an official MCP SDK. The only @modelcontextprotocol/sdk string in package-lock.json is an optional peer of @google/genai, and the lockfile has no entry that installs it. Only the OAuth code is derived: flow.ts and discovery.ts are adapted from typescript-sdk v1.29.0 src/client/auth.ts, with the licence in THIRD_PARTY_NOTICES. The lockfile resolves the package as a link to packages/mcp. No patches directory, patch-package or patchedDependencies; the one npm override is protobufjs. pinsProtocolVersion is left unset because LATEST_PROTOCOL_VERSION is pi's own constant. The coding agent never passes the protocolVersion option, and the option is typed to the four supported revisions.",
+        "notes": "Hand-written client, published as @earendil-works/pi-mcp (1.8.0 at this commit, declared 1.8.0). pi's own client, a workspace package in the same repo, published to npm at the version of the coding agent. It is hand-written and has two runtime dependencies, cross-spawn and pi's own @earendil-works/pi-schema; nothing in the repo imports an official MCP SDK. The only @modelcontextprotocol/sdk string in package-lock.json is an optional peer of @google/genai, and the lockfile has no entry that installs it. Only the OAuth code is derived: flow.ts and discovery.ts are adapted from typescript-sdk v1.29.0 src/client/auth.ts, with the licence in THIRD_PARTY_NOTICES. The lockfile resolves the package as a link to packages/mcp. No patches directory, patch-package or patchedDependencies; the one npm override is protobufjs. pinsProtocolVersion is left unset because LATEST_PROTOCOL_VERSION is pi's own constant. The coding agent never passes the protocolVersion option, and the option is typed to the four supported revisions. 2026-07-28 is a separate constant, STATELESS_PROTOCOL_VERSION, reached through server/discover.",
         "evidence": [
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/coding-agent/package.json",
             "note": "declared: an exact pin on the workspace package."
           },
@@ -13098,34 +13393,34 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "package-lock.json",
-            "note": "resolved: a link to packages/mcp at 1.7.0."
+            "note": "resolved: a link to packages/mcp at 1.8.0."
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/package.json",
-            "note": "The only runtime dependency is cross-spawn."
+            "note": "The runtime dependencies are cross-spawn and @earendil-works/pi-schema."
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/README.md:@earendil-works/pi-mcp,Sign-in in two halves"
           },
           {
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/oauth/flow.ts",
             "note": "The adaptation notice."
           },
@@ -13133,8 +13428,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "package-lock.json",
             "note": "The only mention of the official SDK, as an optional peer of @google/genai."
           },
@@ -13142,8 +13437,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "package.json",
             "note": "overrides holds protobufjs only."
           },
@@ -13151,8 +13446,8 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/protocol/types.ts:LATEST_PROTOCOL_VERSION,SUPPORTED_PROTOCOL_VERSIONS,SupportedProtocolVersion",
             "note": "LATEST_PROTOCOL_VERSION and SUPPORTED_PROTOCOL_VERSIONS."
           },
@@ -13160,14 +13455,23 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "earendil-works/pi",
-            "date": "2026-11-27",
-            "commit": "cdf74062",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
             "path": "packages/mcp/src/client.ts:McpClient.connect",
             "note": "The initialize request, and the rejection of a server version outside the list."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/protocol/types.ts:STATELESS_PROTOCOL_VERSION,McpProtocolMode"
           }
         ],
         "research": [
-          "pi-dropped-no-mcp-and-shipped-its-own-client"
+          "pi-dropped-no-mcp-and-shipped-its-own-client",
+          "pi-sends-initialize-first-and-turns-to-2026-07-28-only-when-rejected"
         ]
       }
     }

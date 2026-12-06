@@ -1,0 +1,104 @@
+---
+id: pi-sends-initialize-first-and-turns-to-2026-07-28-only-when-rejected
+title: pi sends initialize first and speaks 2026-07-28 only with a server that rejects it
+kind: nuance
+summary: Since 1.8.0 pi speaks the stateless `2026-07-28` revision. By default it still opens with `initialize` and sends `server/discover` only after a rejection, so a server that speaks both gets the handshake unless its entry sets `protocol: "2026-07-28"`.
+capabilities:
+  - protocolVersions
+  - transports.streamableHttp
+  - tools.listChanged
+  - roots
+clients:
+  - pi
+  - hermes-agent
+specVersions:
+  - 2025-11-25
+  - 2026-07-28
+sources:
+  - url: https://github.com/earendil-works/pi
+    title: packages/mcp/src/client.ts, the connect order and what counts as a rejected initialize
+    commit: 2989ae11
+    path: packages/mcp/src/client.ts:McpClient.connect,McpClient.initializeOrDiscover,McpClient.initialize,McpClient.discover,initializeRejection
+    date: 2026-12-06
+  - url: https://github.com/earendil-works/pi
+    title: packages/mcp/src/client.ts, input rounds, extension results, listen and ping on the stateless revision
+    commit: 2989ae11
+    path: packages/mcp/src/client.ts:McpClient.requestConnected,McpClient.answerResult,McpClient.answerInputRequests,McpClient.listen,McpClient.ping
+    date: 2026-12-06
+  - url: https://github.com/earendil-works/pi
+    title: packages/mcp/src/protocol/stateless.ts, the request _meta and the reserved error codes
+    commit: 2989ae11
+    path: packages/mcp/src/protocol/stateless.ts:withStatelessMeta,STATELESS_ERROR_CODES,readStatelessResult
+    date: 2026-12-06
+  - url: https://github.com/earendil-works/pi
+    title: packages/coding-agent/src/extensions/mcp/runtime.ts, the stdio restart and the tool change subscription
+    commit: 2989ae11
+    path: packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.open,McpServerConnection.connectOnce,McpServerConnection.watchToolChanges
+    date: 2026-12-06
+  - url: https://github.com/earendil-works/pi
+    title: packages/mcp/src/transports/streamable-http.ts, the HTTP transport on the stateless revision
+    commit: 2989ae11
+    path: packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.send,StreamableHttpTransport.setProtocolVersion
+    date: 2026-12-06
+  - url: https://github.com/earendil-works/pi
+    title: packages/coding-agent/docs/mcp.md, Protocol versions
+    commit: 2989ae11
+    path: packages/coding-agent/docs/mcp.md:Protocol versions
+    date: 2026-12-06
+  - url: https://github.com/earendil-works/pi
+    title: packages/mcp/README.md, Protocol versions and Extensions
+    commit: 2989ae11
+    path: packages/mcp/README.md:Protocol versions,Extensions
+    date: 2026-12-06
+  - url: https://github.com/earendil-works/pi
+    title: packages/coding-agent/test/mcp-conformance/README.md, Known failures
+    commit: 2989ae11
+    path: packages/coding-agent/test/mcp-conformance/README.md:Known failures
+    date: 2026-12-06
+  - url: https://github.com/earendil-works/pi/commit/981a5ee96
+    title: feat(mcp) Mcp 2026 07 28 Support (#12652), released in v1.8.0 on 2026-12-03
+    commit: 981a5ee9
+    date: 2026-12-06
+status: current
+lastVerified: 2026-12-06
+related:
+  - hermes-leads-with-the-legacy-handshake
+  - fast-agent-leads-with-the-modern-discover-probe
+  - pi-runs-the-official-conformance-suite-in-ci
+  - pi-dropped-no-mcp-and-shipped-its-own-client
+---
+
+# pi sends initialize first and speaks 2026-07-28 only with a server that rejects it
+
+At `cdf74062` (2026-11-27) pi's conformance README said "2026-07-28 is not covered: it is a stateless protocol pi does not implement". `981a5ee9` added the revision the next day and v1.8.0 shipped it on 2026-12-03.
+
+## The order
+
+`mcp.json` takes `protocol` on a server entry, with two values. `auto` is the default. `"2026-07-28"` skips `initialize`, sends `server/discover` and speaks only the stateless revision. There is no value that restricts a connection to the handshake revisions.
+
+Under `auto`, `McpClient` sends `initialize` at `2025-11-25`. A server that answers with one of the four handshake revisions stays on it, which includes every server that speaks both. The docs give the reason: older servers break on a request they do not know, and Python servers before mcp 1.9.4 stop answering, so pi does not ask a server that answered `initialize` whether it also speaks `2026-07-28`.
+
+`server/discover` follows only a rejection:
+
+- a JSON-RPC error in answer to `initialize`, or an HTTP 400. A code of -32020, -32021 or -32022 marks the server as stateless. Any other code, or a 400 with no JSON-RPC body, is tried too, with `server/discover` held to 10 s.
+- an `initialize` result that names `2026-07-28`.
+
+A timeout, a closed connection or an authorization failure is not a rejection, and nothing further is sent.
+
+When `server/discover` fails as well, `connect()` throws `McpInitializeRejectedError`. For a stdio entry with no `protocol` set, the coding agent then starts the server once more and connects with `2026-07-28`, held to 10 s. The source comment says rmcp servers exit after rejecting `initialize`. It does not restart after a `server/discover` timeout.
+
+Hermes makes the same choice of order on a different client ([[hermes-leads-with-the-legacy-handshake]]), with a narrower fallback: -32022 or a missing `initialize` method. On 2026-11-27 Hermes under `auto` did not connect to conformance servers that answer `initialize` with HTTP 400 and -32020. pi's code treats that answer as a stateless rejection, and pi's own baseline has `tools_call` passing at `2026-07-28`.
+
+## What pi does on the stateless revision
+
+- Every request carries the protocol version, `clientInfo`, the client capabilities (`roots: {}` from the coding agent) and, when `mcp.log` is on, `logLevel: info` in `_meta`.
+- A `tools/call` or `resources/read` result of type `input_required` is answered from the client's request handlers and the request is sent again, for up to 16 rounds. The coding agent has a handler for `roots/list` only, so a server that asks for elicitation or sampling fails the call.
+- When the server declares `tools.listChanged`, the coding agent opens a `subscriptions/listen` stream for `toolsListChanged` and reopens it after 1 s, 5 s and 30 s when it ends.
+- Over HTTP there is no session and no GET stream. Requests carry `Mcp-Method`, `Mcp-Name` and `Mcp-Param-*` headers, and a cancel closes the response stream.
+- `ping` becomes `server/discover`.
+
+pi-mcp also takes `capabilities.extensions` from its caller and an `onExtensionResult` request option, which answers an extension's own result type such as `upload_required` of `io.modelcontextprotocol/files`. The coding agent passes neither, so pi declares no extension.
+
+## What follows for a support matrix
+
+`protocolVersions` for pi now lists `2026-07-28` and `preferredProtocolVersion` stays `2025-11-25`. A server that speaks both revisions sees none of pi's stateless behaviour on a default install. pi's conformance baseline records this: `request-metadata` and `http-standard-headers` are baselined as failing at `2026-07-28` because the scenario servers answer `initialize`.

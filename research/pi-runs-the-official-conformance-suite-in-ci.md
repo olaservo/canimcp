@@ -2,7 +2,7 @@
 id: pi-runs-the-official-conformance-suite-in-ci
 title: pi runs the official client conformance suite in CI against a committed baseline
 kind: nuance
-summary: pi's CI runs the client scenarios of @modelcontextprotocol/conformance 0.2.0-alpha.11 at three revisions and compares each check with baseline.json. Three scenarios are baselined as failing, stdio is not exercised, and 2026-07-28 is left out as not implemented.
+summary: pi's CI runs the client scenarios of @modelcontextprotocol/conformance 0.2.0-alpha.11 at four revisions and compares each check with baseline.json. Three scenarios are baselined as failing at 2025-11-25 and twelve at 2026-07-28, and stdio is not exercised.
 capabilities:
   - elicitation
   - authentication.oauth
@@ -13,51 +13,53 @@ specVersions:
   - 2025-03-26
   - 2025-06-18
   - 2025-11-25
+  - 2026-07-28
 sources:
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/test/mcp-conformance/README.md
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/test/mcp-conformance/README.md:MCP client conformance
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/test/mcp-conformance/baseline.json
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/test/mcp-conformance/baseline.json
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/test/mcp-conformance/run.ts, the MODES list
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/test/mcp-conformance/run.ts:MODES
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/test/mcp-conformance/client.ts, the code under test
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/test/mcp-conformance/client.ts
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: .github/workflows/ci.yml, the mcp-conformance job
-    commit: cdf74062
+    commit: 2989ae11
     path: .github/workflows/ci.yml
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/protocol/types.ts, SUPPORTED_PROTOCOL_VERSIONS
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/mcp/src/protocol/types.ts:LATEST_PROTOCOL_VERSION,SUPPORTED_PROTOCOL_VERSIONS,SupportedProtocolVersion
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/client.ts, the rejection of a server version outside the list
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/mcp/src/client.ts:McpClient.connect
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi/commit/a4715ec9bffbfcb8a32a1a4100dcfd06c12c93e4
     title: test(coding-agent) run the official MCP client conformance suite in CI, first released in v1.0.0
     commit: a4715ec9
     date: 2026-11-16
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - pi-dropped-no-mcp-and-shipped-its-own-client
   - pi-uses-a-per-server-client-id-document-without-iss
+  - pi-sends-initialize-first-and-turns-to-2026-07-28-only-when-rejected
 ---
 
 # pi runs the official client conformance suite in CI against a committed baseline
@@ -73,6 +75,7 @@ The harness does not drive the `pi` binary. `client.ts` builds the same `McpServ
 | `2025-03-26` | 2, both OAuth back-compat | none |
 | `2025-06-18` | 5 | none |
 | `2025-11-25` | 19 | 3 |
+| `2026-07-28` | 33 | 12 |
 
 The three at `2025-11-25`:
 
@@ -80,13 +83,23 @@ The three at `2025-11-25`:
 - `auth/basic-cimd` fails `cimd-client-id-used`, because pi sends its own document URL on pi.dev and the suite expects its own.
 - `auth/scope-retry-limit` fails the harness's own `pi-client` check by design: the scenario's server never accepts the granted scope, and the client gives up.
 
+The twelve at `2026-07-28`, which pi 1.8.0 added to the run:
+
+- `request-metadata` and `http-standard-headers` fail because the scenario servers speak both revisions. pi sends `initialize` first and stays on the earlier revision with a server that answers it, so the server sees no stateless request and no `Mcp-Method` header.
+- `sep-2322-client-request-state` fails because the scenario asks for input with `elicitation/create`. The README says pi-mcp's own tests cover the retried requests with `roots/list`.
+- `auth/authorization-server-migration` fails `sep-2352-reregister-on-as-change`: pi does not register again when the protected resource names a new authorization server.
+- `auth/resource-mismatch`, `auth/iss-supported-missing`, `auth/iss-wrong-issuer`, `auth/iss-unexpected`, `auth/iss-normalized` and `auth/metadata-issuer-mismatch` fail only the harness's `pi-client` check. pi refuses the sign-in, which is what the scenarios check.
+- `auth/basic-cimd` and `auth/scope-retry-limit` fail as at `2025-11-25`.
+
+Passing at `2026-07-28`: `tools_call`, `http-custom-headers`, `http-invalid-tool-headers`, `json-schema-ref-no-deref`, `auth/iss-supported`, `auth/iss-not-advertised` and the two offline-access scenarios, with the scenarios carried over from `2025-11-25`.
+
 The passing set at `2025-11-25` includes `initialize`, `tools_call`, `sse-retry` with its Last-Event-ID and retry-timing checks, four metadata discovery variants, the scope scenarios including step-up, the three token endpoint auth methods, pre-registration, and `json-schema-2020-12-preservation`.
 
 ## What it does not cover
 
 - stdio. The harness uses the HTTP connection path only.
-- `2024-11-05`. The README says pi negotiates three revisions and `run.ts` lists three, while `SUPPORTED_PROTOCOL_VERSIONS` accepts four.
-- `2026-07-28`. The README says "2026-07-28 is not covered: it is a stateless protocol pi does not implement". The client throws on an `initialize` result whose version is outside its list, and it never sends `server/discover`.
+- `2024-11-05`. The README and `run.ts` list three handshake revisions, while `SUPPORTED_PROTOCOL_VERSIONS` accepts four.
+- The stateless request path against a server that speaks both revisions. Under the default `protocol: auto` such a server answers `initialize`, so the `2026-07-28` run exercises stateless requests only where a scenario server rejects the handshake.
 - Resources, logging and roots. No scenario in the baseline names them.
 
 For this registry the baseline is a vendor-run record at a known suite version, keyed by scenario and check. A refresh can diff `baseline.json` between two commits to see which checks moved.
