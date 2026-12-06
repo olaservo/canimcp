@@ -3,7 +3,7 @@
   "client": "pi",
   "registryId": "pi",
   "versions": [
-    "1.5.0"
+    "1.8.0"
   ],
   "capabilities": {
     "elicitation.form": {
@@ -13,9 +13,9 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/elicitation-sep1034-client-defaults",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -31,7 +31,7 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6723,
+            "durationMs": 3437,
             "checks": [
               {
                 "id": "client-elicitation-sep1034-general",
@@ -67,16 +67,17 @@
       "evidence": [
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/http-custom-headers",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance http-custom-headers at 2026-07-28: 0/5 checks pass; failed sep-2243-client-supports-custom-headers, sep-2243-client-mirrors-designated-params, sep-2243-client-encode-values, sep-2243-client-base64-unsafe, sep-2243-client-omit-null",
+          "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -85,51 +86,99 @@
             "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
             "platform": "win32 node v24.19.0",
             "transport": "http",
-            "cliExit": 1,
+            "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5086,
+            "durationMs": 3182,
             "checks": [
               {
                 "id": "sep-2243-client-supports-custom-headers",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers."
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-client-mirrors-designated-params",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers."
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-client-encode-values",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers."
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-client-base64-unsafe",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers."
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-client-omit-null",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers_null to test null/omitted parameter handling."
+                "status": "SUCCESS"
               }
             ]
           }
         },
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/http-invalid-tool-headers",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance http-invalid-tool-headers at 2026-07-28: 11/13 checks pass; failed sep-2243-invalid-tool-tools-list-gate, sep-2243-client-reject-invalid-tool; only absence checks passed, which a client that ignores the feature also passes",
+          "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -138,20 +187,14 @@
             "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
             "platform": "win32 node v24.19.0",
             "transport": "http",
-            "cliExit": 1,
+            "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5256,
+            "durationMs": 3061,
             "checks": [
               {
-                "id": "sep-2243-invalid-tool-tools-list-gate",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/list request."
-              },
-              {
                 "id": "sep-2243-client-reject-invalid-tool",
-                "status": "FAILURE",
-                "errorMessage": "Client did not call 'valid_tool'. A single malformed tool definition must not prevent other valid tools from being used."
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-x-mcp-header-not-empty",
@@ -202,16 +245,17 @@
         },
         {
           "tier": "verified",
+          "status": "partial",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/http-standard-headers",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance http-standard-headers at 2026-07-28: 0/1 checks pass; failed sep-2243-client-includes-standard-headers",
+          "note": "conformance http-standard-headers at 2026-07-28: 3/4 checks pass; failed sep-2243-client-includes-standard-headers",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -223,12 +267,24 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5492,
+            "durationMs": 3168,
             "checks": [
               {
                 "id": "sep-2243-client-includes-standard-headers",
                 "status": "FAILURE",
                 "errorMessage": "Missing Mcp-Method header on initialize request. Clients MUST include the Mcp-Method header on all POST requests."
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
               }
             ]
           }
@@ -243,9 +299,9 @@
           "at": "2025-06-18",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/initialize",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -261,7 +317,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6329,
+            "durationMs": 3212,
             "checks": [
               {
                 "id": "mcp-client-initialization",
@@ -276,9 +332,9 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/initialize",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -294,7 +350,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6432,
+            "durationMs": 3378,
             "checks": [
               {
                 "id": "mcp-client-initialization",
@@ -313,9 +369,9 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/json-schema-2020-12-preservation",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -331,7 +387,68 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6587,
+            "durationMs": 3438,
+            "checks": [
+              {
+                "id": "json-schema-2020-12-client-tool-found",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "json-schema-2020-12-client-echo-completed",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "json-schema-2020-12-client-$schema-preserved",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "json-schema-2020-12-client-$defs-preserved",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "json-schema-2020-12-client-additionalProperties-preserved",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2106-client-composition-keywords-preserved",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2106-client-conditional-keywords-preserved",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2106-client-anchor-keyword-preserved",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/json-schema-2020-12-preservation",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance json-schema-2020-12-preservation at 2026-07-28: 8/8 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3404,
             "checks": [
               {
                 "id": "json-schema-2020-12-client-tool-found",
@@ -373,47 +490,9 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/json-schema-2020-12-preservation",
-          "clientVersion": "1.5.0",
-          "config": "default",
-          "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance json-schema-2020-12-preservation at 2026-07-28: 0/2 checks pass; failed json-schema-2020-12-client-tool-found, json-schema-2020-12-client-echo-completed",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 1,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 7252,
-            "checks": [
-              {
-                "id": "json-schema-2020-12-client-tool-found",
-                "status": "FAILURE",
-                "errorMessage": "Client never called tools/list; the scenario cannot observe schema preservation"
-              },
-              {
-                "id": "json-schema-2020-12-client-echo-completed",
-                "status": "FAILURE",
-                "errorMessage": "Client did not echo back the inputSchema; downstream preservation checks are SKIPPED"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/json-schema-ref-no-deref",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -429,7 +508,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6270,
+            "durationMs": 3212,
             "checks": [
               {
                 "id": "sep-2106-no-network-ref-deref",
@@ -444,16 +523,17 @@
       "evidence": [
         {
           "tier": "verified",
+          "status": "partial",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/request-metadata",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header",
+          "note": "conformance request-metadata at 2026-07-28: 1/2 checks pass; failed sep-2575-http-client-sends-version-header",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -465,11 +545,15 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5853,
+            "durationMs": 3059,
             "checks": [
               {
                 "id": "sep-2575-http-client-sends-version-header",
                 "status": "FAILURE"
+              },
+              {
+                "id": "sep-2575-http-version-header-matches-meta",
+                "status": "SUCCESS"
               }
             ]
           }
@@ -480,16 +564,17 @@
       "evidence": [
         {
           "tier": "verified",
+          "status": "partial",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/request-metadata",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/2 checks pass; failed sep-2575-client-populates-meta, sep-2575-client-sends-client-info",
+          "note": "conformance request-metadata at 2026-07-28: 1/3 checks pass; failed sep-2575-client-populates-meta, sep-2575-client-sends-client-info",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -501,7 +586,7 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5853,
+            "durationMs": 3059,
             "checks": [
               {
                 "id": "sep-2575-client-populates-meta",
@@ -510,6 +595,10 @@
               {
                 "id": "sep-2575-client-sends-client-info",
                 "status": "WARNING"
+              },
+              {
+                "id": "sep-2575-client-declares-roots-capability",
+                "status": "SUCCESS"
               }
             ]
           }
@@ -520,16 +609,17 @@
       "evidence": [
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/request-metadata",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version",
+          "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -541,11 +631,11 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5853,
+            "durationMs": 3059,
             "checks": [
               {
                 "id": "sep-2575-client-retry-supported-version",
-                "status": "WARNING"
+                "status": "SUCCESS"
               }
             ]
           }
@@ -556,16 +646,17 @@
       "evidence": [
         {
           "tier": "verified",
+          "status": "partial",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/sep-2322-client-request-state",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation",
+          "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -577,8 +668,12 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6003,
+            "durationMs": 3227,
             "checks": [
+              {
+                "id": "sep-2322-client-parallel-isolation",
+                "status": "SUCCESS"
+              },
               {
                 "id": "sep-2322-client-request-state-echoed",
                 "status": "FAILURE"
@@ -589,10 +684,6 @@
               },
               {
                 "id": "sep-2322-client-no-state-omitted",
-                "status": "FAILURE"
-              },
-              {
-                "id": "sep-2322-client-parallel-isolation",
                 "status": "FAILURE"
               }
             ]
@@ -607,13 +698,13 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/sep-2322-client-request-state",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete",
+          "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -625,11 +716,11 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6003,
+            "durationMs": 3227,
             "checks": [
               {
                 "id": "sep-2322-default-result-type-complete",
-                "status": "FAILURE"
+                "status": "SUCCESS"
               }
             ]
           }
@@ -644,9 +735,9 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/sse-retry",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -662,7 +753,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6916,
+            "durationMs": 3701,
             "checks": [
               {
                 "id": "client-sse-graceful-reconnect",
@@ -689,9 +780,9 @@
           "at": "2025-06-18",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/tools_call",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -707,7 +798,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6413,
+            "durationMs": 3602,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -722,9 +813,9 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/tools_call",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -740,7 +831,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6192,
+            "durationMs": 3636,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -751,16 +842,17 @@
         },
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/tools_call",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -769,14 +861,14 @@
             "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
             "platform": "win32 node v24.19.0",
             "transport": "http",
-            "cliExit": 1,
+            "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6974,
+            "durationMs": 3442,
             "checks": [
               {
                 "id": "tool-add-numbers",
-                "status": "FAILURE"
+                "status": "SUCCESS"
               }
             ]
           }

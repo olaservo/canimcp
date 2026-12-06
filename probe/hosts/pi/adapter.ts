@@ -37,6 +37,11 @@ const adapter: HostAdapter = {
       modelApi: 'chat',
     },
     {
+      name: 'mcp-2026-07-28', kind: 'setting',
+      description: 'exposure: direct and protocol: "2026-07-28" on the server entry (pi 1.8.0 and later), which skips initialize and speaks only the stateless revision. Without it pi sends initialize first and turns to server/discover only when the server rejects that.',
+      modelApi: 'chat',
+    },
+    {
       name: 'anthropic', kind: 'setting',
       description: 'exposure: direct with api anthropic-messages, for the note’s provider-specific empty-result placeholder.',
       modelApi: 'anthropic',
@@ -71,6 +76,7 @@ const adapter: HostAdapter = {
     server.timeout = 60;
     if (ctx.config.name === 'deferred') server.exposure = 'deferred';
     else if (ctx.config.name !== 'codemode') server.exposure = 'direct';
+    if (ctx.config.name === 'mcp-2026-07-28') server.protocol = '2026-07-28';
     const mcp = { mcpServers: { probe: server } };
 
     // cacheWarming off: a warm-up request to the provider would count as a model turn.

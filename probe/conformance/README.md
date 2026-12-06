@@ -50,6 +50,9 @@ node run.mjs --client fast-agent-answer --command "node bridge/host-bridge.mjs f
 node run.mjs --client <id>-answer --command "node bridge/host-bridge.mjs <id> answer" --exclude auth/ --concurrency 2 --timeout 110000   # strands, agent-framework, adk-python
 node run.mjs --client adk-python-modern-answer --command "node bridge/host-bridge.mjs adk-python answer-modern" --exclude auth/ --versions 2026-07-28 --timeout 110000
 node run.mjs --client hermes-agent-stateless --command "node bridge/host-bridge.mjs hermes-agent tool-search-off-stateless" --exclude auth/ --concurrency 2 --timeout 110000
+# 2026-12-06: pi 1.8.0, the first release with 2026-07-28
+node run.mjs --client pi --command "node bridge/host-bridge.mjs pi" --exclude auth/ --concurrency 2 --timeout 110000
+node run.mjs --client pi-mcp-2026-07-28 --command "node bridge/host-bridge.mjs pi mcp-2026-07-28" --exclude auth/ --versions 2026-07-28 --concurrency 2 --timeout 110000
 # fx and libfx, from WSL (see below):
 node run.mjs --client fx --command "node bridge/host-bridge.mjs fx" --exclude auth/ --concurrency 2 --timeout 90000
 # codex, goose and opencode, in the Docker image (see below):
@@ -90,7 +93,8 @@ Suite 0.2.0-alpha.12, no-auth scenarios: 15 scored runs (11 scenarios across the
 | adk-python 2.14.0 (default) | 7/15 | 32/26 | handshake only, so every 2026-07-28 run fails; no elicitation |
 | adk-python 2.14.0 (`modern`, 2026-07-28 only) | 7/8 | 52/3 | MRTR 2/5: "Server returned InputRequiredResult; pass allow_input_required=True" |
 | cline 3.0.74 | 6/15 | 31/27 | no 2026-07-28; elicitation `-32601`; drops `$schema` from the schema the model sees |
-| pi 1.5.0 (`default`, direct exposure) | 7/15 | 32/26 | no 2026-07-28; elicitation `-32601` |
+| pi 1.8.0 (`default`, direct exposure), run 2026-12-06 | 11/15 | 68/13 | sends `initialize` first, and `request-metadata` and `http-standard-headers` fail on that request (no `MCP-Protocol-Version` header, `_meta` or `Mcp-Method`) while their checks on the stateless requests that follow pass; elicitation `-32601`; MRTR 2/5, the scenario asks with `elicitation/create` |
+| pi 1.8.0 (`mcp-2026-07-28`, 2026-07-28 only), run 2026-12-06 | 6/8 | 52/4 | MRTR 2/5 as above; `request-metadata` passes 5/5 with a warning on `sep-2575-client-retry-supported-version`: pi sent nothing further after the scenario answered `server/discover` with `-32022` |
 | deepagents 0.7.34 + code 0.2.5 | 5/15 | 30/27 | no 2026-07-28; elicitation `-32603` "no back-channel for server-initiated requests"; inlines `$ref`, so `$defs` is gone |
 | crewai 1.15.37 | 5/15 | 26/29 | no 2026-07-28; no elicitation; drops `$schema` and `$defs`; fetches a network `$ref` (`json-schema-ref-no-deref`) |
 | hermes-agent a9ff979 (`tool-search-off`) | 9/15 | 65/16 | `protocol: auto` gives up on the 2026-07-28 servers that answer `initialize` with `-32020`; declines form elicitation; MRTR 1/5: no `allow_input_required`, and after three failed calls hermes marks the server unreachable and skips the fourth |
@@ -147,7 +151,7 @@ How the harness reaches each client:
 - fx and libfx need WSL; codex, goose and opencode need the Docker image (above).
 - Elicitation answer configs exist for mastra, fast-agent, strands, agent-framework and adk-python. crewai and deepagents give an application no way to answer (above); cline, pi, eve and libfx answer `-32601`; hermes and codex decline; fx declares none; headless goose and opencode cancel the run.
 - The stock configs of hermes-agent (tool search), pi (`codemode`) and opencode (Code Mode) hide MCP tools from the model and are not run here.
-- Clients without 2026-07-28 support (adk-python default, cline, pi, deepagents, crewai, libfx) fail every 2026-07-28 scenario at the handshake, which hides what those scenarios test.
+- Clients without 2026-07-28 support (adk-python default, cline, deepagents, crewai, libfx) fail every 2026-07-28 scenario at the handshake, which hides what those scenarios test.
 - Auth needs a headless user agent. Frameworks need an OAuth provider wired into their script that follows the authorization redirect, as the SDK's `ConformanceOAuthProvider` does. Hosts open a browser or print the URL and wait on a local callback; a `BROWSER`/`xdg-open` shim or a bridge that tails client output and fetches the URL would complete the flow, since the suite's authorization endpoint redirects without a login page. Hosts that keep tokens in a keyring or the home directory also need a fresh store per run. Client-credentials, enterprise-managed authorization, DPoP and WIF need application code most hosts do not expose.
 - `sep-2322-client-request-state` returns input-required results that embed an elicitation request, so it needs the same elicitation answer.
 - The skills scenarios record nothing unless the client implements the skills extension client side.

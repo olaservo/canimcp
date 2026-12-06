@@ -17,40 +17,40 @@ specVersions:
 sources:
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/core/mcp-servers.ts, the McpExposure type and getMcpToolExposure
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/src/core/mcp-servers.ts:McpExposure,MCP_EXPOSURES,MCP_EXPOSURE_ALIASES,getMcpToolExposure
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/index.ts, renderServersSection
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/src/extensions/mcp/index.ts
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/index.ts, syncResourceTools and ensureDiscoveryActive
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/src/extensions/mcp/index.ts:createMcpExtension
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/index.ts, the startup wait and the tool_call wait
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/src/extensions/mcp/index.ts:createMcpExtension
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/tools.ts, toToolExposure
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/src/extensions/mcp/tools.ts:toToolExposure
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/docs/mcp.md, Control tool exposure
-    commit: cdf74062
+    commit: 2989ae11
     path: packages/coding-agent/docs/mcp.md:Control tool exposure
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/pi-mono-tool-result-handling.md
     title: How pi-mono handles MCP tool results, for what a script and the model receive on each route
     commit: 711f1f6
     date: 2026-11-16
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - pi-dropped-no-mcp-and-shipped-its-own-client
   - model-initiated-resource-read
