@@ -1,6 +1,6 @@
 ---
 name: refresh-registry
-description: Bring the canimcp registry back in line with its sources, cheaply. Syncs the shared client clones, re-pins every citation whose cited code did not change, sends review agents only the citations whose code did (with the diff), checks MCP-related commits for new features, then updates data/clients.json, the research notes, the telemetry and the cards. Use when asked to refresh the registry, re-read clients, check what is stale, or bump pins.
+description: Bring the canimcp registry back in line with its sources, cheaply, and open a pull request. Syncs the shared client clones, re-pins every citation whose cited code did not change, sends review agents only the citations whose code did (with the diff), has a skeptic agent try to refute each review batch, checks MCP-related commits for new features, then updates data/clients.json, the research notes, the telemetry and the cards, and opens a PR. Use when asked to refresh the registry, re-read clients, check what is stale, or bump pins.
 ---
 
 # Refresh the registry
@@ -38,16 +38,18 @@ A citation whose symbol text (or, for a bare file, whole file) is identical at H
 
 ## Step 3: Review only what changed
 
-Split `residual.json` by client and launch one review agent per client with changed citations, all in one message. Use a smaller model (`model: "sonnet"`) for these: the job is reading a short diff against a stated claim. Give each agent `review-brief.md` from this folder, its slice of the residual file, and the path to write its verdicts. It returns each item with `verdict: "holds"` (and `newPath` if the symbol moved or was renamed) or `verdict: "changed"` with a `finding` that says what the code now does, citing file and symbol.
+Split `residual.json` by client and launch one review agent per client with changed citations, all in one message. Use a smaller model (`model: "sonnet"`) for these: the job is reading a short diff against a stated claim. Give each agent `review-brief.md` from this folder, its slice of the residual file, and the path to write its verdicts. It returns each item with `verdict: "holds"` (and `newPath` if the symbol moved or was renamed) or `verdict: "changed"` with a `finding` that says what the code now does, citing file and symbol. Ask it also to list new features for its client (Step 4) in `features-<batch>.json`, so one agent reads each client's commits once.
 
-Then:
+As each review finishes, start a skeptic agent on that batch with `skeptic-brief.md` from this folder. It is a fresh agent, not a fork, on the default model. Leave the review files alone while it runs. When it reports, check each WRONG and OVERSTATED item against the clone yourself, since a skeptic can be wrong too. Then correct the review file: turn a wrongly held item into `changed` with the true finding, and fix a wrong `newPath`. Keep the corrections in a scratch file of planned edits.
+
+Then, for each batch whose skeptic has reported:
 
 ```
 node scripts/accept-review.js <scratch>/review-*.json            # dry run
 node scripts/accept-review.js <scratch>/review-*.json --write
 ```
 
-Held citations are re-pinned. Apply each `changed` finding by hand: status, notes, evidence.
+Held citations are re-pinned. Apply each `changed` finding by hand: status, notes, evidence. Pin new evidence and each entry's `metadata.source` to the `head` the review read, not the clone's current HEAD: clones can move during a refresh. A note whose claim is now false gets `status: stale`. Check the build after each batch of edits, since the note schema limits a summary to 280 characters.
 
 ## Step 4: Look for new features
 
@@ -67,4 +69,4 @@ npm run refresh:check
 
 ## Step 7: Deliver
 
-Commit on the branch and push it. The commit message names each client whose claims changed and what changed, and gives the count of citations re-pinned without review. Open a pull request only when asked. Report the counts (re-pinned, reviewed and held, changed), the changed claims, notes that went stale, and new disagreements between tiers.
+Commit on the branch and push it. The commit message names each client whose claims changed and what changed, and gives the count of citations re-pinned without review. Then open a pull request with `gh pr create`. Asking for this skill is asking for that PR. Do not merge it or deploy. The PR body lists the changed claims by client, what the skeptics refuted, and what was not checked. Report the PR link, the counts (re-pinned, reviewed and held, changed), the changed claims, notes that went stale, what the skeptics caught, and new disagreements between tiers.
