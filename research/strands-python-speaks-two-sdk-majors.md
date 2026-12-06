@@ -15,24 +15,24 @@ specVersions:
 sources:
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py/pyproject.toml, the mcp requirement and the test-only 1.x override
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-py/pyproject.toml
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py _compat.py, MCP_V2 and the per-line branches
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-py/src/strands/tools/mcp/_compat.py:MCP_V2,call_tool
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py/docs/MCP_VERSIONS.md
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-py/docs/MCP_VERSIONS.md:MCP 1.x and 2.x Support and Migration
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py mcp_client.py, task gating per SDK line and 1.x cancellation
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-py/src/strands/tools/mcp/mcp_client.py:MCPClient._call_tool_direct,MCPClient._should_use_task,MCPClient._require_v2_task_lifecycle
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://pypi.org/project/mcp-types/2.3.0/
     title: mcp-types 2.3.0, protocol version lists
     path: mcp_types/version.py

@@ -20,8 +20,8 @@ Vercel's TypeScript framework for durable backend agents, authored as files unde
 | Prefers | `2026-07-28` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-11-26 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-06 |
+| Last read | 2026-12-06 |
 | Probed | `1.0.0-rc.6` (see below) |
 
 ## Capabilities
@@ -35,7 +35,7 @@ Vercel's TypeScript framework for durable backend agents, authored as files unde
 | **Authentication** |  |  |  |
 | &nbsp;&nbsp;↳ oauth | ◐ partial | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ header | ● full | read | `2026-07-28` |
-| **Tools** | ◐ partial | read | `2026-07-28` |
+| **Tools** | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ listChanged | ○ unsupported | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ result | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ content | ◐ partial | read ⇧ | `2026-07-28` |
@@ -102,7 +102,7 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 - **transports.streamableHttp** — The default and first attempt. eve supplies the fetch: it adds trace context to each request body, resolves auth and headers again on every request, and turns a 401 into its sign-in flow. The SDK refuses redirects. On 2026-07-28 each request carries Mcp-Method and Mcp-Name headers and there is no session, GET stream or DELETE. The conformance run of eve 1.0.0-rc.6 on 2026-11-27 saw no reconnect after the server closed a tools/call SSE stream, and the call timed out.
 - **authentication.oauth** — eve runs none of the MCP authorization flow itself. It passes no authProvider to the SDK, so the SDK's metadata discovery, registration and PKCE code is never reached, and eve does not read WWW-Authenticate. A connection's auth is a token provider whose token is sent as a bearer. A provider with startAuthorization and completeAuthorization adds interactive sign-in, and the documented one is connect() from @vercel/connect/eve, which gets tokens from Vercel Connect. When the provider has no token yet, eve connects anonymously and asks for sign-in on an HTTP 401 or on an error result carrying _meta["mcp/www_authenticate"]. The three flags below describe eve's own code. What Vercel Connect does towards the authorization server was not read.
 - **authentication.header** — A headers map of static values, promises or callbacks that receive the session context, resolved again for every request. An Authorization key in headers is rejected when auth is also set. forwardPrincipal adds an eve-forwarded-principal header naming the turn's user and makes requests fail on a redirect.
-- **tools** — tools/list is called with no cursor, so only the server's first page is read. Clients are pooled per connection, session, turn and auth: the steps of one turn share a client and its cached tool list, and an idle client is closed after 60 seconds. No MCP tool is in the model's tool list: the model finds tools with eve__search, which returns each as <connection>__<tool> with its description and a rendered signature, and calls them with eve__tool. Inputs are validated against inputSchema before the call. A connection can filter tools with allow or block, gate them with an approval policy that sees the tool's annotations, and supply arguments the model never sees.
+- **tools** — tools/list follows nextCursor for up to 100 pages and fails on a repeated cursor or past the cap (since eve 1.7.0, #7099). Clients are pooled per connection, session, turn and auth: the steps of one turn share a client and its cached tool list, and an idle client is closed after 60 seconds. On main after 1.9.0 (#7068, #7072, unreleased) clients are pooled per session and auth on a warm process across turns, and the tool catalog is cached for five minutes, so a new MCP session can send tools/call with no tools/list first. No MCP tool is in the model's tool list: the model finds tools with eve__search, which returns each as <connection>__<tool> with its description and a rendered signature, and calls them with eve__tool. Inputs are validated against inputSchema before the call. A connection can filter tools with allow or block, gate them with an approval policy that sees the tool's annotations, and supply arguments the model never sees.
 - **tools.listChanged** — The SDK passes any incoming notification to onUncaughtError as an unsupported message, and eve does not set that callback. On 2026-07-28 the client opens no stream that could carry one. A changed list is seen when the pooled client is rebuilt: on a new turn, after 60 idle seconds, or after a transport failure or an expired session.
 - **tools.result** — structuredContent replaces the text blocks whenever it is present. Any image, audio, resource or resource_link block makes the block list the value and drops structuredContent. An isError result is thrown and reaches the model as error text.
 - **tools.result.content** — Text blocks reach the model when structuredContent is absent, or when the result holds a non-text block. Text with no structuredContent is parsed as JSON when the tool declares no outputSchema and the text starts with { or [. An empty content array gives an empty string with no placeholder.
@@ -258,9 +258,9 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 
 ## Provenance
 
-Read at `4545806d` on 2026-11-27, from `main` of https://github.com/vercel/eve.git. That commit was authored 2026-11-26.
+Read at `1bcf1efb` on 2026-12-06, from `main` of https://github.com/vercel/eve.git. That commit was authored 2026-12-06.
 
-**SDK.** The AI SDK's MCP client from vercel/ai, not a reference SDK. It is a devDependency of packages/eve, declared as catalog: and set to ^2.0.99 in pnpm-workspace.yaml. The build bundles its main entry into the published eve package, which has no dependency on it. Three rolldown plugins replace exact snippets of the SDK's dist during that build: a -32022 answer to server/discover that lists a handshake version falls back to initialize at that version, a handshake-era session gets one GET stream, and the session DELETE gets a 5 second deadline. patches/ and patchedDependencies hold one unrelated patch, for @vercel/geistdocs. The SDK sets LATEST_PROTOCOL_VERSION to 2026-07-28, accepts five revisions back to 2024-11-05, and defaults protocolVersionDiscovery to true, so leading with server/discover is the SDK's choice. The lockfile also holds @modelcontextprotocol/server 2.4.0, which eve uses for its own MCP server channel, and @modelcontextprotocol/sdk 1.30.0 as a peer of other packages. Neither is on the client path. The probe ran eve 1.0.0-rc.6, which bundles 2.0.73 with the same three patches.
+**SDK.** The AI SDK's MCP client from vercel/ai, not a reference SDK. It is a devDependency of packages/eve, declared as catalog: and set to ^2.0.99 in pnpm-workspace.yaml. The build bundles its main entry into the published eve package, which has no dependency on it. Three rolldown plugins replace exact snippets of the SDK's dist during that build: a -32022 answer to server/discover that lists a handshake version falls back to initialize at that version, a handshake-era session gets one GET stream, and the session DELETE gets a 5 second deadline. patches/ and patchedDependencies hold one unrelated patch, for @vercel/geistdocs. The SDK sets LATEST_PROTOCOL_VERSION to 2026-07-28, accepts five revisions back to 2024-11-05, and defaults protocolVersionDiscovery to true, so leading with server/discover is the SDK's choice. The lockfile also holds @modelcontextprotocol/server 2.4.0, which eve uses for its own MCP server channel, and no @modelcontextprotocol/sdk: pnpm-workspace.yaml overrides @modelcontextprotocol/sdk@<1.32.0 to 1.32.2, and it is only an optional peer of @google/genai and @vercel/connect. Neither is on the client path. The probe ran eve 1.0.0-rc.6, which bundles 2.0.73 with the same three patches.
 
 Paths read:
 

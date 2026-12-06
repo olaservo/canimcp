@@ -18,20 +18,20 @@ specVersions:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/client_callback_runtime.py, __post_init__ and the callback factories
-    commit: 16f8bb65
+    commit: 77e9b629
     path: src/fast_agent/mcp/client_callback_runtime.py:MCPClientCallbackRuntime.__post_init__,MCPClientCallbackRuntime
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/elicitation_factory.py, resolve_elicitation_handler
-    commit: 16f8bb65
+    commit: 77e9b629
     path: src/fast_agent/mcp/elicitation_factory.py:resolve_elicitation_handler
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/modelcontextprotocol/python-sdk
     title: mcp 2.3.0, mcp/client/session.py, _build_capabilities
     path: mcp/client/session.py
     date: 2026-11-20
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - cline-declares-no-client-capabilities
   - opencode-declares-only-roots

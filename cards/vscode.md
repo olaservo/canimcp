@@ -19,8 +19,8 @@ Microsoft's editor. Its MCP client is hand-written in the workbench, with no MCP
 | Prefers | `2025-11-25` |
 | Speaks | `2025-06-18`, `2025-11-25` |
 | Rows describe | `2025-11-25`, the newest revision it speaks |
-| Source last updated | 2026-11-27 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-06 |
+| Last read | 2026-12-06 |
 | In traffic | evalstate/mcp-clients, window ending 2026-11-26 (see below) |
 
 ## Capabilities
@@ -71,7 +71,6 @@ Microsoft's editor. Its MCP client is hand-written in the workbench, with no MCP
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read ⇧ | `2025-11-25` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2025-11-25` |
 | **Beyond the spec** |  |  |  |
-| &nbsp;&nbsp;↳ mcpGateway | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ traceContextInMeta | ● full | read | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
@@ -115,7 +114,6 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/tasks** — The read disagrees with the Apify record, which has tasks declared as {"requests":{"tools":{"call":{}}}}. At 8e900494 the client declares {list:{}, cancel:{}, requests:{sampling:{createMessage:{}}, elicitation:{create:{}}}} and answers tasks/get, tasks/result, tasks/list and tasks/cancel for task-augmented sampling and elicitation. tools.call is a server-side task capability. On the other side, a tools/call is sent as a task when the server declares tasks.requests.tools.call and the tool's execution.taskSupport is required or optional, and the result is polled.
 - **extensions.io.modelcontextprotocol/skills** — On by default in Copilot harness sessions, the default harness. chat.agentHost.mcpSkills.enabled defaults to true from VS Code 1.147 (a preview in 1.146), and the agent host passes it to the Copilot runtime it launches as the MCP_SKILLS experiment flag. The runtime calls the server; VS Code applies the skills it reports to the session and caches them. The first time a server provides skills, the user is asked to allow them, and the decision is kept per server identity in mcpSkillsServerApprovals. Server skills appear under "Skills from <server>" on the Skills tab of the Agent Customizations editor. Local harness sessions, which are deprecated with removal planned for February 2027 and use VS Code's own MCP client, do not load skills: that client declares only io.modelcontextprotocol/ui and sends no skills/* requests. The Copilot runtime's own MCP code is not in this repository, so what it sends on the wire is not recorded here.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. The initialize capabilities list only io.modelcontextprotocol/ui under extensions, the client sends no events/list, events/poll, events/stream or events/subscribe, and the server notification switch has no notifications/events/* case.
-- **bonusFeatures.mcpGateway** — VS Code re-exposes its connected servers over local HTTP so Copilot CLI sessions use them. Copilot Chat routes CLI sessions through the gateway when chat.cli.mcp.enabled is on, which is the default. The server then sees VS Code's client, not the CLI's.
 - **bonusFeatures.traceContextInMeta** — tools/call _meta carries traceparent and tracestate (SEP-414) when a trace is active, plus vscode.conversationId and vscode.requestId.
 
 ## Observed in traffic
@@ -133,12 +131,12 @@ From `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/eva
 ## Research notes
 
 - [VS Code sends no MCP-Protocol-Version header on Streamable HTTP requests](../research/vscode-omits-the-protocol-version-header.md) — *idiosyncrasy*. At 8e900494 VS Code's HTTP transport sends MCP-Protocol-Version only on OAuth metadata fetches. POST, GET and DELETE to the server carry none, so a server following 2025-06-18 or later assumes 2025-03-26. The client also never checks the protocolVersion the server returns.
-- [VS Code has one hand-written MCP client, and agent-host sessions use the embedded agent's client instead](../research/vscode-has-one-mcp-client-and-agent-sessions-bring-their-own.md) — *nuance*. At 8e900494 VS Code's hand-written MCP client serves Copilot Chat, which is vendored at extensions/copilot with no client of its own. Copilot CLI sessions use VS Code's gateway. Agent-host sessions hand server configs to the Claude, Codex or Copilot runtime's own client.
+- [VS Code has one hand-written MCP client, and agent-host sessions use the embedded agent's client instead](../research/vscode-has-one-mcp-client-and-agent-sessions-bring-their-own.md) — *nuance*. At 8e900494 VS Code's hand-written MCP client serves Copilot Chat, which is vendored at extensions/copilot with no client of its own. Agent-host sessions hand server configs to the Claude, Codex or Copilot runtime's own client.
 - [notes/vscode-tool-result-handling.md](https://github.com/olaservo/structured-content-research/blob/f32f225c/notes/vscode-tool-result-handling.md) — *tools.result*, read 2026-11-20 at `f32f225c` in olaservo/structured-content-research. The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the VS Code source at d53b9e1d with Copilot Chat 0.75.0.
 
 ## Provenance
 
-Read at `6737a1cc` on 2026-11-27, from `main` of https://github.com/microsoft/vscode.git. That commit was authored 2026-11-27.
+Read at `4902d213` on 2026-12-06, from `main` of https://github.com/microsoft/vscode.git. That commit was authored 2026-12-06.
 
 **SDK.** The client is hand-written: JSON-RPC through src/vs/base/common/jsonRpcProtocol.ts, with types from a generated copy of the spec schema in src/vs/platform/mcp/common/modelContextProtocol.ts (LATEST_PROTOCOL_VERSION 2025-11-25), re-exported under workbench/contrib/mcp. The root package.json has @modelcontextprotocol/sdk ^1.29.0 as a devDependency, resolved to 1.29.0, used by the agent host's Claude integration. extensions/copilot declares ^1.30.0, resolved to 1.30.0, used only for the server Copilot Chat runs for the Copilot CLI. Neither is on the client path. pnpm patchedDependencies patches only foundry-local-sdk.
 
@@ -154,7 +152,6 @@ Paths read:
 - `src/vs/base/common/oauth.ts`
 - `src/vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatMcpAppModel.ts`
 - `src/vs/platform/agentHost/node/`
-- `extensions/copilot/src/extension/chatSessions/copilotcli/node/mcpHandler.ts`
 - `extensions/copilot/src/extension/prompts/node/agent/defaultAgentInstructions.tsx`
 
 Source is not vendored. To reproduce any claim above, check out that commit in the client's repository.

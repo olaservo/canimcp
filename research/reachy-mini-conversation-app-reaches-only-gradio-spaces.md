@@ -39,7 +39,7 @@ sources:
     title: mcp 2.2.0, DEFAULT_CLIENT_INFO and the client_info fallback
     path: mcp/client/session.py:67,424
     date: 2026-11-26
-status: current
+status: stale
 lastVerified: 2026-11-26
 related:
   - reachy-mini-conversation-app-connects-once-per-tool-call

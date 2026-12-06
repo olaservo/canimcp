@@ -16,14 +16,14 @@ specVersions:
 sources:
   - url: https://github.com/pollen-robotics/reachy_mini_conversation_app
     title: src/reachy_mini_conversation_app/mcp_client.py, RemoteMcpToolClient and _connected_client
-    commit: 622a3a67
+    commit: 46482a3a
     path: src/reachy_mini_conversation_app/mcp_client.py:292-381
-    date: 2026-11-26
+    date: 2026-12-06
   - url: https://github.com/pollen-robotics/reachy_mini_conversation_app
     title: src/reachy_mini_conversation_app/tools/core_tools.py, RemoteMcpTool.__call__ retry
-    commit: 622a3a67
+    commit: 46482a3a
     path: src/reachy_mini_conversation_app/tools/core_tools.py:96,125-140
-    date: 2026-11-26
+    date: 2026-12-06
   - url: https://pypi.org/project/mcp/2.2.0/
     title: mcp 2.2.0, mcp/client/_probe.py, negotiate_auto
     path: mcp/client/_probe.py:52-113

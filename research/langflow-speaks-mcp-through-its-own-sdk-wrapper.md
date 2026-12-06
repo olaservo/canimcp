@@ -16,24 +16,24 @@ specVersions:
 sources:
   - url: https://github.com/langflow-ai/langflow
     title: src/backend/base/pyproject.toml, the mcp base dependency and the langchain-mcp-adapters extra
-    commit: 2b6faa1c
+    commit: effd1a5d
     path: src/backend/base/pyproject.toml
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/pyproject.toml, the mcp base dependency of lfx
-    commit: 2b6faa1c
+    commit: effd1a5d
     path: src/lfx/pyproject.toml
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, ClientSession construction on the stdio, Streamable HTTP and SSE paths
-    commit: 2b6faa1c
+    commit: effd1a5d
     path: src/lfx/src/lfx/base/mcp/util.py:MCPSessionManager.session_task
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/langflow-ai/langflow
     title: src/backend/base/langflow/api/utils/mcp/discovery.py, the server-list check uses the same two client classes
-    commit: 2b6faa1c
+    commit: effd1a5d
     path: src/backend/base/langflow/api/utils/mcp/discovery.py:discovery_clients
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, DEFAULT_CLIENT_INFO and the capability object built in initialize
     path: mcp/client/session.py

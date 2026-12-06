@@ -16,24 +16,24 @@ specVersions:
 sources:
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/src/mcp/index.ts, CLIENT_OPTIONS and createClient
-    commit: 3c7f2659
+    commit: 8bcf55bd
     path: packages/opencode/src/mcp/index.ts:CLIENT_OPTIONS,createClient
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/kilo-vscode/src/services/cli-backend/server-manager.ts, spawning the CLI backend
-    commit: 3c7f2659
+    commit: 8bcf55bd
     path: packages/kilo-vscode/src/services/cli-backend/server-manager.ts:ServerManager.startServer
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/Kilo-Org/kilocode
     title: KiloBackendCliManager.kt, spawning the CLI backend from JetBrains
-    commit: 3c7f2659
+    commit: 8bcf55bd
     path: packages/kilo-jetbrains/backend/src/main/kotlin/ai/kilocode/backend/cli/KiloBackendCliManager.kt:KiloBackendCliManager.withContext
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/package.json, the SDK pin
-    commit: 3c7f2659
+    commit: 8bcf55bd
     path: packages/opencode/package.json
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/Kilo-Org/kilocode/tree/v2
     title: v2 branch, packages/core/package.json and packages/client/package.json
     commit: efd2a06b

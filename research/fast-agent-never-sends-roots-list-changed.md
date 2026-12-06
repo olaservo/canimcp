@@ -16,15 +16,15 @@ specVersions:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/client_callback_runtime.py, _make_list_roots_callback
-    commit: 16f8bb65
+    commit: 77e9b629
     path: src/fast_agent/mcp/client_callback_runtime.py:MCPClientCallbackRuntime._make_list_roots_callback
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/modelcontextprotocol/python-sdk
     title: mcp 2.3.0, mcp/client/session.py, _build_capabilities
     path: mcp/client/session.py
     date: 2026-11-20
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - fast-agent-declares-capabilities-per-server
   - opencode-declares-only-roots

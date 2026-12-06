@@ -17,34 +17,34 @@ specVersions:
 sources:
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/tools/mcp_native_tool.py, MCPNativeTool
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/tools/mcp_native_tool.py:MCPNativeTool,MCPNativeTool._run_async
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/tool_resolver.py, _resolve_native and its client factory
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/mcp/tool_resolver.py:MCPToolResolver._resolve_native,MCPToolResolver._client_factory
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/client.py, timeouts, the tool list cache and _retry_operation
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/mcp/client.py:MCPClient.connect,MCPClient.list_tools,MCPClient._retry_operation
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/transports/http.py, terminate_on_close
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/mcp/transports/http.py:HTTPTransport.connect
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/agent/core.py, get_mcp_tools builds a new resolver each time
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/agent/core.py:Agent.get_mcp_tools,Agent._prepare_kickoff
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/crew.py, MCP tools injected per task
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/crew.py:Crew._prepare_tools,Crew._inject_mcp_tools
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, ClientSession.call_tool and _validate_tool_result
     path: mcp/client/session.py

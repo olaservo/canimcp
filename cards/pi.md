@@ -318,7 +318,7 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 
 ## Provenance
 
-Read at `2989ae11` on 2026-12-06, from `main` of https://github.com/earendil-works/pi.git. That commit was authored 2026-12-06.
+Read at `38884a82` on 2026-12-06, from `main` of https://github.com/earendil-works/pi.git. That commit was authored 2026-12-06.
 
 **SDK.** Hand-written client, published as @earendil-works/pi-mcp (1.8.0 at this commit, declared 1.8.0). pi's own client, a workspace package in the same repo, published to npm at the version of the coding agent. It is hand-written and has two runtime dependencies, cross-spawn and pi's own @earendil-works/pi-schema; nothing in the repo imports an official MCP SDK. The only @modelcontextprotocol/sdk string in package-lock.json is an optional peer of @google/genai, and the lockfile has no entry that installs it. Only the OAuth code is derived: flow.ts and discovery.ts are adapted from typescript-sdk v1.29.0 src/client/auth.ts, with the licence in THIRD_PARTY_NOTICES. The lockfile resolves the package as a link to packages/mcp. No patches directory, patch-package or patchedDependencies; the one npm override is protobufjs. pinsProtocolVersion is left unset because LATEST_PROTOCOL_VERSION is pi's own constant. The coding agent never passes the protocolVersion option, and the option is typed to the four supported revisions. 2026-07-28 is a separate constant, STATELESS_PROTOCOL_VERSION, reached through server/discover.
 

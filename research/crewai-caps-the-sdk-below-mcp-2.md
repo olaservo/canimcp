@@ -13,39 +13,39 @@ specVersions:
 sources:
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/pyproject.toml, the base dependency on mcp
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/pyproject.toml
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai-tools/pyproject.toml, the mcp extra
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai-tools/pyproject.toml
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: uv.lock, mcp 1.30.0 and mcpadapt 0.1.19 and 0.1.20
-    commit: 77237aec
+    commit: 4a8b2e56
     path: uv.lock
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: pyproject.toml, [tool.uv] overrides and the litellm comment
-    commit: 77237aec
+    commit: 4a8b2e56
     path: pyproject.toml
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/transports/http.py, the streamablehttp_client import
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/mcp/transports/http.py:HTTPTransport.connect
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/tool_resolver.py, the same import on the https string route
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/mcp/tool_resolver.py:MCPToolResolver._discover_mcp_tools
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/tools/mcp_tool_wrapper.py, the same import in MCPToolWrapper
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/tools/mcp_tool_wrapper.py:MCPToolWrapper._execute_tool
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, LATEST_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS and the deprecated streamablehttp_client alias
     path: mcp/types.py

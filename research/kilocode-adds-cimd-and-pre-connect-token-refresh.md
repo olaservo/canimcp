@@ -14,25 +14,25 @@ specVersions:
 sources:
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/src/mcp/oauth-provider.ts, clientMetadataUrl and clientMetadata
-    commit: 3c7f2659
+    commit: 8bcf55bd
     path: packages/opencode/src/mcp/oauth-provider.ts:McpOAuthProvider
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/src/kilocode/mcp/refresh.ts
-    commit: 3c7f2659
+    commit: 8bcf55bd
     path: packages/opencode/src/kilocode/mcp/refresh.ts
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/src/mcp/index.ts, connectRemote
-    commit: 3c7f2659
+    commit: 8bcf55bd
     path: packages/opencode/src/mcp/index.ts:connectRemote
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://www.npmjs.com/package/@modelcontextprotocol/sdk/v/1.32.1
     title: "@modelcontextprotocol/sdk 1.32.1, dist/esm/client/auth.js"
     path: dist/esm/client/auth.js
     date: 2026-11-10
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - kilocode-runs-opencodes-mcp-client-behind-every-surface
 ---

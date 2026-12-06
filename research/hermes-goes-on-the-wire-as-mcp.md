@@ -12,28 +12,28 @@ specVersions:
 sources:
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool.py, ClientSession construction on the stdio and HTTP paths
-    commit: 77236c4a
-    path: tools/mcp_tool_transport.py:MCPServerTask._run_stdio,tools/mcp_tool_transport.py (client_info kwargs near line 195)
-    date: 2026-11-27
+    commit: ae260598
+    path: tools/mcp/connection.py:MCPServerTask._run_stdio,MCPServerTask._session_kwargs
+    date: 2026-12-06
   - url: https://pypi.org/project/mcp/2.0.0/
     title: mcp 2.0.0, DEFAULT_CLIENT_INFO and the client_info fallback
     path: mcp/client/session.py
     date: 2026-08-27
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_transport.py, _session_kwargs now passes client_info
-    commit: 77236c4a
-    path: tools/mcp_tool_transport.py:MCPServerTransportMixin._session_kwargs
-    date: 2026-11-27
+    commit: ae260598
+    path: tools/mcp/connection.py:MCPServerTask._session_kwargs
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: hermes_platform/resolver/app.py, desktop-app liveness probe
-    commit: 77236c4a
+    commit: ae260598
     path: hermes_platform/resolver/app.py:_mcp_initialize
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_transport.py, the non-MCP-endpoint probe frame
-    commit: 77236c4a
-    path: tools/mcp_tool_transport.py
-    date: 2026-11-27
+    commit: ae260598
+    path: tools/mcp/transport.py
+    date: 2026-12-06
 status: stale
 lastVerified: 2026-11-27
 related:

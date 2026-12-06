@@ -12,14 +12,14 @@ specVersions:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/config.py, MCPServerSettings.protocol_mode
-    commit: 16f8bb65
-    path: src/fast_agent/config.py:MCPDefaultsSettings,MCPServerSettings
-    date: 2026-11-27
+    commit: 77e9b629
+    path: src/fast_agent/config/mcp.py:MCPDefaultsSettings,MCPServerSettings
+    date: 2026-12-06
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/client_connection.py, sdk_connect_mode
-    commit: 16f8bb65
+    commit: 77e9b629
     path: src/fast_agent/mcp/client_connection.py:sdk_connect_mode,_ForcedModernClient,MCPClientConnection.__init__
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/modelcontextprotocol/python-sdk
     title: mcp 2.3.0, mcp/client/_probe.py, negotiate_auto
     path: mcp/client/_probe.py

@@ -13,26 +13,26 @@ specVersions:
 sources:
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/client.ts, StdioMcpClient
-    commit: cbc7d141
+    commit: fa6a3452
     path: sdk/packages/core/src/extensions/mcp/client.ts:MCP_PROTOCOL_VERSION,DEFAULT_MCP_CONNECT_TIMEOUT_MS,StdioMcpClient
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/client.ts, SdkUrlMcpClient
-    commit: cbc7d141
+    commit: fa6a3452
     path: sdk/packages/core/src/extensions/mcp/client.ts
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: apps/vscode/src/services/mcp/McpHub.ts, connectToServer
-    commit: cbc7d141
+    commit: fa6a3452
     path: apps/vscode/src/services/mcp/McpHub.ts:McpHub.connectToServer
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/runtime/orchestration/runtime-builder.ts, Agent Plugin MCP servers
-    commit: cbc7d141
+    commit: fa6a3452
     path: sdk/packages/core/src/runtime/orchestration/runtime-builder.ts:loadConfiguredMcpTools,DefaultRuntimeBuilder.build
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - cline-declares-no-client-capabilities
   - opencode-patches-its-sdk-for-session-recovery

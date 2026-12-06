@@ -17,10 +17,10 @@ Multi-channel AI gateway that runs agents across chat surfaces and remote nodes.
 | Wire names | `openclaw-bundle-mcp`, `openclaw-node-host` |
 | SDK | `@modelcontextprotocol/client` 2.4.0 · official TypeScript SDK · unpatched · pins `2025-11-25` |
 | Prefers | `2025-11-25` |
-| Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` |
-| Rows describe | `2025-11-25`, the newest revision it speaks |
-| Source last updated | 2026-11-27 |
-| Last read | 2026-11-27 |
+| Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
+| Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
+| Source last updated | 2026-12-06 |
+| Last read | 2026-12-06 |
 
 ## Capabilities
 
@@ -38,9 +38,7 @@ Multi-channel AI gateway that runs agents across chat surfaces and remote nodes.
 | **Prompts** | ● full | read | `2025-11-25` |
 | **Completions** | ○ unsupported | read | `2025-11-25` |
 | **Sampling** | ○ unsupported | read | `2025-11-25` |
-| **Elicitation** | ◐ partial | read | `2025-11-25` |
-| &nbsp;&nbsp;↳ form | ◇ opt-in | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;↳ url | ◐ partial | read ⇧ | `2025-11-25` |
+| **Elicitation** | ○ unsupported | read | `2025-11-25` |
 | **Roots** | ○ unsupported | read | `2025-11-25` |
 | **Logging** | ○ unsupported | read | `2025-11-25` |
 | **Instructions** | ◐ partial | read | `2025-11-25` |
@@ -60,25 +58,37 @@ Multi-channel AI gateway that runs agents across chat surfaces and remote nodes.
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
 
+## On 2025-11-25
+
+When a server's newest revision is `2025-11-25`, OpenClaw negotiates it and these rows differ from the table above. Every other row holds on `2025-11-25` too.
+
+| Capability | Status | Known by | At |
+|---|---|---|---|
+| **Elicitation** | ◐ partial | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ form | ◇ opt-in | read ⇧ | `2025-11-25` |
+| &nbsp;&nbsp;↳ url | ◐ partial | read ⇧ | `2025-11-25` |
+
+- **elicitation** — A default install declares elicitation: { url: {} } on the agent bundle and routes every elicitation/create to a Gateway question for the one active tool call; a request with no single active tool call is rejected. With mcp.apps.enabled, which defaults to false, the bundle declares form and url, adds the openai/elicitation extension, and the node host declares elicitation and forwards it to the Gateway. Without the flag the node host declares nothing.
+- **elicitation.form** — Declared only with mcp.apps.enabled.
+- **elicitation.url** — Declared by default on the agent bundle, and on the node host only with mcp.apps.enabled. Needs exactly one active tool call.
+
 ## What the table flattens
 
 - **transports.stdio** — OpenClaw's own Transport implementation, OpenClawStdioClientTransport, rather than a subclass of the SDK's StdioClientTransport. Server stderr is drained and its content is not logged: one debug line per server says output was omitted.
 - **transports.sse** — The fallback for any non-stdio server, including one configured by URL with no transport named. See openclaw-defaults-a-url-server-to-sse. A 404 on a message POST is treated as an expired session.
-- **transports.streamableHttp** — Built only when the config names it explicitly through transport: streamable-http or a type alias of http or streamable-http. The SDK transport is wrapped, not subclassed; the wrapper forwards the negotiated protocol version and sends it on its own session DELETE. Recovers from an expired session on a 404 without replaying the failed call.
+- **transports.streamableHttp** — Built only when the config names it explicitly through transport: streamable-http or a type alias of http or streamable-http. The SDK transport is wrapped, not subclassed; the wrapper forwards the negotiated protocol version and sends it on its own session DELETE. The agent bundle sends server/discover at 2026-07-28 first, with a probe timeout of the lesser of 5 s and half the connection timeout, and falls back to initialize when the probe fails. A URL server with no transport or type resolves to SSE, so only a server configured as streamable-http negotiates 2026-07-28. On a handshake-era session it recovers from an expired session on a 404 without replaying the failed call. A -32020 header mismatch on a tool parameter refreshes the tool definition without replaying the call. The probe is on main since 9499fdd81ba and first in v2026.12.6-beta.1. No stable release has it.
 - **authentication.oauth** — Full SDK OAuth provider with a persisted per-identity store, now in the shared SQLite state database. Both registration paths are available: Dynamic Client Registration through saveClientInformation, and a Client ID Metadata Document through a per-server oauth.clientMetadataUrl. Credentials can be invalidated by scope (all, client, tokens, verifier, discovery). The node host skips any server configured for OAuth.
 - **tools** — Every tool on every enabled server is materialized as a first-class agent tool with its full JSON schema, prefixed per server with collision-safe renaming. Descriptions are passed through a prompt-injection scrubber first. Two compaction surfaces can hide them behind a search interface instead.
-- **tools.listChanged** — Subscribed on both surfaces with autoRefresh false and no debounce. On the agent bundle the notification invalidates the catalog and the next turn rebuilds it. On the node host it queues a tools/list refetch straight away.
+- **tools.listChanged** — Subscribed on both surfaces with autoRefresh false and no debounce. On the agent bundle the notification invalidates the catalog and the next turn rebuilds it. On a 2026-07-28 session the bundle adopts the SDK's auto-opened subscriptions/listen stream, or opens one for toolsListChanged, and a closed stream also invalidates the catalog. On the node host it queues a tools/list refetch straight away.
 - **resources** — Reachable by the model through generated per-server resources_list and resources_read tools, added only when the server declared resources and the operator's tool filter allows them. Names match neither Codex's nor opencode's convention.
 - **prompts** — Same shape as resources: generated per-server prompts_list and prompts_get tools, gated the same way.
 - **completions** — No completion/complete call on either surface for a configured server. A complete operation exists on the native projection view added in October, which has no production caller.
 - **sampling** — Not declared and not implemented for configured servers. A sampling/createMessage handler exists only on the native projection bridge, registered when a borrowing caller supplies a sampling capability, and nothing in production acquires that view.
-- **elicitation** — A default install declares elicitation: { url: {} } on the agent bundle and routes every elicitation/create to a Gateway question for the one active tool call; a request with no single active tool call is rejected. With mcp.apps.enabled, which defaults to false, the bundle declares form and url, adds the openai/elicitation extension, and the node host declares elicitation and forwards it to the Gateway. Without the flag the node host declares nothing.
-- **elicitation.form** — Declared only with mcp.apps.enabled.
-- **elicitation.url** — Declared by default on the agent bundle, and on the node host only with mcp.apps.enabled. Needs exactly one active tool call.
+- **elicitation** — Not declared on a 2026-07-28 session. The SDK Client is built with the handshake-era capabilities, and OpenClaw's HTTP transport overwrites the per-request client capabilities with the modern set on server/discover and every later message, which has no elicitation. An input_required round that asks for elicitation, sampling or roots is refused with McpSessionInputRefusalError. Only a streamable-http server configured as such reaches 2026-07-28.
 - **roots** — Not declared and not implemented for configured servers, so unlike goose, opencode and fast-agent this client does not reach the roots.listChanged declaration gap at all. A roots/list handler and a sendRootsListChanged call exist only on the native projection bridge, which nothing in production acquires.
 - **logging** — No logging/setLevel call. A notifications/message handler exists only on the native projection bridge. Server stderr on stdio is drained without logging its content.
-- **instructions** — The agent bundle reads the initialize result's instructions and puts them in the system prompt under an "MCP Server Instructions" heading, per server, cut at 2,000 characters, and only while that server backs at least one tool in the prompt. The node host does not read them.
-- **extensions.io.modelcontextprotocol/ui** — Declared with a mimeTypes list of text/html;profile=mcp-app, but only when mcp.apps.enabled is true in config, which defaults to false. Without the flag the client declares only elicitation: { url: {} }. The same flag also turns on form elicitation and the openai/elicitation extension.
+- **instructions** — The agent bundle reads the server's instructions, from the initialize result or, on 2026-07-28, from server/discover, and puts them in the system prompt under an "MCP Server Instructions" heading, per server, cut at 2,000 characters, and only while that server backs at least one tool in the prompt. The node host does not read them.
+- **extensions.io.modelcontextprotocol/ui** — Declared with a mimeTypes list of text/html;profile=mcp-app, but only when mcp.apps.enabled is true in config, which defaults to false. Without the flag the client declares only elicitation: { url: {} } on a handshake-era session, and nothing on a 2026-07-28 session. The same flag also turns on form elicitation and the openai/elicitation extension.
 - **extensions.io.modelcontextprotocol/tasks** — No tasks/* call anywhere in the MCP client files.
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented. Neither MCP client surface (the agent bundle and the node host) sends skills/list, skills/get or resources/directory/read, and nothing imports the SkillsClient that @modelcontextprotocol/client 2.4.0 ships under the ext/skills subpath. The skills/list calls in extensions/codex are the Codex app-server JSON-RPC protocol, not MCP.
 - **extensions.io.modelcontextprotocol/events** — The bundled mcp-events plugin implements OpenAI's webhook profile of MCP Events on protocol 2026-07-28. It is off by default and turns on with plugins.entries.mcp-events.enabled and a required public HTTPS callbackOrigin. It works only with a configured Streamable HTTP server. Each request is stateless with no initialize: it sends server/discover and requires supportedVersions to include 2026-07-28 and capabilities.events to be present, then events/list, events/subscribe and events/unsubscribe. The client sends empty io.modelcontextprotocol/clientCapabilities in _meta, so it declares nothing. A delivered event triggers an Automation: an event-kind cron job runs its authored agent turn with the event as untrusted input. The mcp_events tool lists webhook-capable events for the model and the Automation editor and does not subscribe. capabilities.events is the key from OpenAI's MCP Events profile. A server that follows only SEP-3415 declares extensions["io.modelcontextprotocol/events"], which OpenClaw does not read, and is refused.
@@ -97,9 +107,9 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Provenance
 
-Read at `b607eb7b` on 2026-11-27, from `main` of https://github.com/openclaw/openclaw.git. That commit was authored 2026-11-27.
+Read at `aa899639` on 2026-12-06, from `main` of https://github.com/openclaw/openclaw.git. That commit was authored 2026-12-06.
 
-**SDK.** Moved from @modelcontextprotocol/sdk 1.30.0 to the v2 split packages: @modelcontextprotocol/client and @modelcontextprotocol/core, both pinned to exactly 2.4.0 at every declaration site (root, ui, extensions/browser, extensions/qa-lab), and the lockfile agrees. Unpatched: patches/ holds 17 patches and pnpm-workspace.yaml patchedDependencies lists 17 packages, none of them an @modelcontextprotocol package, and there is no override. Every SDK Client is constructed with versionNegotiation mode 'legacy', so the handshake is initialize and the revision is the SDK's: client 2.4.0 pins LATEST_PROTOCOL_VERSION at 2025-11-25. @modelcontextprotocol/sdk 1.32.2 is still a root dependency, used for v1 result schemas the plugin SDK keeps for one release window. Where opencode patched the SDK for expired-session recovery, OpenClaw wraps the SDK HTTP transports, replaces the stdio transport with its own, and handles expiry in its own lifecycle code.
+**SDK.** Moved from @modelcontextprotocol/sdk 1.30.0 to the v2 split packages: @modelcontextprotocol/client and @modelcontextprotocol/core, both pinned to exactly 2.4.0 at every declaration site (root, ui, extensions/browser, extensions/qa-lab), and the lockfile agrees. Unpatched: patches/ holds 17 patches and pnpm-workspace.yaml patchedDependencies lists 17 packages, none of them an @modelcontextprotocol package, and there is no override. The agent bundle builds a streamable-http Client with versionNegotiation mode 'auto', so it sends server/discover at 2026-07-28 and falls back to initialize. Stdio and SSE servers, the node host, the browser extension and qa-lab stay on mode 'legacy', where the revision is the SDK's: client 2.4.0 pins LATEST_PROTOCOL_VERSION at 2025-11-25. @modelcontextprotocol/sdk 1.32.2 is still a root dependency, used for v1 result schemas the plugin SDK keeps for one release window. Where opencode patched the SDK for expired-session recovery, OpenClaw wraps the SDK HTTP transports, replaces the stdio transport with its own, and handles expiry in its own lifecycle code.
 
 Paths read:
 

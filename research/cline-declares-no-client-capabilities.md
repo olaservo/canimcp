@@ -17,26 +17,26 @@ specVersions:
 sources:
   - url: https://github.com/cline/cline
     title: apps/vscode/src/services/mcp/McpHub.ts, new Client
-    commit: cbc7d141
+    commit: fa6a3452
     path: apps/vscode/src/services/mcp/McpHub.ts:McpHub.connectToServer
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/client.ts, initializeParams
-    commit: cbc7d141
+    commit: fa6a3452
     path: sdk/packages/core/src/extensions/mcp/client.ts:StdioMcpClient.connect
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/apps.ts, createMcpAppsClientCapabilities
-    commit: cbc7d141
+    commit: fa6a3452
     path: sdk/packages/core/src/extensions/mcp/apps.ts:createMcpAppsClientCapabilities
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/runtime/orchestration/runtime-builder.ts, mcpApps default
-    commit: cbc7d141
+    commit: fa6a3452
     path: sdk/packages/core/src/runtime/orchestration/runtime-builder.ts
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - opencode-declares-only-roots
   - utilized-capability-declarations
