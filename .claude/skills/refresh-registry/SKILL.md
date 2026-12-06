@@ -1,6 +1,6 @@
 ---
 name: refresh-registry
-description: Bring the canimcp registry back in line with its sources, cheaply, and open a pull request. Syncs the shared client clones, re-pins every citation whose cited code did not change, sends review agents only the citations whose code did (with the diff), has a skeptic agent try to refute each review batch, checks MCP-related commits for new features, then updates data/clients.json, the research notes, the telemetry and the cards, and opens a PR. Use when asked to refresh the registry, re-read clients, check what is stale, or bump pins.
+description: Bring the canimcp registry back in line with its sources, cheaply, and open a pull request. Syncs the shared client clones, re-pins every citation whose cited code did not change, sends review agents only the citations whose code did (with the diff), has a skeptic agent try to refute each review batch, checks MCP-related commits for new features, then updates data/clients.json, the research notes, the telemetry and the cards, opens a PR, merges it and deploys canimcp.io. Use when asked to refresh the registry, re-read clients, check what is stale, or bump pins.
 ---
 
 # Refresh the registry
@@ -67,6 +67,12 @@ npm run build
 npm run refresh:check
 ```
 
-## Step 7: Deliver
+## Step 7: Deliver and publish
 
-Commit on the branch and push it. The commit message names each client whose claims changed and what changed, and gives the count of citations re-pinned without review. Then open a pull request with `gh pr create`. Asking for this skill is asking for that PR. Do not merge it or deploy. The PR body lists the changed claims by client, what the skeptics refuted, and what was not checked. Report the PR link, the counts (re-pinned, reviewed and held, changed), the changed claims, notes that went stale, what the skeptics caught, and new disagreements between tiers.
+Asking for this skill is asking for one PR, its merge and a deploy of the result. It does not cover a rollback or anything posted upstream.
+
+Commit on the branch and push it. The commit message names each client whose claims changed and what changed, and gives the count of citations re-pinned without review. Then open a pull request with `gh pr create`. The PR body lists the changed claims by client, what the skeptics refuted, and what was not checked.
+
+Then follow the `publish` skill from its Step 4 (`.claude/skills/publish/SKILL.md`): compare the build with the live site, wait for the `check` workflow, merge, deploy from `main`, check the live site and record the deploy. A served page the build drops is expected when a capability row was removed. Name it in the PR body. Stop and ask about any other dropped page, a failed check, or a live check that still differs after the retry.
+
+Report the PR link, the merge commit, the Worker version id and the live check result, the counts (re-pinned, reviewed and held, changed), the changed claims, notes that went stale, what the skeptics caught, and new disagreements between tiers.
