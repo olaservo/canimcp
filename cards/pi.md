@@ -21,7 +21,7 @@ TypeScript coding agent CLI from Earendil Works, formerly badlogic/pi-mono. Its 
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 | Source last updated | 2026-12-06 |
 | Last read | 2026-12-06 |
-| Probed | `1.5.0` (see below) |
+| Probed | `1.5.0`, `1.8.0` (see below) |
 
 ## Capabilities
 
@@ -149,7 +149,7 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 
 ## Verified by the probe
 
-99 records from the live probe (`probe/`), client version `1.5.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/pi.json`.
+135 records from the live probe (`probe/`), client versions `1.5.0`, `1.8.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/pi.json`.
 
 | Scenario | Config | Run | At | Version | Verdict |
 |---|---|---|---|---|---|
@@ -160,28 +160,52 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 | [app_only](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.app_only/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [app_only](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.app_only/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | **elicitation.form** | | | | | |
-| [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.5.0 | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
+| [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.8.0 | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
 | **protocol.initializeHandshake** | | | | | |
-| [conformance/initialize](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-06-18` | 1.5.0 | conformance initialize at 2025-06-18: 1/1 checks pass |
-| [conformance/initialize](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.5.0 | conformance initialize at 2025-11-25: 1/1 checks pass |
+| [conformance/initialize](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-06-18` | 1.8.0 | conformance initialize at 2025-06-18: 1/1 checks pass |
+| [conformance/initialize](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.8.0 | conformance initialize at 2025-11-25: 1/1 checks pass |
+| [protocol.initializeHandshake.echo](../probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.echo/record.json) | default (setting) | http | `2025-11-25` | 1.8.0 | initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call) |
+| [protocol.initializeHandshake.echo](../probe/runs/pi@1.8.0/default/modern-http/protocol.initializeHandshake.echo/record.json) | default (setting) | http modern | `2026-07-28` | 1.8.0 | initialize at 2025-11-25 → error -32022; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call) |
+| [protocol.initializeHandshake.echo](../probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.echo/record.json) | default (setting) | stdio | `2025-11-25` | 1.8.0 | initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call) |
+| [protocol.initializeHandshake.echo](../probe/runs/pi@1.8.0/default/modern-stdio/protocol.initializeHandshake.echo/record.json) | default (setting) | stdio modern | `2026-07-28` | 1.8.0 | initialize at 2025-11-25 → error -32022; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call) |
+| [protocol.initializeHandshake.echo](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/protocol.initializeHandshake.echo/record.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call) |
+| [protocol.initializeHandshake.echo](../probe/runs/pi@1.8.0/mcp-2026-07-28/legacy-http/protocol.initializeHandshake.echo/record.json) | mcp-2026-07-28 (setting) | http legacy | ? | 1.8.0 | server/discover at 2026-07-28 → error -32022; client sent nothing further |
+| [protocol.initializeHandshake.echo](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-stdio/protocol.initializeHandshake.echo/record.json) | mcp-2026-07-28 (setting) | stdio | `2026-07-28` | 1.8.0 | server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call) |
+| [protocol.initializeHandshake.echo](../probe/runs/pi@1.8.0/mcp-2026-07-28/legacy-stdio/protocol.initializeHandshake.echo/record.json) | mcp-2026-07-28 (setting) | stdio legacy | ? | 1.8.0 | server/discover at 2026-07-28 → error -32022; client sent nothing further |
+| [protocol.initializeHandshake.reply_2024_11_05](../probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2024_11_05/record.json) | default (setting) | http | `2024-11-05` | 1.8.0 | initialize at 2025-11-25 → 2024-11-05; client continued at 2024-11-05 (notifications/initialized, tools/list, tools/call) |
+| [protocol.initializeHandshake.reply_2024_11_05](../probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2024_11_05/record.json) | default (setting) | stdio | `2024-11-05` | 1.8.0 | initialize at 2025-11-25 → 2024-11-05; client continued at 2024-11-05 (notifications/initialized, tools/list, tools/call) |
+| [protocol.initializeHandshake.reply_2025_11_25](../probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2025_11_25/record.json) | default (setting) | http | `2025-11-25` | 1.8.0 | initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call) |
+| [protocol.initializeHandshake.reply_2025_11_25](../probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2025_11_25/record.json) | default (setting) | stdio | `2025-11-25` | 1.8.0 | initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call) |
+| [protocol.initializeHandshake.reply_2026_07_28](../probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2026_07_28/record.json) | default (setting) | http | `2026-07-28` | 1.8.0 | initialize at 2025-11-25 → 2026-07-28; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call) |
+| [protocol.initializeHandshake.reply_2026_07_28](../probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2026_07_28/record.json) | default (setting) | stdio | `2026-07-28` | 1.8.0 | initialize at 2025-11-25 → 2026-07-28; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call) |
 | **protocol.mrtr** | | | | | |
-| [conformance/sep-2322-client-request-state](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.5.0 | conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation |
+| [conformance/sep-2322-client-request-state](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | conformance sep-2322-client-request-state at 2026-07-28: 1/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted |
+| [conformance/sep-2322-client-request-state](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | conformance sep-2322-client-request-state at 2026-07-28: 1/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted |
 | **protocol.protocolVersionHeader** | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.5.0 | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header |
+| [conformance/request-metadata](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | conformance request-metadata at 2026-07-28: 1/2 checks pass; failed sep-2575-http-client-sends-version-header |
+| [conformance/request-metadata](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | conformance request-metadata at 2026-07-28: 2/2 checks pass |
 | **protocol.resultType** | | | | | |
-| [conformance/sep-2322-client-request-state](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.5.0 | conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete |
+| [conformance/sep-2322-client-request-state](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes |
+| [conformance/sep-2322-client-request-state](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes |
 | **protocol.serverDiscover** | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.5.0 | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version |
+| [conformance/request-metadata](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | conformance request-metadata at 2026-07-28: 1/1 checks pass |
+| [conformance/request-metadata](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version |
+| [protocol.serverDiscover.method_not_found](../probe/runs/pi@1.8.0/default/both-http/protocol.serverDiscover.method_not_found/record.json) | default (setting) | http | `2025-11-25` | 1.8.0 | initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call) |
+| [protocol.serverDiscover.method_not_found](../probe/runs/pi@1.8.0/default/both-stdio/protocol.serverDiscover.method_not_found/record.json) | default (setting) | stdio | `2025-11-25` | 1.8.0 | initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call) |
 | **protocol.sseResumability** | | | | | |
-| [conformance/sse-retry](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.5.0 | conformance sse-retry at 2025-11-25: 3/3 checks pass |
+| [conformance/sse-retry](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.8.0 | conformance sse-retry at 2025-11-25: 3/3 checks pass |
 | **protocol.standardRequestHeaders** | | | | | |
-| [conformance/http-custom-headers](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.5.0 | conformance http-custom-headers at 2026-07-28: 0/5 checks pass; failed sep-2243-client-supports-custom-headers, sep-2243-client-mirrors-designated-params, sep-2243-client-encode-values, sep-2243-client-base64-unsafe, sep-2243-client-omit-null |
-| [conformance/http-invalid-tool-headers](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.5.0 | conformance http-invalid-tool-headers at 2026-07-28: 11/13 checks pass; failed sep-2243-invalid-tool-tools-list-gate, sep-2243-client-reject-invalid-tool; only absence checks passed, which a client that ignores the feature also passes |
-| [conformance/http-standard-headers](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.5.0 | conformance http-standard-headers at 2026-07-28: 0/1 checks pass; failed sep-2243-client-includes-standard-headers |
+| [conformance/http-custom-headers](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | conformance http-custom-headers at 2026-07-28: 18/18 checks pass |
+| [conformance/http-custom-headers](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | conformance http-custom-headers at 2026-07-28: 18/18 checks pass |
+| [conformance/http-invalid-tool-headers](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass |
+| [conformance/http-invalid-tool-headers](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass |
+| [conformance/http-standard-headers](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | conformance http-standard-headers at 2026-07-28: 3/4 checks pass; failed sep-2243-client-includes-standard-headers |
+| [conformance/http-standard-headers](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | conformance http-standard-headers at 2026-07-28: 3/3 checks pass |
 | **tools** | | | | | |
-| [conformance/tools_call](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-06-18` | 1.5.0 | conformance tools_call at 2025-06-18: 1/1 checks pass |
-| [conformance/tools_call](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.5.0 | conformance tools_call at 2025-11-25: 1/1 checks pass |
-| [conformance/tools_call](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.5.0 | conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers |
+| [conformance/tools_call](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-06-18` | 1.8.0 | conformance tools_call at 2025-06-18: 1/1 checks pass |
+| [conformance/tools_call](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.8.0 | conformance tools_call at 2025-11-25: 1/1 checks pass |
+| [conformance/tools_call](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | conformance tools_call at 2026-07-28: 1/1 checks pass |
+| [conformance/tools_call](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | conformance tools_call at 2026-07-28: 1/1 checks pass |
 | **tools.result._meta** | | | | | |
 | [meta_only](../probe/runs/pi@1.5.0/default/both-http/tools.result.meta_only/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.meta_only/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text, _meta did not reach the model) |
@@ -240,10 +264,14 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 | [schema_mismatch](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.schema_mismatch/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | **tools.result.structuredContent** | | | | | |
 | [mirror](../probe/runs/pi@1.5.0/default/both-http/tools.result.mirror/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | payload once (as json) |
+| [mirror](../probe/runs/pi@1.8.0/default/modern-http/tools.result.mirror/record.json) | default (setting) | http modern | `2026-07-28` | 1.8.0 | payload once (as json) |
 | [mirror](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.mirror/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | payload once (as json) |
+| [mirror](../probe/runs/pi@1.8.0/default/modern-stdio/tools.result.mirror/record.json) | default (setting) | stdio modern | `2026-07-28` | 1.8.0 | payload once (as json) |
 | [mirror](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.mirror/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | payload once (as json) |
+| [mirror](../probe/runs/pi@1.8.0/codemode/modern-http/tools.result.mirror/record.json) | codemode (default) | http modern | `2026-07-28` | 1.8.0 | ⟨…⟩ envelope (payload 2x) |
 | [mirror](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.mirror/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (payload 2x) |
 | [mirror](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.mirror/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | payload once (as json) |
+| [mirror](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.mirror/record.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | payload once (as json) |
 | [sc_empty](../probe/runs/pi@1.5.0/default/both-http/tools.result.sc_empty/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.sc_empty/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.sc_empty/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
@@ -260,15 +288,23 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 | [sc_string](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.sc_string/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [sc_string](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.sc_string/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | [structured_only](../probe/runs/pi@1.5.0/default/both-http/tools.result.structured_only/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | {…} structuredContent only (1x, as json) |
+| [structured_only](../probe/runs/pi@1.8.0/default/modern-http/tools.result.structured_only/record.json) | default (setting) | http modern | `2026-07-28` | 1.8.0 | {…} structuredContent only (1x, as json) |
 | [structured_only](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.structured_only/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | {…} structuredContent only (1x, as json) |
+| [structured_only](../probe/runs/pi@1.8.0/default/modern-stdio/tools.result.structured_only/record.json) | default (setting) | stdio modern | `2026-07-28` | 1.8.0 | {…} structuredContent only (1x, as json) |
 | [structured_only](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.structured_only/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | {…} structuredContent only (1x, as json) |
+| [structured_only](../probe/runs/pi@1.8.0/codemode/modern-http/tools.result.structured_only/record.json) | codemode (default) | http modern | `2026-07-28` | 1.8.0 | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
 | [structured_only](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.structured_only/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
 | [structured_only](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.structured_only/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | {…} structuredContent only (1x, as json) |
+| [structured_only](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.structured_only/record.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | {…} structuredContent only (1x, as json) |
 | [summary_and_data](../probe/runs/pi@1.5.0/default/both-http/tools.result.summary_and_data/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
+| [summary_and_data](../probe/runs/pi@1.8.0/default/modern-http/tools.result.summary_and_data/record.json) | default (setting) | http modern | `2026-07-28` | 1.8.0 | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.summary_and_data/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
+| [summary_and_data](../probe/runs/pi@1.8.0/default/modern-stdio/tools.result.summary_and_data/record.json) | default (setting) | stdio modern | `2026-07-28` | 1.8.0 | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.summary_and_data/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
+| [summary_and_data](../probe/runs/pi@1.8.0/codemode/modern-http/tools.result.summary_and_data/record.json) | codemode (default) | http modern | `2026-07-28` | 1.8.0 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [summary_and_data](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.summary_and_data/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [summary_and_data](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.summary_and_data/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
+| [summary_and_data](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.summary_and_data/record.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | […] content only (1x, as text) |
 
 ## Research notes
 

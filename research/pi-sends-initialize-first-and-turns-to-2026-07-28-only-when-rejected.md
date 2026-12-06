@@ -102,3 +102,9 @@ pi-mcp also takes `capabilities.extensions` from its caller and an `onExtensionR
 ## What follows for a support matrix
 
 `protocolVersions` for pi now lists `2026-07-28` and `preferredProtocolVersion` stays `2025-11-25`. A server that speaks both revisions sees none of pi's stateless behaviour on a default install. pi's conformance baseline records this: `request-metadata` and `http-standard-headers` are baselined as failing at `2026-07-28` because the scenario servers answer `initialize`.
+
+## Observed on 1.8.0
+
+The probe ran pi 1.8.0 on 2026-12-06 (`probe/runs/pi@1.8.0/`). On stdio and HTTP, with the default entry, pi sent `initialize` at `2025-11-25` and stayed on the version the server answered with. Against a server that rejects the handshake with -32022, and against one that answers `initialize` with `2026-07-28`, it then sent `server/discover` and continued at `2026-07-28`. With `protocol: "2026-07-28"` it sent `server/discover` first, and sent nothing further when a handshake-only server refused it.
+
+The conformance no-auth set through the probe's bridge (`probe/conformance/README.md`) passed 11 of 15 scored runs on the default entry, failing the elicitation scenario and the same three `2026-07-28` scenarios pi's own baseline lists. With `protocol: "2026-07-28"` it passed 6 of 8. `http-standard-headers` passes there, `sep-2322-client-request-state` still fails, and `request-metadata` fails one check, `sep-2575-client-retry-supported-version`.

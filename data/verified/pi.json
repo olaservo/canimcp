@@ -4,9 +4,959 @@
   "registryId": "pi",
   "title": "pi",
   "versions": [
-    "1.5.0"
+    "1.5.0",
+    "1.8.0"
   ],
   "capabilities": {
+    "protocol.initializeHandshake": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.echo",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.echo",
+          "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2025-11-25"
+              }
+            ],
+            "initializedSent": true,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [],
+            "headerVersions": [],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1673,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.echo",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.echo",
+          "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2025-11-25"
+              }
+            ],
+            "initializedSent": true,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [],
+            "headerVersions": [
+              "2025-11-25"
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 960,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.echo",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/protocol.initializeHandshake.echo",
+          "note": "initialize at 2025-11-25 → error -32022; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "errorCode": -32022
+              },
+              {
+                "dir": "in",
+                "method": "server/discover",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "out",
+                "method": "server/discover",
+                "supportedVersions": [
+                  "2026-07-28"
+                ]
+              }
+            ],
+            "initializedSent": false,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [
+              "2026-07-28"
+            ],
+            "headerVersions": [],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1530,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.echo",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/modern-http/protocol.initializeHandshake.echo",
+          "note": "initialize at 2025-11-25 → error -32022; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "errorCode": -32022
+              },
+              {
+                "dir": "in",
+                "method": "server/discover",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "out",
+                "method": "server/discover",
+                "supportedVersions": [
+                  "2026-07-28"
+                ]
+              }
+            ],
+            "initializedSent": false,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [
+              "2026-07-28"
+            ],
+            "headerVersions": [
+              "2026-07-28"
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 988,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.echo",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-stdio/protocol.initializeHandshake.echo",
+          "note": "server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "server/discover",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "out",
+                "method": "server/discover",
+                "supportedVersions": [
+                  "2026-07-28"
+                ]
+              }
+            ],
+            "initializedSent": false,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [
+              "2026-07-28"
+            ],
+            "headerVersions": [],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1490,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.echo",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/protocol.initializeHandshake.echo",
+          "note": "server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "server/discover",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "out",
+                "method": "server/discover",
+                "supportedVersions": [
+                  "2026-07-28"
+                ]
+              }
+            ],
+            "initializedSent": false,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [
+              "2026-07-28"
+            ],
+            "headerVersions": [
+              "2026-07-28"
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 994,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.echo",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/legacy-stdio/protocol.initializeHandshake.echo",
+          "note": "server/discover at 2026-07-28 → error -32022; client sent nothing further",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "server/discover",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "out",
+                "method": "server/discover",
+                "errorCode": -32022
+              }
+            ],
+            "initializedSent": false,
+            "followUps": [],
+            "requestMetaVersions": [],
+            "headerVersions": [],
+            "toolCalled": false,
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1454,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "legacy",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.echo",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/legacy-http/protocol.initializeHandshake.echo",
+          "note": "server/discover at 2026-07-28 → error -32022; client sent nothing further",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "server/discover",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "out",
+                "method": "server/discover",
+                "errorCode": -32022
+              }
+            ],
+            "initializedSent": false,
+            "followUps": [],
+            "requestMetaVersions": [],
+            "headerVersions": [],
+            "toolCalled": false,
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 985,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "legacy",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2024-11-05",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.reply_2024_11_05",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2024_11_05",
+          "note": "initialize at 2025-11-25 → 2024-11-05; client continued at 2024-11-05 (notifications/initialized, tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "forcedReply": "2024-11-05",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2024-11-05"
+              }
+            ],
+            "initializedSent": true,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [],
+            "headerVersions": [],
+            "toolCalled": true,
+            "negotiatedRevision": "2024-11-05",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1617,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2024-11-05",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.reply_2024_11_05",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2024_11_05",
+          "note": "initialize at 2025-11-25 → 2024-11-05; client continued at 2024-11-05 (notifications/initialized, tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "forcedReply": "2024-11-05",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2024-11-05"
+              }
+            ],
+            "initializedSent": true,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [],
+            "headerVersions": [
+              "2024-11-05"
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2024-11-05",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 976,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.reply_2025_11_25",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2025_11_25",
+          "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "forcedReply": "2025-11-25",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2025-11-25"
+              }
+            ],
+            "initializedSent": true,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [],
+            "headerVersions": [],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1490,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.reply_2025_11_25",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2025_11_25",
+          "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "forcedReply": "2025-11-25",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2025-11-25"
+              }
+            ],
+            "initializedSent": true,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [],
+            "headerVersions": [
+              "2025-11-25"
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 979,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.reply_2026_07_28",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2026_07_28",
+          "note": "initialize at 2025-11-25 → 2026-07-28; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "forcedReply": "2026-07-28",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "in",
+                "method": "server/discover",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "out",
+                "method": "server/discover",
+                "supportedVersions": [
+                  "2026-07-28"
+                ]
+              }
+            ],
+            "initializedSent": false,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [
+              "2026-07-28"
+            ],
+            "headerVersions": [],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1572,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.initializeHandshake.reply_2026_07_28",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2026_07_28",
+          "note": "initialize at 2025-11-25 → 2026-07-28; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "forcedReply": "2026-07-28",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "in",
+                "method": "server/discover",
+                "version": "2026-07-28"
+              },
+              {
+                "dir": "out",
+                "method": "server/discover",
+                "supportedVersions": [
+                  "2026-07-28"
+                ]
+              }
+            ],
+            "initializedSent": false,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [
+              "2026-07-28"
+            ],
+            "headerVersions": [
+              "2026-07-28"
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1001,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/initialize",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3212,
+            "checks": [
+              {
+                "id": "mcp-client-initialization",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/initialize",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3378,
+            "checks": [
+              {
+                "id": "mcp-client-initialization",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "protocol.serverDiscover": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.serverDiscover.method_not_found",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.serverDiscover.method_not_found",
+          "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2025-11-25"
+              }
+            ],
+            "initializedSent": true,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [],
+            "headerVersions": [],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1638,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "protocol.serverDiscover.method_not_found",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.serverDiscover.method_not_found",
+          "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
+          "observation": {
+            "type": "protocol.negotiation",
+            "handshake": [
+              {
+                "dir": "in",
+                "method": "initialize",
+                "version": "2025-11-25"
+              },
+              {
+                "dir": "out",
+                "method": "initialize",
+                "version": "2025-11-25"
+              }
+            ],
+            "initializedSent": true,
+            "followUps": [
+              "tools/list",
+              "tools/call"
+            ],
+            "requestMetaVersions": [],
+            "headerVersions": [
+              "2025-11-25"
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 986,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/request-metadata",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3278,
+            "checks": [
+              {
+                "id": "sep-2575-client-retry-supported-version",
+                "status": "WARNING"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/request-metadata",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3059,
+            "checks": [
+              {
+                "id": "sep-2575-client-retry-supported-version",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "apps.visibility": {
       "evidence": [
         {
@@ -2801,6 +3751,88 @@
         },
         {
           "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.mirror",
+          "clientVersion": "1.8.0",
+          "config": "codemode",
+          "configKind": "default",
+          "artifact": "probe/runs/pi@1.8.0/codemode/modern-http/tools.result.mirror",
+          "note": "⟨…⟩ envelope (payload 2x)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "mirror",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "codemode (indirect: probe_mirror)",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Script completed\nWall time 0.2 seconds\nOutput:\n\n{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]}\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"resultType\":\"complete\"}",
+            "payloadBytes": 592,
+            "form": "envelope",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 2,
+                "firstIndex": 146
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name",
+              "client prefixed the payload with a header: \"Script completed\\nWall time 0.2 seconds\\nOutput:\""
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1221,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
           "at": "2025-11-25",
           "source": "canimcp-probe",
           "date": "2026-11-08",
@@ -2945,6 +3977,164 @@
         },
         {
           "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.mirror",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/modern-http/tools.result.mirror",
+          "note": "payload once (as json)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "mirror",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_mirror",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}",
+            "payloadBytes": 214,
+            "form": "json",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 56
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1237,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.mirror",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/tools.result.mirror",
+          "note": "payload once (as json)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "mirror",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_mirror",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}",
+            "payloadBytes": 214,
+            "form": "json",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 56
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1621,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
           "at": "2025-11-25",
           "source": "canimcp-probe",
           "date": "2026-11-08",
@@ -3014,6 +4204,85 @@
             "timedOut": false,
             "durationMs": 7479,
             "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.mirror",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.mirror",
+          "note": "payload once (as json)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "mirror",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_mirror",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}",
+            "payloadBytes": 214,
+            "form": "json",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 56
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1018,
+            "transport": "http",
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "chat"
@@ -3991,6 +5260,83 @@
         },
         {
           "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.structured_only",
+          "clientVersion": "1.8.0",
+          "config": "codemode",
+          "configKind": "default",
+          "artifact": "probe/runs/pi@1.8.0/codemode/modern-http/tools.result.structured_only",
+          "note": "⟨…⟩ envelope (content 0x, structuredContent 1x)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "structured_only",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "codemode (indirect: probe_structured_only)",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Script completed\nWall time 0.2 seconds\nOutput:\n\n{\"content\":[],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"resultType\":\"complete\"}",
+            "payloadBytes": 321,
+            "form": "envelope",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 138
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name",
+              "client prefixed the payload with a header: \"Script completed\\nWall time 0.2 seconds\\nOutput:\""
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1314,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
           "at": "2025-11-25",
           "source": "canimcp-probe",
           "date": "2026-11-08",
@@ -4125,6 +5471,154 @@
         },
         {
           "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.structured_only",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/modern-http/tools.result.structured_only",
+          "note": "{…} structuredContent only (1x, as json)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "structured_only",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_structured_only",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "{\n  \"issues\": [\n    {\n      \"id\": 101,\n      \"title\": \"Login button unresponsive MARK_SC_91be\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 102,\n      \"title\": \"Dark mode flickers on load\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 103,\n      \"title\": \"Export CSV drops header row\",\n      \"state\": \"open\"\n    }\n  ]\n}",
+            "payloadBytes": 324,
+            "form": "json",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 81
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1230,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.structured_only",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/tools.result.structured_only",
+          "note": "{…} structuredContent only (1x, as json)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "structured_only",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_structured_only",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "{\n  \"issues\": [\n    {\n      \"id\": 101,\n      \"title\": \"Login button unresponsive MARK_SC_91be\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 102,\n      \"title\": \"Dark mode flickers on load\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 103,\n      \"title\": \"Export CSV drops header row\",\n      \"state\": \"open\"\n    }\n  ]\n}",
+            "payloadBytes": 324,
+            "form": "json",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 81
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1556,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
           "at": "2025-11-25",
           "source": "canimcp-probe",
           "date": "2026-11-08",
@@ -4189,6 +5683,80 @@
             "timedOut": false,
             "durationMs": 5139,
             "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.structured_only",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.structured_only",
+          "note": "{…} structuredContent only (1x, as json)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "structured_only",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_structured_only",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "{\n  \"issues\": [\n    {\n      \"id\": 101,\n      \"title\": \"Login button unresponsive MARK_SC_91be\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 102,\n      \"title\": \"Dark mode flickers on load\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 103,\n      \"title\": \"Export CSV drops header row\",\n      \"state\": \"open\"\n    }\n  ]\n}",
+            "payloadBytes": 324,
+            "form": "json",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 81
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1046,
+            "transport": "http",
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "chat"
@@ -4348,6 +5916,93 @@
         },
         {
           "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.summary_and_data",
+          "clientVersion": "1.8.0",
+          "config": "codemode",
+          "configKind": "default",
+          "artifact": "probe/runs/pi@1.8.0/codemode/modern-http/tools.result.summary_and_data",
+          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "summary_and_data",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "codemode (indirect: probe_summary_and_data)",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Script completed\nWall time 0.2 seconds\nOutput:\n\n{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"resultType\":\"complete\"}",
+            "payloadBytes": 383,
+            "form": "envelope",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 103
+              },
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 200
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name",
+              "client prefixed the payload with a header: \"Script completed\\nWall time 0.2 seconds\\nOutput:\""
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1212,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
           "at": "2025-11-25",
           "source": "canimcp-probe",
           "date": "2026-11-08",
@@ -4492,6 +6147,164 @@
         },
         {
           "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.summary_and_data",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/modern-http/tools.result.summary_and_data",
+          "note": "[…] content only (1x, as text)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "summary_and_data",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_summary_and_data",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+            "payloadBytes": 37,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 20
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1401,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.summary_and_data",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/tools.result.summary_and_data",
+          "note": "[…] content only (1x, as text)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "summary_and_data",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_summary_and_data",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+            "payloadBytes": 37,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 20
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1656,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "modern",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
           "at": "2025-11-25",
           "source": "canimcp-probe",
           "date": "2026-11-08",
@@ -4560,6 +6373,85 @@
             "timedOut": false,
             "durationMs": 5011,
             "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-06",
+          "scenario": "tools.result.summary_and_data",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.summary_and_data",
+          "note": "[…] content only (1x, as text)",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "summary_and_data",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "mcp__probe__probe_summary_and_data",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+            "payloadBytes": 37,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 20
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1038,
+            "transport": "http",
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "chat"
@@ -5648,77 +7540,21 @@
         }
       ]
     },
-    "elicitation.form": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/elicitation-sep1034-client-defaults",
-          "clientVersion": "1.5.0",
-          "config": "default",
-          "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 1,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 6723,
-            "checks": [
-              {
-                "id": "client-elicitation-sep1034-general",
-                "status": "FAILURE",
-                "errorMessage": "Elicitation failed: MCP error -32601: Method not found: elicitation/create"
-              },
-              {
-                "id": "client-elicitation-sep1034-string-default",
-                "status": "FAILURE"
-              },
-              {
-                "id": "client-elicitation-sep1034-integer-default",
-                "status": "FAILURE"
-              },
-              {
-                "id": "client-elicitation-sep1034-number-default",
-                "status": "FAILURE"
-              },
-              {
-                "id": "client-elicitation-sep1034-enum-default",
-                "status": "FAILURE"
-              },
-              {
-                "id": "client-elicitation-sep1034-boolean-default",
-                "status": "FAILURE"
-              }
-            ]
-          }
-        }
-      ]
-    },
     "protocol.standardRequestHeaders": {
       "evidence": [
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/http-custom-headers",
-          "clientVersion": "1.5.0",
-          "config": "default",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
           "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance http-custom-headers at 2026-07-28: 0/5 checks pass; failed sep-2243-client-supports-custom-headers, sep-2243-client-mirrors-designated-params, sep-2243-client-encode-values, sep-2243-client-base64-unsafe, sep-2243-client-omit-null",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -5727,51 +7563,99 @@
             "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
             "platform": "win32 node v24.19.0",
             "transport": "http",
-            "cliExit": 1,
+            "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5086,
+            "durationMs": 3138,
             "checks": [
               {
                 "id": "sep-2243-client-supports-custom-headers",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers."
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-client-mirrors-designated-params",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers."
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-client-encode-values",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers."
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-client-base64-unsafe",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers."
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-client-omit-null",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/call request for test_custom_headers_null to test null/omitted parameter handling."
+                "status": "SUCCESS"
               }
             ]
           }
         },
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/http-invalid-tool-headers",
-          "clientVersion": "1.5.0",
-          "config": "default",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
           "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance http-invalid-tool-headers at 2026-07-28: 11/13 checks pass; failed sep-2243-invalid-tool-tools-list-gate, sep-2243-client-reject-invalid-tool; only absence checks passed, which a client that ignores the feature also passes",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -5780,20 +7664,14 @@
             "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
             "platform": "win32 node v24.19.0",
             "transport": "http",
-            "cliExit": 1,
+            "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5256,
+            "durationMs": 3090,
             "checks": [
               {
-                "id": "sep-2243-invalid-tool-tools-list-gate",
-                "status": "FAILURE",
-                "errorMessage": "Client did not send a tools/list request."
-              },
-              {
                 "id": "sep-2243-client-reject-invalid-tool",
-                "status": "FAILURE",
-                "errorMessage": "Client did not call 'valid_tool'. A single malformed tool definition must not prevent other valid tools from being used."
+                "status": "SUCCESS"
               },
               {
                 "id": "sep-2243-x-mcp-header-not-empty",
@@ -5844,16 +7722,236 @@
         },
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/http-standard-headers",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance http-standard-headers at 2026-07-28: 3/3 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3127,
+            "checks": [
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/http-custom-headers",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance http-standard-headers at 2026-07-28: 0/1 checks pass; failed sep-2243-client-includes-standard-headers",
+          "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3182,
+            "checks": [
+              {
+                "id": "sep-2243-client-supports-custom-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-omit-null",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/http-invalid-tool-headers",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3061,
+            "checks": [
+              {
+                "id": "sep-2243-client-reject-invalid-tool",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-not-empty",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-primitive-only",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-primitive-only",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-primitive-only",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-primitive-only",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-unique",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-unique",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-charset",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-charset",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-charset",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-charset",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "partial",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/http-standard-headers",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance http-standard-headers at 2026-07-28: 3/4 checks pass; failed sep-2243-client-includes-standard-headers",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -5865,81 +7963,23 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5492,
+            "durationMs": 3168,
             "checks": [
               {
                 "id": "sep-2243-client-includes-standard-headers",
                 "status": "FAILURE",
                 "errorMessage": "Missing Mcp-Method header on initialize request. Clients MUST include the Mcp-Method header on all POST requests."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "protocol.initializeHandshake": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/initialize",
-          "clientVersion": "1.5.0",
-          "config": "default",
-          "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 6329,
-            "checks": [
+              },
               {
-                "id": "mcp-client-initialization",
+                "id": "sep-2243-client-includes-standard-headers",
                 "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/initialize",
-          "clientVersion": "1.5.0",
-          "config": "default",
-          "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 6432,
-            "checks": [
+              },
               {
-                "id": "mcp-client-initialization",
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
                 "status": "SUCCESS"
               }
             ]
@@ -5951,16 +7991,17 @@
       "evidence": [
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/request-metadata",
-          "clientVersion": "1.5.0",
-          "config": "default",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
           "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -5972,47 +8013,52 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 5853,
+            "durationMs": 3278,
+            "checks": [
+              {
+                "id": "sep-2575-http-client-sends-version-header",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2575-http-version-header-matches-meta",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "partial",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/request-metadata",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance request-metadata at 2026-07-28: 1/2 checks pass; failed sep-2575-http-client-sends-version-header",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3059,
             "checks": [
               {
                 "id": "sep-2575-http-client-sends-version-header",
                 "status": "FAILURE"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "protocol.serverDiscover": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/request-metadata",
-          "clientVersion": "1.5.0",
-          "config": "default",
-          "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 1,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 5853,
-            "checks": [
+              },
               {
-                "id": "sep-2575-client-retry-supported-version",
-                "status": "WARNING"
+                "id": "sep-2575-http-version-header-matches-meta",
+                "status": "SUCCESS"
               }
             ]
           }
@@ -6023,16 +8069,17 @@
       "evidence": [
         {
           "tier": "verified",
+          "status": "partial",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/sep-2322-client-request-state",
-          "clientVersion": "1.5.0",
-          "config": "default",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
           "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -6044,8 +8091,12 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6003,
+            "durationMs": 3235,
             "checks": [
+              {
+                "id": "sep-2322-client-parallel-isolation",
+                "status": "SUCCESS"
+              },
               {
                 "id": "sep-2322-client-request-state-echoed",
                 "status": "FAILURE"
@@ -6057,9 +8108,50 @@
               {
                 "id": "sep-2322-client-no-state-omitted",
                 "status": "FAILURE"
-              },
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "partial",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/sep-2322-client-request-state",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3227,
+            "checks": [
               {
                 "id": "sep-2322-client-parallel-isolation",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2322-client-request-state-echoed",
+                "status": "FAILURE"
+              },
+              {
+                "id": "sep-2322-client-jsonrpc-id-different",
+                "status": "FAILURE"
+              },
+              {
+                "id": "sep-2322-client-no-state-omitted",
                 "status": "FAILURE"
               }
             ]
@@ -6074,13 +8166,13 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/sep-2322-client-request-state",
-          "clientVersion": "1.5.0",
-          "config": "default",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
           "configKind": "setting",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -6092,55 +8184,42 @@
             "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6003,
+            "durationMs": 3235,
             "checks": [
               {
                 "id": "sep-2322-default-result-type-complete",
-                "status": "FAILURE"
+                "status": "SUCCESS"
               }
             ]
           }
-        }
-      ]
-    },
-    "protocol.sseResumability": {
-      "evidence": [
+        },
         {
           "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
+          "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/sse-retry",
-          "clientVersion": "1.5.0",
+          "date": "2026-12-06",
+          "scenario": "conformance/sep-2322-client-request-state",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
+          "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
+            "specVersion": "2026-07-28",
             "forced": false,
             "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
             "platform": "win32 node v24.19.0",
             "transport": "http",
-            "cliExit": 0,
+            "cliExit": 1,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6916,
+            "durationMs": 3227,
             "checks": [
               {
-                "id": "client-sse-graceful-reconnect",
-                "status": "SUCCESS"
-              },
-              {
-                "id": "client-sse-retry-timing",
-                "status": "SUCCESS"
-              },
-              {
-                "id": "client-sse-last-event-id",
+                "id": "sep-2322-default-result-type-complete",
                 "status": "SUCCESS"
               }
             ]
@@ -6153,12 +8232,45 @@
         {
           "tier": "verified",
           "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3498,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
           "at": "2025-06-18",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/tools_call",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -6174,7 +8286,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6413,
+            "durationMs": 3602,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -6189,9 +8301,9 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/tools_call",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
@@ -6207,7 +8319,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6192,
+            "durationMs": 3636,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -6218,16 +8330,17 @@
         },
         {
           "tier": "verified",
+          "status": "full",
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
+          "date": "2026-12-06",
           "scenario": "conformance/tools_call",
-          "clientVersion": "1.5.0",
+          "clientVersion": "1.8.0",
           "config": "default",
           "configKind": "setting",
           "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -6236,14 +8349,116 @@
             "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
             "platform": "win32 node v24.19.0",
             "transport": "http",
-            "cliExit": 1,
+            "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 6974,
+            "durationMs": 3442,
             "checks": [
               {
                 "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "elicitation.form": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/elicitation-sep1034-client-defaults",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3437,
+            "checks": [
+              {
+                "id": "client-elicitation-sep1034-general",
+                "status": "FAILURE",
+                "errorMessage": "Elicitation failed: MCP error -32601: Method not found: elicitation/create"
+              },
+              {
+                "id": "client-elicitation-sep1034-string-default",
                 "status": "FAILURE"
+              },
+              {
+                "id": "client-elicitation-sep1034-integer-default",
+                "status": "FAILURE"
+              },
+              {
+                "id": "client-elicitation-sep1034-number-default",
+                "status": "FAILURE"
+              },
+              {
+                "id": "client-elicitation-sep1034-enum-default",
+                "status": "FAILURE"
+              },
+              {
+                "id": "client-elicitation-sep1034-boolean-default",
+                "status": "FAILURE"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "protocol.sseResumability": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/sse-retry",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3701,
+            "checks": [
+              {
+                "id": "client-sse-graceful-reconnect",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "client-sse-retry-timing",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "client-sse-last-event-id",
+                "status": "SUCCESS"
               }
             ]
           }

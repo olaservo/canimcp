@@ -2,8 +2,8 @@
   "name": "canimcp-probe-host-pi",
   "private": true,
   "type": "module",
-  "description": "Pins @earendil-works/pi-coding-agent 1.5.0, the npm latest, published from tag v1.5.0 (2026-11-02). The research pin 085c84e (2026-11-07, git describe v1.5.0-270-g085c84e98) is 270 commits past the tag; 18 of them touch packages/mcp or the coding-agent mcp and codemode extensions, and packages/mcp/src/protocol/content.ts is unchanged. The tools.ts diff moves limitMcpContent, createMcpToolName and toParameters into @earendil-works/pi-mcp and leaves convertMcpResult's content-first rule as it is.",
+  "description": "Pins @earendil-works/pi-coding-agent 1.8.0, the npm latest, published from tag v1.8.0 (2026-12-03) and the first release with MCP 2026-07-28. The research pin 2989ae11 (2026-12-06, git describe v1.8.0-761-g2989ae118) is 761 commits past the tag; the only one of them that touches packages/mcp or the coding-agent mcp extension adds an Unreleased heading to the changelog.",
   "dependencies": {
-    "@earendil-works/pi-coding-agent": "1.5.0"
+    "@earendil-works/pi-coding-agent": "1.8.0"
   }
 }

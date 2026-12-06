@@ -1,6 +1,6 @@
 # Tool result handling, verified
 
-What reached the model when each client called a fixture tool: 1219 probe records across 17 clients, generated from `data/verified/` by `scripts/build-cards.js`. Each cell is one run of the live probe (`probe/`) against the instrumented fixture server with the model mocked, so the verdict is read off the request the client sent to the model, not inferred from source. Rerun the probe to change a cell.
+What reached the model when each client called a fixture tool: 1231 probe records across 17 clients, generated from `data/verified/` by `scripts/build-cards.js`. Each cell is one run of the live probe (`probe/`) against the instrumented fixture server with the model mocked, so the verdict is read off the request the client sent to the model, not inferred from source. Rerun the probe to change a cell.
 
 `[…]` content reached the model · `{…}` structuredContent reached it · `[…]{…}` both · `⟨…⟩` the whole CallToolResult (or a wrapper around it) · `"…"` a placeholder or error text and no fixture payload · `≡` the mirror fixture, text and JSON identical, with the count · `×n` the payload arrived n times · `+_meta` the result `_meta` reached the model · `∅` tool hidden from the model · `↛` offered but never called · `✗` called but no result reached the model · blank: not run.
 
@@ -71,10 +71,14 @@ Columns are the probe scenarios (`probe/registry/scenarios.json`); drop the `too
 | [opencode](opencode.md) `0.0.0-82d8fc5` | protocol-2026-07-28 | http | `2026-07-28` | […] | ≡ | {…} | […] | […] | […] | ⟨…⟩ | […] | […] | […] | […] | "…" | "…" | […] | […] | […] | […] |
 | [opencode](opencode.md) `0.0.0-82d8fc5` | protocol-2026-07-28 | stdio | `2026-07-28` | […] | ≡ | {…} | […] | […] | […] | ⟨…⟩ | […] | […] | […] | […] | "…" | "…" | […] | […] | […] | […] |
 | [pi](pi.md) `1.5.0` | default | http | `2025-11-25` | […] | ≡ | {…} | […] | […] | […] | […] | […] | […] | […] | […] | {…} | "…" | […] | […] | […] | […] |
+| [pi](pi.md) `1.8.0` | default | http modern | `2026-07-28` | […] | ≡ | {…} |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [pi](pi.md) `1.5.0` | default | stdio | `2025-11-25` | […] | ≡ | {…} | […] | […] | […] | […] | […] | […] | […] | […] | {…} | "…" | […] | […] | […] | […] |
+| [pi](pi.md) `1.8.0` | default | stdio modern | `2026-07-28` | […] | ≡ | {…} |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [pi](pi.md) `1.5.0` | anthropic | stdio | `2025-11-25` | […] | ≡ | {…} | […] | […] | […] | […] | […] | […] | […] | […] | {…} | "…" | […] | […] | […] | […] |
+| [pi](pi.md) `1.8.0` | codemode | http modern | `2026-07-28` | ⟨…⟩ | ⟨…⟩×2 | ⟨…⟩ |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [pi](pi.md) `1.5.0` | codemode | stdio | `2025-11-25` | ⟨…⟩ | ⟨…⟩×2 | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | […] | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ |
 | [pi](pi.md) `1.5.0` | deferred | stdio | `2025-11-25` | […] | ≡ | {…} | […] | […] | […] | […] | […] | […] | […] | […] | {…} | "…" | […] | […] | […] | […] |
+| [pi](pi.md) `1.8.0` | mcp-2026-07-28 | http | `2026-07-28` | […] | ≡ | {…} |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | [Strands Agents](strands.md) `1.64.0+mcp-2.3.0` | default | http | `2026-07-28` | […] | ≡ | "…" | […] | […] | […] | […] | […] | "…" | […] | […] | "…" | "…" | […] | […] | […] | […] |
 | [Strands Agents](strands.md) `1.64.0+mcp-2.3.0` | default | stdio | `2026-07-28` | […] | ≡ | "…" | […] | […] | […] | […] | […] | "…" | […] | […] | "…" | "…" | […] | […] | […] | […] |
 | [Strands Agents](strands.md) `1.64.0+mcp-2.3.0` | anthropic | stdio | `2026-07-28` | […] | ≡ | "…" | […] | […] | […] | […] | […] | "…" | […] | […] | "…" | "…" | […] | […] | […] | […] |
@@ -1224,7 +1228,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### pi
 
-85 records, version `1.5.0`, registry entry [pi](pi.md). Overlay `data/verified/pi.json`.
+97 records, versions `1.5.0`, `1.8.0`, registry entry [pi](pi.md). Overlay `data/verified/pi.json`.
 
 | Scenario | Config | Run | At | Version | Verdict |
 |---|---|---|---|---|---|
@@ -1284,10 +1288,14 @@ The full verdict line per run, with a link to the record and its captures.
 | [schema_mismatch](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.schema_mismatch/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [schema_mismatch](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.schema_mismatch/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | [mirror](../probe/runs/pi@1.5.0/default/both-http/tools.result.mirror/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | payload once (as json) |
+| [mirror](../probe/runs/pi@1.8.0/default/modern-http/tools.result.mirror/record.json) | default (setting) | http modern | `2026-07-28` | 1.8.0 | payload once (as json) |
 | [mirror](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.mirror/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | payload once (as json) |
+| [mirror](../probe/runs/pi@1.8.0/default/modern-stdio/tools.result.mirror/record.json) | default (setting) | stdio modern | `2026-07-28` | 1.8.0 | payload once (as json) |
 | [mirror](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.mirror/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | payload once (as json) |
+| [mirror](../probe/runs/pi@1.8.0/codemode/modern-http/tools.result.mirror/record.json) | codemode (default) | http modern | `2026-07-28` | 1.8.0 | ⟨…⟩ envelope (payload 2x) |
 | [mirror](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.mirror/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (payload 2x) |
 | [mirror](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.mirror/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | payload once (as json) |
+| [mirror](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.mirror/record.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | payload once (as json) |
 | [sc_empty](../probe/runs/pi@1.5.0/default/both-http/tools.result.sc_empty/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.sc_empty/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.sc_empty/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
@@ -1304,15 +1312,23 @@ The full verdict line per run, with a link to the record and its captures.
 | [sc_string](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.sc_string/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [sc_string](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.sc_string/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
 | [structured_only](../probe/runs/pi@1.5.0/default/both-http/tools.result.structured_only/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | {…} structuredContent only (1x, as json) |
+| [structured_only](../probe/runs/pi@1.8.0/default/modern-http/tools.result.structured_only/record.json) | default (setting) | http modern | `2026-07-28` | 1.8.0 | {…} structuredContent only (1x, as json) |
 | [structured_only](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.structured_only/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | {…} structuredContent only (1x, as json) |
+| [structured_only](../probe/runs/pi@1.8.0/default/modern-stdio/tools.result.structured_only/record.json) | default (setting) | stdio modern | `2026-07-28` | 1.8.0 | {…} structuredContent only (1x, as json) |
 | [structured_only](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.structured_only/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | {…} structuredContent only (1x, as json) |
+| [structured_only](../probe/runs/pi@1.8.0/codemode/modern-http/tools.result.structured_only/record.json) | codemode (default) | http modern | `2026-07-28` | 1.8.0 | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
 | [structured_only](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.structured_only/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
 | [structured_only](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.structured_only/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | {…} structuredContent only (1x, as json) |
+| [structured_only](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.structured_only/record.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | {…} structuredContent only (1x, as json) |
 | [summary_and_data](../probe/runs/pi@1.5.0/default/both-http/tools.result.summary_and_data/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
+| [summary_and_data](../probe/runs/pi@1.8.0/default/modern-http/tools.result.summary_and_data/record.json) | default (setting) | http modern | `2026-07-28` | 1.8.0 | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.summary_and_data/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
+| [summary_and_data](../probe/runs/pi@1.8.0/default/modern-stdio/tools.result.summary_and_data/record.json) | default (setting) | stdio modern | `2026-07-28` | 1.8.0 | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.summary_and_data/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
+| [summary_and_data](../probe/runs/pi@1.8.0/codemode/modern-http/tools.result.summary_and_data/record.json) | codemode (default) | http modern | `2026-07-28` | 1.8.0 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [summary_and_data](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.summary_and_data/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [summary_and_data](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.summary_and_data/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | […] content only (1x, as text) |
+| [summary_and_data](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.summary_and_data/record.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | […] content only (1x, as text) |
 
 ### Strands Agents
 
