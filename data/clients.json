@@ -11897,7 +11897,7 @@
     "transports": {
       "stdio": {
         "status": "full",
-        "notes": "A command entry is spawned through cross-spawn with the parent environment plus the entry's env, in its own process group on POSIX. env values may reference ${NAME} or run a command with !cmd. stderr is piped, and its last 2000 characters are shown when a connect fails or the connection drops. Close ends stdin, sends SIGTERM to the group after 500 ms and SIGKILL 2 s later; on Windows it runs taskkill /T /F. A dropped connection reconnects on the next call. A server that rejects initialize is asked with server/discover on the same process. If it exits or refuses that, it is started once more and spoken to with 2026-07-28, unless the entry sets protocol.",
+        "notes": "A command entry is spawned through cross-spawn with the parent environment plus the entry's env, in its own process group on POSIX. env values may reference ${NAME} or run a command with !cmd. stderr is piped, and its last 2000 characters are shown when a connect fails or the connection drops. Close ends stdin, sends SIGTERM to the group after 500 ms and SIGKILL 2 s later; on Windows it runs taskkill /T /F. A dropped connection reconnects on the next call. A server that rejects initialize is asked with server/discover on the same process. If it exits or refuses that, it is started once more and spoken to with 2026-07-28, unless the entry sets protocol. Since 1.8.0 on Windows a command with embedded arguments, such as npx -y foo, is quoted as one command and fails; the arguments go in args.",
         "evidence": [
           {
             "tier": "read",
@@ -11923,6 +11923,15 @@
             "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.open",
             "note": "The restart with 2026-07-28 after a rejected initialize."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/CHANGELOG.md:[1.8.0] - 2026-12-03",
+            "note": "The cross-spawn 7.1.2 update."
           }
         ]
       },
@@ -11950,7 +11959,7 @@
       },
       "streamableHttp": {
         "status": "full",
-        "notes": "The only remote transport. A response may be JSON or SSE. A 2026-07-28 connection has no session and no GET stream. Every request carries MCP-Protocol-Version, Mcp-Method and, when it names a tool, prompt or resource, Mcp-Name. A response stream that breaks fails its request and is not resumed. A cancel closes the request's response stream, and notifications/cancelled is not sent. A 4xx other than 401 with a JSON-RPC error in its body is delivered as that request's error. A connect is retried twice after a network error or a 408, 429 or 5xx other than 501. The session behaviour after initialize is under byProtocolVersion.",
+        "notes": "The only remote transport. A response may be JSON or SSE. A 2026-07-28 connection has no session and no GET stream. Every request carries MCP-Protocol-Version, Mcp-Method and, when it names a tool, prompt or resource, Mcp-Name. A response stream that breaks fails its request and is not resumed. A cancel closes the request's response stream, and notifications/cancelled is not sent. A 4xx other than 401 with a JSON-RPC error in its body is delivered as that request's error. The subscriptions/listen stream is a POST whose SSE response stays open. Close sends no DELETE. A connect is retried twice after a network error or a 408, 429 or 5xx other than 501. The session behaviour after initialize is under byProtocolVersion.",
         "evidence": [
           {
             "tier": "read",
@@ -11996,6 +12005,15 @@
             "commit": "2989ae11",
             "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.open",
             "note": "Connect retry delays and the transient error test."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "earendil-works/pi",
+            "date": "2026-12-06",
+            "commit": "2989ae11",
+            "path": "packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.close",
+            "note": "DELETE only when a session id is held."
           }
         ]
       }
@@ -12162,10 +12180,10 @@
     },
     "tools": {
       "status": "full",
-      "notes": "tools/list is called only when the server declares the tools capability. Every page is followed, with a duplicate-cursor guard and a cap of 1000 pages. Tools are registered as mcp__<server>__<tool>, with characters outside letters, digits and _ replaced by _ and a hash suffix past 64 characters or on a collision. The default exposure is codemode, so the model gets no declaration for an MCP tool. tools/call carries a progress token, a progress notification resets the per-request timeout of 60 s, and an abort or timeout sends notifications/cancelled, or on 2026-07-28 over HTTP closes the request's response stream. On 2026-07-28 every request carries the protocol version, client info and capabilities in _meta. Over HTTP a tool whose x-mcp-header annotations are invalid is left out, a call sends Mcp-Param-* headers for the annotated arguments, and a header mismatch error lists the tools again and sends the call once more. The four annotation hints are passed to permission extensions.",
+      "notes": "tools/list is called only when the server declares the tools capability. Every page is followed, with a duplicate-cursor guard and a cap of 1000 pages. Tools are registered as mcp__<server>__<tool>, with characters outside letters, digits and _ replaced by _ and a hash suffix past 64 characters or on a collision. The default exposure is codemode, so the model gets no declaration for an MCP tool. tools/call carries a progress token, a progress notification resets the per-request timeout of 60 s, and an abort or timeout sends notifications/cancelled, or on 2026-07-28 over HTTP closes the request's response stream. On 2026-07-28 every request carries the protocol version, client info and capabilities in _meta. Over HTTP a tool whose x-mcp-header annotations are invalid is left out, a call sends Mcp-Param-* headers for the annotated arguments, and a header mismatch error (-32020) lists the tools again inside the client and sends the call once more. That does not refresh the tools registered with pi, and a tool left out for its annotations is reported only to the client's error listeners, which the coding agent does not register. The four annotation hints are passed to permission extensions.",
       "listChanged": {
         "status": "full",
-        "notes": "On 2026-07-28, when the server declares tools.listChanged, the connection opens a subscriptions/listen stream for toolsListChanged and calls tools/list again on each notification. A stream that ends is reopened after 1 s, 5 s and 30 s, and the tools are listed again after a reopen. A fourth end in a row stops following changes until the next connection. New tools are registered. Tools the server dropped are re-registered as hidden, because pi cannot unregister a tool.",
+        "notes": "On 2026-07-28, when the server declares tools.listChanged, the connection opens a subscriptions/listen stream for toolsListChanged and calls tools/list again on each notification. A stream that ends is reopened after 1 s, 5 s and 30 s, and the tools are listed again after a reopen. A fourth end in a row stops following changes until the next connection. If the server's acknowledgement leaves toolsListChanged out, the stream is closed and changes are not followed on that connection. New tools are registered. Tools the server dropped are re-registered as hidden, because pi cannot unregister a tool.",
         "evidence": [
           {
             "tier": "read",
@@ -12316,7 +12334,7 @@
     },
     "resources": {
       "status": "full",
-      "notes": "Reached through three tools, list_mcp_resources, list_mcp_resource_templates and read_mcp_resource, registered when a connected server declares the resources capability. Nothing is listed at connect. With a server argument a list call returns one page and hands nextCursor to the caller; without one it follows every page of every server. Resources with ui:// URIs or the mcp-app profile, _meta and icons are left out of listings. Text and images reach the model, text-like blobs are decoded, and other blobs are saved to a temp file. A server that answers resources/templates/list with method not found is treated as having no templates. No command or mention syntax for a person to attach a resource was found. Listing and reading are retried once after a 408, 429 or 5xx.",
+      "notes": "Reached through three tools, list_mcp_resources, list_mcp_resource_templates and read_mcp_resource, registered when a connected server declares the resources capability. Nothing is listed at connect. With a server argument a list call returns one page and hands nextCursor to the caller; without one it follows every page of every server. Resources with ui:// URIs or the mcp-app profile, _meta and icons are left out of listings. Text and images reach the model, text-like blobs are decoded, and other blobs are saved to a temp file. A server that answers resources/templates/list with method not found is treated as having no templates. No command or mention syntax for a person to attach a resource was found. Listing and reading are retried once after a 408, 429 or 5xx other than 501.",
       "listChanged": {
         "status": "unsupported",
         "notes": "No listener for notifications/resources/list_changed. The connection listens for notifications/message and notifications/tools/list_changed only.",
@@ -12602,7 +12620,7 @@
     },
     "roots": {
       "status": "full",
-      "notes": "The only capability the coding agent declares, as roots: {}, in initialize and in the _meta of every 2026-07-28 request. roots/list returns one root, the file URL of the session working directory, named after its last path segment. On 2026-07-28 it is answered as an input request of an input_required result, and the request is sent again with the answer, for up to 16 rounds.",
+      "notes": "The only capability the coding agent declares, as roots: {}, in initialize and in the _meta of every 2026-07-28 request. roots/list returns one root, the file URL of the session working directory, named after its last path segment. On 2026-07-28 it is answered as an input request of an input_required result, and the request is sent again with the answer, at most 16 times in all.",
       "listChanged": {
         "status": "unsupported",
         "notes": "listChanged is not declared and nothing sends notifications/roots/list_changed. The root is fixed when the connection opens.",
@@ -12688,7 +12706,7 @@
           "date": "2026-12-06",
           "commit": "2989ae11",
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.connectOnce",
-          "note": "logLevel info when the log file is on."
+          "note": "logLevel info whenever the connection has a log, which the extension and the pi mcp command always pass."
         }
       ]
     },
@@ -13105,7 +13123,7 @@
       },
       "standardRequestHeaders": {
         "status": "full",
-        "notes": "On 2026-07-28 over HTTP: Mcp-Method on every request, Mcp-Name on a request that names a tool, prompt or resource, and Mcp-Param-* headers from a tool's x-mcp-header annotations, with values outside printable ASCII sent in the =?base64?...?= form. A tool with an invalid annotation is left out of the list. A server that answers initialize gets none of them, which pi's conformance README records as the http-standard-headers failure.",
+        "notes": "On 2026-07-28 over HTTP: Mcp-Method on every request, Mcp-Name on a request that names a tool, prompt or resource, and Mcp-Param-* headers from a tool's x-mcp-header annotations, with a value sent in the =?base64?...?= form when it is not plain printable ASCII, has leading or trailing whitespace, or already looks like that form. A tool with an invalid annotation is left out of the list. A server that answers initialize with a handshake revision gets none of them. The initialize request itself never carries Mcp-Method, which is the one check the conformance http-standard-headers scenario fails.",
         "evidence": [
           {
             "tier": "read",
@@ -13295,7 +13313,7 @@
         "bonusFeatures": {
           "sessionRecovery": {
             "status": "full",
-            "notes": "A 404 on a request that carried a session id raises McpSessionExpiredError. The connection opens a new session and retries the request once, tool calls included, on the reasoning that the server did not run it. Listing and reading resources are also retried once after a 408, 429 or 5xx; tool calls are not.",
+            "notes": "A 404 on a request that carried a session id raises McpSessionExpiredError. The connection opens a new session and retries the request once, tool calls included, on the reasoning that the server did not run it. Listing and reading resources are also retried once after a 408, 429 or 5xx other than 501; tool calls are not.",
             "evidence": [
               {
                 "tier": "read",

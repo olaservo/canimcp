@@ -85,9 +85,9 @@ The three at `2025-11-25`:
 
 The twelve at `2026-07-28`, which pi 1.8.0 added to the run:
 
-- `request-metadata` and `http-standard-headers` fail because the scenario servers speak both revisions. pi sends `initialize` first and stays on the earlier revision with a server that answers it, so the server sees no stateless request and no `Mcp-Method` header.
+- `request-metadata` and `http-standard-headers` fail on pi's first request. pi sends `initialize`, which has no `MCP-Protocol-Version` header, no `_meta` and no `Mcp-Method`. pi's README says of `request-metadata` that these servers get no stateless requests. The baseline does not bear that out: `sep-2575-client-retry-supported-version` and `sep-2575-http-version-header-matches-meta` pass in it, and in the probe's run of 2026-12-06 both servers turned pi to `server/discover` and the checks on the requests that followed passed.
 - `sep-2322-client-request-state` fails because the scenario asks for input with `elicitation/create`. The README says pi-mcp's own tests cover the retried requests with `roots/list`.
-- `auth/authorization-server-migration` fails `sep-2352-reregister-on-as-change`: pi does not register again when the protected resource names a new authorization server.
+- `auth/authorization-server-migration` fails `sep-2352-reregister-on-as-change` and `pi-client`: pi does not register again when the protected resource names a new authorization server.
 - `auth/resource-mismatch`, `auth/iss-supported-missing`, `auth/iss-wrong-issuer`, `auth/iss-unexpected`, `auth/iss-normalized` and `auth/metadata-issuer-mismatch` fail only the harness's `pi-client` check. pi refuses the sign-in, which is what the scenarios check.
 - `auth/basic-cimd` and `auth/scope-retry-limit` fail as at `2025-11-25`.
 
@@ -100,6 +100,6 @@ The passing set at `2025-11-25` includes `initialize`, `tools_call`, `sse-retry`
 - stdio. The harness uses the HTTP connection path only.
 - `2024-11-05`. The README and `run.ts` list three handshake revisions, while `SUPPORTED_PROTOCOL_VERSIONS` accepts four.
 - The stateless request path against a server that speaks both revisions. Under the default `protocol: auto` such a server answers `initialize`, so the `2026-07-28` run exercises stateless requests only where a scenario server rejects the handshake.
-- Resources, logging and roots. No scenario in the baseline names them.
+- Logging. No scenario in the baseline names it. Roots are covered only by `sep-2575-client-declares-roots-capability` at `2026-07-28`, and resources only where the harness lists and reads one in `http-standard-headers`.
 
 For this registry the baseline is a vendor-run record at a known suite version, keyed by scenario and check. A refresh can diff `baseline.json` between two commits to see which checks moved.
