@@ -20,34 +20,34 @@ sources:
     date: 2026-11-20
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-runtime.ts, mcpAppsEnabled
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-runtime.ts, bundle client construction
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/mcp.ts, node host client construction
-    commit: b607eb7b
+    commit: aa899639
     path: src/node-host/mcp.ts:connectionAdmission
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/runtime.ts, elicitationClient passed only when mcp.apps.enabled
-    commit: b607eb7b
+    commit: aa899639
     path: src/node-host/runtime.ts:start
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-client-elicitation.runtime.ts, bindMcpClientElicitation
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/mcp-client-elicitation.runtime.ts:bindMcpClientElicitation
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/agents/native-mcp-runtime-client.ts, roots, elicitation and sampling handlers for a borrowed capability context
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/native-mcp-runtime-client.ts:createNativeMcpClientBridge
-    date: 2026-11-27
+    date: 2026-12-06
 status: stale
 lastVerified: 2026-11-26
 related:

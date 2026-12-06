@@ -13,14 +13,14 @@ specVersions:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-materialize.ts, utility tool materialization
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/agent-bundle-mcp-materialize.ts:buildBundleMcpToolsFromCatalog
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-materialize.ts, utility tool execute functions
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/agent-bundle-mcp-materialize.ts:materializeBundleMcpToolsForRun
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
 lastVerified: 2026-11-27
 related:

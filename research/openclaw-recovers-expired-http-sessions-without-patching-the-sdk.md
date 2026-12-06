@@ -13,29 +13,29 @@ specVersions:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-client-lifecycle.ts, isMcpHttpSessionExpired
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/mcp-client-lifecycle.ts:isMcpHttpSessionExpired
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-runtime.ts, session recycling
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/mcp.ts, same check on the node host surface
-    commit: b607eb7b
+    commit: aa899639
     path: src/node-host/mcp.ts:callMcpTool
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-http-transport.ts, SSE POST 404 raised as McpSseSessionExpiredError
-    commit: b607eb7b
+    commit: aa899639
     path: src/agents/mcp-http-transport.ts:OpenClawSSEClientTransport.fetch
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: pnpm-workspace.yaml, patchedDependencies has no @modelcontextprotocol entry
-    commit: b607eb7b
+    commit: aa899639
     path: pnpm-workspace.yaml
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
 lastVerified: 2026-11-27
 related:

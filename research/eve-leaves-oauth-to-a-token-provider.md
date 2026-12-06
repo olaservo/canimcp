@@ -17,23 +17,23 @@ specVersions:
 sources:
   - url: https://github.com/vercel/eve
     title: packages/eve/src/runtime/connections/mcp-client.ts, 401 handling, #createClient, #authorizedFetch and the result challenge
-    commit: 4545806d
+    commit: 1bcf1efb
     path: packages/eve/src/runtime/connections/mcp-client.ts
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99
     title: "@ai-sdk/mcp 2.0.99, the OAuth client and authorizeOnce, which needs an authProvider"
     path: dist/index.js
     date: 2026-11-16
   - url: https://github.com/vercel/eve
     title: packages/eve/src/shared/connection-types.ts, the two AuthorizationDefinition shapes
-    commit: 4545806d
+    commit: 1bcf1efb
     path: packages/eve/src/shared/connection-types.ts
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/vercel/eve
     title: docs/connections/mcp.mdx, Vercel Connect and when eve asks for sign-in
-    commit: 4545806d
+    commit: 1bcf1efb
     path: docs/connections/mcp.mdx:Use Vercel Connect for OAuth,When eve asks for sign-in
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://www.npmjs.com/package/@vercel/connect/v/2.9.2
     title: "@vercel/connect 2.9.2, the token and authorize endpoints"
     path: dist/token.js

@@ -20,8 +20,8 @@ LangChain's Python agent harness. The core deepagents library has no MCP code an
 | Prefers | `2025-11-25` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` |
 | Rows describe | `2025-11-25`, the newest revision it speaks |
-| Source last updated | 2026-11-27 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-06 |
+| Last read | 2026-12-06 |
 | Probed | `0.7.34+code-0.2.5` (see below) |
 
 ## Capabilities
@@ -126,7 +126,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **bonusFeatures.modelInitiatedResourceRead** — No resource support of any kind, so the model has no way to read one.
 - **bonusFeatures.deferredToolLoading** — models.provider_tool_search defaults to on. On a listed OpenAI Responses or Anthropic model, reached directly or through the LangSmith gateway, MCP tool schemas are left to the provider's native tool search. Every other route loads all schemas up front.
 - **bonusFeatures.sessionRecovery** — A FastMCP middleware on each mounted proxy catches a closed connection during tools/call, tears the session down so the next call reconnects, and returns an isError result saying the operation may have completed and was not retried. The failed call is never replayed. A failed token refresh is returned as an error result carrying the login command.
-- **bonusFeatures.projectServerApproval** — Config is read from the user-level .mcp.json, <project>/.deepagents/.mcp.json and <project>/.mcp.json. Servers from the two project files, stdio and remote alike, load only when the whole config is trusted with --trust-project-mcp or when a scoped approval or the environment allowlist enables that server, matched on the project root and a fingerprint of the server entry. A server on the user deny list is dropped even from a trusted config. A project server skipped for lack of approval is listed in /mcp and after /reload with status untrusted and a message to restart and approve it, since approval happens only in the startup prompt.
+- **bonusFeatures.projectServerApproval** — Config is read from the user-level .mcp.json, <project>/.deepagents/.mcp.json and <project>/.mcp.json. Servers from the two project files, stdio and remote alike, load only when the whole config is trusted with --trust-project-mcp or when a scoped approval or the environment allowlist enables that server, matched on the project root and a fingerprint of the server entry. Since deepagents-code 0.2.16 the fingerprint also covers the resolved values of ${VAR} references in command, args, env and url, so changing such a value in a project .env asks again, and the startup prompt shows the resolved command or URL with secret-looking names masked. A server on the user deny list is dropped even from a trusted config. A project server skipped for lack of approval is listed in /mcp and after /reload with status untrusted and a message to restart and approve it, since approval happens only in the startup prompt.
 
 ## Verified by the probe
 
@@ -264,7 +264,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Provenance
 
-Read at `c84eb7f1` on 2026-11-27, from `main` of https://github.com/langchain-ai/deepagents.git. That commit was authored 2026-11-27.
+Read at `1a78691d` on 2026-12-06, from `main` of https://github.com/langchain-ai/deepagents.git. That commit was authored 2026-12-06.
 
 **SDK.** Versions are deepagents-code's, from libs/code. fastmcp 4.1.2 is a metapackage over fastmcp-slim 4.1.2, which holds the code. It runs the official mcp SDK, declared "mcp>=2.0.0" and resolved to 2.3.0 with mcp-types 2.3.0. langchain is declared ">=1.5.2,<2.0.0" and resolves to 1.5.2, whose mcp extra asks for fastmcp>=4.0.11; deepagents-code depends on fastmcp directly and does not use the extra. Not patched: no patches directory, no vendored fork, and the one [tool.uv] override in libs/code is for filelock. deepagents-code does subclass the SDK's OAuthClientProvider and reads private FastMCP attributes (_disconnect, _session_state). The core library's manifest and lockfile hold neither fastmcp nor mcp. deepagents-talon declares "fastmcp>=4.2.3" and "mcp>=2.3.0" and resolves to fastmcp 4.2.3 and mcp 2.3.0. The evals harness declares "langchain[mcp]>=1.4.1" and resolves fastmcp 4.2.2 and mcp 2.3.0. deepagents names no protocol revision: FastMCP's ProxyClient picks the handshake era and the mcp SDK's LATEST_HANDSHAKE_VERSION picks 2025-11-25. The probe ran deepagents-code 0.2.5 with mcp 2.2.0; the lockfile now resolves 2.3.0. The resolved fastmcp 4.1.2 is libs/code's lockfile. deepagents-code declares fastmcp>=4.0.0b4 with no upper bound, so a fresh install of deepagents-code 0.2.15 from PyPI resolves fastmcp 4.2.6 (2026-11-25).
 

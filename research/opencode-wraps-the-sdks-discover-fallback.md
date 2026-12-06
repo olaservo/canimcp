@@ -15,19 +15,19 @@ specVersions:
 sources:
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, connect, the stdio respawn and negotiate
-    commit: 5d1f7884
+    commit: e243abbf
     path: packages/core/src/mcp/client.ts:connect
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, negotiation and the probe cap
-    commit: 5d1f7884
+    commit: e243abbf
     path: packages/core/src/mcp/client.ts:negotiation,PROBE_TIMEOUT,DEFAULT_STARTUP_TIMEOUT
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/stdio.ts, the pid and stderr accessors
-    commit: 5d1f7884
+    commit: e243abbf
     path: packages/core/src/mcp/stdio.ts:make
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/anomalyco/opencode/commit/70e8a0f6f3
     title: fix(core) fall back to legacy when the MCP probe gets an HTTP 5xx (#66588)
     commit: 70e8a0f6

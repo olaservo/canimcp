@@ -19,8 +19,8 @@ Voice conversation app for Pollen Robotics' Reachy Mini robot. A speech-to-speec
 | Prefers | `2026-07-28` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
-| Source last updated | 2026-11-26 |
-| Last read | 2026-11-26 |
+| Source last updated | 2026-12-03 |
+| Last read | 2026-12-06 |
 
 ## Capabilities
 
@@ -29,7 +29,7 @@ Voice conversation app for Pollen Robotics' Reachy Mini robot. A speech-to-speec
 | **Transports** |  |  |  |
 | &nbsp;&nbsp;↳ stdio | ○ unsupported | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ sse | ○ unsupported | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ streamableHttp | ◐ partial | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ streamableHttp | ● full | read | `2026-07-28` |
 | **Authentication** |  |  |  |
 | &nbsp;&nbsp;↳ oauth | ○ unsupported | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ header | ◐ partial | read | `2026-07-28` |
@@ -71,12 +71,12 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 ## What the table flattens
 
 - **transports.stdio** — The only transport the client loads is streamable_http_client, and a server URL must be http or https.
-- **transports.sse** — No sse_client import. An installed Space's URL must end in exactly /gradio_api/mcp/, so Gradio's /gradio_api/mcp/sse endpoint is refused.
-- **transports.streamableHttp** — The SDK's streamable_http_client over an httpx2 client the app builds with the server's headers, follow_redirects=False and a timeout of the larger of 10 s and 30 s. Every list and every call opens and closes its own transport. Only Hugging Face Gradio Space endpoints are reachable: https, a host ending in .hf.space, port 443, path /gradio_api/mcp/. The lower-level mcp_client module also accepts any https URL or http on localhost, and no configuration path reaches it with one.
+- **transports.sse** — No sse_client import. An installed Space's URL must end in exactly /gradio_api/mcp/, so Gradio's /gradio_api/mcp/sse endpoint is refused for a Space. A custom server URL ending in /sse passes validation and is then spoken to with streamable HTTP.
+- **transports.streamableHttp** — The SDK's streamable_http_client over an httpx2 client the app builds with the server's headers, follow_redirects=False and a timeout of the larger of 10 s and 30 s. Every list and every call opens and closes its own transport. Hugging Face Gradio Spaces are installed by slug and must use https, a host ending in .hf.space, port 443 and path /gradio_api/mcp/. Since #622 (46482a3a, after v1.3.0 and in no release yet) a custom MCP server can also be added by URL from the Tools page or the CLI: any https URL, or http to a loopback host or with allow_insecure_http.
 - **authentication.oauth** — The httpx2 client gets headers and no auth flow, and the SDK's OAuth provider is never constructed. A 401 surfaces as a discovery or invocation error.
-- **authentication.header** — One header, chosen by the app: Authorization: Bearer with the Hugging Face token (HF_TOKEN, else the hf auth login cache), sent only to Spaces the Hub reports as private. A person cannot set other headers.
-- **authentication.none** — Public Spaces, including the four bundled Pollen Spaces, are called with no credentials.
-- **tools** — tools/list follows nextCursor to the end. It runs when a Space is installed or refreshed (the tool-spaces add CLI or the Tools view), and again only if the model names a tool missing from the cache. Each tool is namespaced <alias>__<tool>, where the alias is the normalised Space slug, and its name, description and inputSchema are cached in installed_tool_spaces.json. The model's tool list is built from that cache with no network call. The bundled Pollen Spaces carry static specs and are never listed. The tools go to the realtime model in session.update, beside the local robot tools. tools/call opens a fresh connection each time, and the SDK sends tools/list after a successful call on that connection to validate structuredContent against outputSchema.
+- **authentication.header** — Spaces get one header, chosen by the app: Authorization: Bearer with the Hugging Face token (HF_TOKEN, else the hf auth login cache), sent only to Spaces the Hub reports as private. A custom server added by URL can take a bearer token, entered on the Tools page and saved as MCP_TOKEN_<ALIAS>, or named with --token-env on the CLI. The token is sent over https, or over http only to a loopback host or with allow_insecure_http. The Hugging Face token never goes to a custom server. A person cannot set other headers. Custom servers are on main since #622, in no release yet.
+- **authentication.none** — Public Spaces, including the three bundled Pollen Spaces, are called with no credentials.
+- **tools** — tools/list follows nextCursor to the end. It runs when a Space is installed or refreshed (the tool-spaces add CLI or the Tools view), and again only if the model names a tool missing from the cache. Each tool is namespaced <alias>__<tool>, where the alias is the normalised Space slug, or for a custom server the --alias value or the URL's host name, and its name, description and inputSchema are cached in installed_tool_spaces.json. The model's tool list is built from that cache with no network call. The bundled Pollen Spaces carry static specs and are never listed. The tools go to the realtime model in session.update, beside the local robot tools. tools/call opens a fresh connection each time, and the SDK sends tools/list after a successful call on that connection to validate structuredContent against outputSchema.
 - **tools.listChanged** — No connection stays open between calls and the SDK Client gets no message_handler. A changed tool list is seen only when a person re-adds the Space.
 - **resources** — The client calls list_tools and call_tool and nothing else. No resources/* request is sent.
 - **prompts** — No prompts/* request is sent. The system prompt comes from the selected personality profile.
@@ -97,7 +97,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/events.webhook** — events/subscribe is never sent.
 - **bonusFeatures.modelInitiatedResourceRead** — Resources are not used at all.
 - **bonusFeatures.toolCallRetry** — A tools/call that fails with anything other than a timeout is sent once more after 0.25 s on a new connection. That includes the SDK's rejection of structuredContent that fails outputSchema, after the server has already run the tool. Timeouts are not retried. Per-call timeouts are 10 s for requests and 30 s for the tool.
-- **bonusFeatures.bundledServers** — Four Pollen Robotics Gradio Spaces (search, time, weather, knowledge) are seeded with static tool specs when no manifest exists, and their five tools are in the default profile's default_tools. A default install talks MCP to them the first time the model calls one.
+- **bonusFeatures.bundledServers** — Three Pollen Robotics Gradio Spaces (search, weather, knowledge) are seeded with static tool specs when no manifest exists, and their four tools are in the default profile's default_tools. The time Space was retired in v1.3.0 (#581) for a built-in get_time tool, and an existing install is migrated off it. A default install talks MCP to the Spaces the first time the model calls one.
 
 ## Research notes
 
@@ -114,7 +114,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Provenance
 
-Read at `622a3a67` on 2026-11-26, from `main` of https://github.com/pollen-robotics/reachy_mini_conversation_app.git. That commit was authored 2026-11-26.
+Read at `46482a3a` on 2026-12-06, from `main` of https://github.com/pollen-robotics/reachy_mini_conversation_app.git. That commit was authored 2026-12-03.
 
 **SDK.** mcp and mcp-types are both declared >=2.0,<3 and resolve to 2.2.0 in uv.lock; httpx2 resolves to 2.9.1. A pip install outside uv can take a newer 2.x. Not patched: no patches directory, no vendored copy, and [tool.uv] sets only required-version, exclude-newer and per-package exclude-newer exemptions, none for mcp. The app names no protocol revision and leaves Client(mode=) at the SDK default auto, so the SDK decides both the era and the version: server/discover at 2026-07-28 first, then initialize offering 2025-11-25 on any non-modern answer, accepting any handshake revision back to 2024-11-05. A comment beside the Client construction states this. Client gets no client_info, so the wire name is the SDK's placeholder mcp 0.1.0 on both eras, and the capability object is empty.
 

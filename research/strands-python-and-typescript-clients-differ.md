@@ -16,59 +16,59 @@ specVersions:
 sources:
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py MCPClient, session construction and negotiation
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-py/src/strands/tools/mcp/mcp_client.py:MCPClient._async_background_thread
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py _compat, negotiate_session and the tools-changed subscription
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-py/src/strands/tools/mcp/_compat.py:negotiate_session,tools_changed_subscription
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpClient, constructor and _createClient
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-ts/src/mcp/client.ts:McpClient
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpClient, tool invocation, legacy tasks and trace context
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-ts/src/mcp/client.ts
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts Agent.initialize, MCP tool registration and refresh
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-ts/src/agent/agent.ts:Agent.initialize
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpTool, content mapping
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-ts/src/tools/mcp-tool.ts:McpTool
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts package.json, MCP dependencies and engines
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-ts/package.json
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: root package-lock.json, resolved MCP packages
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: package-lock.json
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.3.1
     title: "@modelcontextprotocol/client 2.3.1, version negotiation default, the stdio sibling probe and the list page cap"
     path: dist/index.mjs
     date: 2026-11-16
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts TaskTransport, the raw JSON-RPC path and the stdio probe shape
-    commit: 78855cad
+    commit: 7fbb3f8f
     path: strands-ts/src/mcp/task-transport.ts
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://pypi.org/project/mcp/2.3.0/
     title: mcp 2.3.0, negotiate_auto
     path: mcp/client/_probe.py
     date: 2026-11-16
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - strands-python-speaks-two-sdk-majors
   - strands-sends-the-server-config-key-as-client-name

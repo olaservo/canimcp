@@ -1,6 +1,6 @@
 # Warp
 
-Terminal with a built-in coding agent, for macOS, Linux and Windows, plus a TUI and the oz agent CLI. All three surfaces use one MCP client: crates/mcp on rmcp 3.5.0, driven by TemplatableMCPServerManager in the app crate. The model runs on Warp's server, so the client sends each server's tool and resource list there and executes the calls the server returns. Declares no client capabilities. Leads with server/discover at 2026-07-28 on every transport except legacy SSE.
+Terminal with a built-in coding agent, for macOS, Linux and Windows, plus a TUI and the oz agent CLI. All three surfaces use one MCP client: crates/mcp on rmcp 3.9.0, driven by TemplatableMCPServerManager in the app crate. The model runs on Warp's server, so the client sends each server's tool and resource list there and executes the calls the server returns. Declares no client capabilities. Leads with server/discover at 2026-07-28 on every transport except legacy SSE.
 
 ## At a glance
 
@@ -15,12 +15,12 @@ Terminal with a built-in coding agent, for macOS, Linux and Windows, plus a TUI 
 | Source | <https://github.com/warpdotdev/warp> |
 | Home | <https://www.warp.dev> |
 | Wire names | `dev.warp.Warp-Stable`, `dev.warp.Warp`, `dev.warp.WarpOss` |
-| SDK | `rmcp` 3.5.0 · declares `3.5` · official Rust SDK · unpatched · pins `2026-07-28` |
+| SDK | `rmcp` 3.9.0 · declares `3.5` · official Rust SDK · unpatched · pins `2026-07-28` |
 | Prefers | `2026-07-28` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
-| Source last updated | 2026-11-26 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-06 |
+| Last read | 2026-12-06 |
 
 ## Capabilities
 
@@ -91,8 +91,8 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **icons** — Tool and resource icons are dropped when the lists are converted for the model, and the server info is not read for them.
 - **extensions.io.modelcontextprotocol/ui** — Not declared, and the tool metadata sent to the model has no _meta.
 - **extensions.io.modelcontextprotocol/tasks** — The io.modelcontextprotocol/tasks extension is not declared and no tasks call is made.
-- **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented. make_client_info builds the client capabilities from Default::default() with no extensions, and after connecting the client only calls resources/list and tools/list. rmcp 3.5.0 has no skills/list support; the SDK added it in 3.10.0.
-- **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. make_client_info builds the client capabilities with no extensions, and no events/list, events/poll, events/stream or events/subscribe call exists in the repo. rmcp 3.5.0 has no events support. The two non-test events grep hits are Warp's own agent event stream endpoints (/api/v1/agent/events/stream), not MCP.
+- **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented. make_client_info builds the client capabilities from Default::default() with no extensions, and after connecting the client only calls resources/list and tools/list. rmcp 3.9.0, which Cargo.lock resolves, has skills/list and skills/get, and Warp does not call them.
+- **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. make_client_info builds the client capabilities with no extensions, and no events/list, events/poll, events/stream or events/subscribe call exists in the repo. rmcp 3.9.0 has no events support. The two non-test events grep hits are Warp's own agent event stream endpoints (/api/v1/agent/events/stream), not MCP.
 - **bonusFeatures.modelInitiatedResourceRead** — The resource list is part of the agent's context and the agent requests a read by URI or name. The read goes through the same action pipeline as tool calls.
 - **bonusFeatures.toolCallCancellation** — notifications/cancelled is sent only when the 30-minute tool-call deadline passes, with a 5-second bound on sending it. The model is then told the outcome is unknown and not to retry.
 - **bonusFeatures.importsOtherClientConfigs** — Reads ~/.warp/.mcp.json, ~/.claude.json and project .mcp.json, ~/.codex/config.toml (normalised from TOML), and .agents/.mcp.json, and watches them. Servers in ~/.warp/.mcp.json start automatically. Global third-party servers start only when agents.mcp_servers.file_based_mcp_enabled is on, which defaults to false. Project-scoped servers never start automatically.
@@ -106,7 +106,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - [Warp declares no client capabilities, and rmcp still answers roots and elicitation for it](../research/warp-declares-no-client-capabilities.md) — *idiosyncrasy*. Warp's MCP handler is rmcp's bare ClientConfig with empty capabilities. rmcp 3.5.0's defaults then answer roots/list with an empty list, decline elicitation and reject sampling. rmcp derives no capability from a handler, and Warp never sends roots/list_changed.
 - [goose emits a roots notification that 2026-07-28 removed, and rmcp does not stop it](../research/goose-sends-removed-roots-notification.md) — *idiosyncrasy*. notify_roots_list_changed fires on every working-directory change with no version check, goose prefers 2026-07-28 where the notification no longer exists, and rmcp 3.1.4 gates nothing on the outbound notification path.
 - [Warp's clientInfo.name is the app id, which differs by release channel and operating system](../research/warp-sends-its-app-id-as-client-name.md) — *idiosyncrasy*. Warp sends ChannelState::app_id() as clientInfo.name. On macOS that is the bundle identifier, dev.warp.Warp-Stable for the stable app. Linux and Windows take it from a build-time channel config whose generator is not in the repo. Open-source builds send dev.warp.WarpOss.
-- [src/transport/auth.rs](https://crates.io/crates/rmcp/3.5.0) — *authentication.oauth*, read 2026-11-21 at `?` in rmcp. PKCE, the resource parameter, PRM and OIDC discovery, and the iss check are rmcp 3.5.0 behaviour.
+- [src/transport/auth.rs](https://crates.io/crates/rmcp/3.5.0) — *authentication.oauth*, read 2026-11-21 at `?` in rmcp. PKCE, the resource parameter, PRM and OIDC discovery, and the iss check are rmcp 3.5.0 behaviour, not re-read at 3.9.0.
 - [src/service/client.rs](https://crates.io/crates/rmcp/3.5.0) — *tools*, read 2026-11-21 at `?` in rmcp.
 - [src/handler/client.rs](https://crates.io/crates/rmcp/3.5.0) — *tools.listChanged*, read 2026-11-21 at `?` in rmcp.
 - [src/handler/client.rs](https://crates.io/crates/rmcp/3.5.0) — *resources.listChanged*, read 2026-11-21 at `?` in rmcp.
@@ -119,9 +119,9 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Provenance
 
-Read at `1c7fda11` on 2026-11-27, from `master` of https://github.com/warpdotdev/warp.git. That commit was authored 2026-11-26.
+Read at `46ce2b20` on 2026-12-06, from `master` of https://github.com/warpdotdev/warp.git. That commit was authored 2026-12-06.
 
-**SDK.** The workspace declares rmcp "3.5" and Cargo.lock resolves one copy, 3.5.0 (checksum matches the crates.io artifact read). crates/mcp enables client, client-side-sse, auth, transport-streamable-http-client-reqwest and transport-child-process. The [patch.crates-io] section covers core-foundation crates and objc, not rmcp. crates/mcp carries a copy of rmcp's removed SSE client transport; rmcp itself is unmodified. Warp chooses the discover-first lifecycle, but its version list is rmcp's KNOWN_VERSIONS and its first offer is rmcp's LATEST, so the preferred revision follows the SDK. crates/computer_use_mcp is an MCP server and uses rmcp's client only in tests.
+**SDK.** The workspace declares rmcp "3.5" and Cargo.lock resolves one copy, 3.9.0, since a dependency bump on 2026-11-30 (686a64a26). The client rows were read against rmcp 3.5.0. At 3.9.0 the protocol version constants and KNOWN_VERSIONS and the default client handlers are unchanged. The OAuth internals were not re-read. crates/mcp enables client, client-side-sse, auth, transport-streamable-http-client-reqwest and transport-child-process. The [patch.crates-io] section covers core-foundation crates and objc, not rmcp. crates/mcp carries a copy of rmcp's removed SSE client transport; rmcp itself is unmodified. Warp chooses the discover-first lifecycle, but its version list is rmcp's KNOWN_VERSIONS and its first offer is rmcp's LATEST, so the preferred revision follows the SDK. crates/computer_use_mcp is an MCP server and uses rmcp's client only in tests.
 
 Paths read:
 

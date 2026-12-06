@@ -20,34 +20,34 @@ sources:
     date: 2026-11-26
   - url: https://github.com/vercel/eve
     title: packages/eve/src/execution/catalog/catalog-tools.ts, catalogTools and the eve__tool route
-    commit: 4545806d
+    commit: 1bcf1efb
     path: packages/eve/src/execution/catalog/catalog-tools.ts:catalogTools,callRoute
-    date: 2026-11-26
+    date: 2026-12-06
   - url: https://github.com/vercel/eve
     title: packages/eve/src/execution/catalog/search.ts, eve__search and its result shape
-    commit: 4545806d
+    commit: 1bcf1efb
     path: packages/eve/src/execution/catalog/search.ts
-    date: 2026-11-26
+    date: 2026-12-06
   - url: https://github.com/vercel/eve
     title: packages/eve/src/runtime/connections/mcp-client.ts, #fetchToolsInner
-    commit: 4545806d
+    commit: 1bcf1efb
     path: packages/eve/src/runtime/connections/mcp-client.ts:McpConnectionClient.fetchToolsInner
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99
     title: "@ai-sdk/mcp 2.0.99, listTools, tools() and the notification branch of onmessage"
     path: dist/index.js
     date: 2026-11-16
   - url: https://github.com/vercel/eve
     title: packages/eve/src/execution/catalog/connection-auth.ts, the listing deadline and the tool filter
-    commit: 4545806d
+    commit: 1bcf1efb
     path: packages/eve/src/execution/catalog/connection-auth.ts
-    date: 2026-11-26
+    date: 2026-12-06
   - url: https://github.com/vercel/eve
     title: packages/eve/src/context/providers/connection.ts, the registry that takes pooled clients
-    commit: 4545806d
+    commit: 1bcf1efb
     path: packages/eve/src/context/providers/connection.ts:connectionProvider
-    date: 2026-11-27
-status: current
+    date: 2026-12-06
+status: stale
 lastVerified: 2026-11-26
 related:
   - codex-reads-one-page-of-tools

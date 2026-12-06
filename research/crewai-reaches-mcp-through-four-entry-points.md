@@ -17,44 +17,44 @@ specVersions:
 sources:
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/tool_resolver.py, MCPToolResolver.resolve and the three resolvers
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/mcp/tool_resolver.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/client.py, MCPClient.connect
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/mcp/client.py:MCPClient.connect
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/tools/mcp_tool_wrapper.py, MCPToolWrapper
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/tools/mcp_tool_wrapper.py:MCPToolWrapper.__init__,MCPToolWrapper._run,MCPToolWrapper._execute_tool
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/utilities/string_utils.py, sanitize_tool_name
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/utilities/string_utils.py:sanitize_tool_name
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/agents/agent_builder/base_agent.py, validate_mcps
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/agents/agent_builder/base_agent.py:BaseAgent
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/project/crew_base.py, get_mcp_tools on a CrewBase class
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai/src/crewai/project/crew_base.py:_set_mcp_params,get_mcp_tools
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai-tools/src/crewai_tools/adapters/mcp_adapter.py, CrewAIToolAdapter and MCPServerAdapter
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai-tools/src/crewai_tools/adapters/mcp_adapter.py:MCPServerAdapter
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: merge_agent_handler_tool.py, hand-written tools/list and tools/call
-    commit: 77237aec
+    commit: 4a8b2e56
     path: lib/crewai-tools/src/crewai_tools/tools/merge_agent_handler_tool/merge_agent_handler_tool.py:MergeAgentHandlerTool,MergeAgentHandlerTool.from_tool_name
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://pypi.org/project/mcpadapt/0.1.20/
     title: mcpadapt 0.1.20, mcpadapt/core.py, mcptools and MCPAdapt
     path: mcpadapt/core.py

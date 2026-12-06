@@ -19,8 +19,8 @@ OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp 3.6
 | Prefers | `2025-06-18` |
 | Speaks | `2025-06-18`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
-| Source last updated | 2026-11-27 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-06 |
+| Last read | 2026-12-06 |
 | Probed | `0.174.0-alpha.7` (see below) |
 | In traffic | evalstate/mcp-clients, window ending 2026-11-26 (see below) |
 
@@ -77,11 +77,11 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## What the table flattens
 
-- **transports.stdio** — Three stdio paths: a local child process, an in-process transport, and an executor process transport for sandboxed and remote environments. From ac784eb1 (in 0.173.0-alpha.1, and in alpha tags only as of 2026-11-26) a default install probes an eligible local stdio server with server/discover at 2026-07-28 first and falls back to initialize at 2025-06-18.
+- **transports.stdio** — Three stdio paths: a local child process, an in-process transport, and an executor process transport for sandboxed and remote environments. From rust-v0.174.0-alpha.11 a fourth carries a local plugin server over a Unix socket that a host launcher passes in, when the app-server runs over stdio and the launcher and the server's environment name the same binding. It is a launcher integration, not a transport a user configures. From ac784eb1 (in 0.173.0-alpha.1, and in alpha tags only as of 2026-11-26) a default install probes an eligible local stdio server with server/discover at 2026-07-28 first and falls back to initialize at 2025-06-18. From rust-v0.176.0-alpha.17 an isError tool result in answer to the probe also counts as method-not-found and falls back.
 - **transports.sse** — rmcp 3.6.0 has no standalone SSE client feature. Codex enables transport-child-process, transport-async-rw and the streamable HTTP client and server, and its config has only stdio and streamable HTTP transports.
-- **transports.streamableHttp** — Carries OAuth, a bearer token, or neither, with session recovery on 404 and a configurable redirect policy. A 404 on a request re-initializes and sends the request once more, tool calls included. In alpha releases from rust-v0.174.0-alpha.6, a 404 on a reply to a server request marks the session expired, fails in-flight calls without replaying them, and the next operation re-initializes.
-- **authentication.oauth** — Prefers CIMD over DCR when the authorization server advertises it, using a ChatGPT-hosted client identifier. When the server also advertises authorization_response_iss_parameter_supported and names an issuer, the identifier is one shared document, https://chatgpt.com/oauth/codex/client.json. A per-server oauth.client_id and client_secret can be configured instead. PKCE and the token exchange are rmcp's AuthorizationManager and were not read at this commit.
-- **authentication.header** — Per-server http_headers, env_http_headers, bearer_token_env_var, and an http_headers_helper command whose stdout supplies headers.
+- **transports.streamableHttp** — Carries OAuth, a bearer token, or neither, with session recovery on 404 and a configurable redirect policy. A 404 on a request re-initializes and sends the request once more, tool calls included. In alpha releases from rust-v0.174.0-alpha.6, a 404 on a reply to a server request marks the session expired, fails in-flight calls without replaying them, and the next operation re-initializes. With the mcp_2026_07_28 feature on, which is under development and off by default, HTTP servers are probed with server/discover first. From rust-v0.176.0-alpha.17 that probe falls back to initialize on an HTTP 415 or 422, on a correlated JSON-RPC error other than method-not-found or a negotiation error, and on a 5xx only on the last attempt of the first probe. A 3xx, 401, 403 or 407 is an error and never falls back.
+- **authentication.oauth** — Prefers CIMD over DCR when the authorization server advertises it, using a ChatGPT-hosted client identifier. When the server also advertises authorization_response_iss_parameter_supported and names an issuer, the identifier is one shared document, https://chatgpt.com/oauth/codex/client.json. A per-server oauth.client_id and client_secret can be configured instead. PKCE and the token exchange are rmcp's AuthorizationManager and were not read at this commit. From rust-v0.176.0-alpha.17 mcp_oauth_credentials_store = "disabled" in config.toml stops Codex from saving or reusing MCP OAuth credentials, and an OAuth login fails before it starts. Enterprise servers can still use the signed-in account's grant.
+- **authentication.header** — Per-server http_headers, env_http_headers, bearer_token_env_var, and an http_headers_helper command whose stdout supplies headers. The helper is refused for a stdio server, and from rust-v0.175.0-alpha.6 for a host without a local runtime. From rust-v0.174.0-alpha.10 http_headers_helper_env_vars passes named environment variables to the helper, and a non-empty list needs an absolute helper path.
 - **tools** — tools/list is paginated to the end in every protocol mode, capped at 100 pages and 2,048 tools per server. Before cc31e374 (first stable release 0.162.0) the default mode discarded nextCursor and read one page.
 - **tools.listChanged** — The notification is received, written to the tracing log and counted per connection. A default install does not re-list, so a tool added mid-session is not picked up. The mcp_tool_list_changed flag, under development and off, re-lists after a notification.
 - **tools.result** — structuredContent replaces content. Every payload is prefixed with a Wall time header.
@@ -347,7 +347,7 @@ From `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/eva
 
 ## Provenance
 
-Read at `18c09f20` on 2026-11-27, from `main` of https://github.com/openai/codex.git. That commit was authored 2026-11-27.
+Read at `57a86aa4` on 2026-12-06, from `main` of https://github.com/openai/codex.git. That commit was authored 2026-12-06.
 
 **SDK.** A git dependency on upstream modelcontextprotocol/rust-sdk at rev b11a40d8, three commits after the rmcp-v3.6.0 tag, with version pinned '=3.6.0'. The lockfile resolves the same rev. patches/ at the repo root holds 32 build-toolchain and native-dependency patches and none touch rmcp, and the [patch.crates-io] rmcp override is commented out as a local-debug escape hatch. Codex selects its protocol version through its own protocol mode and does not inherit one from rmcp.
 

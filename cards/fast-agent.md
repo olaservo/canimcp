@@ -19,8 +19,8 @@ Python framework and CLI for building and running agents, from the maintainer of
 | Prefers | `2026-07-28` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-11-27 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-06 |
+| Last read | 2026-12-06 |
 | Probed | `0.10.53` (see below) |
 | In traffic | evalstate/mcp-clients, window ending 2026-11-26 (see below) |
 
@@ -61,7 +61,7 @@ Python framework and CLI for building and running agents, from the maintainer of
 | JSON Schema | — not recorded | | |
 | **Extensions** | | | |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/ui | ○ unsupported | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ○ unsupported | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ● full | read | `2026-07-28` |
@@ -89,6 +89,8 @@ When a server's newest revision is `2025-11-25`, fast-agent negotiates it and th
 | &nbsp;&nbsp;↳ subscribe | ○ unsupported | read | `2025-11-25` |
 | **Prompts** | ● full |  |  |
 | &nbsp;&nbsp;↳ listChanged | ○ unsupported | read | `2025-11-25` |
+| **Extensions** | | | |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ○ unsupported | read | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ healthPing | ● full | read | `2025-11-25`, `2026-07-28` |
 | &nbsp;&nbsp;↳ sessionRecovery | ● full | read | `2025-11-25` |
@@ -99,15 +101,16 @@ When a server's newest revision is `2025-11-25`, fast-agent negotiates it and th
 - **prompts.listChanged** — Dropped with the rest.
 - **bonusFeatures.healthPing** — A ping loop runs on the handshake path only, every 30 seconds by default, treating the connection as failed after three consecutive misses. ping was removed in 2026-07-28 and the SDK deprecates the method outside legacy mode, so a modern connection has no health signal of its own.
 - **bonusFeatures.sessionRecovery** — A -32600 "Session terminated" on a handshake-era connection is turned into a typed error and, with reconnect_on_disconnect left on, the operation is replayed against a fresh connection. The check explicitly excludes modern connections, which carry no session to lose.
+- **extensions.io.modelcontextprotocol/tasks** — Not declared on a handshake-era connection, and no tasks/* call is made.
 
 ## What the table flattens
 
 - **transports.stdio** — The SDK's stdio_client, wrapped in a tracking layer that records every frame on the transport timeline. Child environment is built from the SDK's default environment plus the server entry's env and cwd. Server stderr is routed line by line into fast-agent's logger.
-- **transports.sse** — Reached only by setting transport: sse explicitly. A url with no transport resolves to http, not sse, so the deprecated transport is never the accidental default. Rejected in config validation when combined with protocol_mode: modern, since discover has no SSE path.
-- **transports.streamableHttp** — The default for any url server. fast-agent supplies its own httpx client so it can hang request and response hooks off it, which is where the transport timeline, the 401 escalation signal and the discover-response accounting come from. Redirects are followed only within the endpoint's origin, and that is the SDK's doing: mcp 2.3.0 sends each request with redirect following off and follows a same-origin redirect itself, and fast-agent no longer sets follow_redirects. Timeouts fall back to the SDK defaults unless configured.
+- **transports.sse** — Reached only by setting transport: sse explicitly. A url with no transport resolves to http, not sse, so the deprecated transport is never the accidental default. Rejected in config validation when combined with protocol_mode: modern, since discover has no SSE path. Since v0.10.74 a server can set disallow_private_networks, with allowed_local_origins for exceptions, to refuse private and loopback addresses.
+- **transports.streamableHttp** — The default for any url server. fast-agent supplies its own httpx client so it can hang request and response hooks off it, which is where the transport timeline, the 401 escalation signal and the discover-response accounting come from. Redirects are followed only within the endpoint's origin, and that is the SDK's doing: mcp 2.3.0 sends each request with redirect following off and follows a same-origin redirect itself, and fast-agent no longer sets follow_redirects. Timeouts fall back to the SDK defaults unless configured. Since v0.10.74 a server can set disallow_private_networks, with allowed_local_origins for exceptions, to refuse private and loopback addresses.
 - **authentication.oauth** — Escalated rather than assumed: a remote server is tried unauthenticated first, and OAuth is only enabled on a second attempt after a 401. auth.oauth: true forces it, auth.oauth: false and a configured Authorization header both suppress it. Tokens persist in the OS keyring under service fast-agent-mcp, with an in-memory fallback and a printed warning when no keyring backend is available. The callback is a local loopback server, with a paste fallback.
 - **authentication.header** — A headers map on a remote server is passed through on both HTTP transports. An Authorization or X-HF-Authorization header suppresses the OAuth escalation entirely. auth.forward: huggingface injects the local HF token as a header for Hugging Face endpoints and disables OAuth for that server.
-- **tools** — One page of tools/list, no cursor, on both eras — the SDK accepts a cursor and the aggregator never passes one. Tools are flattened into <server>__<tool>, truncated to 64 characters. When a server does not declare a tools capability fast-agent calls tools/list anyway and treats a method-not-found as the answer, so an undeclared-but-present tool list is still found.
+- **tools** — One page of tools/list, no cursor, on both eras — the SDK accepts a cursor and the aggregator never passes one. Since v0.10.76 tool definitions are cached on disk for up to seven days by default and seeded into a new session. Tools are flattened into <server>__<tool>, truncated to 64 characters. When a server does not declare a tools capability fast-agent calls tools/list anyway and treats a method-not-found as the answer, so an undeclared-but-present tool list is still found.
 - **tools.listChanged** — Modern: requested through the subscriptions/listen filter when the server advertises it. Legacy: the ToolListChangedNotification handler refreshes that server's tools. The only notification wired up on the handshake path.
 - **tools.result** — structuredContent replaces content. The ACP channel receives content blocks only; tools with app-only visibility are hidden from the model.
 - **tools.result.structuredContent** — Compact, key-sorted JSON of structuredContent replaces every text block whenever the field is present, {} and [] included.
@@ -130,9 +133,9 @@ When a server's newest revision is `2025-11-25`, fast-agent negotiates it and th
 - **instructions** — The server's instructions string is read and injected into the system prompt through a {{serverInstructions}} resolver, re-resolved when servers are attached or detached. Suppressible per server with include_instructions: false, and the UI reports both whether a server sent instructions and whether they are enabled.
 - **icons** — No icon handling anywhere in the MCP client.
 - **extensions.io.modelcontextprotocol/skills** — SEP-2640, now Final, implemented against locally-declared wire models because the Python SDK (mcp 2.3.0) carries none. The models followed draft d7490ecd in August and follow the stable Skills extension now. skills/list, skills/get, and resources/directory/read when the server's extension settings say directoryRead: true. A skill's resources are a manifest of uri, digest and size, or the string dynamic; a dynamic skill is listed and cannot be installed. Skill resources are verified against their size and SHA-256 digest before install, under size and count limits fast-agent chose itself.
-- **extensions.io.modelcontextprotocol/tasks** — No tasks/* call of any kind. The server's tasks capability is readable through server_supports_feature, which nothing calls with "tasks" — the enum member is the only trace.
-- **extensions.io.modelcontextprotocol/ui** — Not declared and not rendered. The SDK Client advertises only the Events extension, and the docs say the terminal client does not advertise the MCP Apps extension because it does not execute app HTML or provide the browser bridge. Discovery reads _meta.ui.resourceUri (and the older flat ui/resourceUri key) on each tool, lists and reads the ui:// resource, and checks for text/html;profile=mcp-app, recording warnings for missing or mismatched resources. Tools whose visibility is exactly ["app"] are left out of the model's tool list. Linked tools are labelled (MCP Apps) in tool summaries and /mcp shows a Ui marker. A tool result is shown as ordinary terminal output with the linked resource URI noted.
-- **extensions.io.modelcontextprotocol/events** — Declared on every connection, in both eras, with no flag. Only poll delivery is implemented, with local wire models for events/list and events/poll because mcp 2.3.0 has no Events types. Subscriptions come from a server's events list in config and start when an agent first uses that server. Delivered events wait in an inbox and are appended to the next model call as a user message marked untrusted. list_events and poll_events are refused for a server that did not declare the extension.
+- **extensions.io.modelcontextprotocol/tasks** — Declared on every 2026-07-28 connection with no setting, since v0.10.79. A task-augmented tools/call is polled with tasks/get, an input_required task is answered with tasks/update through the elicitation and sampling handlers, and tasks/cancel and notifications/tasks are handled. In an interactive turn with detach_on_timeout and a persistent connection a long task is detached to a local handle, and the model gets a tasks tool to check on it. Otherwise the call waits for the result. There is no tasks/list, which 2026-07-28 removed.
+- **extensions.io.modelcontextprotocol/ui** — Not declared and not rendered. The SDK Client advertises the Events extension, and Tasks on 2026-07-28, and the docs say the terminal client does not advertise the MCP Apps extension because it does not execute app HTML or provide the browser bridge. Discovery reads _meta.ui.resourceUri (and the older flat ui/resourceUri key) on each tool, lists and reads the ui:// resource, and checks for text/html;profile=mcp-app, recording warnings for missing or mismatched resources. Tools whose visibility is exactly ["app"] are left out of the model's tool list. Linked tools are labelled (MCP Apps) in tool summaries and /mcp shows a Ui marker. A tool result is shown as ordinary terminal output with the linked resource URI noted.
+- **extensions.io.modelcontextprotocol/events** — Declared on every connection, in both eras, with no flag. Poll and push delivery are implemented, with local wire models for events/list, events/poll and events/stream because mcp 2.3.0 has no Events types. Since v0.10.71 an event type that offers push is streamed on a persistent connection, the default, and the stream reopens from its cursor after a jittered delay. A subscription can set its delivery. Webhook delivery is not implemented. Subscriptions come from a server's events list in config and start when an agent first uses that server. Delivered events wait in an inbox and are appended to the next model call as a user message marked untrusted. list_events and poll_events are refused for a server that did not declare the extension.
 - **extensions.io.modelcontextprotocol/events.poll** — events/poll is sent with the Mcp-Name header. EventSubscriptionManager runs one poll loop per subscription, follows nextPollMs with a 1000 ms floor, polls again at once on hasMore, drops repeated event ids and reports truncation as a gap. NotFound and Unsupported trigger one re-list and resubscribe, Forbidden ends the subscription, and other failures back off and keep the cursor.
 - **extensions.io.modelcontextprotocol/events.push** — events/stream is never opened and no notifications/events/* handler exists.
 - **extensions.io.modelcontextprotocol/events.webhook** — events/subscribe is never sent.
@@ -333,7 +336,7 @@ From `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/eva
 | elicitation | ● full | ? | ● full | Set because the initialize-era backfill (2026-06-07/2026-07-26) has it, or because more than 50% of 2026-07-28 tool calls declared it; the report does not say which, so no revision is recorded. |
 | elicitation.url | ● full | ? | ● full | Set because the initialize-era backfill (2026-06-07/2026-07-26) has it, or because more than 50% of 2026-07-28 tool calls declared it; the report does not say which, so no revision is recorded. |
 | apps | ○ unsupported | `2026-07-28` | ○ unsupported | At most 50% of this client's 2026-07-28 tool calls in the window declared it, and the initialize-era backfill does not have it. |
-| tasks | ○ unsupported | `2026-07-28` | ○ unsupported | At most 50% of this client's 2026-07-28 tool calls in the window declared it. |
+| tasks | ○ unsupported | `2026-07-28` | ● full ≠ | At most 50% of this client's 2026-07-28 tool calls in the window declared it. |
 
 `≠` the observed status differs from the registry's. The registry status may be about a different revision; compare the At column with the evidence above. Every row is read against the source's policy block, carried verbatim in `data/observed/hf-mcp-clients.json`.
 
@@ -351,7 +354,7 @@ From `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/eva
 
 ## Provenance
 
-Read at `16f8bb65` on 2026-11-27, from `main` of https://github.com/evalstate/fast-agent.git. That commit was authored 2026-11-27.
+Read at `77e9b629` on 2026-12-06, from `main` of https://github.com/evalstate/fast-agent.git. That commit was authored 2026-12-06.
 
 **SDK.** The first Python-SDK read in the registry, and the first client on an SDK that speaks 2026-07-28. Both mcp and its split-out mcp-types are pinned to exactly 2.3.0 in pyproject.toml and resolve there in uv.lock; there is no [tool.uv] override and no vendored fork. src/fast_agent/patch/ is a Python port of codex apply_patch, not an SDK patch. The version range is entirely the SDK's — fast-agent names no revision of its own and picks an era instead, so pinsProtocolVersion would misstate what is happening: the SDK pins both ends of the range, and fast-agent chooses which end to try first.
 

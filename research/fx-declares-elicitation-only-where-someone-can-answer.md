@@ -15,34 +15,34 @@ specVersions:
 sources:
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/runtime.zig, Options.questions and declaredCapabilities
-    commit: b4502b01
+    commit: 0057403e
     path: src/core/mcp_host/runtime.zig:Options,start,declaredCapabilities
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/vercel-labs/fx
     title: src/main.zig, loadMcpHost for the terminal app
-    commit: b4502b01
+    commit: 0057403e
     path: src/main.zig:loadMcpHost
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/vercel-labs/fx
     title: src/core/cli/cli_ask.zig, askElicitationCapabilities
-    commit: b4502b01
+    commit: 0057403e
     path: src/core/cli/cli_ask.zig:askElicitationCapabilities,runPromptInternal
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp/elicitation.zig, parseAcpCapabilities
-    commit: b4502b01
+    commit: 0057403e
     path: src/core/mcp/elicitation.zig:parseAcpCapabilities
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/vercel-labs/fx
     title: src/acp/mcp_servers.zig, prepare
-    commit: b4502b01
+    commit: 0057403e
     path: src/acp/mcp_servers.zig:prepare
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/protocol/mrtr.zig, supported
-    commit: b4502b01
+    commit: 0057403e
     path: src/mcp/protocol/mrtr.zig:supported
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
 lastVerified: 2026-11-27
 related:

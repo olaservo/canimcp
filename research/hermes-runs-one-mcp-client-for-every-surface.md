@@ -16,54 +16,54 @@ specVersions:
 sources:
   - url: https://github.com/NousResearch/hermes-agent
     title: gateway/session.py, imports tools.mcp_tool_discovery
-    commit: 77236c4a
+    commit: ae260598
     path: gateway/session.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tui_gateway/server.py, imports tools.mcp_tool_discovery and tools.mcp_tool_agent
-    commit: 77236c4a
+    commit: ae260598
     path: tui_gateway/server.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tui_gateway/agent_factory.py, imports tools.mcp_tool_common
-    commit: 77236c4a
+    commit: ae260598
     path: tui_gateway/agent_factory.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: acp_adapter/server.py, imports tools.mcp_tool_discovery and tools.mcp_tool_agent
-    commit: 77236c4a
+    commit: ae260598
     path: acp_adapter/server.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: cron/scheduler.py, imports tools.mcp_tool_discovery and tools.mcp_tool_costs
-    commit: 77236c4a
+    commit: ae260598
     path: cron/scheduler.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: hermes_cli/cli_info_mixin.py, imports tools.mcp_tool_lifecycle, _discovery and _agent, for the interactive CLI
-    commit: 77236c4a
+    commit: ae260598
     path: hermes_cli/cli_info_mixin.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: hermes_cli/web_routers/mcp.py, imports tools.mcp_tool_common, for the web server
-    commit: 77236c4a
+    commit: ae260598
     path: hermes_cli/web_routers/mcp.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_transport.py, the two ClientSession construction sites on the configurable path
-    commit: 77236c4a
-    path: tools/mcp_tool_transport.py:MCPServerTransportMixin._serve_transport,MCPServerTransportMixin._run_stdio
-    date: 2026-11-27
+    commit: ae260598
+    path: tools/mcp/connection.py:MCPServerTask._serve_transport,MCPServerTask._run_stdio
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/computer_use/cua_backend_session.py, the internal cua-driver session
-    commit: 77236c4a
+    commit: ae260598
     path: tools/computer_use/cua_backend_session.py:_CuaDriverSession._lifecycle_coro
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: hermes_platform/resolver/app.py, desktop-app liveness probe
-    commit: 77236c4a
+    commit: ae260598
     path: hermes_platform/resolver/app.py:_mcp_initialize
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
 lastVerified: 2026-11-27
 related:

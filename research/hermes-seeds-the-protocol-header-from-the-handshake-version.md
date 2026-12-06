@@ -22,7 +22,7 @@ sources:
     commit: 77236c4a
     path: tools/mcp_tool.py:LATEST_PROTOCOL_VERSION,LATEST_HANDSHAKE_VERSION,_ensure_mcp_sdk
     date: 2026-11-27
-status: current
+status: stale
 lastVerified: 2026-11-27
 related:
   - hermes-leads-with-the-legacy-handshake

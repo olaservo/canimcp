@@ -14,9 +14,9 @@ specVersions:
 sources:
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_transport.py, _negotiate_session and _complete_handshake_at_offered_version
-    commit: 77236c4a
-    path: tools/mcp_tool_transport.py:MCPServerTransportMixin._advertises_tools
-    date: 2026-11-27
+    commit: ae260598
+    path: tools/mcp/connection.py:MCPServerTask._advertises_tools
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_errors.py, the fallback signals
     commit: 77236c4a
@@ -26,7 +26,7 @@ sources:
     title: mcp 2.3.0, ClientSession.discover and the handshake/modern version split
     path: mcp/client/session.py, mcp_types/version.py
     date: 2026-11-09
-status: current
+status: stale
 lastVerified: 2026-11-27
 related:
   - fast-agent-leads-with-the-modern-discover-probe

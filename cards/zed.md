@@ -19,8 +19,8 @@ Code editor with a built-in agent. Zed calls MCP servers context servers and spe
 | Prefers | `2025-11-25` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` |
 | Rows describe | `2025-11-25`, the newest revision it speaks |
-| Source last updated | 2026-11-27 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-06 |
+| Last read | 2026-12-06 |
 
 ## Capabilities
 
@@ -67,7 +67,7 @@ Code editor with a built-in agent. Zed calls MCP servers context servers and spe
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2025-11-25` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ○ unsupported | read | `2025-11-25` |
-| &nbsp;&nbsp;↳ toolCallCancellation | ○ unsupported | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ toolCallCancellation | ◐ partial | read | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -108,7 +108,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented. The hand-written context_server client has no extensions field in its capabilities and no skills/list, skills/get or resources/directory/read request. Zed's agent skills load from ~/.agents/skills through the agent_skills crate, which does not depend on context_server.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. The hand-written context_server client has no extensions field in its capabilities and no events/list, events/poll, events/stream or events/subscribe request.
 - **bonusFeatures.modelInitiatedResourceRead** — No resource tools are offered to the model.
-- **bonusFeatures.toolCallCancellation** — The client can send notifications/cancelled through request_with, and nothing calls it. A user cancel or a timeout on a tool call drops the pending request without notifying the server.
+- **bonusFeatures.toolCallCancellation** — A request that times out sends notifications/cancelled with a reason and drops its handler, except initialize. Tool calls always carry a timeout, context_server_timeout or 60 s. A user cancel of a tool call still drops the pending request without notifying the server. On main since #67919 (344bcda0), in no release yet.
 
 ## Research notes
 
@@ -118,7 +118,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Provenance
 
-Read at `ed8dc1b6` on 2026-11-27, from `main` of https://github.com/zed-industries/zed.git. That commit was authored 2026-11-27.
+Read at `344bcda0` on 2026-12-06, from `main` of https://github.com/zed-industries/zed.git. That commit was authored 2026-12-06.
 
 **SDK.** Hand-written. The context_server crate depends on serde, serde_json and schemars and implements JSON-RPC, the lifecycle, both transports and OAuth itself. Cargo.lock has no rmcp or other MCP crate. The workspace [patch.crates-io] section patches cpal, tree-sitter-language, async-process, async-task, windows-capture and calloop, none of them MCP. LATEST_PROTOCOL_VERSION is Zed's own constant. clientInfo.version is the context_server crate's CARGO_PKG_VERSION, 0.1.0, not Zed's version (1.32.0 at this commit). The crate also holds an MCP server half (listener.rs) that nothing outside the crate uses at this commit.
 

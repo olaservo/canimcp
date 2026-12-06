@@ -19,8 +19,8 @@ Hugging Face's open-source chat interface, the app behind HuggingChat. Its Svelt
 | Prefers | `2026-07-28` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-11-23 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-04 |
+| Last read | 2026-12-06 |
 | In traffic | evalstate/mcp-clients, window ending 2026-11-26 (see below) |
 
 ## Capabilities
@@ -156,7 +156,7 @@ From `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/eva
 
 ## Provenance
 
-Read at `7fc0f672` on 2026-11-27, from `main` of https://github.com/huggingface/chat-ui.git. That commit was authored 2026-11-23.
+Read at `e1e11fdd` on 2026-12-06, from `main` of https://github.com/huggingface/chat-ui.git. That commit was authored 2026-12-04.
 
 **SDK.** @modelcontextprotocol/core is also declared ^2.0.0 and resolves to 2.0.0. @modelcontextprotocol/server and @modelcontextprotocol/node 2.0.0 are used only by mock servers under scripts/ and tests/. ^2.0.0 accepts 2.4.0, the newest on npm on 2026-11-27, but package-lock.json holds 2.0.0. Not patched: no patches directory, no patch-package or patchedDependencies, and the package.json overrides touch only @reflink/reflink. The SDK defaults versionNegotiation to legacy and chat-ui sets auto, so leading with 2026-07-28 is chat-ui's choice. The fallback offer of 2025-11-25 is the SDK's LATEST_PROTOCOL_VERSION, and the SDK accepts a handshake answer back to 2024-10-07.
 

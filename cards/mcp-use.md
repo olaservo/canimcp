@@ -19,8 +19,8 @@ Open source MCP framework from mcp-use, Inc. with a TypeScript binding and a Pyt
 | Prefers | `2026-07-28` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-11-24 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-03 |
+| Last read | 2026-12-06 |
 
 ## Capabilities
 
@@ -55,10 +55,10 @@ Open source MCP framework from mcp-use, Inc. with a TypeScript binding and a Pyt
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/ui | ◇ opt-in | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ○ unsupported | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | ◇ opt-in | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ○ unsupported | read | `2025-11-25`, `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | read ⇧ | `2025-11-25`, `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read ⇧ | `2025-11-25`, `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ◇ opt-in | read | `2025-11-25` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | read ⇧ | `2025-11-25` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read ⇧ | `2025-11-25` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2025-11-25` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ◐ partial | read | `2026-07-28` |
 
@@ -107,7 +107,7 @@ When a server's newest revision is `2025-11-25`, mcp-use negotiates it and these
 - **extensions.io.modelcontextprotocol/ui** — clientOptions.capabilities.views true expands to the extension with mimeTypes text/html;profile=mcp-app. Off by default. The React entry renders views with @modelcontextprotocol/ext-apps. MCPAgent does not render them.
 - **extensions.io.modelcontextprotocol/skills** — The session has listSkills, listAllSkills, getSkill and readResourceDirectory, sent as raw requests. MCPAgent never calls them and the client declares nothing for the extension.
 - **extensions.io.modelcontextprotocol/tasks** — No code in either client package sends tasks/* or declares a tasks capability or extension.
-- **extensions.io.modelcontextprotocol/events** — Not declared and not implemented in either binding. The TypeScript client declares roots, sampling and elicitation plus whatever the application passes in clientOptions.capabilities, and sends no events/list, events/poll, events/stream or events/subscribe. @modelcontextprotocol/client 2.3.1 has no events code. The Python binding builds a ClientSession with no extension capabilities, and mcp 1.30.0, the newest release in its range, has no events code and cannot negotiate 2026-07-28.
+- **extensions.io.modelcontextprotocol/events** — Since @mcp-use/client 2.5.0 (#3211) the TypeScript HTTP connector declares the extension, and @mcp-use/client/events exports listEvents, pollEvents, subscribeEvent, unsubscribeEvent and createWebhookReceiver for the application. They are marked experimental, and MCPAgent does not call them, so no event reaches a model unless the application wires it. The stdio connector declares nothing. The Python binding builds a ClientSession with no extension capabilities, and mcp 1.30.0, the newest release in its range, has no events code and cannot negotiate 2026-07-28.
 - **bonusFeatures.modelInitiatedResourceRead** — Each concrete resource listed at initialize becomes its own tool with no arguments. The model cannot read a URI that was not listed, and templates are not exposed.
 
 ## Research notes
@@ -123,9 +123,9 @@ When a server's newest revision is `2025-11-25`, mcp-use negotiates it and these
 
 ## Provenance
 
-Read at `bc8fb6f3` on 2026-11-27, from `main` of https://github.com/mcp-use/mcp-use.git. That commit was authored 2026-11-24.
+Read at `76cf4c23` on 2026-12-06, from `main` of https://github.com/mcp-use/mcp-use.git. That commit was authored 2026-12-03.
 
-**SDK.** This block is the TypeScript binding. @mcp-use/client 2.4.6 and @mcp-use/agent 2.0.27 pin @modelcontextprotocol/client and @modelcontextprotocol/core at exactly 2.3.1, and pnpm-lock.yaml resolves 2.3.1. The workspace patchedDependencies patches @modelcontextprotocol/server 2.3.1, which the server package uses, and better-call. The client SDK is not patched. patches/@modelcontextprotocol__sdk.patch is still in the tree and is not listed in patchedDependencies, so pnpm does not apply it. @modelcontextprotocol/sdk ^1.32.1 is a dev dependency of the agent package, from the workspace catalog. The SDK's version negotiation default is legacy. mcp-use sets auto on HTTP and keeps legacy on stdio, so the era is mcp-use's choice and pinsProtocolVersion is left unset. The Python binding (mcp-use 1.7.1 on PyPI) declares mcp>=1.24.0,<2.0.0 as a base dependency and commits no lockfile. On 2026-11-20 the newest release in range is mcp 1.30.0, whose LATEST_PROTOCOL_VERSION is 2025-11-25, so the Python binding cannot reach 2026-07-28. Its wire name is mcp-use with the package version. No Python patch or vendored SDK was found.
+**SDK.** This block is the TypeScript binding. @mcp-use/client 2.5.0 and @mcp-use/agent 2.0.28 pin @modelcontextprotocol/client and @modelcontextprotocol/core at exactly 2.3.1, and pnpm-lock.yaml resolves 2.3.1. The workspace patchedDependencies patches @modelcontextprotocol/server 2.3.1, which the server package uses, and better-call. The client SDK is not patched. patches/@modelcontextprotocol__sdk.patch is still in the tree and is not listed in patchedDependencies, so pnpm does not apply it. @modelcontextprotocol/sdk ^1.32.1 is a dev dependency of the agent package, from the workspace catalog. The SDK's version negotiation default is legacy. mcp-use sets auto on HTTP and keeps legacy on stdio, so the era is mcp-use's choice and pinsProtocolVersion is left unset. The Python binding (mcp-use 1.7.1 on PyPI) declares mcp>=1.24.0,<2.0.0 as a base dependency and commits no lockfile. On 2026-11-20 the newest release in range is mcp 1.30.0, whose LATEST_PROTOCOL_VERSION is 2025-11-25, so the Python binding cannot reach 2026-07-28. Its wire name is mcp-use with the package version. No Python patch or vendored SDK was found.
 
 Paths read:
 

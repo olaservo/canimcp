@@ -13,36 +13,36 @@ specVersions:
 sources:
   - url: https://github.com/cline/cline
     title: apps/vscode/src/services/mcp/McpHub.ts, fetchResourcesList and fetchPromptsList
-    commit: cbc7d141
+    commit: fa6a3452
     path: apps/vscode/src/services/mcp/McpHub.ts:McpHub
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: apps/vscode/src/shared/tools.ts, ClineDefaultTool
-    commit: cbc7d141
+    commit: fa6a3452
     path: apps/vscode/src/shared/tools.ts:ClineDefaultTool
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: ServerRow.tsx, Resources and Prompts panel tabs
-    commit: cbc7d141
+    commit: fa6a3452
     path: apps/vscode/webview-ui/src/components/mcp/configuration/tabs/installed/server-row/ServerRow.tsx:ServerRow
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/tools.ts, createMcpTools
-    commit: cbc7d141
+    commit: fa6a3452
     path: sdk/packages/core/src/extensions/mcp/tools.ts:createMcpTools
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: apps/vscode/src/services/mcp/McpHub.ts, readResource
-    commit: cbc7d141
+    commit: fa6a3452
     path: apps/vscode/src/services/mcp/McpHub.ts:McpHub.readResource
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/session-apps.ts, MCP Apps readResource
-    commit: cbc7d141
+    commit: fa6a3452
     path: sdk/packages/core/src/extensions/mcp/session-apps.ts:readResource
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-06
 related:
   - model-initiated-resource-read
   - utilized-capability-declarations

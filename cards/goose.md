@@ -19,8 +19,8 @@ Open-source agent from Block, shipping as a desktop app and a CLI from one Rust 
 | Prefers | `2026-07-28` |
 | Speaks | `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
-| Source last updated | 2026-11-26 |
-| Last read | 2026-11-27 |
+| Source last updated | 2026-12-04 |
+| Last read | 2026-12-06 |
 | Probed | `1.61.0` (see below) |
 
 ## Capabilities
@@ -78,7 +78,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **tools.result.structuredContent** — No provider formatter names structuredContent, so it never reaches the model. The ACP surface and the desktop app receive it for MCP Apps.
 - **tools.result.audience** — filter_for_audience drops blocks whose annotations.audience excludes the assistant before the provider sees them.
 - **sampling** — Removed in 7b68b47ff (2026-09-22, #12193). GooseClient has no create_message and declares no sampling capability, so rmcp 3.11.0's default handler answers method not found.
-- **elicitation** — Resolves a session id and a tool-call request id from the request context and returns INTERNAL_ERROR if either is missing, so elicitation only works inside a tool call. Hard 300-second timeout. Declared as {"form": {}}.
+- **elicitation** — Takes the session id from the current task and the tool-call request id echoed by the server, which must be a tool call active on this MCP connection, and returns INTERNAL_ERROR otherwise, so elicitation only works inside a tool call. Waits up to 300 seconds, and the request's cancellation ends the wait early. Declared as {"form": {}}.
 - **elicitation.url** — URL mode is flattened into the same prompt path as form mode, passed as {"url": url} rather than a requested schema. Handled but not declared: the elicitation capability names form only.
 - **roots** — list_roots returns one root derived from the working directory the client was connected with. Marked #[expect(deprecated)] at the declaration site — roots is deprecated as of 2026-07-28 (SEP-2577). Declared as roots: {} with no listChanged.
 - **roots.listChanged** — Not declared and never sent. The notify_roots_list_changed call was removed in 5bd5e548e (2026-10-05, #12161), and each MCP client keeps the working directory it was connected with.
@@ -260,7 +260,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Provenance
 
-Read at `c546eaa1` on 2026-11-27, from `main` of https://github.com/aaif-goose/goose.git. That commit was authored 2026-11-26.
+Read at `fa09753f` on 2026-12-06, from `main` of https://github.com/aaif-goose/goose.git. That commit was authored 2026-12-04.
 
 **SDK.** The workspace declares rmcp "3.9.0" as a caret requirement and the lockfile resolves it to 3.11.0, so behavioural claims cite 3.11.0. The lockfile holds one copy of rmcp. [patch.crates-io] exists but covers only cudaforge, not rmcp. goose names ProtocolVersion::V_2026_07_28 and V_2025_11_25 itself rather than inheriting a version from rmcp, and names V_2025_11_25 as the legacy fallback.
 

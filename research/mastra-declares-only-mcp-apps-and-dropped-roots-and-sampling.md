@@ -2,7 +2,7 @@
 id: mastra-declares-only-mcp-apps-and-dropped-roots-and-sampling
 title: A default Mastra MCPClient declares the MCP Apps extension and nothing else
 kind: idiosyncrasy
-summary: At bb984550 MCPClient declares `io.modelcontextprotocol/ui` on every connection and has no renderer of its own. Roots, sampling, the HTTP+SSE fallback and `logging/setLevel` were removed in the 2.0.0 rebuild, on legacy connections too.
+summary: By default MCPClient declares `io.modelcontextprotocol/ui`, which an entry can drop since 2.12.0, and has no renderer. Roots, sampling, the HTTP+SSE fallback and `logging/setLevel` were removed in the 2.0.0 rebuild, on legacy connections too.
 capabilities:
   - roots
   - sampling
@@ -18,29 +18,29 @@ specVersions:
 sources:
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, the capability object and the only request handler
-    commit: 0a31d4d0
+    commit: 86efa1ff
     path: packages/mcp/src/client/client.ts:InternalMastraMCPClient
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/types.ts, MCPClientCapabilities
-    commit: 0a31d4d0
+    commit: 86efa1ff
     path: packages/mcp/src/client/types.ts:MCPClientCapabilities
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, negotiationMode and the transport choice
-    commit: 0a31d4d0
+    commit: 86efa1ff
     path: packages/mcp/src/client/client.ts:negotiationMode,InternalMastraMCPClient.connectHttp,InternalMastraMCPClient.connect
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/configuration.ts, isModelVisible
-    commit: 0a31d4d0
+    commit: 86efa1ff
     path: packages/mcp/src/client/configuration.ts:isModelVisible,modelVisibleTools
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/CHANGELOG.md, the 2.0.0 entry
-    commit: 0a31d4d0
+    commit: 86efa1ff
     path: packages/mcp/CHANGELOG.md:2.0.0
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.4.0
     title: "@modelcontextprotocol/client 2.4.0, dist/public-CvV4ZHkX.mjs, Client class comment and DEFAULT_VERSION_NEGOTIATION_MODE"
     path: dist/public-CvV4ZHkX.mjs

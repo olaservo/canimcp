@@ -19,29 +19,29 @@ specVersions:
 sources:
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/src/protocol.rs, ModelContextProtocol::initialize
-    commit: da3a2740
+    commit: 344bcda0
     path: crates/context_server/src/protocol.rs:ModelContextProtocol
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/src/context_server.rs, clientInfo
-    commit: da3a2740
+    commit: 344bcda0
     path: crates/context_server/src/context_server.rs:ContextServer.initialize
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/src/client.rs, request handler table and handle_input
-    commit: da3a2740
+    commit: 344bcda0
     path: crates/context_server/src/client.rs:Client,Client.handle_input
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/src/transport/http.rs, POST-only transport
-    commit: da3a2740
+    commit: 344bcda0
     path: crates/context_server/src/transport/http.rs:HttpTransport.build_request
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/Cargo.toml, dependencies
-    commit: da3a2740
+    commit: 344bcda0
     path: crates/context_server/Cargo.toml
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
 lastVerified: 2026-11-27
 related:

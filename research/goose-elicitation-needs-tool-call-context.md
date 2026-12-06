@@ -15,9 +15,9 @@ specVersions:
 sources:
   - url: https://github.com/aaif-goose/goose
     title: crates/oi-kit-agent/src/mcp/client.rs
-    commit: c546eaa1
+    commit: fa09753f
     path: crates/oi-kit-agent/src/mcp/client.rs
-    date: 2026-11-27
+    date: 2026-12-06
 status: current
 lastVerified: 2026-11-26
 ---

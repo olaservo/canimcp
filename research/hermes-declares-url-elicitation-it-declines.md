@@ -14,24 +14,24 @@ specVersions:
 sources:
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_sampling.py, the elicitation callback with the empty accept
-    commit: 77236c4a
-    path: tools/mcp_tool_sampling.py:ElicitationHandler
-    date: 2026-11-27
+    commit: ae260598
+    path: tools/mcp/elicitation.py:ElicitationHandler
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_sampling.py, the elicitation callback and the consent fallback
-    commit: 77236c4a
-    path: tools/mcp_tool_sampling.py:_accepted_consent_content,ElicitationHandler
-    date: 2026-11-27
+    commit: ae260598
+    path: tools/mcp/elicitation.py:_accepted_consent_content,ElicitationHandler
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_elicitation_form.py, form collection through the clarify callback
-    commit: 77236c4a
-    path: tools/mcp_elicitation_form.py:_collect,ask_consent,ask_form
-    date: 2026-11-27
+    commit: ae260598
+    path: tools/mcp/elicitation.py:_collect,ask_consent,ask_form
+    date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: agent/tool_executor.py, binding the clarify callback per tool call
-    commit: 77236c4a
-    path: agent/tool_executor.py:_ConcurrentToolAuthorizationGate._dispatch_authorized_once
-    date: 2026-11-27
+    commit: ae260598
+    path: agent/tool_executor.py:_dispatch_authorized_once
+    date: 2026-12-06
   - url: https://github.com/modelcontextprotocol/python-sdk/tree/v2.3.0
     title: mcp 2.3.0, ClientSession._build_capabilities
     commit: 2118f14f

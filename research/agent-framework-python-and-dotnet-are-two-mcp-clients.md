@@ -2,7 +2,7 @@
 id: agent-framework-python-and-dotnet-are-two-mcp-clients
 title: Agent Framework's Python and .NET bindings are two different MCP clients
 kind: nuance
-summary: The Python binding wraps the Python SDK in its own MCPTool class and declares sampling. The .NET binding has no client class. The application builds an McpClient on C# SDK 2.2.0 and the framework wraps its tools. Tasks, skills and the wire name differ.
+summary: The Python binding wraps the Python SDK in its own MCPTool class and declares sampling. The .NET binding has no client class. The application builds an McpClient on C# SDK 2.4.0 and the framework wraps its tools. Tasks, skills and the wire name differ.
 capabilities:
   - transports.stdio
   - transports.sse
@@ -17,39 +17,39 @@ specVersions:
 sources:
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, MCPTool._connect_on_owner
-    commit: f8ade3e9
+    commit: 567e4d45
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/pyproject.toml and python/uv.lock, the Python SDK requirement and its resolution
-    commit: f8ade3e9
+    commit: 567e4d45
     path: python/packages/core/pyproject.toml
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/microsoft/agent-framework
     title: dotnet/Directory.Packages.props, the C# SDK pins
-    commit: f8ade3e9
+    commit: 567e4d45
     path: dotnet/Directory.Packages.props
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/microsoft/agent-framework
     title: DefaultMcpToolHandler.CreateClientAsync, one of two McpClient constructions in dotnet/src
-    commit: f8ade3e9
+    commit: 567e4d45
     path: dotnet/src/Microsoft.Agents.AI.Workflows.Declarative.Mcp/DefaultMcpToolHandler.cs
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/microsoft/agent-framework
     title: FoundryToolboxService.OpenToolboxAsync, the other McpClient construction
-    commit: f8ade3e9
+    commit: 567e4d45
     path: dotnet/src/Microsoft.Agents.AI.Foundry.Hosting/FoundryToolboxService.cs
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/microsoft/agent-framework
     title: McpClientTaskExtensions.ListAgentToolsWithTasksAsync
-    commit: f8ade3e9
+    commit: 567e4d45
     path: dotnet/src/Microsoft.Agents.AI.Mcp/McpClientTaskExtensions.cs
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/microsoft/agent-framework
     title: agent_framework_claude/_agent.py, mcp_servers passed to the Claude Agent SDK
-    commit: f8ade3e9
+    commit: 567e4d45
     path: python/packages/claude/agent_framework_claude/_agent.py
-    date: 2026-11-27
+    date: 2026-12-06
   - url: https://github.com/modelcontextprotocol/python-sdk
     title: mcp 2.3.0 wheel, mcp/client/session.py, DEFAULT_CLIENT_INFO and _build_capabilities
     path: mcp/client/session.py
@@ -89,18 +89,20 @@ The .NET binding has no client class. The application calls `McpClient.CreateAsy
 
 | | Python | .NET |
 |---|---|---|
-| SDK | `mcp>=2.2.0,<3`, resolved 2.3.0 in `uv.lock` | `ModelContextProtocol` 2.2.0, pinned centrally, no lockfile |
+| SDK | `mcp>=2.2.0,<3`, resolved 2.3.0 in `uv.lock` | `ModelContextProtocol` 2.4.0, pinned centrally, no lockfile |
 | Who builds the client | the framework | the application, except the declarative handler and the Foundry toolbox |
 | `clientInfo.name` | `mcp`, the SDK placeholder | the entry assembly's name, or the agent name from the Foundry toolbox |
 | Declared by a default construction | `sampling` | nothing, from the two clients the framework builds |
 | Transports the framework builds | stdio, Streamable HTTP | Streamable HTTP only |
-| Tasks | none, and task-required tools are skipped | opt-in wrapper over `ModelContextProtocol.Extensions.Tasks` 2.2.0 |
+| Tasks | none, and task-required tools are skipped | opt-in wrapper over `ModelContextProtocol.Extensions.Tasks` 2.4.0 |
 | Prompts | listed and offered to the model as tools | not used |
 | Expired HTTP session | reconnect and retry the tool call once | no recovery code |
 
 Both SDKs lead with `2026-07-28` and fall back to the `initialize` handshake, and neither binding overrides that. Tool-result handling also differs between the bindings. That read lives in `olaservo/structured-content-research`, in `notes/agent-framework-tool-result-handling.md`.
 
-## Three C# SDK answers at 2.2.0
+## Three C# SDK answers at 2.2.0, unchanged at 2.4.0
+
+The .NET pin moved from 2.2.0 to 2.4.0 in #10510 on 2026-12-02, which no .NET release carries yet. Between the `v2.2.0` and `v2.4.0` tags the three answers below do not change. The one difference in `ConnectAsync` is that an SSE transport with a null `ProtocolVersion` now goes straight to `initialize`.
 
 This is the first registry read that touches the C# SDK. The clone at `_clients/sdk/csharp-sdk` sits on the default branch at `64cfd66`, past `v2.3.0`. `McpClientImpl.cs`, `McpClientOptions.cs` and `StreamableHttpClientSessionTransport.cs` changed after `v2.2.0`, so the client files were read from the `v2.2.0` tag (`6fa38259`) on GitHub. `RootsCapability.cs`, `AssemblyNameHelper.cs` and `McpProtocolVersions.cs` are unchanged between the tag and the clone.
 
@@ -112,4 +114,4 @@ Who picks the protocol revision. The SDK does. A null `McpClientOptions.Protocol
 
 ## Not checked
 
-The .NET binding was not probed. `ModelContextProtocol.Extensions.Tasks` was not read at 2.2.0, so what `CallToolAsTaskAsync` declares on the wire is not recorded. The C# SDK's `ListToolsAsync` pagination and its OAuth support were not read.
+The .NET binding was not probed. `ModelContextProtocol.Extensions.Tasks` was not read at 2.2.0 or 2.4.0, so what `CallToolAsTaskAsync` declares on the wire is not recorded. The C# SDK's `ListToolsAsync` pagination and its OAuth support were not read.
