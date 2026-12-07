@@ -29,6 +29,7 @@ npx wrangler whoami
 
 - Tell the owner in one or two lines what the change set is. If it holds something they have not seen or did not ask for, stop and ask.
 - If `gh` or `wrangler` is not logged in, stop. The owner runs `gh auth login` or `npx wrangler login`.
+- On sandyland, wrangler has no login of its own. Run every wrangler command and `npm run deploy` through `canimcp-cf`, which loads a deploy token for that one command: `canimcp-cf npx wrangler whoami`, `canimcp-cf npm run deploy`. The goldmind sandyland note has the details. If `canimcp-cf` reports a missing file or the token is rejected, stop and tell the owner.
 - If `main` is behind `origin/main`, bring it up to date before branching.
 - `package-lock.json` can show as modified with an empty `git diff` on Windows. Leave it out of the commit.
 
