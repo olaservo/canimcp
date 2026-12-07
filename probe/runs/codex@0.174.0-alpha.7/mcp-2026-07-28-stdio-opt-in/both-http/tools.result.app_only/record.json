@@ -32,7 +32,8 @@
         "3 tool results in one request"
       ],
       "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
-    }
+    },
+    "platform": "linux"
   },
   "run": {
     "exitCode": 0,

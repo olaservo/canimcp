@@ -77,6 +77,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -174,6 +175,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -219,6 +221,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -260,6 +263,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -326,6 +330,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -394,6 +399,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -455,6 +461,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -538,6 +545,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -614,6 +622,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -670,6 +679,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -722,6 +732,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -774,6 +785,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -841,6 +853,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -920,6 +933,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1003,6 +1017,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1055,6 +1070,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1144,6 +1160,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1169,6 +1186,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default",
           "run": {
@@ -1226,6 +1244,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance http-custom-headers at 2026-07-28: 0/5 checks pass; failed sep-2243-client-supports-custom-headers, sep-2243-client-mirrors-designated-params, sep-2243-client-encode-values, sep-2243-client-base64-unsafe, sep-2243-client-omit-null; client exited 1",
           "run": {
@@ -1279,6 +1298,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 11/13 checks pass; failed sep-2243-invalid-tool-tools-list-gate, sep-2243-client-reject-invalid-tool; only absence checks passed, which a client that ignores the feature also passes; client exited 1",
           "run": {
@@ -1361,6 +1381,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance http-standard-headers at 2026-07-28: 0/1 checks pass; failed sep-2243-client-includes-standard-headers; client exited 1",
           "run": {
@@ -1399,6 +1420,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -1432,6 +1454,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1468,6 +1491,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header; client exited 1",
           "run": {
@@ -1504,6 +1528,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version; client exited 1",
           "run": {
@@ -1540,6 +1565,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation; client exited 1",
           "run": {
@@ -1588,6 +1614,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete; client exited 1",
           "run": {
@@ -1625,6 +1652,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
           "run": {
@@ -1670,6 +1698,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -1703,6 +1732,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1735,6 +1765,7 @@
           "clientVersion": "0.0.0-eab1401",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
           "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers; client exited 1",
           "run": {

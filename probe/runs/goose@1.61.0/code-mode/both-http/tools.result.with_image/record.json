@@ -25,7 +25,8 @@
       "serverMode": "sdk",
       "notes": [],
       "finalText": "PROBE_TOOL_NOT_OFFERED: no tool matching probe_with_image among 4 tools."
-    }
+    },
+    "platform": "linux"
   },
   "run": {
     "exitCode": 0,

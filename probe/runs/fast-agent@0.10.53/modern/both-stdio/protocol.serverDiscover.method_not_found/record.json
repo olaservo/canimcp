@@ -31,7 +31,8 @@
       "headerVersions": [],
       "toolCalled": false,
       "notes": []
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 1,

@@ -239,6 +239,7 @@ function buildServer(read) {
         config: nullable(str).describe('The model API or client configuration the run used.'),
         configKind: nullable(str).describe('default, setting or harness.'),
         source: str.describe('probe or conformance.'),
+        platform: nullable(str).describe('The operating system the client ran on: linux, macos or windows. Runs in Docker or WSL are linux.'),
         status: nullable(str).describe('Conformance only: full when every check passed, partial when one failed, null when no check that needs the feature passed.'),
         checks: nullable(z.object({ passed: z.number(), total: z.number() })).describe('Conformance only: the scenario\'s checks for this capability.'),
         revision: nullable(str).describe('The protocol revision negotiated.'),
@@ -263,7 +264,7 @@ function buildServer(read) {
         const checks = e.run?.checks;
         results.push({
           capability: id, scenario: e.scenario ?? null, clientVersion: e.clientVersion ?? null, config: e.config ?? null,
-          configKind: e.configKind ?? null, source: from, status: from === 'conformance' ? e.status ?? null : null,
+          configKind: e.configKind ?? null, source: from, platform: e.platform ?? null, status: from === 'conformance' ? e.status ?? null : null,
           checks: from === 'conformance' && checks ? { passed: checks.filter((c) => c.status === 'SUCCESS').length, total: checks.length } : null,
           revision: e.at ?? null, date: e.date ?? null, verdict: e.note ?? null,
           modelApi: e.observation?.api ?? null, image: e.observation?.image ?? null,

@@ -26,6 +26,11 @@ function records(version) {
   return map;
 }
 
+function platforms(version) {
+  const index = JSON.parse(readFileSync(join(runsDir, `${client}@${version}`, 'index.json'), 'utf8'));
+  return [...new Set(index.map((r) => r.evidence.platform ?? 'not recorded'))].join(', ');
+}
+
 if (cmd === 'plan') {
   const versions = readdirSync(runsDir).filter((d) => d.startsWith(`${client}@`)).map((d) => d.slice(client.length + 1));
   if (!versions.length) throw new Error(`no earlier runs for ${client} under ${runsDir}`);
@@ -48,6 +53,7 @@ if (cmd === 'plan') {
   if (!oldV || !newV) throw new Error('compare needs <old-version> and <new-version>');
   const before = records(oldV);
   const after = records(newV);
+  console.log(`${oldV} ran on ${platforms(oldV)}. ${newV} ran on ${platforms(newV)}.`);
   let same = 0;
   for (const [key, note] of after) {
     if (!before.has(key)) console.log(`NEW      ${key}\n         ${note}`);

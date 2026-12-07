@@ -29,11 +29,12 @@ function configRows(runs) {
     const key = `${source}|${e.config ?? ''}`;
     let row = rows.get(key);
     if (!row) {
-      row = { source, config: e.config ?? null, configKind: e.configKind ?? null, runs: 0, clientVersions: [], revisions: [], ...(source === 'probe' ? { verdicts: new Map() } : { byRevision: {} }) };
+      row = { source, config: e.config ?? null, configKind: e.configKind ?? null, runs: 0, clientVersions: [], platforms: [], revisions: [], ...(source === 'probe' ? { verdicts: new Map() } : { byRevision: {} }) };
       rows.set(key, row);
     }
     row.runs += 1;
     if (e.clientVersion && !row.clientVersions.includes(e.clientVersion)) row.clientVersions.push(e.clientVersion);
+    if (e.platform && !row.platforms.includes(e.platform)) row.platforms.push(e.platform);
     if (e.at && !row.revisions.includes(e.at)) row.revisions.push(e.at);
     if (source === 'probe') {
       const v = e.note ?? '(no verdict)';
@@ -49,7 +50,7 @@ function configRows(runs) {
     }
   }
   return [...rows.values()]
-    .map((r) => ({ ...r, revisions: r.revisions.sort(), ...(r.verdicts ? { verdicts: [...r.verdicts].map(([verdict, count]) => ({ verdict, count })).sort((a, b) => b.count - a.count) } : {}) }))
+    .map((r) => ({ ...r, platforms: r.platforms.sort(), revisions: r.revisions.sort(), ...(r.verdicts ? { verdicts: [...r.verdicts].map(([verdict, count]) => ({ verdict, count })).sort((a, b) => b.count - a.count) } : {}) }))
     .sort((a, b) => a.source.localeCompare(b.source) || CONFIG_KIND_ORDER.indexOf(a.configKind) - CONFIG_KIND_ORDER.indexOf(b.configKind) || String(a.config).localeCompare(String(b.config)));
 }
 

@@ -107,75 +107,75 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Verified by the probe
 
-48 records from the live probe (`probe/`), client version `3.0.74`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/cline.json`.
+48 records from the live probe (`probe/`), client version `3.0.74`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/cline.json`.
 
-| Scenario | Config | Run | At | Version | Verdict |
-|---|---|---|---|---|---|
-| **apps.visibility** | | | | | |
-| [app_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.app_only/record.json) | default | http | `2025-11-25` | 3.0.74 | tool offered but never called |
-| [app_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | tool offered but never called |
-| **elicitation.form** | | | | | |
-| [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
-| **protocol.initializeHandshake** | | | | | |
-| [conformance/initialize](../probe/conformance/summary/cline.json) | default | http | `2025-06-18` | 3.0.74 | conformance initialize at 2025-06-18: 1/1 checks pass |
-| [conformance/initialize](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | conformance initialize at 2025-11-25: 1/1 checks pass |
-| **protocol.mrtr** | | | | | |
-| [conformance/sep-2322-client-request-state](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation |
-| **protocol.protocolVersionHeader** | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header |
-| **protocol.resultType** | | | | | |
-| [conformance/sep-2322-client-request-state](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete |
-| **protocol.serverDiscover** | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version |
-| **protocol.sseResumability** | | | | | |
-| [conformance/sse-retry](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | conformance sse-retry at 2025-11-25: 3/3 checks pass |
-| **protocol.standardRequestHeaders** | | | | | |
-| [conformance/http-custom-headers](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | conformance http-custom-headers at 2026-07-28: 0/5 checks pass; failed sep-2243-client-supports-custom-headers, sep-2243-client-mirrors-designated-params, sep-2243-client-encode-values, sep-2243-client-base64-unsafe, sep-2243-client-omit-null |
-| [conformance/http-invalid-tool-headers](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | conformance http-invalid-tool-headers at 2026-07-28: 11/13 checks pass; failed sep-2243-invalid-tool-tools-list-gate, sep-2243-client-reject-invalid-tool; only absence checks passed, which a client that ignores the feature also passes |
-| [conformance/http-standard-headers](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | conformance http-standard-headers at 2026-07-28: 0/1 checks pass; failed sep-2243-client-includes-standard-headers |
-| **tools** | | | | | |
-| [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2025-06-18` | 3.0.74 | conformance tools_call at 2025-06-18: 1/1 checks pass |
-| [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | conformance tools_call at 2025-11-25: 1/1 checks pass |
-| [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers |
-| **tools.result._meta** | | | | | |
-| [meta_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.meta_only/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta reached the model) |
-| [meta_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta reached the model) |
-| [with_meta](../probe/runs/cline@3.0.74/default/both-http/tools.result.with_meta/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta reached the model) |
-| [with_meta](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta reached the model) |
-| **tools.result.audience** | | | | | |
-| [audience_user](../probe/runs/cline@3.0.74/default/both-http/tools.result.audience_user/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [audience_user](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| **tools.result.content** | | | | | |
-| [empty_object](../probe/runs/cline@3.0.74/default/both-http/tools.result.empty_object/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 0x, structuredContent 0x) |
-| [empty_object](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2024-11-05` | 3.0.74 | "…" no marker reached the model; payload: "{}" |
-| [large](../probe/runs/cline@3.0.74/default/both-http/tools.result.large/record.json) | default | http | `2025-11-25` | 3.0.74 | […] content only (1x, as json) |
-| [large](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.large/record.json) | default | stdio | `2024-11-05` | 3.0.74 | […] content only (1x, as json) |
-| [no_content_key](../probe/runs/cline@3.0.74/default/both-http/tools.result.no_content_key/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
-| [no_content_key](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
-| **tools.result.isError** | | | | | |
-| [is_error](../probe/runs/cline@3.0.74/default/both-http/tools.result.is_error/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [is_error](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| **tools.result.media** | | | | | |
-| [with_image](../probe/runs/cline@3.0.74/default/both-http/tools.result.with_image/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [with_image](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| **tools.result.outputSchema** | | | | | |
-| [schema_match](../probe/runs/cline@3.0.74/default/both-http/tools.result.schema_match/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [schema_match](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [schema_mismatch](../probe/runs/cline@3.0.74/default/both-http/tools.result.schema_mismatch/record.json) | default | http | `2025-11-25` | 3.0.74 | "…" client error text, no fixture field: "{\"error\":\"MCP error -32602: Structured content does not match the tool's output " |
-| [schema_mismatch](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| **tools.result.structuredContent** | | | | | |
-| [mirror](../probe/runs/cline@3.0.74/default/both-http/tools.result.mirror/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (payload 2x) |
-| [mirror](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.mirror/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (payload 2x) |
-| [sc_empty](../probe/runs/cline@3.0.74/default/both-http/tools.result.sc_empty/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 0x) |
-| [sc_empty](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.sc_empty/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 0x) |
-| [sc_null](../probe/runs/cline@3.0.74/default/both-http/tools.result.sc_null/record.json) | default | http | `2025-11-25` | 3.0.74 | "…" client error text, no fixture field: "{\"error\":\"[\\n  {\\n    \\\"expected\\\": \\\"record\\\",\\n    \\\"code\\\": \\\"invalid_type\\\"," |
-| [sc_null](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.sc_null/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 0x) |
-| [sc_string](../probe/runs/cline@3.0.74/default/both-http/tools.result.sc_string/record.json) | default | http | `2025-11-25` | 3.0.74 | "…" client error text, no fixture field: "{\"error\":\"[\\n  {\\n    \\\"expected\\\": \\\"record\\\",\\n    \\\"code\\\": \\\"invalid_type\\\"," |
-| [sc_string](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.sc_string/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [structured_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.structured_only/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
-| [structured_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.structured_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
-| [summary_and_data](../probe/runs/cline@3.0.74/default/both-http/tools.result.summary_and_data/record.json) | default | http | `2025-11-25` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [summary_and_data](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.summary_and_data/record.json) | default | stdio | `2024-11-05` | 3.0.74 | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
+| **apps.visibility** | | | | | | |
+| [app_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.app_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | tool offered but never called |
+| [app_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | tool offered but never called |
+| **elicitation.form** | | | | | | |
+| [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | Windows | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
+| **protocol.initializeHandshake** | | | | | | |
+| [conformance/initialize](../probe/conformance/summary/cline.json) | default | http | `2025-06-18` | 3.0.74 | Windows | conformance initialize at 2025-06-18: 1/1 checks pass |
+| [conformance/initialize](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | Windows | conformance initialize at 2025-11-25: 1/1 checks pass |
+| **protocol.mrtr** | | | | | | |
+| [conformance/sep-2322-client-request-state](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation |
+| **protocol.protocolVersionHeader** | | | | | | |
+| [conformance/request-metadata](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header |
+| **protocol.resultType** | | | | | | |
+| [conformance/sep-2322-client-request-state](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete |
+| **protocol.serverDiscover** | | | | | | |
+| [conformance/request-metadata](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version |
+| **protocol.sseResumability** | | | | | | |
+| [conformance/sse-retry](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | Windows | conformance sse-retry at 2025-11-25: 3/3 checks pass |
+| **protocol.standardRequestHeaders** | | | | | | |
+| [conformance/http-custom-headers](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance http-custom-headers at 2026-07-28: 0/5 checks pass; failed sep-2243-client-supports-custom-headers, sep-2243-client-mirrors-designated-params, sep-2243-client-encode-values, sep-2243-client-base64-unsafe, sep-2243-client-omit-null |
+| [conformance/http-invalid-tool-headers](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance http-invalid-tool-headers at 2026-07-28: 11/13 checks pass; failed sep-2243-invalid-tool-tools-list-gate, sep-2243-client-reject-invalid-tool; only absence checks passed, which a client that ignores the feature also passes |
+| [conformance/http-standard-headers](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance http-standard-headers at 2026-07-28: 0/1 checks pass; failed sep-2243-client-includes-standard-headers |
+| **tools** | | | | | | |
+| [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2025-06-18` | 3.0.74 | Windows | conformance tools_call at 2025-06-18: 1/1 checks pass |
+| [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | Windows | conformance tools_call at 2025-11-25: 1/1 checks pass |
+| [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers |
+| **tools.result._meta** | | | | | | |
+| [meta_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.meta_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta reached the model) |
+| [meta_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta reached the model) |
+| [with_meta](../probe/runs/cline@3.0.74/default/both-http/tools.result.with_meta/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta reached the model) |
+| [with_meta](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta reached the model) |
+| **tools.result.audience** | | | | | | |
+| [audience_user](../probe/runs/cline@3.0.74/default/both-http/tools.result.audience_user/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [audience_user](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| **tools.result.content** | | | | | | |
+| [empty_object](../probe/runs/cline@3.0.74/default/both-http/tools.result.empty_object/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 0x) |
+| [empty_object](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | "…" no marker reached the model; payload: "{}" |
+| [large](../probe/runs/cline@3.0.74/default/both-http/tools.result.large/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | […] content only (1x, as json) |
+| [large](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.large/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | […] content only (1x, as json) |
+| [no_content_key](../probe/runs/cline@3.0.74/default/both-http/tools.result.no_content_key/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
+| [no_content_key](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
+| **tools.result.isError** | | | | | | |
+| [is_error](../probe/runs/cline@3.0.74/default/both-http/tools.result.is_error/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [is_error](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| **tools.result.media** | | | | | | |
+| [with_image](../probe/runs/cline@3.0.74/default/both-http/tools.result.with_image/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [with_image](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| **tools.result.outputSchema** | | | | | | |
+| [schema_match](../probe/runs/cline@3.0.74/default/both-http/tools.result.schema_match/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [schema_match](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [schema_mismatch](../probe/runs/cline@3.0.74/default/both-http/tools.result.schema_mismatch/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | "…" client error text, no fixture field: "{\"error\":\"MCP error -32602: Structured content does not match the tool's output " |
+| [schema_mismatch](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| **tools.result.structuredContent** | | | | | | |
+| [mirror](../probe/runs/cline@3.0.74/default/both-http/tools.result.mirror/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (payload 2x) |
+| [mirror](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.mirror/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (payload 2x) |
+| [sc_empty](../probe/runs/cline@3.0.74/default/both-http/tools.result.sc_empty/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x) |
+| [sc_empty](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.sc_empty/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x) |
+| [sc_null](../probe/runs/cline@3.0.74/default/both-http/tools.result.sc_null/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | "…" client error text, no fixture field: "{\"error\":\"[\\n  {\\n    \\\"expected\\\": \\\"record\\\",\\n    \\\"code\\\": \\\"invalid_type\\\"," |
+| [sc_null](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.sc_null/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x) |
+| [sc_string](../probe/runs/cline@3.0.74/default/both-http/tools.result.sc_string/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | "…" client error text, no fixture field: "{\"error\":\"[\\n  {\\n    \\\"expected\\\": \\\"record\\\",\\n    \\\"code\\\": \\\"invalid_type\\\"," |
+| [sc_string](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.sc_string/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [structured_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.structured_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
+| [structured_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.structured_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
+| [summary_and_data](../probe/runs/cline@3.0.74/default/both-http/tools.result.summary_and_data/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [summary_and_data](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.summary_and_data/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 
 ## Where the evidence disagrees
 

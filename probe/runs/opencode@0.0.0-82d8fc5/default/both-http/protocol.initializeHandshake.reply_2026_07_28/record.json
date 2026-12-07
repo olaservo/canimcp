@@ -43,7 +43,8 @@
       "toolCalled": true,
       "negotiatedRevision": "2026-07-28",
       "notes": []
-    }
+    },
+    "platform": "linux"
   },
   "run": {
     "exitCode": 0,

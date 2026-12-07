@@ -11,6 +11,7 @@
     "clientVersion": "1.8.0",
     "config": "default",
     "configKind": "setting",
+    "platform": "windows",
     "artifact": "probe/runs/pi@1.8.0/default/modern-http/tools.result.summary_and_data",
     "note": "[…] content only (1x, as text)",
     "observation": {

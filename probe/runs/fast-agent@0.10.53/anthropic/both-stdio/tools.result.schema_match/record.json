@@ -71,7 +71,8 @@
         "1 text block(s) joined for classification"
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

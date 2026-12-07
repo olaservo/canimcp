@@ -55,7 +55,8 @@
         "3 tool results in one request"
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-    }
+    },
+    "platform": "linux"
   },
   "run": {
     "exitCode": 0,

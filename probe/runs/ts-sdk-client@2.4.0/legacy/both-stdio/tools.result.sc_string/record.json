@@ -39,7 +39,8 @@
         "tool was called on the wire but no tool result reached the model"
       ],
       "finalText": "]"
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

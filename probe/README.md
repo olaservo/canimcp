@@ -142,7 +142,7 @@ On Windows, run `node scripts/strip-operator-skills.js <run-dir>...` and `node s
 
 ## Records
 
-Each `record.json` carries a canimcp `Evidence` object: `tier: verified`, `at` (the revision seen on the wire), `source: canimcp-probe`, `date`, `scenario`, `clientVersion`, `config`, `artifact` (the run directory), `note` (a one-line verdict in the clients page glyphs), and `observation`, the typed detail. `scripts/collect.ts` writes them per client into `data/verified/<client>.json`, validated by `schema/verified-evidence.schema.json`. `npm run build:cards` at the repo root renders the overlay into each client card (a *Verified by the probe* section) and into `cards/tool-results.md`, the cross-client matrix.
+Each `record.json` carries a canimcp `Evidence` object: `tier: verified`, `at` (the revision seen on the wire), `source: canimcp-probe`, `date`, `scenario`, `clientVersion`, `config`, `configKind`, `platform` (`linux`, `macos` or `windows`, the system the client ran on; Docker and WSL runs are `linux`), `artifact` (the run directory), `note` (a one-line verdict in the clients page glyphs), and `observation`, the typed detail. `scripts/collect.ts` writes them per client into `data/verified/<client>.json`, validated by `schema/verified-evidence.schema.json`. `npm run build:cards` at the repo root renders the overlay into each client card (a *Verified by the probe* section) and into `cards/tool-results.md`, the cross-client matrix.
 
 ## Related work
 

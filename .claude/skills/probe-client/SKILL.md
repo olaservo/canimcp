@@ -94,7 +94,7 @@ Work from the machine you are on. On LEGION7, run `git fetch origin && git switc
 node .claude/skills/probe-client/runs.mjs compare <client> <old-version> <new-version>
 ```
 
-It lists each run whose note changed, each new run and each earlier run that was not repeated. For every CHANGED and NEW line, read the record and its `wire.jsonl` and `model.jsonl`. Then check the capability's row in `data/clients.json` and the research notes that cover it. A probe record outranks a source read. Where the new record contradicts a row or a note, fix it by hand under the rules in the `refresh-registry` skill: change only what the record shows, and mark a false note `status: stale`. Compare the conformance pass counts with the old summary the same way.
+It lists each run whose note changed, each new run and each earlier run that was not repeated, with the platform each version ran on. A verdict that changed along with the platform may come from either. Where the earlier records are from Windows, check whether the change is in the client's code between the two versions before calling it a release change. For every CHANGED and NEW line, read the record and its `wire.jsonl` and `model.jsonl`. Then check the capability's row in `data/clients.json` and the research notes that cover it. A probe record outranks a source read. Where the new record contradicts a row or a note, fix it by hand under the rules in the `refresh-registry` skill: change only what the record shows, and mark a false note `status: stale`. Compare the conformance pass counts with the old summary the same way.
 
 ## Step 7: Skeptic
 
@@ -102,7 +102,7 @@ Start a fresh agent with the `skeptic` skill. The claims are the CHANGED and NEW
 
 ## Step 8: Deliver and publish
 
-Run `npm run build:cards` and `npm run build`. Commit the registry edits and push. The commit messages name the version and what changed, by verdict. Open the PR with `gh pr create`. Its body says which version replaced which, the runs whose verdicts changed, the registry edits, what the skeptic refuted, the earlier runs that were not repeated and why, and what was not run.
+Run `npm run build:cards` and `npm run build`. Commit the registry edits and push. The commit messages name the version and what changed, by verdict. Open the PR with `gh pr create`. Its body says which version replaced which and on which platform each ran (the records' `platform` field: earlier records made on LEGION7 say `windows`, the sandyland ones `linux`), the runs whose verdicts changed, the registry edits, what the skeptic refuted, the earlier runs that were not repeated and why, and what was not run.
 
 Then follow the `publish` skill from its Step 4, with the same stops as `refresh-registry` Step 7.
 

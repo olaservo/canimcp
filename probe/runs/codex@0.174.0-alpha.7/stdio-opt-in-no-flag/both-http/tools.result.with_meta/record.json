@@ -68,7 +68,8 @@
         "client prefixed the payload with a header: \"Wall time: 0.0280 seconds\\nOutput:\""
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-    }
+    },
+    "platform": "linux"
   },
   "run": {
     "exitCode": 0,

@@ -410,25 +410,32 @@ function escapeCell(s) {
   return String(s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 }
 
+const OS_NAMES = { linux: 'Linux', macos: 'macOS', windows: 'Windows' };
+
+/** The operating system a verified record ran on. */
+function osName(r) {
+  return OS_NAMES[r.platform] ?? '?';
+}
+
 /** The verified rows for one client as a Markdown table. */
 function verifiedTable(rows, { withCapability }) {
   const L = [];
-  L.push(`| Scenario | Config | Run | At | Version | Verdict |`);
-  L.push('|---|---|---|---|---|---|');
+  L.push(`| Scenario | Config | Run | At | Version | OS | Verdict |`);
+  L.push('|---|---|---|---|---|---|---|');
   const sorted = [...rows].sort(
     (a, b) => a.capability.localeCompare(b.capability) || a.scenario.localeCompare(b.scenario) || configOrder(a.config, b.config) || runLabel(a).localeCompare(runLabel(b)),
   );
   let lastCap;
   for (const r of sorted) {
     if (withCapability && r.capability !== lastCap) {
-      L.push(`| **${escapeCell(r.capability)}** | | | | | |`);
+      L.push(`| **${escapeCell(r.capability)}** | | | | | | |`);
       lastCap = r.capability;
     }
     const scenario = r.scenario.replace(/^tools\.result\./, '');
     // A probe run links its record.json; a conformance run links the committed summary file.
     const target = r.artifact?.endsWith('.json') ? r.artifact : `${r.artifact}/record.json`;
     const artifact = r.artifact ? `[${escapeCell(scenario)}](../${target})` : escapeCell(scenario);
-    L.push(`| ${artifact} | ${escapeCell(configCell(r))} | ${escapeCell(runLabel(r))} | ${r.at ? `\`${r.at}\`` : '?'} | ${escapeCell(r.clientVersion)} | ${escapeCell(r.note)} |`);
+    L.push(`| ${artifact} | ${escapeCell(configCell(r))} | ${escapeCell(runLabel(r))} | ${r.at ? `\`${r.at}\`` : '?'} | ${escapeCell(r.clientVersion)} | ${osName(r)} | ${escapeCell(r.note)} |`);
   }
   return L;
 }
@@ -584,7 +591,7 @@ function renderCard(id, entry, notes, verified, observed) {
     L.push(
       `${rows.length} records from the live probe (\`probe/\`), client version${verified.versions.length > 1 ? 's' : ''} ${verified.versions
         .map((v) => `\`${v}\``)
-        .join(', ')}. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: \`[…]\` content, \`{…}\` structuredContent, \`⟨…⟩\` the whole envelope, \`"…"\` a placeholder. Rows whose scenario starts with \`conformance/\` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: \`setting\` is a switch the client documents, \`harness\` is probe-written code that uses an API the client leaves to the application. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: \`${VERIFIED_DIR}/${verified.file}\`.`,
+        .join(', ')}. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: \`[…]\` content, \`{…}\` structuredContent, \`⟨…⟩\` the whole envelope, \`"…"\` a placeholder. Rows whose scenario starts with \`conformance/\` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: \`setting\` is a switch the client documents, \`harness\` is probe-written code that uses an API the client leaves to the application. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: \`${VERIFIED_DIR}/${verified.file}\`.`,
     );
     L.push('');
     L.push(...verifiedTable(rows, { withCapability: true }));
@@ -679,7 +686,7 @@ function renderMatrix(overlays, registry) {
   L.push('');
   L.push('`[…]` content reached the model · `{…}` structuredContent reached it · `[…]{…}` both · `⟨…⟩` the whole CallToolResult (or a wrapper around it) · `"…"` a placeholder or error text and no fixture payload · `≡` the mirror fixture, text and JSON identical, with the count · `×n` the payload arrived n times · `+_meta` the result `_meta` reached the model · `∅` tool hidden from the model · `↛` offered but never called · `✗` called but no result reached the model · blank: not run.');
   L.push('');
-  L.push('Columns are the probe scenarios (`probe/registry/scenarios.json`); drop the `tools.result.` prefix. Rows are client version, config and run (transport, and era policy when not both). The At column is the protocol revision seen on the wire.');
+  L.push('Columns are the probe scenarios (`probe/registry/scenarios.json`); drop the `tools.result.` prefix. Rows are client version and the OS it ran on (runs in Docker or WSL count as Linux), config and run (transport, and era policy when not both). The At column is the protocol revision seen on the wire.');
   L.push('');
 
   const header = ['Client', 'Config', 'Run', 'At', ...scenarios.map(short)];
@@ -694,8 +701,9 @@ function renderMatrix(overlays, registry) {
         return hits.map((h) => glyph(h.note)).join(' / ');
       });
       const ats = [...new Set(rows.filter((r) => r.config === key.config && runLabel(r) === key.run).map((r) => r.at ?? '?'))].sort();
-      const versions = [...new Set(rows.filter((r) => r.config === key.config && runLabel(r) === key.run).map((r) => r.clientVersion))];
-      L.push(`| ${title} ${versions.map((v) => `\`${v}\``).join(', ')} | ${escapeCell(key.config)} | ${escapeCell(key.run)} | ${ats.map((a) => `\`${a}\``).join(', ')} | ${cells.join(' | ')} |`);
+      const keyRows = rows.filter((r) => r.config === key.config && runLabel(r) === key.run);
+      const versions = [...new Set(keyRows.map((r) => `\`${r.clientVersion}\` ${osName(r)}`))];
+      L.push(`| ${title} ${versions.join(', ')} | ${escapeCell(key.config)} | ${escapeCell(key.run)} | ${ats.map((a) => `\`${a}\``).join(', ')} | ${cells.join(' | ')} |`);
     }
   }
   L.push('');

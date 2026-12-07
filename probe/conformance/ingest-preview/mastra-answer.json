@@ -19,6 +19,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -72,6 +73,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
@@ -173,6 +175,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
@@ -250,6 +253,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance http-standard-headers at 2026-07-28: 3/3 checks pass",
           "run": {
@@ -295,6 +299,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -328,6 +333,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -365,6 +371,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance json-schema-2020-12-preservation at 2025-11-25: 6/7 checks pass; failed json-schema-2020-12-client-$schema-preserved",
           "run": {
@@ -423,6 +430,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance json-schema-2020-12-preservation at 2026-07-28: 6/8 checks pass; failed json-schema-2020-12-client-$schema-preserved, sep-2106-client-composition-keywords-preserved",
           "run": {
@@ -485,6 +493,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance json-schema-ref-no-deref at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -522,6 +531,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -563,6 +573,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance request-metadata at 2026-07-28: 3/3 checks pass",
           "run": {
@@ -608,6 +619,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -645,6 +657,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -693,6 +706,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -730,6 +744,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
           "run": {
@@ -775,6 +790,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -808,6 +824,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -841,6 +858,7 @@
           "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/mastra-answer.json",
           "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
           "run": {

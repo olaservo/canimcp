@@ -18,6 +18,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/5 checks pass; failed client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default",
           "run": {
@@ -76,6 +77,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance http-custom-headers at 2026-07-28: 17/18 checks pass; failed sep-2243-client-omit-null",
           "run": {
@@ -178,6 +180,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
@@ -255,6 +258,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance http-standard-headers at 2026-07-28: 6/6 checks pass",
           "run": {
@@ -312,6 +316,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -345,6 +350,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -382,6 +388,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance json-schema-2020-12-preservation at 2025-11-25: 8/8 checks pass",
           "run": {
@@ -443,6 +450,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance json-schema-2020-12-preservation at 2026-07-28: 8/8 checks pass",
           "run": {
@@ -503,6 +511,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance json-schema-ref-no-deref at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -540,6 +549,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -581,6 +591,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance request-metadata at 2026-07-28: 3/3 checks pass",
           "run": {
@@ -626,6 +637,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -663,6 +675,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -711,6 +724,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -748,6 +762,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
           "run": {
@@ -793,6 +808,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -826,6 +842,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -859,6 +876,7 @@
           "clientVersion": "1.25.0",
           "config": "answer",
           "configKind": "harness",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/agent-framework-answer.json",
           "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
           "run": {

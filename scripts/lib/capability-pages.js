@@ -122,6 +122,8 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
     L.push('');
   }
 
+  const OS_NAMES = { linux: 'Linux', macos: 'macOS', windows: 'Windows' };
+  const versionsCell = (r) => `${r.clientVersions.map(code).join(', ')}${r.platforms?.length ? ` on ${r.platforms.map((p) => OS_NAMES[p] ?? p).join(', ')}` : ''}`;
   const configName = (r) => `${r.config ? code(r.config) : 'not recorded'}${r.configKind && r.configKind !== r.config ? ` (${r.configKind})` : ''}`;
   const probeRows = probed.flatMap((s) => s.verified.configs.filter((r) => r.source === 'probe').map((r) => ({ s, r })));
   const conformanceRows = probed.flatMap((s) => s.verified.configs.filter((r) => r.source === 'conformance').map((r) => ({ s, r })));
@@ -133,7 +135,7 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
     L.push(`| Client | Kind | Configuration | Versions | Runs | Revisions | ${wire ? 'What the client sent' : 'What reached the model'} |`, '|---|---|---|---|---|---|---|');
     for (const { s, r } of probeRows) {
       const verdicts = r.verdicts.slice(0, 3).map((x) => `${cellText(x.verdict)} (${x.count})`).join('; ') + (r.verdicts.length > 3 ? `; ${r.verdicts.length - 3} more` : '');
-      L.push(`| [${subject[s.subject].title}](${local(wire ? subject[s.subject].page : s.verified.records, origin)}) | ${subject[s.subject].kind} | ${configName(r)} | ${r.clientVersions.map(code).join(', ')} | ${r.runs} | ${r.revisions.map(code).join(', ')} | ${verdicts} |`);
+      L.push(`| [${subject[s.subject].title}](${local(wire ? subject[s.subject].page : s.verified.records, origin)}) | ${subject[s.subject].kind} | ${configName(r)} | ${versionsCell(r)} | ${r.runs} | ${r.revisions.map(code).join(', ')} | ${verdicts} |`);
     }
     L.push('', 'The number after each verdict is how many runs ended that way. Each client name links to its full records.', '');
   }
@@ -143,7 +145,7 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
     for (const { s, r } of conformanceRows) {
       for (const [rev, n] of Object.entries(r.byRevision).sort(([a], [b]) => a.localeCompare(b))) {
         const scenarios = [n.full && `${n.full} full`, n.partial && `${n.partial} partial`, n.absenceOnly && `${n.absenceOnly} absence only`, n.failed && `${n.failed} failed`].filter(Boolean).join(', ');
-        L.push(`| ${subjectLink(s.subject)} | ${subject[s.subject].kind} | ${configName(r)} | ${r.clientVersions.map(code).join(', ')} | ${code(rev)} | ${scenarios} | ${n.checksPassed} of ${n.checks} |`);
+        L.push(`| ${subjectLink(s.subject)} | ${subject[s.subject].kind} | ${configName(r)} | ${versionsCell(r)} | ${code(rev)} | ${scenarios} | ${n.checksPassed} of ${n.checks} |`);
       }
     }
     L.push('', 'The checks behind each row, with their messages, are in the client\'s record file under `/data/verified/`.', '');

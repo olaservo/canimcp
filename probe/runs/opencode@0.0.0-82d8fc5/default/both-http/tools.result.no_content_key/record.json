@@ -56,7 +56,8 @@
         "client prefixed the payload with a header: \"MCP tool \\\"probe_no_content_key\\\" on server \\\"probe\\\" failed: Invalid result for tools/call:\""
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-    }
+    },
+    "platform": "linux"
   },
   "run": {
     "exitCode": 0,

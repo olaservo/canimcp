@@ -11,6 +11,7 @@
     "clientVersion": "1.8.0",
     "config": "mcp-2026-07-28",
     "configKind": "setting",
+    "platform": "windows",
     "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.mirror",
     "note": "payload once (as json)",
     "observation": {

@@ -36,7 +36,8 @@
         "client prefixed the payload with a header: \"Invalid result for tools/call:\""
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 3221226505,

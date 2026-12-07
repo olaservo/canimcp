@@ -25,7 +25,8 @@
       "serverMode": "sdk",
       "notes": [],
       "finalText": "PROBE_TOOL_NOT_OFFERED: no tool matching probe_app_only among 0 tools."
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

@@ -10,6 +10,7 @@
     "clientVersion": "1.8.0",
     "config": "mcp-2026-07-28",
     "configKind": "setting",
+    "platform": "windows",
     "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/legacy-stdio/protocol.initializeHandshake.echo",
     "note": "server/discover at 2026-07-28 → error -32022; client sent nothing further",
     "observation": {

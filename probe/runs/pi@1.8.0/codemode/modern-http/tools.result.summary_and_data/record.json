@@ -11,6 +11,7 @@
     "clientVersion": "1.8.0",
     "config": "codemode",
     "configKind": "default",
+    "platform": "windows",
     "artifact": "probe/runs/pi@1.8.0/codemode/modern-http/tools.result.summary_and_data",
     "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
     "observation": {

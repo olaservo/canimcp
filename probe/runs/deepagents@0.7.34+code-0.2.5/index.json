@@ -65,7 +65,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -157,7 +158,8 @@
           "2 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -200,7 +202,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -263,7 +266,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -325,7 +329,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -388,7 +393,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -466,7 +472,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -529,7 +536,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -607,7 +615,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -660,7 +669,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -720,7 +730,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -780,7 +791,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -831,7 +843,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -897,7 +910,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -975,7 +989,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1062,7 +1077,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1144,7 +1160,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1222,7 +1239,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1314,7 +1332,8 @@
           "2 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1357,7 +1376,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -1420,7 +1440,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1482,7 +1503,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1545,7 +1567,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1623,7 +1646,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1686,7 +1710,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -1764,7 +1789,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1817,7 +1843,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -1877,7 +1904,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1937,7 +1965,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1988,7 +2017,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -2054,7 +2084,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2132,7 +2163,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2219,7 +2251,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2301,7 +2334,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2385,7 +2419,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\\nHOOK_ARTIFACT:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2483,7 +2518,8 @@
           "client prefixed the payload with a header: \"Shown to the user only MARK_USER_5a1d\\nFound 3 open issues MARK_CONTENT_7f3a\\nHOOK_ARTIFACT:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2526,7 +2562,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -2589,7 +2626,8 @@
           "1 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2656,7 +2694,8 @@
           "2 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2719,7 +2758,8 @@
           "2 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2798,7 +2838,8 @@
           "client prefixed the payload with a header: \"{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flick\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2861,7 +2902,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -2945,7 +2987,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\\nHOOK_ARTIFACT:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2998,7 +3041,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -3059,7 +3103,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\\nHOOK_ARTIFACT:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3119,7 +3164,8 @@
           "2 text block(s) joined for classification"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3170,7 +3216,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -3244,7 +3291,8 @@
           "client prefixed the payload with a header: \"HOOK_ARTIFACT:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3328,7 +3376,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\\nHOOK_ARTIFACT:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3420,7 +3469,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3508,7 +3558,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\\nHOOK_ARTIFACT:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3586,7 +3637,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3678,7 +3730,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3720,7 +3773,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -3783,7 +3837,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3840,7 +3895,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3903,7 +3959,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3981,7 +4038,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4043,7 +4101,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -4121,7 +4180,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4173,7 +4233,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -4233,7 +4294,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4293,7 +4355,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4343,7 +4406,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -4411,7 +4475,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4489,7 +4554,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4578,7 +4644,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4660,7 +4727,8 @@
           "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
