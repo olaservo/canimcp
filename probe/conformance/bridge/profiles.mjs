@@ -29,4 +29,6 @@ export default {
   goose: { timeoutMs: 60000, script: { mcpMatch: '^localhost_\\d+' } },
   // The default config puts MCP tools behind Code Mode's execute tool; with it off the model sees them directly.
   opencode: { config: 'codemode-off', timeoutMs: 60000 },
+  // The TypeScript SDK client with a minimal agent loop, as a control for the bridge (hosts/sdk-host).
+  'sdk-host': {},
 };
