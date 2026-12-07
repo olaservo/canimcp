@@ -15,7 +15,7 @@ All paths are relative to the repo root. Client source is in `../../_clients`. N
 - A status needs a source. A `read` evidence item needs the commit and the file or symbol it was read at.
 - Tool-result handling (`tools.result.*`) belongs to `GitHub/_research/structured-content-research`. Do not re-read it here.
 - One owner edits the shared files: `data/clients.json`, the schemas, `scripts/` and `probe/`. Agents return findings; the owner applies them.
-- Where the probe covers a capability, its records outrank a source read. A probe re-run after a pin moves is the better check than an agent reading the diff (see `probe/README.md`).
+- Where the probe covers a capability, its records outrank a source read. A probe re-run after a pin moves is the better check than an agent reading the diff (the `probe-client` skill).
 
 ## Step 1: Branch, sync, check
 
