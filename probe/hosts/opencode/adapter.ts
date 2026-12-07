@@ -25,7 +25,7 @@ const adapter: HostAdapter = {
     { name: 'codemode-off', kind: 'setting', description: 'mcp.servers.probe.codemode = false: the server\'s tools are direct model tools.', modelApi: 'chat' },
     { name: 'execute-denied', kind: 'setting', description: 'permissions deny execute on *: Code Mode disabled for every server, MCP tools exposed directly.', modelApi: 'chat' },
     { name: 'protocol-2026-07-28', kind: 'setting', description: 'codemode = false plus mcp.servers.probe.protocol = "2026-07-28": direct tools over the discover-first revision.', modelApi: 'chat' },
-    { name: 'flags-all', kind: 'setting', flags: 'all', description: 'Stock settings plus experimental.all_flags = true: every experimental flag except opt-in-only ones, as a user who opts in gets them on a release build (packages/core/src/flag/resolve.ts).', modelApi: 'chat' },
+    { name: 'flags-all', kind: 'setting', flags: 'all', description: 'Stock settings plus experimental.all_flags = true: every experimental flag except the opt-in-only and local-only ones, as a user who opts in gets them on a release build (packages/core/src/flag/resolve.ts).', modelApi: 'chat' },
     { name: 'codemode-off-flags-all', kind: 'setting', flags: 'all', description: 'codemode-off plus experimental.all_flags = true. The conformance bridge uses it.', modelApi: 'chat' },
   ],
   async version() {
