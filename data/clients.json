@@ -1706,7 +1706,7 @@
       },
       "streamableHttp": {
         "status": "full",
-        "notes": "The only remote transport. By default the configured URL is dialled with ?codemode=false appended, and retried once without it when the server answers 400 or 404. A transient connect failure (408, 429, 5xx other than 501, or a network error) is retried twice within the startup timeout. On close the client sends a DELETE for a session on the handshake era. By default the first request is server/discover at 2026-07-28. A JSON-RPC error answer falls back to initialize in place. A probe timeout or a 5xx answer reopens the transport for initialize within the startup deadline. Since v2.4.5 a dropped connection keeps its last tools, instructions and skills (stored for 30 days) and reconnects when a request needs it, retrying from 1 s up to 10 s. A configured server that fails its first start is retried when a request arrives or a step starts, after 2 s × 4^n, up to six times. A server that is missing (no such command, or a 404 or 410) is not retried and its saved tools are deleted.",
+        "notes": "The only remote transport. By default the configured URL is dialled with ?codemode=false appended, and retried once without it when the server answers 400 or 404. Loopback (localhost, [::1], 127.x.x.x), *.googleapis.com and zohomcp hosts are dialled as configured. A transient connect failure (408, 429, 5xx other than 501, or a network error) is retried twice within the startup timeout. On close the client sends a DELETE for a session on the handshake era. By default the first request is server/discover at 2026-07-28. A JSON-RPC error answer falls back to initialize in place. A probe timeout or a 5xx answer reopens the transport for initialize within the startup deadline. Since v2.4.5 a dropped connection keeps its last tools, instructions and skills (stored for 30 days) and reconnects when a request needs it, retrying from 1 s up to 10 s. A configured server that fails its first start is retried when a request arrives or a step starts, after 2 s × 4^n, up to six times. A server that is missing (no such command, or a 404 or 410) is not retried and its saved tools are deleted.",
         "evidence": [
           {
             "tier": "read",
@@ -1740,6 +1740,14 @@
             "date": "2026-12-06",
             "commit": "e243abbf",
             "path": "packages/core/src/mcp/resilience.ts:nextRetry,nextColdStartRetry"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-07",
+            "commit": "891bb1ba",
+            "path": "packages/core/src/mcp/target.ts:dialUrl,rejectsUnknownQuery"
           }
         ],
         "research": [
@@ -1835,7 +1843,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "Code Mode is the default route: MCP tools are reachable only through the execute script tool, scripts receive structuredContent, and the model sees the script return value. The direct path applies with codemode: false.",
+        "notes": "Code Mode is the default route: MCP tools are reachable only through the execute script tool, scripts receive structuredContent, and the model sees the script return value. Since v2.4.5 (#68086) the execute tool's first catalog lists each MCP server as a namespace with its tool count and no tool signatures. Only pinned tools are listed in full, and MCP tools are not pinned. The direct path applies with codemode: false.",
         "evidence": [
           {
             "tier": "read",
@@ -1846,6 +1854,24 @@
             "commit": "0c0395d",
             "path": "notes/opencode-tool-result-handling.md",
             "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the opencode source at a98e3fa."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-07",
+            "commit": "891bb1ba",
+            "path": "packages/core/src/codemode/catalog.ts:summarize",
+            "note": "INLINE_BUDGET is 0, so only pinned tools are listed in full."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-07",
+            "commit": "891bb1ba",
+            "path": "packages/core/src/codemode/tool.ts:isPinned",
+            "note": "Pinned comes from a tool registration's codemode option. MCP tools are registered without it."
           }
         ],
         "content": {
@@ -2445,7 +2471,7 @@
       },
       "io.modelcontextprotocol/skills": {
         "status": "opt-in",
-        "notes": "Declared only with the mcp_skills flag, which defaults on in local and dev builds and off in releases. For a server that advertises resources it uses the SDK's SkillsClient and registers each skill as <server>:<skill>. Since v2.4.4 (#67384) MCP skills load without a permission prompt by default, and a server's skills stay listed while its connection is down.",
+        "notes": "Declared only with the mcp_skills flag, which defaults on in local and dev builds and off in releases. A user turns it on with experimental.mcp_skills or experimental.all_flags. On a v2.4.5 release build with experimental.all_flags, the conformance suite saw the extension declared and skills/list called, with no skill file read. The server's skill was not among the skills offered to the model, so the verify scenarios were not testable. For a server that advertises resources it uses the SDK's SkillsClient and registers each skill as <server>:<skill>. Since v2.4.4 (#67384) MCP skills load without a permission prompt by default, and a server's skills stay listed while its connection is down.",
         "evidence": [
           {
             "tier": "read",
@@ -2463,6 +2489,15 @@
             "commit": "e243abbf",
             "path": "packages/core/src/flag/resolve.ts:onByDefault",
             "note": "Flags default on for local and dev builds and off on any other channel."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-07",
+            "commit": "891bb1ba",
+            "path": "packages/schema/src/config/flag.ts",
+            "note": "mcp_skills is an experimental flag. experimental.all_flags turns on every flag except the opt-in-only and local-only ones."
           }
         ]
       },

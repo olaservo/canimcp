@@ -21,6 +21,8 @@ export interface HostConfig {
   kind: ConfigKind;
   description: string;
   modelApi: ModelApi;
+  /** Experimental flags the config turns on, as the client names them. Recorded in evidence.build.flags. */
+  flags?: string;
 }
 
 export interface RunContext {
@@ -63,7 +65,7 @@ export interface HostAdapter {
   /** Path to a mock-model script module, relative to the adapter directory, for clients that need extra turns. */
   mockScript?: string;
   /** The installed client version, or a reason it is not installed. */
-  version(): Promise<{ version: string; detail?: string } | { missing: string }>;
+  version(): Promise<{ version: string; detail?: string; build?: { commit?: string; channel?: string } } | { missing: string }>;
   run(ctx: RunContext): Promise<RunResult>;
 }
 

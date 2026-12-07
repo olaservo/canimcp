@@ -92,6 +92,11 @@ if ('missing' in versionInfo) {
   process.exit(2);
 }
 const clientVersion = versionInfo.version;
+// The record's build field: the adapter's commit and channel, plus the flags the config turns on.
+const buildOf = (flags?: string) => {
+  const b = { ...versionInfo.build, ...(flags ? { flags } : {}) };
+  return Object.keys(b).length ? { build: b } : {};
+};
 // Docker and WSL runs report linux.
 const platform = process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'macos' : 'linux';
 
@@ -199,6 +204,7 @@ for (const config of configs) {
         clientVersion,
         config: config.name,
         configKind: config.kind,
+        ...buildOf(config.flags),
         platform,
         artifact: relative(repoRoot, runDir).replace(/\\/g, '/'),
         note: summary,

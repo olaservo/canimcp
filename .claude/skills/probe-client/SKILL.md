@@ -34,6 +34,8 @@ sandyland, user `sandy`, repo at `~/Documents/GitHub/__canimcp/canimcp`. Machine
 
 For a Python client, build the venv with `uv venv --python <version> probe/hosts/<client>/.venv` and `uv pip install --python probe/hosts/<client>/.venv/bin/python -r probe/hosts/<client>/requirements.txt`, using the Python version the adapter's missing-install message or the requirements file names. hermes-agent installs from a source checkout. Follow its `requirements.txt`, put the checkout under `~/.cache/canimcp-build/`, and clone it there. Do not add a worktree to a `_clients` clone.
 
+Probe what users install, under the rules in `probe/README.md` "Builds and experimental flags". Build a source client the way its releases are built: the release channel and release defaults, with the commit and channel in the build. Where a release build exposes an experimental switch, run it as its own `setting` config with `flags` set, and say in the PR which results need the flag.
+
 ## Step 1: Pick the version
 
 Use the version or commit given with the request. Otherwise take the newest stable release: `npm view <package> version`, the PyPI JSON for the package, or the newest release tag in `../../_clients/<source>` (the `source` in `probe/registry/clients.json`). Take a pre-release only when the earlier records were made on one. Tell Ola in one line which version replaces which.
@@ -53,9 +55,12 @@ Stop if `git status` shows changes you did not make.
 Change the pin, then:
 
 ```
+npm ci
 cd probe && npm ci && npm run build
-cd conformance && npm ci && node build.mjs
+cd conformance && npm ci && node build.mjs && mkdir -p results
 ```
+
+The root install is what `summarize.mjs` and the card build need. Create `results/` as yourself before a Docker conformance run, or Docker creates it as root and the suite cannot write there.
 
 For an npm client, run `npm install` in its host folder to update the lock file. For a Docker client, run `docker compose -f probe/docker/compose.yaml build`. Only the stage whose pin moved rebuilds, though a goose build takes over half an hour.
 

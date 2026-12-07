@@ -1,0 +1,75 @@
+{
+  "client": "opencode",
+  "capability": "tools.result.content",
+  "scenario": "tools.result.no_content_key",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-07",
+    "scenario": "tools.result.no_content_key",
+    "clientVersion": "2.4.5",
+    "config": "default",
+    "configKind": "default",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/opencode@2.4.5/default/both-http/tools.result.no_content_key",
+    "note": "\"…\" client error text, no fixture field: \"Error: MCP tool \\\"probe_no_content_key\\\" on server \\\"probe\\\" failed: Invalid result \"",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "no_content_key",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "execute (indirect: probe_no_content_key)",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "Error: MCP tool \"probe_no_content_key\" on server \"probe\" failed: Invalid result for tools/call: [\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"content\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]\n    at <program>:1:14",
+      "payloadBytes": 286,
+      "form": "text",
+      "markers": [],
+      "placeholder": "Error: MCP tool \"probe_no_content_key\" on server \"probe\" failed: Invalid result for tools/call: [\n  {\n    \"expected\": \"array\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"content\"\n    ],\n    \"message\": \"Invalid input: expected array, received undefined\"\n  }\n]\n    at <program>:1:14",
+      "clientError": true,
+      "negotiatedRevision": "2026-07-28",
+      "serverMode": "raw",
+      "sentResult": {
+        "structuredContent": {
+          "issues": [
+            {
+              "id": 101,
+              "title": "Login button unresponsive MARK_SC_91be",
+              "state": "open"
+            },
+            {
+              "id": 102,
+              "title": "Dark mode flickers on load",
+              "state": "open"
+            },
+            {
+              "id": 103,
+              "title": "Export CSV drops header row",
+              "state": "open"
+            }
+          ]
+        },
+        "resultType": "complete"
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "fixture tool reached through another tool, not offered to the model by name"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1192,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

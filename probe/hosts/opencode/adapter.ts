@@ -25,6 +25,8 @@ const adapter: HostAdapter = {
     { name: 'codemode-off', kind: 'setting', description: 'mcp.servers.probe.codemode = false: the server\'s tools are direct model tools.', modelApi: 'chat' },
     { name: 'execute-denied', kind: 'setting', description: 'permissions deny execute on *: Code Mode disabled for every server, MCP tools exposed directly.', modelApi: 'chat' },
     { name: 'protocol-2026-07-28', kind: 'setting', description: 'codemode = false plus mcp.servers.probe.protocol = "2026-07-28": direct tools over the discover-first revision.', modelApi: 'chat' },
+    { name: 'flags-all', kind: 'setting', flags: 'all', description: 'Stock settings plus experimental.all_flags = true: every experimental flag except the opt-in-only and local-only ones, as a user who opts in gets them on a release build (packages/core/src/flag/resolve.ts).', modelApi: 'chat' },
+    { name: 'codemode-off-flags-all', kind: 'setting', flags: 'all', description: 'codemode-off plus experimental.all_flags = true. The conformance bridge uses it.', modelApi: 'chat' },
   ],
   async version() {
     if (!existsSync(bin)) return { missing: `${bin} not found; build opencode at the pin into probe/hosts/opencode/bin (see package.json) or run npm install in probe/hosts/opencode` };
@@ -32,7 +34,10 @@ const adapter: HostAdapter = {
     // `--version` prints `opencode v0.0.0-a98e3fa`; the run directory wants the bare version.
     if (fromSource) {
       const version = (r.stdout.trim() || r.stderr.trim()).replace(/^opencode\s+v?/, '');
-      return { version, detail: `built from source at ${version.replace(/^0\.0\.0-/, '')}` };
+      // The Docker build writes the commit and channel beside the binary.
+      const buildPath = resolve(hostDir, 'bin', 'build.json');
+      const build = existsSync(buildPath) ? (JSON.parse(readFileSync(buildPath, 'utf8')) as { commit?: string; channel?: string }) : undefined;
+      return { version, detail: `built from source at ${build?.commit ?? version.replace(/^0\.0\.0-/, '')}`, ...(build ? { build } : {}) };
     }
     const pkg = JSON.parse(readFileSync(resolve(hostDir, 'node_modules/@opencode/cli/package.json'), 'utf8')) as { version: string };
     return { version: pkg.version, detail: r.stdout.trim() };
@@ -48,7 +53,7 @@ const adapter: HostAdapter = {
     const configDir = ensureDir(resolve(xdg.config, 'opencode'));
     const cwd = ensureDir(resolve(ctx.tmpDir, 'workspace'));
 
-    const direct = ctx.config.name === 'codemode-off' || ctx.config.name === 'protocol-2026-07-28';
+    const direct = ctx.config.name === 'codemode-off' || ctx.config.name === 'protocol-2026-07-28' || ctx.config.name === 'codemode-off-flags-all';
     const server: Record<string, unknown> =
       ctx.transport === 'http'
         ? { type: 'remote', url: ctx.serverUrl }
@@ -70,6 +75,7 @@ const adapter: HostAdapter = {
       },
       mcp: { servers: { probe: server } },
       ...(ctx.config.name === 'execute-denied' ? { permissions: [{ action: 'execute', resource: '*', effect: 'deny' }] } : {}),
+      ...(ctx.config.flags === 'all' ? { experimental: { all_flags: true } } : {}),
     };
     const configText = JSON.stringify(config, null, 2);
     const configPath = resolve(configDir, 'opencode.json');
