@@ -87,6 +87,24 @@ On Windows, run SDK clients from WSL: `wsl -d Ubuntu -e bash -lc 'cd /mnt/c/.../
 
 `fast-agent` 0.10.53, 12 scenarios, Windows: 13 of 17 runs pass, including `json-schema-2020-12-preservation` at both versions. Elicitation fails because fast-agent opens an interactive form (`No Windows console found`), MRTR fails three of five checks, and `auth/metadata-default` gets through discovery and dynamic registration (3 and 4 checks pass) and then times out waiting for a browser.
 
+## Control: the bridge against the SDK's own client
+
+`hosts/sdk-host` is the TypeScript SDK `Client` (2.4.0) with a minimal agent loop on the mock model: it offers the server's tools as `probe__<name>`, calls what the model asks for and returns the results, with no elicitation, sampling or roots handlers. Run through the bridge and compared with the SDK's everything-client on the no-auth set, a check that differs for any other reason points at the bridge or the mock model.
+
+```
+node run.mjs --client control-everything --command "node dist/everything-client.mjs" --exclude auth/ --concurrency 3
+node run.mjs --client control-sdk-host --command "node bridge/host-bridge.mjs sdk-host auto" --exclude auth/ --concurrency 3 --timeout 110000
+```
+
+sandyland, Node 24, 2026-12-06: the everything-client passes 23/23 runs. Through the bridge, `sdk-host` passes every run and check the everything-client does, except:
+
+- `elicitation-sep1034-client-defaults` (0/6) and `sep-2322-client-request-state` (2/5): no elicitation handler, so no answer to the input request.
+- `http-standard-headers`: the three `tools/*` header checks pass and the six for `resources/*` and `prompts/*` are skipped, because the host only lists and calls tools.
+- `request-metadata`: the roots, sampling and elicitation capability checks are skipped, because the host declares none.
+- The eight skills runs record no checks, because the mock model never loads a skill.
+
+No check failed or passed because of the bridge. The same limits apply to every bridged host: a host's resources, prompts and skills reach the suite only where the host uses them on its own.
+
 ## Results: the no-auth set across the bridge, 2026-11-27
 
 Suite 0.2.0-alpha.12, no-auth scenarios: 15 scored runs (11 scenarios across their spec versions) and 8 skills runs. "Runs pass" counts scored runs only. Every client recorded no signal on the 8 skills runs except fast-agent `answer` and opencode `codemode-off-flags-all` (below). Per run and capability: `summary/<client>.json`.
