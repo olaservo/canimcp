@@ -21,7 +21,7 @@ const opt = (name, dflt) => {
 };
 const client = opt('client');
 if (!client) {
-  console.error('usage: node summarize.mjs --client <id> [--run <runId>] [--client-version v] [--config name] [--config-kind default|setting|harness] [--harness text] [--registry-id id]');
+  console.error('usage: node summarize.mjs --client <id> [--run <runId>] [--client-version v] [--config name] [--config-kind default|setting|harness] [--harness text] [--registry-id id] [--build-commit sha] [--build-channel name]');
   process.exit(2);
 }
 const runsDir = resolve(here, 'results', client);
@@ -32,7 +32,12 @@ const clientVersion = opt('client-version', 'unknown');
 const config = opt('config', 'default');
 const harness = opt('harness');
 const registryId = opt('registry-id', client);
-const configKind = opt('config-kind') ?? (await lookupConfigKind(registryId, config));
+const declared = await lookupConfig(registryId, config);
+const configKind = opt('config-kind') ?? declared?.kind;
+// As the probe runner records it: the binary's commit and channel, and the flags the config turns on.
+const build = Object.fromEntries(
+  [['commit', opt('build-commit')], ['channel', opt('build-channel')], ['flags', declared?.flags]].filter(([, v]) => v),
+);
 if (!configKind) {
   console.error(`no config ${config} on adapter ${registryId}; pass --config-kind default|setting|harness`);
   process.exit(2);
@@ -42,13 +47,13 @@ const SUITE_COMMIT = 'f44482ba17df816d3176962a11cdf36aec9bda00';
 const runPlatform = raw.platform.split(' ')[0];
 const platform = runPlatform === 'win32' ? 'windows' : runPlatform === 'darwin' ? 'macos' : 'linux';
 
-/** The config's kind as the bridge or probe adapter declares it. */
-async function lookupConfigKind(adapterId, name) {
+/** The config as the bridge or probe adapter declares it. */
+async function lookupConfig(adapterId, name) {
   for (const p of [resolve(here, 'bridge/adapters', `${adapterId}.mjs`), resolve(here, '../dist/hosts', adapterId, 'adapter.js')]) {
     if (!existsSync(p)) continue;
     const { default: a } = await import(pathToFileURL(p).href);
     const c = a.configs.find((x) => x.name === name);
-    if (c) return c.kind;
+    if (c) return c;
   }
   return undefined;
 }
@@ -127,6 +132,7 @@ for (const run of raw.runs) {
       clientVersion,
       config,
       configKind,
+      ...(Object.keys(build).length ? { build } : {}),
       platform,
       artifact: `probe/conformance/summary/${client}.json`,
       note,

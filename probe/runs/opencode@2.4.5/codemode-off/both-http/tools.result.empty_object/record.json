@@ -11,6 +11,10 @@
     "clientVersion": "2.4.5",
     "config": "codemode-off",
     "configKind": "setting",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
     "platform": "linux",
     "artifact": "probe/runs/opencode@2.4.5/codemode-off/both-http/tools.result.empty_object",
     "note": "\"…\" client error text, no fixture field: \"{\\\"error\\\":{\\\"type\\\":\\\"tool.execution\\\",\\\"message\\\":\\\"MCP tool \\\\\\\"probe_empty_object\\\\\\\" on \"",
@@ -41,7 +45,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 1171,
+    "durationMs": 1063,
     "transport": "http",
     "serverMode": "raw",
     "eraPolicy": "both",

@@ -11,6 +11,10 @@
     "clientVersion": "2.4.5",
     "config": "default",
     "configKind": "default",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
     "platform": "linux",
     "artifact": "probe/runs/opencode@2.4.5/default/both-stdio/tools.result.empty_object",
     "note": "\"…\" client error text, no fixture field: \"Error: MCP tool \\\"probe_empty_object\\\" on server \\\"probe\\\" failed: Invalid result fo\"",
@@ -43,7 +47,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 1319,
+    "durationMs": 1275,
     "transport": "stdio",
     "serverMode": "raw",
     "eraPolicy": "both",

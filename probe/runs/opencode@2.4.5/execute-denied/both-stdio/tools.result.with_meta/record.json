@@ -11,6 +11,10 @@
     "clientVersion": "2.4.5",
     "config": "execute-denied",
     "configKind": "setting",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
     "platform": "linux",
     "artifact": "probe/runs/opencode@2.4.5/execute-denied/both-stdio/tools.result.with_meta",
     "note": "[…] content only (1x, as text, _meta did not reach the model)",
@@ -78,7 +82,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 1304,
+    "durationMs": 1245,
     "transport": "stdio",
     "serverMode": "sdk",
     "eraPolicy": "both",

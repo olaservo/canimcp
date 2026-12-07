@@ -124,10 +124,13 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
 
   const OS_NAMES = { linux: 'Linux', macos: 'macOS', windows: 'Windows' };
   const versionsCell = (r) => `${r.clientVersions.map(code).join(', ')}${r.platforms?.length ? ` on ${r.platforms.map((p) => OS_NAMES[p] ?? p).join(', ')}` : ''}`;
-  const configName = (r) => `${r.config ? code(r.config) : 'not recorded'}${r.configKind && r.configKind !== r.config ? ` (${r.configKind})` : ''}`;
+  const configName = (r) => {
+    const tags = [r.configKind && r.configKind !== r.config ? r.configKind : null, r.flags ? `experimental flags ${code(r.flags)}` : null].filter(Boolean);
+    return `${r.config ? code(r.config) : 'not recorded'}${tags.length ? ` (${tags.join(', ')})` : ''}`;
+  };
   const probeRows = probed.flatMap((s) => s.verified.configs.filter((r) => r.source === 'probe').map((r) => ({ s, r })));
   const conformanceRows = probed.flatMap((s) => s.verified.configs.filter((r) => r.source === 'conformance').map((r) => ({ s, r })));
-  const kindLegend = 'Each row is one client configuration. A name other than `default` is followed by its kind: `setting` for a switch the client documents, `harness` for probe-written code that uses an API the client leaves to the application, such as an elicitation callback. A `harness` row says what an application built on the client can do. A configuration named `default` with a kind after it is not the client\'s stock setup.';
+  const kindLegend = 'Each row is one client configuration. A name other than `default` is followed by its kind: `setting` for a switch the client documents, `harness` for probe-written code that uses an API the client leaves to the application, such as an elicitation callback. A `harness` row says what an application built on the client can do. A configuration named `default` with a kind after it is not the client\'s stock setup. A configuration that turns on the client\'s experimental flags names them, and its results are experimental behaviour.';
   if (probeRows.length) {
     // A protocol.* scenario is classified from the wire, and its records are listed on the client's page.
     const wire = cap.id.startsWith('protocol.');

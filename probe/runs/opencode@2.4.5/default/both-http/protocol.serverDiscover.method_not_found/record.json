@@ -11,6 +11,10 @@
     "clientVersion": "2.4.5",
     "config": "default",
     "configKind": "default",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
     "platform": "linux",
     "artifact": "probe/runs/opencode@2.4.5/default/both-http/protocol.serverDiscover.method_not_found",
     "note": "server/discover at 2026-07-28 → error -32601; then initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
@@ -55,7 +59,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 1229,
+    "durationMs": 1182,
     "transport": "http",
     "serverMode": "raw",
     "eraPolicy": "both",

@@ -11,6 +11,10 @@
     "clientVersion": "2.4.5",
     "config": "default",
     "configKind": "default",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
     "platform": "linux",
     "artifact": "probe/runs/opencode@2.4.5/default/both-http/tools.result.with_meta",
     "note": "{…} structuredContent only (1x, as json, _meta did not reach the model)",
@@ -80,7 +84,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 1233,
+    "durationMs": 1215,
     "transport": "http",
     "serverMode": "sdk",
     "eraPolicy": "both",

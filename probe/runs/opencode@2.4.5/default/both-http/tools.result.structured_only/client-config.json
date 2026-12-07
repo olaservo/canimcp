@@ -8,7 +8,7 @@
         "PROBE_API_KEY"
       ],
       "settings": {
-        "baseURL": "http://127.0.0.1:33271/v1",
+        "baseURL": "http://127.0.0.1:35101/v1",
         "apiKey": "probe"
       },
       "models": {
@@ -32,7 +32,7 @@
     "servers": {
       "probe": {
         "type": "remote",
-        "url": "http://127.0.0.1:42419/mcp",
+        "url": "http://127.0.0.1:41967/mcp",
         "timeout": {
           "startup": 60000,
           "catalog": 60000,

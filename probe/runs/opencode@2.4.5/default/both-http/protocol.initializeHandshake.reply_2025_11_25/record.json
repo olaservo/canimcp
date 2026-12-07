@@ -11,6 +11,10 @@
     "clientVersion": "2.4.5",
     "config": "default",
     "configKind": "default",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
     "platform": "linux",
     "artifact": "probe/runs/opencode@2.4.5/default/both-http/protocol.initializeHandshake.reply_2025_11_25",
     "note": "server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
@@ -50,7 +54,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 1214,
+    "durationMs": 1226,
     "transport": "http",
     "serverMode": "raw",
     "eraPolicy": "both",

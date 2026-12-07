@@ -29,7 +29,7 @@ function configRows(runs) {
     const key = `${source}|${e.config ?? ''}`;
     let row = rows.get(key);
     if (!row) {
-      row = { source, config: e.config ?? null, configKind: e.configKind ?? null, runs: 0, clientVersions: [], platforms: [], revisions: [], ...(source === 'probe' ? { verdicts: new Map() } : { byRevision: {} }) };
+      row = { source, config: e.config ?? null, configKind: e.configKind ?? null, ...(e.build?.flags ? { flags: e.build.flags } : {}), runs: 0, clientVersions: [], platforms: [], revisions: [], ...(source === 'probe' ? { verdicts: new Map() } : { byRevision: {} }) };
       rows.set(key, row);
     }
     row.runs += 1;

@@ -359,6 +359,16 @@
           "enum": ["default", "setting", "harness"],
           "description": "verified tier: what kind of configuration `config` is. default: the client's stock settings. setting: a switch the client documents. harness: probe-written code that uses an API the client leaves to the application, such as an elicitation callback, so the result says what an application built on the client can do."
         },
+        "build": {
+          "type": "object",
+          "description": "verified tier: how the client binary was built, for clients the probe builds from source, and the feature flags the config turned on. A release channel with no flags is what users install.",
+          "properties": {
+            "commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$", "description": "The source commit the binary was built from." },
+            "channel": { "type": "string", "description": "The client's build channel, such as opencode's 'latest' for releases or 'local' for development builds. Some clients turn experimental flags on by channel." },
+            "flags": { "type": "string", "description": "Experimental flags the config turned on, as the client names them (e.g. 'all')." }
+          },
+          "additionalProperties": false
+        },
         "platform": {
           "type": "string",
           "enum": ["linux", "macos", "windows"],

@@ -11,6 +11,10 @@
     "clientVersion": "2.4.5",
     "config": "codemode-off",
     "configKind": "setting",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
     "platform": "linux",
     "artifact": "probe/runs/opencode@2.4.5/codemode-off/both-http/tools.result.mirror",
     "note": "payload once (as json)",
@@ -76,7 +80,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 1168,
+    "durationMs": 1131,
     "transport": "http",
     "serverMode": "sdk",
     "eraPolicy": "both",

@@ -11,6 +11,10 @@
     "clientVersion": "2.4.5",
     "config": "execute-denied",
     "configKind": "setting",
+    "build": {
+      "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+      "channel": "latest"
+    },
     "platform": "linux",
     "artifact": "probe/runs/opencode@2.4.5/execute-denied/both-stdio/tools.result.is_error",
     "note": "⟨…⟩ envelope (content 1x, structuredContent 0x)",
@@ -61,7 +65,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 1269,
+    "durationMs": 1307,
     "transport": "stdio",
     "serverMode": "sdk",
     "eraPolicy": "both",

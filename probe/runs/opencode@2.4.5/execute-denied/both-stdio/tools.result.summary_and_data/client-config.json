@@ -8,7 +8,7 @@
         "PROBE_API_KEY"
       ],
       "settings": {
-        "baseURL": "http://127.0.0.1:33647/v1",
+        "baseURL": "http://127.0.0.1:44057/v1",
         "apiKey": "probe"
       },
       "models": {

@@ -4,7 +4,7 @@
 # captures are made here instead. Build context is probe/ (see compose.yaml).
 #
 # Defaults: goose built at d1438fd and codex 0.174.0-alpha.7 from npm over the 0.169.0-alpha.3
-# manifest, as in the Linux records of 2026-11-26, and opencode built at the v2.4.5 tag.
+# manifest, as in the Linux records of 2026-11-26, and opencode built at the v2.4.5 tag as a release build.
 
 ARG NODE_IMAGE=node:24-trixie-slim
 
@@ -26,6 +26,9 @@ FROM oven/bun:1.4.4 AS opencode
 ARG OPENCODE_COMMIT=891bb1ba27226896e237752663fa4d9e5067ed1d
 # The release the commit is tagged as. For an untagged commit, pass 0.0.0-<short hash>.
 ARG OPENCODE_VERSION=2.4.5
+# latest is the channel stable releases build with, where experimental flags default off.
+# local and dev turn every flag on (packages/core/src/flag/resolve.ts).
+ARG OPENCODE_CHANNEL=latest
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
@@ -33,9 +36,11 @@ RUN git init -q . && git remote add origin https://github.com/anomalyco/opencode
     && git fetch -q --depth 1 origin "$OPENCODE_COMMIT" && git checkout -q FETCH_HEAD
 RUN bun install
 WORKDIR /src/packages/cli
-RUN OPENCODE_VERSION="$OPENCODE_VERSION" OPENCODE_CHANNEL=local \
+RUN OPENCODE_VERSION="$OPENCODE_VERSION" OPENCODE_CHANNEL="$OPENCODE_CHANNEL" \
       bun run script/build.ts --single --skip-install --skip-web-ui \
     && cp dist/*linux-x64/bin/opencode /opencode
+# Read by the adapter into each record's build field.
+RUN printf '{"commit":"%s","channel":"%s"}\n' "$OPENCODE_COMMIT" "$OPENCODE_CHANNEL" > /opencode.build.json
 
 FROM ${NODE_IMAGE}
 # Runtime libraries from goose's own Dockerfile, under their trixie names.
@@ -57,6 +62,7 @@ RUN cd hosts/opencode && npm ci
 
 COPY --chown=node --from=goose /goose hosts/goose/bin/goose
 COPY --chown=node --from=opencode /opencode hosts/opencode/bin/opencode
+COPY --chown=node --from=opencode /opencode.build.json hosts/opencode/bin/build.json
 
 # The conformance suite and its scenario servers, for bridge runs inside the container
 # (compose service `conformance`).
