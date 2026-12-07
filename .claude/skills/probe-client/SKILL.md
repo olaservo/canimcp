@@ -53,9 +53,12 @@ Stop if `git status` shows changes you did not make.
 Change the pin, then:
 
 ```
+npm ci
 cd probe && npm ci && npm run build
-cd conformance && npm ci && node build.mjs
+cd conformance && npm ci && node build.mjs && mkdir -p results
 ```
+
+The root install is what `summarize.mjs` and the card build need. Create `results/` as yourself before a Docker conformance run, or Docker creates it as root and the suite cannot write there.
 
 For an npm client, run `npm install` in its host folder to update the lock file. For a Docker client, run `docker compose -f probe/docker/compose.yaml build`. Only the stage whose pin moved rebuilds, though a goose build takes over half an hour.
 
