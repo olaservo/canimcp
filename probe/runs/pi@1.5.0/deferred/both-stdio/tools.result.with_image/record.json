@@ -71,7 +71,8 @@
         "2 tool results in one request"
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

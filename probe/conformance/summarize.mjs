@@ -38,6 +38,9 @@ if (!configKind) {
   process.exit(2);
 }
 const SUITE_COMMIT = 'f44482ba17df816d3176962a11cdf36aec9bda00';
+// run.mjs records `<process.platform> node <version>` for the machine the client ran on.
+const runPlatform = raw.platform.split(' ')[0];
+const platform = runPlatform === 'win32' ? 'windows' : runPlatform === 'darwin' ? 'macos' : 'linux';
 
 /** The config's kind as the bridge or probe adapter declares it. */
 async function lookupConfigKind(adapterId, name) {
@@ -124,6 +127,7 @@ for (const run of raw.runs) {
       clientVersion,
       config,
       configKind,
+      platform,
       artifact: `probe/conformance/summary/${client}.json`,
       note,
       run: {

@@ -48,6 +48,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -96,6 +97,7 @@
             "negotiatedRevision": "2025-06-18",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -146,6 +148,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -198,6 +201,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -256,6 +260,7 @@
             "negotiatedRevision": "2025-06-18",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -306,6 +311,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -347,6 +353,7 @@
             "toolCalled": false,
             "notes": []
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -397,6 +404,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -448,6 +456,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -497,6 +506,7 @@
             "negotiatedRevision": "2024-11-05",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -548,6 +558,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -597,6 +608,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -648,6 +660,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -699,6 +712,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -721,6 +735,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -754,6 +769,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -825,6 +841,7 @@
             "negotiatedRevision": "2025-06-18",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -873,6 +890,7 @@
             "negotiatedRevision": "2025-06-18",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -931,6 +949,7 @@
             "negotiatedRevision": "2025-06-18",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -987,6 +1006,7 @@
             "negotiatedRevision": "2025-06-18",
             "notes": []
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1009,6 +1029,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -1041,6 +1062,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version",
           "run": {
@@ -1098,6 +1120,7 @@
             ],
             "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1140,6 +1163,7 @@
             ],
             "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1182,6 +1206,7 @@
             ],
             "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1224,6 +1249,7 @@
             ],
             "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1266,6 +1292,7 @@
             ],
             "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1308,6 +1335,7 @@
             ],
             "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1350,6 +1378,7 @@
             ],
             "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1392,6 +1421,7 @@
             ],
             "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1486,6 +1516,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1569,6 +1600,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1659,6 +1691,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1749,6 +1782,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1839,6 +1873,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1929,6 +1964,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2019,6 +2055,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2102,6 +2139,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2151,6 +2189,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2194,6 +2233,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2239,6 +2279,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2284,6 +2325,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2329,6 +2371,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2374,6 +2417,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2419,6 +2463,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2462,6 +2507,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2520,6 +2566,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2578,6 +2625,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2636,6 +2684,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2694,6 +2743,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2752,6 +2802,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2810,6 +2861,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2868,6 +2920,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2926,6 +2979,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2995,6 +3049,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3063,6 +3118,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3132,6 +3188,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3201,6 +3258,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3270,6 +3328,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3339,6 +3398,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3408,6 +3468,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3476,6 +3537,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3546,6 +3608,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3605,6 +3668,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3671,6 +3735,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3737,6 +3802,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3803,6 +3869,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3869,6 +3936,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3935,6 +4003,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3994,6 +4063,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4062,6 +4132,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -4121,6 +4192,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -4185,6 +4257,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4249,6 +4322,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4313,6 +4387,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4377,6 +4452,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4441,6 +4517,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4500,6 +4577,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4583,6 +4661,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -4661,6 +4740,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -4744,6 +4824,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4827,6 +4908,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4910,6 +4992,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4993,6 +5076,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5076,6 +5160,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5154,6 +5239,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5239,6 +5325,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5313,6 +5400,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5394,6 +5482,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5475,6 +5564,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5556,6 +5646,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5637,6 +5728,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5718,6 +5810,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5792,6 +5885,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5850,6 +5944,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5901,6 +5996,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5959,6 +6055,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6017,6 +6114,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6075,6 +6173,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6133,6 +6232,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6191,6 +6291,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6242,6 +6343,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6299,6 +6401,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -6355,6 +6458,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -6412,6 +6516,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6469,6 +6574,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6526,6 +6632,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6583,6 +6690,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6640,6 +6748,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6696,6 +6805,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6751,6 +6861,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -6805,6 +6916,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -6860,6 +6972,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6915,6 +7028,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6970,6 +7084,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7025,6 +7140,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7080,6 +7196,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7134,6 +7251,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7210,6 +7328,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -7279,6 +7398,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -7355,6 +7475,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7431,6 +7552,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7507,6 +7629,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7583,6 +7706,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7659,6 +7783,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7728,6 +7853,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7809,6 +7935,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -7883,6 +8010,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -7964,6 +8092,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8045,6 +8174,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8126,6 +8256,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8207,6 +8338,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8288,6 +8420,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8362,6 +8495,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8447,6 +8581,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -8521,6 +8656,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -8602,6 +8738,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8683,6 +8820,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8764,6 +8902,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8845,6 +8984,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -8926,6 +9066,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9000,6 +9141,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9065,6 +9207,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -9123,6 +9266,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -9188,6 +9332,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9253,6 +9398,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9318,6 +9464,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9383,6 +9530,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9448,6 +9596,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9506,6 +9655,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9597,6 +9747,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -9677,6 +9828,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -9764,6 +9916,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9851,6 +10004,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -9938,6 +10092,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -10025,6 +10180,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -10112,6 +10268,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -10192,6 +10349,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "linux",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -10217,6 +10375,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default",
           "run": {
@@ -10270,6 +10429,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default",
           "run": {
@@ -10328,6 +10488,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
@@ -10429,6 +10590,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
@@ -10506,6 +10668,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance http-standard-headers at 2026-07-28: 3/3 checks pass",
           "run": {
@@ -10547,6 +10710,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
@@ -10648,6 +10812,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
@@ -10725,6 +10890,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance http-standard-headers at 2026-07-28: 4/5 checks pass; failed sep-2243-client-includes-standard-headers",
           "run": {
@@ -10779,6 +10945,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -10815,6 +10982,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header",
           "run": {
@@ -10852,6 +11020,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -10896,6 +11065,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation",
           "run": {
@@ -10944,6 +11114,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -10976,6 +11147,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete",
           "run": {
@@ -11012,6 +11184,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance sse-retry at 2025-11-25: 0/1 checks pass; failed client-sse-graceful-reconnect",
           "run": {
@@ -11046,6 +11219,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
           "run": {
@@ -11091,6 +11265,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -11124,6 +11299,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -11157,6 +11333,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "mcp-2026-07-28",
           "configKind": "setting",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex-mcp-2026-07-28.json",
           "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -11190,6 +11367,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -11223,6 +11401,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -11255,6 +11434,7 @@
           "clientVersion": "0.174.0-alpha.7",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/codex.json",
           "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers",
           "run": {

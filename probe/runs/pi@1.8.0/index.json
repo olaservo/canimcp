@@ -12,6 +12,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.echo",
       "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
       "observation": {
@@ -63,6 +64,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2024_11_05",
       "note": "initialize at 2025-11-25 → 2024-11-05; client continued at 2024-11-05 (notifications/initialized, tools/list, tools/call)",
       "observation": {
@@ -115,6 +117,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2025_11_25",
       "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
       "observation": {
@@ -167,6 +170,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.initializeHandshake.reply_2026_07_28",
       "note": "initialize at 2025-11-25 → 2026-07-28; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
       "observation": {
@@ -233,6 +237,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-stdio/protocol.serverDiscover.method_not_found",
       "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
       "observation": {
@@ -284,6 +289,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.echo",
       "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
       "observation": {
@@ -337,6 +343,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2024_11_05",
       "note": "initialize at 2025-11-25 → 2024-11-05; client continued at 2024-11-05 (notifications/initialized, tools/list, tools/call)",
       "observation": {
@@ -391,6 +398,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2025_11_25",
       "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
       "observation": {
@@ -445,6 +453,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.initializeHandshake.reply_2026_07_28",
       "note": "initialize at 2025-11-25 → 2026-07-28; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
       "observation": {
@@ -513,6 +522,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/both-http/protocol.serverDiscover.method_not_found",
       "note": "initialize at 2025-11-25 → 2025-11-25; client continued at 2025-11-25 (notifications/initialized, tools/list, tools/call)",
       "observation": {
@@ -566,6 +576,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/protocol.initializeHandshake.echo",
       "note": "initialize at 2025-11-25 → error -32022; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
       "observation": {
@@ -631,6 +642,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/modern-http/protocol.initializeHandshake.echo",
       "note": "initialize at 2025-11-25 → error -32022; then server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
       "observation": {
@@ -698,6 +710,7 @@
       "clientVersion": "1.8.0",
       "config": "mcp-2026-07-28",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-stdio/protocol.initializeHandshake.echo",
       "note": "server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
       "observation": {
@@ -753,6 +766,7 @@
       "clientVersion": "1.8.0",
       "config": "mcp-2026-07-28",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/protocol.initializeHandshake.echo",
       "note": "server/discover at 2026-07-28 → supported 2026-07-28; client continued at 2026-07-28 (tools/list, tools/call)",
       "observation": {
@@ -809,6 +823,7 @@
       "clientVersion": "1.8.0",
       "config": "mcp-2026-07-28",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/legacy-stdio/protocol.initializeHandshake.echo",
       "note": "server/discover at 2026-07-28 → error -32022; client sent nothing further",
       "observation": {
@@ -855,6 +870,7 @@
       "clientVersion": "1.8.0",
       "config": "mcp-2026-07-28",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/legacy-http/protocol.initializeHandshake.echo",
       "note": "server/discover at 2026-07-28 → error -32022; client sent nothing further",
       "observation": {
@@ -902,6 +918,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/modern-http/tools.result.summary_and_data",
       "note": "[…] content only (1x, as text)",
       "observation": {
@@ -986,6 +1003,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/modern-http/tools.result.mirror",
       "note": "payload once (as json)",
       "observation": {
@@ -1070,6 +1088,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/modern-http/tools.result.structured_only",
       "note": "{…} structuredContent only (1x, as json)",
       "observation": {
@@ -1149,6 +1168,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/tools.result.summary_and_data",
       "note": "[…] content only (1x, as text)",
       "observation": {
@@ -1233,6 +1253,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/tools.result.mirror",
       "note": "payload once (as json)",
       "observation": {
@@ -1317,6 +1338,7 @@
       "clientVersion": "1.8.0",
       "config": "default",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/tools.result.structured_only",
       "note": "{…} structuredContent only (1x, as json)",
       "observation": {
@@ -1396,6 +1418,7 @@
       "clientVersion": "1.8.0",
       "config": "mcp-2026-07-28",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.summary_and_data",
       "note": "[…] content only (1x, as text)",
       "observation": {
@@ -1480,6 +1503,7 @@
       "clientVersion": "1.8.0",
       "config": "mcp-2026-07-28",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.mirror",
       "note": "payload once (as json)",
       "observation": {
@@ -1564,6 +1588,7 @@
       "clientVersion": "1.8.0",
       "config": "mcp-2026-07-28",
       "configKind": "setting",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.structured_only",
       "note": "{…} structuredContent only (1x, as json)",
       "observation": {
@@ -1643,6 +1668,7 @@
       "clientVersion": "1.8.0",
       "config": "codemode",
       "configKind": "default",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/codemode/modern-http/tools.result.summary_and_data",
       "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
       "observation": {
@@ -1735,6 +1761,7 @@
       "clientVersion": "1.8.0",
       "config": "codemode",
       "configKind": "default",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/codemode/modern-http/tools.result.mirror",
       "note": "⟨…⟩ envelope (payload 2x)",
       "observation": {
@@ -1822,6 +1849,7 @@
       "clientVersion": "1.8.0",
       "config": "codemode",
       "configKind": "default",
+      "platform": "windows",
       "artifact": "probe/runs/pi@1.8.0/codemode/modern-http/tools.result.structured_only",
       "note": "⟨…⟩ envelope (content 0x, structuredContent 1x)",
       "observation": {

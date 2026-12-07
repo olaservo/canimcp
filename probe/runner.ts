@@ -92,6 +92,8 @@ if ('missing' in versionInfo) {
   process.exit(2);
 }
 const clientVersion = versionInfo.version;
+// Docker and WSL runs report linux.
+const platform = process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'macos' : 'linux';
 
 const ids = scenarioList ? scenarioList.split(',') : registry.sets[setName || 'core'];
 if (!ids) {
@@ -197,6 +199,7 @@ for (const config of configs) {
         clientVersion,
         config: config.name,
         configKind: config.kind,
+        platform,
         artifact: relative(repoRoot, runDir).replace(/\\/g, '/'),
         note: summary,
         observation,

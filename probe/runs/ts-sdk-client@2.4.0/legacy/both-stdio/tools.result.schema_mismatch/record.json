@@ -41,7 +41,8 @@
         "tool was called on the wire but no tool result reached the model"
       ],
       "finalText": "PROBE_CALL_ERROR: ProtocolError: Structured content does not match the tool's output schema: data must have required property 'issues'"
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

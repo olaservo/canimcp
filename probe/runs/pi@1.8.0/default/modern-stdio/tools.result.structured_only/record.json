@@ -11,6 +11,7 @@
     "clientVersion": "1.8.0",
     "config": "default",
     "configKind": "setting",
+    "platform": "windows",
     "artifact": "probe/runs/pi@1.8.0/default/modern-stdio/tools.result.structured_only",
     "note": "{…} structuredContent only (1x, as json)",
     "observation": {

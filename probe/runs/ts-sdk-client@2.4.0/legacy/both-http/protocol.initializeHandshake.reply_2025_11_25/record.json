@@ -39,7 +39,8 @@
       "toolCalled": true,
       "negotiatedRevision": "2025-11-25",
       "notes": []
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 3221226505,

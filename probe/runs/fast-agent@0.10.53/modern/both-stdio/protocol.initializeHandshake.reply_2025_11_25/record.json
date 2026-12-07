@@ -41,7 +41,8 @@
       "toolCalled": true,
       "negotiatedRevision": "2026-07-28",
       "notes": []
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

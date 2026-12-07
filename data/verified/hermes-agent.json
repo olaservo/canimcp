@@ -44,6 +44,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -92,6 +93,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -138,6 +140,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -186,6 +189,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -236,6 +240,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -288,6 +293,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -335,6 +341,7 @@
             "negotiatedRevision": "2024-11-05",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -384,6 +391,7 @@
             "negotiatedRevision": "2024-11-05",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -431,6 +439,7 @@
             "negotiatedRevision": "2024-11-05",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -480,6 +489,7 @@
             "negotiatedRevision": "2024-11-05",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -531,6 +541,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -584,6 +595,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -631,6 +643,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -680,6 +693,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -727,6 +741,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -776,6 +791,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -827,6 +843,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -880,6 +897,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -941,6 +959,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1004,6 +1023,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1078,6 +1098,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1152,6 +1173,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1203,6 +1225,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1256,6 +1279,7 @@
             "negotiatedRevision": "2026-07-28",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1278,6 +1302,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -1311,6 +1336,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1344,6 +1370,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -1377,6 +1404,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1438,6 +1466,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1486,6 +1515,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1532,6 +1562,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1580,6 +1611,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1636,6 +1668,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1694,6 +1727,7 @@
             "negotiatedRevision": "2025-11-25",
             "notes": []
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -1716,6 +1750,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -1749,6 +1784,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -1843,6 +1879,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -1922,6 +1959,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2001,6 +2039,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2087,6 +2126,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2164,6 +2204,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2261,6 +2302,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2354,6 +2396,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2447,6 +2490,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2547,6 +2591,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2638,6 +2683,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2686,6 +2732,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2730,6 +2777,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2774,6 +2822,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2820,6 +2869,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2862,6 +2912,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -2915,6 +2966,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -2968,6 +3020,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3021,6 +3074,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3074,6 +3128,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3125,6 +3180,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3189,6 +3245,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3253,6 +3310,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3317,6 +3375,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3382,6 +3441,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3444,6 +3504,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3507,6 +3568,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3566,6 +3628,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3625,6 +3688,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3691,6 +3755,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3748,6 +3813,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -3816,6 +3882,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3880,6 +3947,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -3944,6 +4012,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4013,6 +4082,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4075,6 +4145,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4163,6 +4234,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -4251,6 +4323,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -4339,6 +4412,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4432,6 +4506,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4518,6 +4593,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4596,6 +4672,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -4670,6 +4747,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -4744,6 +4822,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4825,6 +4904,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4897,6 +4977,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -4953,6 +5034,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5009,6 +5091,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5065,6 +5148,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5128,6 +5212,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5182,6 +5267,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5238,6 +5324,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5294,6 +5381,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5350,6 +5438,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5407,6 +5496,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5461,6 +5551,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5520,6 +5611,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5579,6 +5671,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5638,6 +5731,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5695,6 +5789,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5753,6 +5848,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -5822,6 +5918,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5891,6 +5988,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -5960,6 +6058,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6036,6 +6135,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6103,6 +6203,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6182,6 +6283,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -6261,6 +6363,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -6340,6 +6443,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6426,6 +6530,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6503,6 +6608,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6586,6 +6692,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -6665,6 +6772,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -6744,6 +6852,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6830,6 +6939,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6907,6 +7017,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -6968,6 +7079,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -7029,6 +7141,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -7090,6 +7203,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7158,6 +7272,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7218,6 +7333,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7307,6 +7423,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -7392,6 +7509,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "default",
           "run": {
             "exitCode": 0,
@@ -7477,6 +7595,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7569,6 +7688,7 @@
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7652,6 +7772,7 @@
             "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
           },
+          "platform": "windows",
           "configKind": "setting",
           "run": {
             "exitCode": 0,
@@ -7677,6 +7798,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default",
           "run": {
@@ -7730,6 +7852,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default",
           "run": {
@@ -7788,6 +7911,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
@@ -7889,6 +8013,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
@@ -7966,6 +8091,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance http-standard-headers at 2026-07-28: 9/9 checks pass",
           "run": {
@@ -8031,6 +8157,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
@@ -8132,6 +8259,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
@@ -8209,6 +8337,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance http-standard-headers at 2026-07-28: 9/10 checks pass; failed sep-2243-client-includes-standard-headers",
           "run": {
@@ -8283,6 +8412,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -8320,6 +8450,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -8360,6 +8491,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -8392,6 +8524,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -8428,6 +8561,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation",
           "run": {
@@ -8472,6 +8606,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation",
           "run": {
@@ -8521,6 +8656,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
           "run": {
@@ -8562,6 +8698,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
           "run": {
@@ -8607,6 +8744,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -8640,6 +8778,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -8673,6 +8812,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off-stateless",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
           "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -8706,6 +8846,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -8739,6 +8880,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -8771,6 +8913,7 @@
           "clientVersion": "0.23.0+689.ga9ff979",
           "config": "tool-search-off",
           "configKind": "setting",
+          "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
           "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers",
           "run": {

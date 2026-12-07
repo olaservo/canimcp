@@ -65,7 +65,8 @@
         "client prefixed the payload with a header: \"Script completed\\nWall time 0.4 seconds\\nOutput:\""
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

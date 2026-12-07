@@ -63,7 +63,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -153,7 +154,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -199,7 +201,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -260,7 +263,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -320,7 +324,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -381,7 +386,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -457,7 +463,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -523,7 +530,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -599,7 +607,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -663,7 +672,8 @@
           "markers appear inside an error message that echoes the rejected value; the field itself did not reach the model"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -721,7 +731,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -779,7 +790,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -841,7 +853,8 @@
           "markers appear inside an error message that echoes the rejected value; the field itself did not reach the model"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -912,7 +925,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -988,7 +1002,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1075,7 +1090,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1155,7 +1171,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1236,7 +1253,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1331,7 +1349,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1377,7 +1396,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1443,7 +1463,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1508,7 +1529,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1574,7 +1596,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1650,7 +1673,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1716,7 +1740,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1797,7 +1822,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1861,7 +1887,8 @@
           "markers appear inside an error message that echoes the rejected value; the field itself did not reach the model"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1919,7 +1946,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -1977,7 +2005,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2039,7 +2068,8 @@
           "markers appear inside an error message that echoes the rejected value; the field itself did not reach the model"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2110,7 +2140,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2191,7 +2222,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2283,7 +2315,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2373,7 +2406,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2454,7 +2488,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2549,7 +2584,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2595,7 +2631,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2661,7 +2698,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2726,7 +2764,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2792,7 +2831,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2868,7 +2908,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -2934,7 +2975,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3015,7 +3057,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3079,7 +3122,8 @@
           "markers appear inside an error message that echoes the rejected value; the field itself did not reach the model"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3137,7 +3181,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3195,7 +3240,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3257,7 +3303,8 @@
           "markers appear inside an error message that echoes the rejected value; the field itself did not reach the model"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3328,7 +3375,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3409,7 +3457,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3501,7 +3550,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3591,7 +3641,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3679,7 +3730,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3781,7 +3833,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3829,7 +3882,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3902,7 +3956,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -3967,7 +4022,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4038,7 +4094,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4121,7 +4178,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4188,7 +4246,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4276,7 +4335,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4347,7 +4407,8 @@
           "markers appear inside an error message that echoes the rejected value; the field itself did not reach the model"
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4412,7 +4473,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4471,7 +4533,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4535,7 +4598,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4613,7 +4677,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4701,7 +4766,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4800,7 +4866,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4895,7 +4962,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -4976,7 +5044,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5071,7 +5140,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5114,7 +5184,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -5180,7 +5251,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5245,7 +5317,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5311,7 +5384,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5387,7 +5461,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5450,7 +5525,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -5531,7 +5607,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5584,7 +5661,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -5642,7 +5720,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5700,7 +5779,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5751,7 +5831,8 @@
         "notes": [
           "tool was called on the wire but no tool result reached the model"
         ]
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 1,
@@ -5822,7 +5903,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5903,7 +5985,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -5995,7 +6078,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,
@@ -6085,7 +6169,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-      }
+      },
+      "platform": "windows"
     },
     "run": {
       "exitCode": 0,

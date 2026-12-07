@@ -75,7 +75,8 @@
         "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

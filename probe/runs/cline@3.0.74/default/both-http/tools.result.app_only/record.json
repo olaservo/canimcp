@@ -28,7 +28,8 @@
         "fixture tool reached through another tool, not offered to the model by name"
       ],
       "finalText": "PROBE_TOOL_NOT_OFFERED: no tool matching probe_app_only among 4 tools."
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

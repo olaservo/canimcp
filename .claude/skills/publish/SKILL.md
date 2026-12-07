@@ -15,7 +15,7 @@ Running this skill is the owner's go-ahead to push one branch, open one pull req
 
 It does not cover a comment, review or issue on GitHub, an upstream report, publishing `server.json` to the MCP Registry, or a rollback. Ask for each of those.
 
-Being asked to make a change is not a request to publish it. Do not start this workflow on your own.
+Being asked to make a change is not a request to publish it. Do not start this workflow on your own. The exceptions are the `refresh-registry` and `probe-client` skills, which hand off here after they open their PR: asking for one of them is asking to publish its result.
 
 ## Step 1: See what is being published
 

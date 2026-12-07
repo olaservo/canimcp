@@ -75,7 +75,8 @@
         "client prefixed the payload with a header: \"[Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. A\""
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-    }
+    },
+    "platform": "linux"
   },
   "run": {
     "exitCode": 0,

@@ -70,7 +70,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -167,7 +168,8 @@
           "client prefixed the payload with a header: \"Shown to the user only MARK_USER_5a1d\\nFound 3 open issues MARK_CONTENT_7f3a\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -212,7 +214,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -280,7 +283,8 @@
           "client prefixed the payload with a header: \"Lookup failed MARK_CONTENT_7f3a\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -325,7 +329,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -386,7 +391,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -462,7 +468,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -532,7 +539,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -615,7 +623,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -671,7 +680,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -731,7 +741,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -787,7 +798,8 @@
           "client prefixed the payload with a header: \"Invalid result for tools/call:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -843,7 +855,8 @@
           "client prefixed the payload with a header: \"Invalid result for tools/call:\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -914,7 +927,8 @@
         "sentUnchanged": true,
         "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -997,7 +1011,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -1086,7 +1101,8 @@
           "client prefixed the payload with a header: \"[Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. A\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,
@@ -1173,7 +1189,8 @@
           "client prefixed the payload with a header: \"Found 3 open issues MARK_CONTENT_7f3a\""
         ],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
-      }
+      },
+      "platform": "linux"
     },
     "run": {
       "exitCode": 0,

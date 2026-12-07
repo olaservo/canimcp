@@ -37,7 +37,8 @@
       "toolCalled": true,
       "negotiatedRevision": "2024-11-05",
       "notes": []
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

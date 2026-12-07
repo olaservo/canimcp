@@ -89,7 +89,8 @@
         "host-level result: what the SDK client returned, no model involved"
       ],
       "finalText": "PROBE_DONE: host-level result written"
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

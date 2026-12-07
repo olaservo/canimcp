@@ -18,6 +18,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/5 checks pass; failed client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default; client exited 1",
           "run": {
@@ -71,6 +72,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
@@ -172,6 +174,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
@@ -249,6 +252,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance http-standard-headers at 2026-07-28: 3/3 checks pass",
           "run": {
@@ -294,6 +298,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance json-schema-2020-12-preservation at 2025-11-25: 8/8 checks pass",
           "run": {
@@ -355,6 +360,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance json-schema-2020-12-preservation at 2026-07-28: 8/8 checks pass",
           "run": {
@@ -415,6 +421,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance json-schema-ref-no-deref at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -452,6 +459,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -493,6 +501,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance request-metadata at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -542,6 +551,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -578,6 +588,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation; client exited 1",
           "run": {
@@ -626,6 +637,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete; client exited 1",
           "run": {
@@ -662,6 +674,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance sse-retry at 2025-11-25: 0/1 checks pass; failed client-sse-graceful-reconnect",
           "run": {
@@ -700,6 +713,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -733,6 +747,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -766,6 +781,7 @@
           "clientVersion": "1.61.0",
           "config": "default",
           "configKind": "default",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/goose.json",
           "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
           "run": {

@@ -71,7 +71,8 @@
         "fixture tool reached through another tool, not offered to the model by name"
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

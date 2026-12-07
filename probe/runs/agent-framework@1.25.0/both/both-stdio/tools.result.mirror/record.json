@@ -71,7 +71,8 @@
         "client prefixed the payload with a header: \"{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flick\""
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read.\r"
-    }
+    },
+    "platform": "windows"
   },
   "run": {
     "exitCode": 0,

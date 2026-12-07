@@ -19,6 +19,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/2025-03-26-oauth-endpoint-fallback at 2025-03-26: 1/1 checks pass",
           "run": {
@@ -52,6 +53,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/2025-03-26-oauth-metadata-backcompat at 2025-03-26: 1/1 checks pass",
           "run": {
@@ -85,6 +87,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/authorization-server-migration at 2026-07-28: 7/7 checks pass",
           "run": {
@@ -142,6 +145,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -175,6 +179,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop at 2026-07-28 (forced): 2/2 checks pass",
           "run": {
@@ -212,6 +217,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop-nonce at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -245,6 +251,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop-nonce at 2026-07-28 (forced): 2/2 checks pass",
           "run": {
@@ -282,6 +289,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-normalized at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -319,6 +327,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-not-advertised at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -356,6 +365,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-supported at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -393,6 +403,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-supported-missing at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -430,6 +441,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-unexpected at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -467,6 +479,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-wrong-issuer at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -504,6 +517,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-default at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -537,6 +551,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-default at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -574,6 +589,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var1 at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -607,6 +623,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var1 at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -644,6 +661,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var2 at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -677,6 +695,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var2 at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -714,6 +733,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var3 at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -747,6 +767,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var3 at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -784,6 +805,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/offline-access-not-supported at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -821,6 +843,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-scopes-supported at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -854,6 +877,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-scopes-supported at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -891,6 +915,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-www-authenticate at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -924,6 +949,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-www-authenticate at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -961,6 +987,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-omitted-when-undefined at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -994,6 +1021,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-omitted-when-undefined at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -1031,6 +1059,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-retry-limit at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1064,6 +1093,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-retry-limit at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -1101,6 +1131,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-step-up at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1134,6 +1165,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-step-up at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -1171,6 +1203,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -1204,6 +1237,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1237,6 +1271,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -1274,6 +1309,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -1307,6 +1343,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1340,6 +1377,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -1377,6 +1415,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -1410,6 +1449,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -1443,6 +1483,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -1484,6 +1525,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/2025-03-26-oauth-endpoint-fallback at 2025-03-26: 7/7 checks pass",
           "run": {
@@ -1541,6 +1583,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/2025-03-26-oauth-metadata-backcompat at 2025-03-26: 12/12 checks pass",
           "run": {
@@ -1618,6 +1661,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/authorization-server-migration at 2026-07-28: 18/18 checks pass",
           "run": {
@@ -1719,6 +1763,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/basic-cimd at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -1796,6 +1841,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/basic-cimd at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -1865,6 +1911,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-basic at 2025-11-25 (forced): 5/5 checks pass",
           "run": {
@@ -1914,6 +1961,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-basic at 2026-07-28 (forced): 4/4 checks pass",
           "run": {
@@ -1959,6 +2007,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-jwt at 2025-11-25 (forced): 5/5 checks pass",
           "run": {
@@ -2008,6 +2057,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-jwt at 2026-07-28 (forced): 4/4 checks pass",
           "run": {
@@ -2053,6 +2103,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop at 2025-11-25 (forced): 7/7 checks pass",
           "run": {
@@ -2110,6 +2161,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop at 2026-07-28 (forced): 7/7 checks pass",
           "run": {
@@ -2167,6 +2219,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop-nonce at 2025-11-25 (forced): 7/7 checks pass",
           "run": {
@@ -2224,6 +2277,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop-nonce at 2026-07-28 (forced): 7/7 checks pass",
           "run": {
@@ -2281,6 +2335,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/enterprise-managed-authorization at 2025-11-25 (forced): 5/5 checks pass",
           "run": {
@@ -2330,6 +2385,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/enterprise-managed-authorization at 2026-07-28 (forced): 4/4 checks pass",
           "run": {
@@ -2375,6 +2431,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-normalized at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -2420,6 +2477,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-not-advertised at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -2489,6 +2547,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-supported at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -2558,6 +2617,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-supported-missing at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -2603,6 +2663,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-unexpected at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -2648,6 +2709,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-wrong-issuer at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -2693,6 +2755,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-default at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -2770,6 +2833,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-default at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -2839,6 +2903,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-issuer-mismatch at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -2872,6 +2937,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var1 at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -2949,6 +3015,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var1 at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -3018,6 +3085,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var2 at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -3095,6 +3163,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var2 at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -3164,6 +3233,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var3 at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -3241,6 +3311,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var3 at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -3310,6 +3381,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/offline-access-not-supported at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -3379,6 +3451,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/offline-access-scope at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -3448,6 +3521,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/pre-registration at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -3525,6 +3599,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/pre-registration at 2026-07-28: 11/11 checks pass",
           "run": {
@@ -3598,6 +3673,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/resource-mismatch at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -3631,6 +3707,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-scopes-supported at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -3708,6 +3785,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-scopes-supported at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -3777,6 +3855,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-www-authenticate at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -3854,6 +3933,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-www-authenticate at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -3923,6 +4003,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-omitted-when-undefined at 2025-11-25: 12/12 checks pass",
           "run": {
@@ -4000,6 +4081,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-omitted-when-undefined at 2026-07-28: 10/10 checks pass",
           "run": {
@@ -4069,6 +4151,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-retry-limit at 2025-11-25: 7/7 checks pass",
           "run": {
@@ -4126,6 +4209,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-retry-limit at 2026-07-28: 7/7 checks pass",
           "run": {
@@ -4183,6 +4267,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-step-up at 2025-11-25: 17/17 checks pass",
           "run": {
@@ -4280,6 +4365,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-step-up at 2026-07-28: 17/17 checks pass",
           "run": {
@@ -4377,6 +4463,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2025-06-18: 13/13 checks pass",
           "run": {
@@ -4458,6 +4545,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2025-11-25: 13/13 checks pass",
           "run": {
@@ -4539,6 +4627,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2026-07-28: 11/11 checks pass",
           "run": {
@@ -4612,6 +4701,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2025-06-18: 13/13 checks pass",
           "run": {
@@ -4693,6 +4783,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2025-11-25: 13/13 checks pass",
           "run": {
@@ -4774,6 +4865,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2026-07-28: 11/11 checks pass",
           "run": {
@@ -4847,6 +4939,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2025-06-18: 13/13 checks pass",
           "run": {
@@ -4928,6 +5021,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2025-11-25: 13/13 checks pass",
           "run": {
@@ -5009,6 +5103,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2026-07-28: 11/11 checks pass",
           "run": {
@@ -5086,6 +5181,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/authorization-server-migration at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -5123,6 +5219,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/basic-cimd at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -5156,6 +5253,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/basic-cimd at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5189,6 +5287,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-basic at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -5222,6 +5321,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-basic at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -5255,6 +5355,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-jwt at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -5288,6 +5389,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-jwt at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -5321,6 +5423,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -5354,6 +5457,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -5387,6 +5491,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop-nonce at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -5420,6 +5525,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop-nonce at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -5453,6 +5559,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/enterprise-managed-authorization at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -5486,6 +5593,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/enterprise-managed-authorization at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -5519,6 +5627,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-normalized at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5552,6 +5661,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-not-advertised at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5585,6 +5695,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-supported at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5618,6 +5729,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-supported-missing at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5651,6 +5763,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-unexpected at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5684,6 +5797,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-wrong-issuer at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5717,6 +5831,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-default at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -5750,6 +5865,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-default at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5783,6 +5899,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-issuer-mismatch at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5816,6 +5933,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var1 at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -5849,6 +5967,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var1 at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5882,6 +6001,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var2 at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -5915,6 +6035,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var2 at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -5948,6 +6069,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var3 at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -5981,6 +6103,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var3 at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6014,6 +6137,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/offline-access-not-supported at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6047,6 +6171,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/offline-access-scope at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6080,6 +6205,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/pre-registration at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6113,6 +6239,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/pre-registration at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6146,6 +6273,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/resource-mismatch at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6179,6 +6307,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-scopes-supported at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6212,6 +6341,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-scopes-supported at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6245,6 +6375,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-www-authenticate at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6278,6 +6409,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-www-authenticate at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6311,6 +6443,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-omitted-when-undefined at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6344,6 +6477,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-omitted-when-undefined at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6377,6 +6511,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-retry-limit at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6410,6 +6545,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-retry-limit at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6443,6 +6579,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-step-up at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6476,6 +6613,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-step-up at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6509,6 +6647,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -6542,6 +6681,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6575,6 +6715,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6608,6 +6749,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -6641,6 +6783,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6674,6 +6817,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6707,6 +6851,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -6740,6 +6885,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6773,6 +6919,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6810,6 +6957,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/basic-cimd at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -6843,6 +6991,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/basic-cimd at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -6880,6 +7029,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-basic at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -6913,6 +7063,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-basic at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -6946,6 +7097,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-jwt at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -6979,6 +7131,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/client-credentials-jwt at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -7016,6 +7169,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop at 2025-11-25 (forced): 3/3 checks pass",
           "run": {
@@ -7057,6 +7211,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop at 2026-07-28 (forced): 3/3 checks pass",
           "run": {
@@ -7098,6 +7253,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop-nonce at 2025-11-25 (forced): 5/5 checks pass",
           "run": {
@@ -7147,6 +7303,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/dpop-nonce at 2026-07-28 (forced): 5/5 checks pass",
           "run": {
@@ -7200,6 +7357,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/enterprise-managed-authorization at 2025-11-25 (forced): 2/2 checks pass",
           "run": {
@@ -7237,6 +7395,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/enterprise-managed-authorization at 2026-07-28 (forced): 2/2 checks pass",
           "run": {
@@ -7278,6 +7437,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-normalized at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -7311,6 +7471,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-not-advertised at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -7344,6 +7505,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-supported at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -7377,6 +7539,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-supported-missing at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -7410,6 +7573,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-unexpected at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -7443,6 +7607,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/iss-wrong-issuer at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -7476,6 +7641,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-issuer-mismatch at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -7513,6 +7679,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-default at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -7562,6 +7729,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-default at 2026-07-28: 5/5 checks pass",
           "run": {
@@ -7611,6 +7779,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var1 at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -7660,6 +7829,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var1 at 2026-07-28: 5/5 checks pass",
           "run": {
@@ -7709,6 +7879,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var2 at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -7758,6 +7929,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var2 at 2026-07-28: 5/5 checks pass",
           "run": {
@@ -7807,6 +7979,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var3 at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -7856,6 +8029,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/metadata-var3 at 2026-07-28: 5/5 checks pass",
           "run": {
@@ -7905,6 +8079,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/resource-mismatch at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -7938,6 +8113,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2025-06-18: 5/5 checks pass",
           "run": {
@@ -7987,6 +8163,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -8036,6 +8213,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-basic at 2026-07-28: 5/5 checks pass",
           "run": {
@@ -8085,6 +8263,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2025-06-18: 5/5 checks pass",
           "run": {
@@ -8134,6 +8313,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -8183,6 +8363,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-none at 2026-07-28: 5/5 checks pass",
           "run": {
@@ -8232,6 +8413,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2025-06-18: 5/5 checks pass",
           "run": {
@@ -8281,6 +8463,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -8330,6 +8513,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/token-endpoint-auth-post at 2026-07-28: 5/5 checks pass",
           "run": {
@@ -8383,6 +8567,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/offline-access-not-supported at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -8420,6 +8605,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-scopes-supported at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -8453,6 +8639,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-scopes-supported at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -8486,6 +8673,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-www-authenticate at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -8519,6 +8707,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-from-www-authenticate at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -8552,6 +8741,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-omitted-when-undefined at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -8585,6 +8775,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-omitted-when-undefined at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -8618,6 +8809,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-retry-limit at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -8651,6 +8843,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-retry-limit at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -8684,6 +8877,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-step-up at 2025-11-25: 2/2 checks pass",
           "run": {
@@ -8721,6 +8915,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/scope-step-up at 2026-07-28: 3/3 checks pass",
           "run": {
@@ -8765,6 +8960,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/wif-jwt-bearer at 2025-11-25 (forced): 0/1 checks pass; failed wif-assertion-verified; client exited 1",
           "run": {
@@ -8797,6 +8993,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance auth/wif-jwt-bearer at 2026-07-28 (forced): 0/1 checks pass; failed wif-assertion-verified; client exited 1",
           "run": {
@@ -8834,6 +9031,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 5/5 checks pass",
           "run": {
@@ -8887,6 +9085,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
           "run": {
@@ -8988,6 +9187,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
           "run": {
@@ -9065,6 +9265,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance http-standard-headers at 2026-07-28: 9/9 checks pass",
           "run": {
@@ -9134,6 +9335,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance initialize at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -9167,6 +9369,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance initialize at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -9204,6 +9407,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance json-schema-2020-12-preservation at 2025-11-25: 8/8 checks pass",
           "run": {
@@ -9265,6 +9469,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance json-schema-2020-12-preservation at 2026-07-28: 8/8 checks pass",
           "run": {
@@ -9325,6 +9530,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance json-schema-ref-no-deref at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -9362,6 +9568,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
           "run": {
@@ -9403,6 +9610,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance request-metadata at 2026-07-28: 5/5 checks pass",
           "run": {
@@ -9456,6 +9664,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
           "run": {
@@ -9493,6 +9702,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 4/4 checks pass",
           "run": {
@@ -9541,6 +9751,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -9577,6 +9788,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2640-client-no-prefetch at 2025-11-25 (forced): 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -9609,6 +9821,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2640-client-no-prefetch at 2026-07-28 (forced): 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
           "run": {
@@ -9642,6 +9855,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2640-client-verify-digest at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -9675,6 +9889,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2640-client-verify-digest at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -9708,6 +9923,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2640-client-verify-frontmatter at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -9741,6 +9957,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2640-client-verify-frontmatter at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -9774,6 +9991,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2640-client-verify-size at 2025-11-25 (forced): 1/1 checks pass",
           "run": {
@@ -9807,6 +10025,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sep-2640-client-verify-size at 2026-07-28 (forced): 1/1 checks pass",
           "run": {
@@ -9844,6 +10063,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
           "run": {
@@ -9889,6 +10109,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
           "run": {
@@ -9922,6 +10143,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
           "run": {
@@ -9955,6 +10177,7 @@
           "clientVersion": "2.4.0",
           "config": "default",
           "configKind": "harness",
+          "platform": "linux",
           "artifact": "probe/conformance/summary/ts-sdk-client.json",
           "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
           "run": {
