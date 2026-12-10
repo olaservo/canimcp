@@ -24,6 +24,7 @@ import {
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { API_CATALOG_TYPE, OPENAPI_TYPE, buildApiFiles, checkApiFiles } from './lib/api-files.js';
+import { buildStandings, standingsPage } from './lib/standings.js';
 import { buildCapabilityIndex } from './lib/capability-index.js';
 import { capabilityJson, capabilityPage, indexJson, matrixPage, matrixUrl } from './lib/capability-pages.js';
 import { revisionViews } from './lib/capabilities.js';
@@ -215,15 +216,18 @@ const observedOverlays = readdirSync(join(root, 'data', 'observed')).filter((f) 
 // One index per protocol revision with records: the baseline, then each older
 // revision some entry has byProtocolVersion records for.
 const spec = readJson('data', 'spec-versions.json');
+const glossary = readJson('data', 'capability-definitions.json');
 const views = revisionViews(clients, spec);
 const indexAt = (revision, seed) => buildCapabilityIndex({
-  clients, spec, verified, observed: observedOverlays,
+  clients, spec, glossary, verified, observed: observedOverlays,
   probeClients: readJson('probe', 'registry', 'clients.json').clients, probeSdks: readJson('probe', 'registry', 'sdks.json').sdks,
   notes, origin: ORIGIN, revision, seed,
 });
 const olderIndexes = Object.fromEntries(views.slice(1).map((v) => [v, indexAt(v)]));
 // A capability recorded only on an older revision still gets a page.
 const capIndex = indexAt(views[0], Object.values(olderIndexes).flatMap((i) => i.capabilities.map((c) => c.id)));
+const standings = buildStandings(capIndex);
+page({ url: '/standings', title: 'Client standings', description: standings.scoring, md: standingsPage(standings), lastmod: lastmod('data') });
 {
   const slugs = new Set(capIndex.capabilities.map((c) => c.slug));
   if (slugs.size !== capIndex.capabilities.length) throw new Error('two capability ids share a page slug');
@@ -245,7 +249,8 @@ const capIndex = indexAt(views[0], Object.values(olderIndexes).flatMap((i) => i.
       '[Sources and other matrices](/about#other-ways-to-compare-clients).'].filter(Boolean).join(' ');
     const md = matrixPage(index, { origin: ORIGIN, views, omitted, credit });
     const title = revision === views[0] ? 'Full compatibility matrix' : `Compatibility matrix on ${revision}`;
-    const matrix = { revision, observedSources, clients: index.subjects.filter((s) => s.registry).map(({ id, title, revision }) => ({ id, title, revision })) };
+    const definitions = Object.fromEntries(index.capabilities.map((c) => [c.id, c.definition]));
+    const matrix = { revision, definitions, observedSources, clients: index.subjects.filter((s) => s.registry).map(({ id, title, revision }) => ({ id, title, revision })) };
     page({ url: matrixUrl(revision, views), title, description: firstParagraph(md), md: `${md}\n`, lastmod: mod,
       humanMd: matrixPage(index, { origin: ORIGIN, views, omitted, credit, interactive: true }), matrix });
   }
@@ -351,7 +356,7 @@ const registry = page({
   title: SITE_NAME,
   description: TAGLINE,
   type: 'website',
-  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/): ${notes.length} notes on behaviour a matrix cannot express.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
+  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Client standings](/standings) ranks clients by recorded full feature support.\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/): ${notes.length} notes on behaviour a matrix cannot express.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
   lastmod: lastmod('web/registry.md'),
 });
 // The registry overview lists every other page, so it is as new as the newest of them.
@@ -443,7 +448,7 @@ ${jsonLd}</head>
 <body>
 ${p.matrix ? '<details class="matrix-alpha"><summary>Alpha · About this data</summary>' : '<aside class="provisional" role="note">'} <strong class="provisional-title">Alpha: work in progress</strong> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}${p.matrix ? '</details>' : '</aside>'}
 <nav aria-label="Site">
-<a href="/registry">canimcp</a><a href="/capabilities/">Full matrix</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
+<a href="/registry">canimcp</a><a href="/capabilities/">Full matrix</a><a href="/standings">Standings</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
 </nav>
 <main>
 ${body}</main>
@@ -516,6 +521,8 @@ publishJson('data/research/index.json', notes.map(({ id, fm, url }) => ({
   clients: fm.clients ?? [], capabilities: fm.capabilities ?? [], specVersions: fm.specVersions ?? [],
   lastVerified: fm.lastVerified ?? null, page: `${ORIGIN}${url}`, markdown: `${ORIGIN}${url}.md`,
 })));
+publishJson('data/standings.json', standings);
+dataFiles.push('/data/standings.json');
 publishJson('data/capabilities/index.json', indexJson(capIndex, { origin: ORIGIN, views, at: olderIndexes }));
 dataFiles.push('/data/capabilities/index.json');
 for (const cap of capIndex.capabilities) {
@@ -602,6 +609,7 @@ ${clientPages.map((p) => mdLink(p.title, p.url, p.description)).join('\n')}
 
 ## Across clients
 
+${mdLink('Client standings', '/standings', 'feature counts, ties and the rows behind each score; machine-readable at /data/standings.json')}
 ${mdLink('Capabilities', '/capabilities/', `the matrix of ${capIndex.capabilities.length} capabilities by client; each capability has its own page with the evidence`)}
 - [Capability pages](${abs('/capabilities/llms.txt')}): the section index
 ${mdLink('Tool result handling, verified', '/tool-results', 'what reached the model when each client called a fixture tool; links to one record page per client')}
