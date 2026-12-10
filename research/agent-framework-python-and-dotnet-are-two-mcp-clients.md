@@ -98,7 +98,7 @@ The .NET binding has no client class. The application calls `McpClient.CreateAsy
 | Prompts | listed and offered to the model as tools | not used |
 | Expired HTTP session | reconnect and retry the tool call once | no recovery code |
 
-Both SDKs lead with `2026-07-28` and fall back to the `initialize` handshake, and neither binding overrides that. Tool-result handling also differs between the bindings. That read lives in `olaservo/structured-content-research`, in `notes/agent-framework-tool-result-handling.md`.
+Both SDKs lead with `2026-07-28` and fall back to the `initialize` handshake, and neither binding overrides that. Tool-result handling also differs between the bindings. See the [Agent Framework tool-result source note](https://github.com/olaservo/canimcp/blob/49fd94742384de96de73accbb89b9a2ff011e50a/research/tool-results/agent-framework-tool-result-handling.md).
 
 ## Three C# SDK answers at 2.2.0, unchanged at 2.4.0
 

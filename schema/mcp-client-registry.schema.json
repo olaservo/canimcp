@@ -531,7 +531,7 @@
             },
             "result": {
               "type": "object",
-              "description": "How the client carries a CallToolResult to the model on its default conversational path. Status on each field means: full, the field reaches the model; partial, it reaches the model only under a condition the notes name; unsupported, it never does. Ids follow data/spec-versions.json (tools.result.content and so on). The read tier for these fields lives in olaservo/structured-content-research, one note per client at a pinned commit; evidence here points at that note by commit and does not restate it. Verified rows come from the probe overlay in data/verified/.",
+              "description": "How the client carries a CallToolResult to the model on its default conversational path. Status on each field means: full, the field reaches the model; partial, it reaches the model only under a condition the notes name; unsupported, it never does. Ids follow data/spec-versions.json (tools.result.content and so on). The read tier for these fields lives in research/tool-results, one note per client at a pinned commit; evidence here points at that note by commit and does not restate it. Verified rows come from the probe overlay in data/verified/.",
               "allOf": [
                 {
                   "$ref": "#/$defs/CapabilityCore"
