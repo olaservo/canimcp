@@ -93,7 +93,7 @@ if ('missing' in versionInfo) {
 }
 const clientVersion = versionInfo.version;
 const captureDirectory = `${adapter.id}@${versionInfo.captureVersion ?? clientVersion}`;
-console.log(`Capture directory: probe/runs/${captureDirectory}`);
+console.log(`Capture directory: ${relative(repoRoot, resolve(outRoot, captureDirectory))}`);
 // The record's build field: the adapter's commit and channel, plus the flags the config turns on.
 const buildOf = (flags?: string) => {
   const b = { ...versionInfo.build, ...(flags ? { flags } : {}) };
