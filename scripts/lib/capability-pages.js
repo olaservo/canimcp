@@ -3,6 +3,7 @@
  * matrix across clients. Paths are site paths, so build-site.js can check them.
  */
 
+import { evidenceUrl } from './data-sources.js';
 import { KIND_MEANING } from './kinds.js';
 
 const STATUS_MARK = { full: '●', partial: '◐', 'opt-in': '◇', unsupported: '○', untested: '·' };
@@ -15,7 +16,8 @@ const local = (url, origin) => (url.startsWith(origin) ? url.slice(origin.length
 
 /** One evidence item as a sentence fragment with its source. */
 function citation(e) {
-  const where = [e.source && (e.url ? `[${e.source}](${e.url})` : e.source), e.commit && `at ${code(e.commit)}`, e.path && code(e.path)].filter(Boolean).join(' ');
+  const url = evidenceUrl(e);
+  const where = [e.source && (url ? `[${e.source}](${url})` : e.source), e.commit && `at ${code(e.commit)}`, e.path && code(e.path)].filter(Boolean).join(' ');
   const head = [`*${e.tier}*`, e.at && `at ${code(e.at)}`, e.status && `says ${e.status}`].filter(Boolean).join(' ');
   return `${head}: ${where}${e.date ? `, ${e.date}` : ''}${e.note ? `. ${e.note}` : ''}`;
 }
@@ -174,7 +176,8 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
     for (const s of seen) {
       for (const e of s.observed) L.push(`| ${subjectLink(s.subject)} | ${e.status ?? ''} | ${e.at ? code(e.at) : 'not recorded'} | ${cellText(e.note)} |`);
     }
-    L.push('', 'From the telemetry feed on [Capabilities observed in traffic](/observed).', '');
+    const sources = new Map(seen.flatMap((s) => s.observed.filter((e) => e.url).map((e) => [e.url, e.source])));
+    L.push('', ...[...sources].map(([url, source]) => `Observed data from [${source}](${url}).`), '[Observation window and counting rules](/observed).', '');
   }
 
   const cited = recorded.filter((s) => s.evidence?.length);
@@ -214,14 +217,14 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
 }
 
 /** The matrix: capabilities down, registry entries across. */
-export function matrixPage(index, { origin, views = [index.revision], omitted = [] }) {
+export function matrixPage(index, { origin, views = [index.revision], omitted = [], credit, interactive = false }) {
   const columns = index.subjects.filter((s) => s.registry);
   const others = index.subjects.filter((s) => !s.registry);
   const baseline = index.revision === views[0];
   const older = columns.filter((s) => s.revision < index.revision);
   const unsplit = columns.filter((s) => !s.recordedPerRevision);
   const L = [];
-  L.push(baseline ? '# Capabilities' : `# Capabilities on ${index.revision}`, '');
+  L.push(interactive ? '# Full compatibility matrix' : baseline ? '# Capabilities' : `# Capabilities on ${index.revision}`, '');
   L.push(`Which MCP clients support what${baseline ? '' : ` when the server's newest revision is ${code(index.revision)}`}. ${index.capabilities.length} capabilities down, the ${columns.length} clients with a registry entry across. Each capability links to a page with the evidence behind every cell.`, '');
   if (views.length > 1) L.push(revisionSwitch(index.revision, views), '');
   const marks = [
@@ -230,8 +233,14 @@ export function matrixPage(index, { origin, views = [index.revision], omitted = 
     unsplit.length && `${unsplit.map((s) => cellText(s.title)).join(', ')} ${unsplit.length === 1 ? 'has' : 'have'} one set of rows for every revision, not yet split.`,
     omitted.length && `${omitted.map((s) => cellText(s.title)).join(', ')} ${omitted.length === 1 ? 'speaks' : 'speak'} no revision at or below ${code(index.revision)} and ${omitted.length === 1 ? 'is' : 'are'} left out.`,
   ].filter(Boolean).join(' ');
+  if (credit) L.push(credit, '');
+  if (interactive) L.push('<details class="matrix-guide"><summary>How to read the matrix</summary>', '');
   L.push(marks, '');
+  if (interactive) L.push('</details>', '');
   L.push('A cell is the status the registry records, then the tiers it is known from: **R** read, **V** verified, **O** observed, **D** declared. ● full, ◐ partial, ◇ opt-in, ○ unsupported, · untested. An empty cell means nothing is recorded, which is not the same as unsupported.', '');
+  if (interactive) {
+    L.push('<div id="matrix-tools"></div>', '');
+  }
   L.push(`| Capability | Since | ${columns.map((s) => `[${cellText(s.title)}](${local(s.page, origin)})${s.revision < index.revision ? ' *' : ''}`).join(' | ')} |`);
   L.push(`|---|---|${columns.map(() => '---').join('|')}|`);
   for (const cap of index.capabilities) {

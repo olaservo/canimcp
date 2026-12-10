@@ -8,6 +8,7 @@ Open-source agent from Block, shipping as a desktop app and a CLI from one Rust 
 |---|---|
 | Registry id | `goose` |
 | Vendor | Block |
+| Curated declarations | [Apify’s client capability index at 4406120](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | agent-framework |
 | Platforms | windows, macos, linux |

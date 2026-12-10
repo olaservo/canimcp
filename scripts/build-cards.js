@@ -15,8 +15,9 @@
 
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join } from 'path';
+import { evidenceUrl, observedSourceLabel } from './lib/data-sources.js';
 import { KIND_MEANING, kindOf } from './lib/kinds.js';
-import { newestRevision, recordedPerRevision } from './lib/capabilities.js';
+import { capabilityNodes, newestRevision, recordedPerRevision } from './lib/capabilities.js';
 
 const REGISTRY = 'data/clients.json';
 const RESEARCH_DIR = 'research';
@@ -267,7 +268,7 @@ function observedSection(entry, hits) {
   L.push('');
   for (const { overlay, client } of hits) {
     L.push(
-      `From \`${overlay.source}\` at [\`${overlay.revision.slice(0, 8)}\`](${overlay.url}), report generated ${overlay.generatedAt.slice(0, 10)}, window ${overlay.window.start} to ${overlay.window.end}. Grouped as \`${client.id}\` from wire names ${client.sourceNames.map((n) => `\`${n}\``).join(', ')}. Tool calls by revision over the 30 days to ${client.protocolMixDate}: ${protocolMixCell(client.protocolMix30d) || 'none'}.`,
+      `From ${observedSourceLabel(overlay.source)} at [\`${overlay.revision.slice(0, 8)}\`](${overlay.url}), report generated ${overlay.generatedAt.slice(0, 10)}, window ${overlay.window.start} to ${overlay.window.end}. Grouped as \`${client.id}\` from wire names ${client.sourceNames.map((n) => `\`${n}\``).join(', ')}. Tool calls by revision over the 30 days to ${client.protocolMixDate}: ${protocolMixCell(client.protocolMix30d) || 'none'}.`,
     );
     L.push('');
     L.push('| Capability | Observed | At | Registry | Note |');
@@ -294,7 +295,7 @@ function renderObserved(overlays, registry) {
   for (const o of overlays) {
     const ids = [...new Set(o.clients.flatMap((c) => Object.keys(c.capabilities)))];
     L.push(
-      `Generated from \`${OBSERVED_DIR}/${o.file}\`: \`${o.source}\` at [\`${o.revision.slice(0, 8)}\`](${o.url}), report generated ${o.generatedAt.slice(0, 10)}, window ${o.window.start} to ${o.window.end}. ${o.clients.length} clients, ${o.clients.filter((c) => c.registryId).length} with a registry entry.`,
+      `Generated from \`${OBSERVED_DIR}/${o.file}\`: ${observedSourceLabel(o.source)} at [\`${o.revision.slice(0, 8)}\`](${o.url}), report generated ${o.generatedAt.slice(0, 10)}, window ${o.window.start} to ${o.window.end}. ${o.clients.length} clients, ${o.clients.filter((c) => c.registryId).length} with a registry entry.`,
     );
     L.push('');
     L.push(
@@ -501,6 +502,18 @@ function renderCard(id, entry, notes, verified, observed) {
   const row = (k, v) => v && L.push(`| ${k} | ${escapeCell(v)} |`);
   row('Registry id', `\`${id}\``);
   row('Vendor', m.vendor);
+  const curated = new Map();
+  for (const revision of [entry, ...Object.values(entry.byProtocolVersion ?? {})]) {
+    for (const { node } of capabilityNodes(revision)) {
+      for (const evidence of node.evidence ?? []) {
+        if (evidence.source === 'apify/mcp-client-capabilities' && evidenceUrl(evidence)) {
+          curated.set(evidenceUrl(evidence), evidence.commit);
+        }
+      }
+    }
+  }
+  row('Curated declarations', [...curated].map(([url, pin]) =>
+    `[Apify’s client capability index${pin ? ` at ${pin}` : ''}](${url})`).join(', '));
   row('Kind', `${kindOf(entry)}. ${KIND_MEANING[kindOf(entry)]}`);
   row('Speaks MCP via', entry.speaksMcpVia ? `\`${entry.speaksMcpVia.name}\`${entry.speaksMcpVia.kind ? ` (${entry.speaksMcpVia.kind})` : ''}` : '');
   row('Category', entry.category);

@@ -1,6 +1,6 @@
 # Capabilities observed in traffic
 
-Generated from `data/observed/hf-mcp-clients.json`: `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. 12 clients, 11 with a registry entry.
+Generated from `data/observed/hf-mcp-clients.json`: [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. 12 clients, 11 with a registry entry.
 
 A flag is set when more than 50% of a client's `2026-07-28` tool calls in the window declare the capability, or when a backfill has it. The initialize-era backfill (2026-06-07 to 2026-07-26) can set elicitation, elicitation_url, mcp_apps for a client even though it lies outside the window. Where a backfill could have set a flag the At column is `?`, because the report does not say which path did. `skills` is set by a successful `skills/list` call, so an unset skills flag is not recorded as unsupported. A client with no `2026-07-28` traffic in the window gets no record for an unset flag.
 

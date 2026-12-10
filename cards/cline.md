@@ -8,6 +8,7 @@ Open-source coding agent shipping as a VS Code extension and a CLI from one mono
 |---|---|
 | Registry id | `cline` |
 | Vendor | Cline Bot Inc. |
+| Curated declarations | [Apify’s client capability index at 4406120](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | ide |
 | Platforms | windows, macos, linux |

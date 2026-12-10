@@ -2,6 +2,8 @@
 
 Which MCP clients support what, how each claim is known, and research notes on the parts a support matrix cannot express.
 
+[Open the full compatibility matrix](/capabilities/) · [Try Pocket tester](/capabilities/?client=agent-framework&capability=tools.result.structuredContent) · [Sources and other matrices](/about#other-ways-to-compare-clients)
+
 A capability here carries evidence, and evidence carries a tier and the protocol revision it applies to.
 
 | Tier | Means |
