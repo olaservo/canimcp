@@ -19,10 +19,16 @@ const adapter: HostAdapter = {
   async version() {
     if (!existsSync(bin)) return { missing: `${bin} not found; build goose-cli at the pin and copy the binary to probe/hosts/goose/bin` };
     const r = await runCommand(bin, ['--version'], { timeoutMs: 30000 });
+    if (r.exitCode !== 0 || r.timedOut) throw new Error('Could not identify the installed Goose version');
     const version = r.stdout.trim() || r.stderr.trim();
     const metadata = resolve(dirname(bin), 'build.json');
-    const build = existsSync(metadata) ? JSON.parse(readFileSync(metadata, 'utf8')) : undefined;
-    return { version, detail: build ? `goose ${version} at ${build.commit}` : `goose ${version}`, build };
+    if (!existsSync(metadata)) return { version, captureVersion: `${version}+unidentified`, detail: `goose ${version}` };
+    const build = JSON.parse(readFileSync(metadata, 'utf8'));
+    if (typeof build?.commit !== 'string' || !/^[0-9a-f]{7,40}$/.test(build.commit) || !['source', 'release'].includes(build.channel)) {
+      throw new Error('Goose build.json must identify a release or source build by its Git commit');
+    }
+    return { version, detail: `goose ${version} at ${build.commit}`, build,
+      ...(build.channel === 'source' ? { captureVersion: `${version}+source.${build.commit}` } : {}) };
   },
   async run(ctx: RunContext): Promise<RunResult> {
     const root = ensureDir(resolve(ctx.tmpDir, 'goose-root'));

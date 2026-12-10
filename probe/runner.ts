@@ -92,6 +92,7 @@ if ('missing' in versionInfo) {
   process.exit(2);
 }
 const clientVersion = versionInfo.version;
+const captureDirectory = `${adapter.id}@${versionInfo.captureVersion ?? clientVersion}`;
 // The record's build field: the adapter's commit and channel, plus the flags the config turns on.
 const buildOf = (flags?: string) => {
   const b = { ...versionInfo.build, ...(flags ? { flags } : {}) };
@@ -136,9 +137,9 @@ for (const config of configs) {
     const negotiation = scenario.family === 'protocol.negotiation';
     const initReply = scenario.server?.initReply;
     const mode = negotiation ? 'raw' : pickMode(fixture.id);
-    const runDir = ensureDir(resolve(outRoot, `${adapter.id}@${clientVersion}`, config.name, `${era}-${transport}`, scenario.id));
+    const runDir = ensureDir(resolve(outRoot, captureDirectory, config.name, `${era}-${transport}`, scenario.id));
     // Outside the operator's home, so a client searching upward for skills or instructions cannot reach theirs.
-    const tmpDir = ensureDir(resolve(scratch, `${adapter.id}@${clientVersion}`, config.name, `${era}-${transport}`, scenario.id));
+    const tmpDir = ensureDir(resolve(scratch, captureDirectory, config.name, `${era}-${transport}`, scenario.id));
     for (const f of ['wire.jsonl', 'model.jsonl', 'record.json', 'client-stdout.txt', 'client-stderr.txt']) {
       if (existsSync(resolve(runDir, f))) rmSync(resolve(runDir, f));
     }
@@ -230,7 +231,7 @@ for (const config of configs) {
 }
 
 // Append to the per-client index so later collection does not need to walk the tree.
-const indexPath = resolve(outRoot, `${adapter.id}@${clientVersion}`, 'index.json');
+const indexPath = resolve(outRoot, captureDirectory, 'index.json');
 const existing: unknown[] = existsSync(indexPath) ? (JSON.parse(readFileSync(indexPath, 'utf8')) as unknown[]) : [];
 const key = (r: unknown) => {
   const x = r as { scenario: string; evidence: { config: string }; run: { eraPolicy: string; transport: string } };

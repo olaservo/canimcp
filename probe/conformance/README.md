@@ -11,7 +11,7 @@ Two ways in:
 
 ```
 run.mjs                       runs every client scenario at every spec version it applies to; writes results/<client>/<runId>/runs.json
-summarize.mjs                 runs.json + mapping.json -> summary/<client>.json and ingest-preview/<client>.json (validated with the repo schemas)
+summarize.mjs                 runs.json + mapping.json -> version-specific summary and ingest preview (validated with the repo schemas)
 mapping.json                  check id -> capability id rules, scenario defaults, proposed ids, client capabilities no scenario covers
 build.mjs                     bundles the everything-client to dist/everything-client.mjs (no tsx at run time, runs under WSL)
 everything-client/            the TypeScript SDK's conformance client at 951fe56, plus canimcp.patch
@@ -19,8 +19,8 @@ bridge/host-bridge.mjs        conformance --command for probe adapters
 bridge/call-every-tool.mjs    mock-model script: plans tool calls from what the host offers and the suite's context
 bridge/profiles.mjs           per-adapter settings: default config, client timeout, script profile (CONF_PROFILE)
 bridge/adapters/<id>.mjs      conformance-only configs added to an adapter: `answer` for mastra, fast-agent, strands, agent-framework and adk-python (plus adk-python `answer-modern`)
-summary/<client>.json         committed results summary per client
-ingest-preview/<client>.json  the proposed data/verified overlay, not merged
+summary/                      committed summaries per client, config and version
+ingest-preview/               per-version evidence merged by the collector using registryId
 results/                      raw checks.json, cli.log and bridge captures (gitignored)
 ```
 
@@ -107,7 +107,7 @@ No check failed or passed because of the bridge. The same limits apply to every 
 
 ## Results: the no-auth set across the bridge, 2026-11-27
 
-Suite 0.2.0-alpha.12, no-auth scenarios: 15 scored runs (11 scenarios across their spec versions) and 8 skills runs. "Runs pass" counts scored runs only. Every client recorded no signal on the 8 skills runs except fast-agent `answer` and opencode `codemode-off-flags-all` (below). Per run and capability: `summary/<client>.json`.
+Suite 0.2.0-alpha.12, no-auth scenarios: 15 scored runs (11 scenarios across their spec versions) and 8 skills runs. "Runs pass" counts scored runs only. Every client recorded no signal on the 8 skills runs except fast-agent `answer` and opencode `codemode-off-flags-all` (below). Each version has a summary and matching ingest preview. Existing unversioned files keep their original client version and URL. New versions use `<client>@<version>.json` with a URL-encoded version component.
 
 | Client (config) | Runs pass | Checks pass/fail | Fails because |
 |---|---|---|---|
@@ -133,8 +133,8 @@ Suite 0.2.0-alpha.12, no-auth scenarios: 15 scored runs (11 scenarios across the
 | hermes-agent a9ff979 (`tool-search-off-stateless`) | 12/15 | 75/11 | declines form elicitation; MRTR 1/5, as `tool-search-off`; drops `allOf` and the nested `anyOf` from the schema the model sees (2026-07-28 only, where the suite scores it) |
 | codex 0.174.0-alpha.7 (default, Docker) | 8/15 | 52/20 | legacy handshake only, so the 2026-07-28 `tools_call`, `request-metadata`, MRTR and `json-schema-2020-12-preservation` runs fail; `http-standard-headers`: no `Mcp-Method` header on `initialize`; declines elicitation; drops `$schema` from the schema the model sees |
 | codex 0.174.0-alpha.7 (`mcp-2026-07-28`, Docker) | 9/15 | 63/11 | MRTR 5/5 and every 2026-07-28 run but the schema one pass; `initialize` (no checks) and `sse-retry` fail at the handshake (below); declines elicitation; drops `$schema`, `if`/`then`/`else` and `$anchor` |
-| goose 1.61.0 at d1438fd (default, Docker) | 10/15 | 65/11 | `initialize` at both versions records no checks and `sse-retry` fails, both at the handshake (below); headless `goose run` aborts on any elicitation, which fails elicitation 0/5 and MRTR 0/5 |
-| goose 1.62.0, official Linux release (default, Docker), run 2026-12-10 | 10/15 | 65/12 | Same scenario outcomes as 1.61.0. The headless elicitation-defaults scenario now records six failed checks, including `client-elicitation-sep1034-general`. Ten of the 23 runs recorded no checks. |
+| [goose 1.61.0](summary/goose.json) at d1438fd (default, Docker) | 10/15 | 65/11 | `initialize` at both versions records no checks and `sse-retry` fails, both at the handshake (below); headless `goose run` aborts on any elicitation, which fails elicitation 0/5 and MRTR 0/5 |
+| [goose 1.62.0](summary/goose@1.62.0.json), official Linux release (default, Docker), run 2026-12-10 | 10/15 | 65/12 | Same scenario outcomes as 1.61.0. The headless elicitation-defaults scenario now records six failed checks, including `client-elicitation-sep1034-general`. Ten of the 23 runs recorded no checks. |
 | opencode 2.4.5 release build (`codemode-off`, Docker), run 2026-12-07 | 13/15 | 76/6 | Every verdict as at 82d8fc5. `opencode run` cancels elicitation ("Cancelled a request for input this run cannot answer") and exits 1. MRTR passes 5/5 checks and the run exits 1. The release build has the `mcp_skills` flag off and never calls `skills/list`, so the skills runs record no signal |
 | opencode 2.4.5 release build (`codemode-off-flags-all`, Docker), run 2026-12-07 | 13/15 | 76/6 | As `codemode-off`. With `experimental.all_flags` opencode declares the skills extension and calls `skills/list`. Skills: no-prefetch passes at both versions. The server's skill is not among the skills offered to the model, so the six verify runs are "not testable" |
 
@@ -195,7 +195,7 @@ No client scenario in this suite version exercises sampling, roots, roots.listCh
 
 ## Proposed ingest
 
-One Evidence record per (capability, scenario, spec version, client version, config), in the existing schema, so `ingest-preview/<client>.json` validates against `schema/verified-evidence.schema.json` today:
+One Evidence record per (capability, scenario, spec version, client version, config), in the existing schema, so each ingest preview validates against `schema/verified-evidence.schema.json` today:
 
 - `tier: verified`, `source: modelcontextprotocol/conformance`, `url` the suite tree at its commit, `date`, `at` the spec version the scenario ran at, `scenario: conformance/<scenario>`, `clientVersion`, `config`, `artifact` the run directory.
 - `status`: `full` when every check mapped to that capability passed and the suite accepted the client's exit, `partial` when some passed, and omitted when none did or when only absence checks did. A run with no passing check cannot tell a missing feature from an adapter that does not configure it (mastra's auth runs), so it carries the failure in `note` and leaves the status to the editor.

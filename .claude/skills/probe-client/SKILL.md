@@ -76,7 +76,7 @@ This prints one line of runner arguments per config, era and transport in the cl
 
 Put the lines in one script, each as `node dist/runner.js <line>` from `probe/`, or `docker compose -f probe/docker/compose.yaml run --rm probe <line>` for a Docker client. Run the script in one hc terminal. If a line exits non-zero, read `client-stderr.txt` in its run directory. A failure from the operator guard means the client read the operator's own files. Stop, and do not commit those captures.
 
-Conformance: for each `probe/conformance/summary/<client>*.json`, rerun that id with the command line `probe/conformance/README.md` lists for it, through the `conformance` compose service for a Docker client. Then run `node summarize.mjs` with the new version and the config and harness the old summary names. Add a dated line for the run to the README's list, as the pi 1.8.0 run did.
+Conformance: read the matching files in `probe/conformance/summary/`. Rerun each distinct summary `client` and `config` pair once, using the command in `probe/conformance/README.md` and the `conformance` compose service for a Docker client. The filename can include a historical version. Pass the run's client ID to `node summarize.mjs` with its new version, config and harness. Add a dated line and link its version's summary in the README.
 
 ## Step 5: Collect and push the records
 

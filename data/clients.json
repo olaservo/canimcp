@@ -194,7 +194,7 @@
           "path": "crates/oi-kit-agent/src/mcp/client.rs:GooseClient.get_info,GooseClient.create_elicitation"
         },
         {
-          "tier": "verified",
+          "tier": "declared",
           "at": "2026-07-28",
           "source": "canimcp-probe",
           "date": "2026-12-10",
@@ -204,7 +204,7 @@
           "note": "The request advertises elicitation.form only."
         },
         {
-          "tier": "verified",
+          "tier": "declared",
           "at": "2025-11-25",
           "source": "canimcp-probe",
           "date": "2026-12-10",

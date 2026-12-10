@@ -19,3 +19,5 @@ node observations/goose-1.62.0/catalog-check.mjs control
 node observations/goose-1.62.0/catalog-check.mjs modern
 node observations/goose-1.62.0/catalog-check.mjs legacy
 ```
+
+For each Goose arm, the script writes `run.json` only after the logs show the expected protocol, three successful flips, and three distinct model requests following their results over at least 62 seconds. Its `observation.offeredAfterFlip` array reports whether each of those requests offered the new tool. To check the validator against the committed logs, run `node --test observations/goose-1.62.0/catalog-check.test.mjs` from the built probe checkout.
