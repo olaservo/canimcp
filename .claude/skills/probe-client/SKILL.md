@@ -40,6 +40,8 @@ Probe what users install, under the rules in `probe/README.md` "Builds and exper
 
 Use the version or commit given with the request. Otherwise take the newest stable release: `npm view <package> version`, the PyPI JSON for the package, or the newest release tag in `../../_clients/<source>` (the `source` in `probe/registry/clients.json`). Take a pre-release only when the earlier records were made on one. Tell Ola in one line which version replaces which.
 
+Before installing, inspect the committed capture indexes and any open results PR for the requested build and configuration. Reuse matching captures and exercise missing scenarios. Repeat a covered case when the request calls for reproduction, when the classifier needs a new observation, or when the build or configuration changed. A newer source note alone does not invalidate captures of a released binary.
+
 ## Step 2: Prepare the checkout on sandyland
 
 ```

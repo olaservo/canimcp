@@ -45,9 +45,9 @@ sources:
     commit: 38884a82
     path: packages/coding-agent/docs/mcp.md:Control tool exposure
     date: 2026-12-06
-  - url: https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/pi-mono-tool-result-handling.md
+  - url: https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/pi-mono-tool-result-handling.md
     title: How pi-mono handles MCP tool results, for what a script and the model receive on each route
-    commit: 711f1f6
+    commit: 7b846008eedbeb5e2a22883e16e31069b0acc8ae
     date: 2026-11-16
 status: current
 lastVerified: 2026-12-06
