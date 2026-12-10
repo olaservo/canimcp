@@ -28,7 +28,7 @@ import { buildStandings, standingsPage } from './lib/standings.js';
 import { buildCapabilityIndex } from './lib/capability-index.js';
 import { capabilityJson, capabilityPage, indexJson, matrixPage, matrixUrl } from './lib/capability-pages.js';
 import { revisionViews } from './lib/capabilities.js';
-import { KIND_LABEL, KIND_MEANING, KINDS, kindOf, noteKindLabel } from './lib/kinds.js';
+import { KIND_LABEL, KIND_MEANING, KINDS, kindOf, showNoteKind } from './lib/kinds.js';
 import { parseFrontmatter } from './lib/frontmatter.js';
 import { SERVER as MCP_SERVER, TOOLS as MCP_TOOLS } from '../worker/mcp-tools.js';
 
@@ -191,7 +191,7 @@ for (const f of noteFiles) {
   let body = siteLinks(text.slice(block[0].length).trim(), 'research', `research/${f}`);
 
   const meta = [
-    `Kind: ${noteKindLabel(fm.kind)}`,
+    showNoteKind(fm.kind) && `Kind: ${fm.kind}`,
     `Status: ${fm.status}`,
     fm.lastVerified && `Last verified: ${fm.lastVerified}`,
     fm.clients?.length && `Clients: ${fm.clients.map((c) => (cardFiles.includes(`${c}.md`) ? `[${c}](${cardUrl(c)})` : c)).join(', ')}`,
@@ -241,7 +241,7 @@ const olderIndexes = Object.fromEntries(views.slice(1).map((v) => [v, indexAt(v)
 // A capability recorded only on an older revision still gets a page.
 const capIndex = indexAt(views[0], Object.values(olderIndexes).flatMap((i) => i.capabilities.map((c) => c.id)));
 const standings = buildStandings(capIndex);
-page({ url: '/standings', title: 'Client standings', description: standings.scoring, md: standingsPage(standings), lastmod: lastmod('data') });
+page({ url: '/standings', title: 'Client standings', description: standings.coverage, md: standingsPage(standings), lastmod: lastmod('data') });
 {
   const slugs = new Set(capIndex.capabilities.map((c) => c.slug));
   if (slugs.size !== capIndex.capabilities.length) throw new Error('two capability ids share a page slug');
@@ -312,32 +312,31 @@ page({
   lastmod: newest(pages.filter((p) => p.url.startsWith('/clients/')).map((p) => p.lastmod)),
 });
 
-// The research index: one table per kind of finding, then the same notes by client.
-const NOTE_KINDS = [
-  ['idiosyncrasy', 'Idiosyncrasies', 'One client behaves unlike the others.'],
-  ['nuance', 'Nuances', 'The status is right, and the behaviour has conditions that matter.'],
-  ['gap', 'Gaps', 'Something the spec or the ecosystem does not cover, or covers badly.'],
-  ['misconception', 'Assumptions we revisited', 'What we learned when we checked our assumptions against client source code or our own probe runs.'],
-  ['in-flight', 'In flight', 'Work under way in the spec repositories, a SEP or a working group.'],
+// The research index highlights two kinds of client behavior. The JSON index includes every kind.
+const RESEARCH_SECTIONS = [
+  ['idiosyncrasy', 'Idiosyncrasies', 'What does this client do its own way? These notes describe distinctive implementation choices.'],
+  ['nuance', 'Nuances', 'When can you rely on a supported feature? These notes describe the conditions and limits.'],
 ];
 {
   const capPage = Object.fromEntries(capIndex.capabilities.map((c) => [c.id, `/capabilities/${c.slug}`]));
   const titles = Object.fromEntries(clients.map(([id, c]) => [id, c.title]));
   const clientLink = (c) => (cardFiles.includes(`${c}.md`) ? `[${titles[c] ?? c}](${cardUrl(c)})` : titles[c] ?? c);
   const capLink = (c) => (capPage[c] ? `[\`${c}\`](${capPage[c]})` : `\`${c}\``);
-  const anchor = (label) => label.toLowerCase().replace(/\s+/g, '-');
-  const unknown = notes.filter((n) => !NOTE_KINDS.some(([k]) => k === n.fm.kind));
-  if (unknown.length) throw new Error(`research/${unknown[0].id}.md: kind "${unknown[0].fm.kind}" has no section on the research index`);
-  const groups = NOTE_KINDS.map(([kind, label, meaning]) => ({ kind, label, meaning, list: notes.filter((n) => n.fm.kind === kind) })).filter((g) => g.list.length);
+  const noteFields = readJson('schema', 'research-note.schema.json').properties;
+  const unknown = notes.find((n) => !noteFields.kind.enum.includes(n.fm.kind));
+  if (unknown) throw new Error(`research/${unknown.id}.md: unknown kind "${unknown.fm.kind}"`);
+  const groups = RESEARCH_SECTIONS.map(([kind, label, meaning]) => ({
+    label, meaning, list: notes.filter((n) => n.fm.kind === kind),
+  })).filter((g) => g.list.length);
   const row = (n) => `| [${n.fm.title}](${n.url})${n.fm.status === 'current' ? '' : ` (${n.fm.status})`} | ${(n.fm.clients ?? []).map(clientLink).join(', ')} | ${(n.fm.capabilities ?? []).map(capLink).join(', ')} | ${n.fm.lastVerified ?? ''} |`;
-  const sections = groups.map((g) => `${g.kind === 'misconception' ? '<a id="misconceptions"></a>\n\n' : ''}## ${g.label}\n\n${g.meaning}\n\n| Note | Clients | Capabilities | Verified |\n|---|---|---|---|\n${g.list.map(row).join('\n')}`).join('\n\n');
+  const sections = groups.map((g) => `## ${g.label}\n\n${g.meaning}\n\n| Note | Clients | Capabilities | Verified |\n|---|---|---|---|\n${g.list.map(row).join('\n')}`).join('\n\n');
   const assessmentRows = notes.flatMap(({ fm, url }) => (fm.specAssessments ?? []).map((a) =>
     `| ${a.level} | ${assessmentOutcome[a.outcome]} | ${a.finding.replace(/\|/g, '\\|')} | [${fm.title.replace(/\|/g, '\\|')}](${url}#spec-assessments)${fm.status === 'current' ? '' : ' (' + fm.status + ')'} | ${assessmentLinks(a)} |`));
-  const assessmentIntro = '# Spec assessments\n\nThese research findings compare a specific client behavior with a dated MCP requirement. Each outcome applies to the cited implementation and clause. [All research notes](/research/).\n\n';
+  const assessmentIntro = '# Spec assessments\n\nThese research findings compare a specific client behavior with a dated MCP requirement. Each outcome applies to the cited implementation and clause. [Research notes](/research/).\n\n';
   const assessmentTable = assessmentRows.length
     ? ['| Level | Outcome | Finding | Note | Sources |', '|---|---|---|---|---|', ...assessmentRows].join('\n')
     : 'No findings have a spec assessment yet.';
-  const levels = readJson('schema', 'research-note.schema.json').properties.specAssessments.items.properties.level.enum;
+  const levels = noteFields.specAssessments.items.properties.level.enum;
   const assessmentFilters = `<form id="assessment-filters" hidden>
 <label>Requirement level <select name="level"><option value="">All levels</option>${levels.map((level) => `<option>${level}</option>`).join('')}</select></label>
 <label>Outcome <select name="assessment"><option value="">All outcomes</option>${Object.entries(assessmentOutcome).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}</select></label>
@@ -349,16 +348,12 @@ const NOTE_KINDS = [
     humanMd: assessmentIntro + assessmentFilters + '\n\n' + assessmentTable + '\n',
     lastmod: lastmod('research'),
   });
-  const noteClients = [...new Set(notes.flatMap((n) => n.fm.clients ?? []))].sort();
-  const byClient = noteClients.map((c) => {
-    const list = notes.filter((n) => (n.fm.clients ?? []).includes(c));
-    return `| ${clientLink(c)} | ${list.length} | ${list.map((n) => `[${n.fm.title}](${n.url})`).join('<br>')} |`;
-  }).join('\n');
+  const jumpLinks = groups.map((g) => `[${g.label}](#${g.label.toLowerCase()})`).join(' · ');
   page({
     url: '/research/',
     title: 'Research notes',
-    description: `${notes.length} notes on MCP client behaviour that a support matrix cannot express, each citing the source it was read from.`,
-    md: `# Research notes\n\n${notes.length} notes on client behaviour that a support matrix cannot express. Each cites the repository, commit and path it was read from. [Filter findings with a spec assessment](/research/assessments).\n\n| Kind | Notes | What it is |\n|---|---|---|\n${groups.map((g) => `| [${g.label}](#${anchor(g.label)}) | ${g.list.length} | ${g.meaning} |`).join('\n')}\n\nThe same notes are listed [by client](#by-client) below. A note marked stale describes behaviour that has since changed.\n\n${sections}\n\n## By client\n\n| Client | Notes | Titles |\n|---|---|---|\n${byClient}\n`,
+    description: 'Distinctive MCP client behavior and the conditions that qualify feature support.',
+    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a><a id="assumptions-we-revisited"></a><a id="misconceptions"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\n${sections}\n`,
     lastmod: newest(pages.filter((p) => p.url.startsWith('/research/')).map((p) => p.lastmod)),
   });
 }
@@ -388,7 +383,7 @@ const registry = page({
   title: SITE_NAME,
   description: TAGLINE,
   type: 'website',
-  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Client standings](/standings) ranks clients by recorded full feature support.\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/): ${notes.length} notes on behaviour a matrix cannot express.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
+  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Client standings](/standings) ranks clients by recorded full feature support.\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/) covers client idiosyncrasies and nuances of feature support.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
   lastmod: lastmod('web/registry.md'),
 });
 // The registry overview lists every other page, so it is as new as the newest of them.
@@ -651,7 +646,7 @@ ${mdLink('Capabilities observed in traffic', '/observed', 'capabilities clients 
 
 ## Research notes
 
-${mdLink('Research notes', '/research/', `${notes.length} notes, each with a one-paragraph summary`)}
+${mdLink('Research notes', '/research/', 'client idiosyncrasies and nuances of feature support')}
 - [Research notes index](${abs('/research/llms.txt')}): the section index
 
 ## Data

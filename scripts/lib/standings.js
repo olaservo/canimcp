@@ -22,12 +22,13 @@ export function buildStandings(index) {
     const previous = clients[i - 1];
     client.rank = previous?.counts.full === client.counts.full ? previous.rank : i + 1;
   }
-  return { revision: index.revision, scoring, eligibleCapabilities: eligible.map((cap) => cap.id), clients };
+  const coverage = `These standings cover only the ${clients.length} clients in the CanIMCP registry. Coverage leans toward open-source clients because we can check their code directly.`;
+  return { revision: index.revision, coverage, scoring, eligibleCapabilities: eligible.map((cap) => cap.id), clients };
 }
 
-export function standingsPage({ revision, scoring, eligibleCapabilities, clients }) {
+export function standingsPage({ revision, coverage, scoring, eligibleCapabilities, clients }) {
   const lines = [
-    '# Client standings', '', 'Which clients have the most MCP features recorded as fully supported?', '',
+    '# Client standings', '', coverage, '',
     `${scoring} The [full matrix](/capabilities/) has ${eligibleCapabilities.length} eligible rows for the ${revision} baseline.`, '',
     'Select a full-support count to see the features behind it. The revision column shows which protocol version the client can negotiate with this baseline.', '',
     '| Rank | Client | Full | Partial | Opt-in | Unsupported | Unknown | Kind | Revision |',

@@ -13,6 +13,7 @@ No client source is copied here. Entries quote short excerpts with the repositor
 
 ## Other ways to compare clients
 
+- [MCPJam’s Can I Use MCP?](https://caniuse.dev/) compares feature support across hosts for capabilities such as sampling, elicitation, and roots.
 - [evalstate’s MCP adoption dashboard](https://huggingface.co/spaces/evalstate/mcp-adoption) charts protocol and capability adoption in traffic to Hugging Face’s MCP server.
 - [StackOne’s MCP clients scorecard](https://mcpclients.dev/) compares features across clients and links its [scoring rubric and evidence](https://github.com/StackOneHQ/mcp-clients-scorecard).
 - The [MCP community’s extension support matrix](https://modelcontextprotocol.io/extensions/client-matrix) focuses on official extensions.

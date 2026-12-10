@@ -54,7 +54,7 @@ export const TOOLS = [
   {
     name: 'search_research_notes',
     title: 'Search research notes',
-    description: 'Finds research notes on MCP client behaviour that a support status cannot express: gaps, assumptions CanIMCP revisited, idiosyncrasies and in-flight changes. Filters by keyword, client id, capability id and spec assessment. For a documented departure from a MUST, pass assessment="not-met" and level="MUST". Returns matching assessments with clause and evidence links. With no arguments it lists every note.',
+    description: 'Finds research notes on MCP client behaviour that a support status cannot express: gaps, nuances, idiosyncrasies and in-flight changes. Filters by keyword, client id, capability id and spec assessment. For a documented departure from a MUST, pass assessment="not-met" and level="MUST". Returns matching assessments with clause and evidence links. With no arguments it lists every note.',
   },
   {
     name: 'get_research_note',
