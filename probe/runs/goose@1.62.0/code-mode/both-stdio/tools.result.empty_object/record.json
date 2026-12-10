@@ -1,0 +1,45 @@
+{
+  "client": "goose",
+  "capability": "tools.result.content",
+  "scenario": "tools.result.empty_object",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-10",
+    "scenario": "tools.result.empty_object",
+    "clientVersion": "1.62.0",
+    "config": "code-mode",
+    "configKind": "setting",
+    "build": {
+      "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+      "channel": "release"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.empty_object",
+    "note": "tool not offered to the model",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "empty_object",
+      "api": "chat",
+      "toolOffered": false,
+      "toolCalled": false,
+      "resultSentToModel": false,
+      "form": "unknown",
+      "markers": [],
+      "negotiatedRevision": "2026-07-28",
+      "serverMode": "raw",
+      "notes": [],
+      "finalText": "PROBE_TOOL_NOT_OFFERED: no tool matching probe_empty_object among 4 tools."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 474,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}
