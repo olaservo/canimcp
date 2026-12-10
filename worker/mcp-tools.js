@@ -20,7 +20,7 @@ canimcp is an alpha and a work in progress. Statuses, notes and probe results ma
 
 Rows describe each client on the current revision, 2026-07-28, or on the newest revision it speaks when it cannot negotiate that one. get_client, find_capability_support and list_capabilities take a revision, such as 2025-11-25, and answer as a server offering that revision as its newest would see each client: the client negotiates the newest revision it speaks at or below it, and its record for that revision replaces the rows that differ. A client marked recordedPerRevision false has one set of rows for every revision it speaks.
 
-Start with list_clients for client ids or list_capabilities for capability ids. find_capability_support compares one capability across clients. get_client returns one client's entry. get_probe_results returns what the probe and the MCP conformance suite saw one client do, by configuration. search_research_notes and get_research_note cover behaviour a status cannot express. Every tool is read-only, and results link to the page on https://canimcp.io they came from.
+For a named host and feature, start with get_client using id, capability and view="summary". Use product names or IDs. Ambiguous names return choices. For a target set, use find_capability_support with clients or kind and any alsoRequires. For actual model or wire behaviour, use get_probe_results with the exact scenario and transport. Use the catalogs to browse and the research tools for deeper explanations. All tools are read-only.
 
 The skill at skill://check-mcp-client-support/SKILL.md explains how to answer a client-support question with these tools and how to read the evidence.`,
 };
@@ -29,12 +29,12 @@ export const TOOLS = [
   {
     name: 'list_clients',
     title: 'List clients',
-    description: 'Lists every MCP client in the registry with its id, vendor, category, the protocol revisions it speaks and the one it prefers. Call this first to get the client ids the other tools take.',
+    description: 'Lists every MCP client in the registry with its id, vendor, category, the protocol revisions it speaks and the one it prefers. Use this to browse coverage. Named-client lookups accept a product name directly.',
   },
   {
     name: 'get_client',
     title: 'Get one client',
-    description: 'Returns the registry entry for one MCP client: each capability with its status, notes, evidence and research note ids, plus the SDK and the commit the source was read at. Pass `capability` to get only that capability and the ones beneath it. Pass `revision` to get the entry as a server offering that protocol revision sees it.',
+    description: 'Returns the registry entry for one MCP client: each capability with its status, notes, evidence and research note ids, plus the SDK and the commit the source was read at. For a single question pass the capability and view="summary" for the exact status, inherited conditions and citations. With no view the existing capability subtree is returned. Pass `revision` to get the entry as a server offering that protocol revision sees it.',
   },
   {
     name: 'list_capabilities',
@@ -43,13 +43,13 @@ export const TOOLS = [
   },
   {
     name: 'find_capability_support',
-    title: 'Compare one capability across clients',
-    description: 'Answers "which clients support X". For one capability id, returns each client\'s status with its notes and evidence, a summary of the probe\'s runs, what telemetry observed, where the tiers disagree, the clients that have no record for it, and the capability\'s lifecycle across protocol revisions. Pass `revision` for each client\'s row on that protocol revision.',
+    title: 'Compare support across clients',
+    description: 'Answers "which clients support X". For one capability id, returns each client\'s status with its notes and evidence, a summary of the probe\'s runs, what telemetry observed, where the tiers disagree, the clients that have no record for it, and the capability\'s lifecycle across protocol revisions. Pass clients or kind for a compact checklist. Add alsoRequires for other required features. Each row preserves gaps and qualification notes. Pass revision for the offered protocol revision.',
   },
   {
     name: 'get_probe_results',
     title: 'Get probe results for a client',
-    description: 'Returns verified-tier results from the canimcp probe for one client: for each probe scenario, what reached the model or the server, with the client version, model API, protocol revision and a link to the captures. For the image scenario it also says whether the image arrived as an image, as base64 text, or not at all. Also returns the MCP conformance suite\'s results, with check counts. Each result names its configuration and the configuration\'s kind: default (stock settings), setting (a documented switch) or harness (probe-written code that uses an API the client leaves to the application). Covers clients that have no registry entry. Pass `capability`, `configKind`, `config`, `revision` or `source` to narrow the results.',
+    description: 'Returns verified-tier results from the canimcp probe for one client: for each probe scenario, what reached the model or the server, with the client version, model API, protocol revision and a link to the captures. For the image scenario it also says whether the image arrived as an image, as base64 text, or not at all. Also returns the MCP conformance suite\'s results, with check counts. Each result names its configuration and the configuration\'s kind: default (stock settings), setting (a documented switch) or harness (probe-written code that uses an API the client leaves to the application). Covers clients that have no registry entry. Narrow by scenario, transport, clientVersion, modelApi, platform, capability, configKind, config, revision or source. Pass config as a list to compare settings.',
   },
   {
     name: 'search_research_notes',

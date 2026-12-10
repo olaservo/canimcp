@@ -485,6 +485,21 @@ function publishJson(rel, data) {
 publishJson('data/clients.json', readJson('data', 'clients.json'));
 publishJson('data/spec-versions.json', readJson('data', 'spec-versions.json'));
 const dataFiles = ['/data/clients.json', '/data/spec-versions.json', '/data/clients/index.json', '/data/verified/index.json', '/data/research/index.json'];
+// Only advertise immutable evidence links when the working data matches its commit.
+const evidencePaths = ['data/clients.json', 'data/verified', 'research', 'probe/runs', 'probe/conformance'];
+let lookupSnapshot = null;
+try {
+  const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  if (!git(['status', '--porcelain', '--untracked-files=normal', '--', ...evidencePaths])) {
+    const lastChange = git(['log', '-1', '--format=%H', '--', ...evidencePaths]);
+    // A merge can combine evidence from two parents. Verify the selected tree.
+    if (/^[a-f0-9]{40}$/.test(lastChange)) {
+      lookupSnapshot = git(['diff', '--name-only', lastChange, 'HEAD', '--', ...evidencePaths])
+        ? git(['rev-parse', 'HEAD']) : lastChange;
+    }
+  }
+} catch { /* Source archives can still serve unpinned pages. */ }
+write('data/lookup-snapshot.json', JSON.stringify(lookupSnapshot) + '\n');
 publishJson('data/research/index.json', notes.map(({ id, fm, url }) => ({
   id, title: fm.title, kind: fm.kind, status: fm.status, summary: fm.summary,
   clients: fm.clients ?? [], capabilities: fm.capabilities ?? [], specVersions: fm.specVersions ?? [],

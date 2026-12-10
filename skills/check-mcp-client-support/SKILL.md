@@ -22,13 +22,12 @@ Use the MCP server at `https://canimcp.io/mcp` when it is connected. Otherwise f
 
 `https://canimcp.io/openapi.json` describes the JSON. Every page on the site is Markdown at its URL plus `.md`, and each capability has a page at `/capabilities/{slug}`.
 
-## Steps
+## Choose the shortest route
 
-1. Find the capability id. Ids are dotted paths that follow the wire field names, such as `elicitation.url`, `roots.listChanged` and `tools.result.structuredContent`. Call `list_capabilities` when unsure.
-2. Call `find_capability_support` with the id. When the server in question offers an older protocol revision as its newest, such as `2025-11-25`, pass it as `revision`.
-3. Read each client's `status` together with its `evidence`. Do not report the status alone.
-4. When a client's result has `research` ids, read those notes before answering. They hold the cases a status cannot express.
-5. When the `verified` part of a row is present, call `get_probe_results` for that client. The probe ran the real client against a fixture server and recorded what the client sent to its model or the server. The results also hold the MCP conformance suite's scenarios, with a `status` and check counts.
+- **One named client and feature.** Call `get_client({"id":"goose","capability":"URL elicitation","view":"summary"})`. It includes the scoped status, parent conditions, evidence with its revision, and related research. Check the conditions before giving a yes or no. Supply `revision` if the server offers an older protocol. Omit `view` to inspect the original subtree.
+- **Several targets or required features.** Call `find_capability_support({"capability":"elicitation.url","alsoRequires":["sampling"],"clients":["goose","Visual Studio Code"]})`. For all shipped hosts use `kind:"host"`. Read the primary status and each additional requirement separately. A partial or opt-in result needs its condition. A missing record leaves the requirement open.
+- **What actually happened on a run.** Call `get_probe_results({"client":"Microsoft Agent Framework","scenario":"tools.result.summary_and_data","transport":"stdio","clientVersion":"1.25.0","config":["default","both"],"revision":"2026-07-28","source":"probe"})`. Include platform and modelApi if they matter. Empty results mean no matching run. The record link opens the exact capture or conformance summary when a snapshot is available.
+- **Unclear names.** Use the choices returned for an ambiguous surface. Use `list_clients` and `list_capabilities` to browse when the term is unknown. Read the research note when the question needs its sources or the summaries leave a condition unresolved.
 
 ## Reading the answer
 
