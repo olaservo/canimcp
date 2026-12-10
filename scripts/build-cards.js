@@ -17,7 +17,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 
 import { join } from 'path';
 import { evidenceUrl, observedSourceLabel } from './lib/data-sources.js';
 import { KIND_MEANING, kindOf } from './lib/kinds.js';
-import { newestRevision, recordedPerRevision } from './lib/capabilities.js';
+import { capabilityNodes, newestRevision, recordedPerRevision } from './lib/capabilities.js';
 
 const REGISTRY = 'data/clients.json';
 const RESEARCH_DIR = 'research';
@@ -465,8 +465,7 @@ function statusCell(node) {
 
 /** A short human citation for one evidence record. */
 function citation(e) {
-  const url = evidenceUrl(e);
-  const bits = [e.source === 'apify/mcp-client-capabilities' && url ? `[Apify’s client capability index](${url})` : e.source];
+  const bits = [e.source];
   if (e.commit) bits.push(`\`${e.commit}\``);
   if (e.path) bits.push(`\`${e.path}\``);
   if (e.scenario) bits.push(e.scenario);
@@ -503,6 +502,18 @@ function renderCard(id, entry, notes, verified, observed) {
   const row = (k, v) => v && L.push(`| ${k} | ${escapeCell(v)} |`);
   row('Registry id', `\`${id}\``);
   row('Vendor', m.vendor);
+  const curated = new Map();
+  for (const revision of [entry, ...Object.values(entry.byProtocolVersion ?? {})]) {
+    for (const { node } of capabilityNodes(revision)) {
+      for (const evidence of node.evidence ?? []) {
+        if (evidence.source === 'apify/mcp-client-capabilities' && evidenceUrl(evidence)) {
+          curated.set(evidenceUrl(evidence), evidence.commit);
+        }
+      }
+    }
+  }
+  row('Curated declarations', [...curated].map(([url, pin]) =>
+    `[Apify’s client capability index${pin ? ` at ${pin}` : ''}](${url})`).join(', '));
   row('Kind', `${kindOf(entry)}. ${KIND_MEANING[kindOf(entry)]}`);
   row('Speaks MCP via', entry.speaksMcpVia ? `\`${entry.speaksMcpVia.name}\`${entry.speaksMcpVia.kind ? ` (${entry.speaksMcpVia.kind})` : ''}` : '');
   row('Category', entry.category);

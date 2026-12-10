@@ -8,6 +8,7 @@ AI code editor from Anysphere. Closed source, so nothing here is a read. The ent
 |---|---|
 | Registry id | `cursor` |
 | Vendor | Anysphere |
+| Curated declarations | [Apify’s client capability index at 2b28e97](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | ide |
 | Licence | closed source |

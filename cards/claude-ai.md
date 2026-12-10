@@ -8,6 +8,7 @@ Anthropic's chat product. Closed source, so nothing here is a read. The entry jo
 |---|---|
 | Registry id | `claude-ai` |
 | Vendor | Anthropic |
+| Curated declarations | [Apify’s client capability index at 2b28e97](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | chat |
 | Licence | closed source |

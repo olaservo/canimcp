@@ -8,6 +8,7 @@ OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp 3.6
 |---|---|
 | Registry id | `openai-codex` |
 | Vendor | OpenAI |
+| Curated declarations | [Apify’s client capability index at 4406120](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | cli |
 | Platforms | windows, macos, linux |
@@ -334,7 +335,7 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 ## Where the evidence disagrees
 
 - **transports.streamableHttp** — recorded as `full`, but declared-tier evidence at `2025-06-18` says `unsupported`.
-  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) `4406120` (2026-02-02) — Records stdio only. Streamable HTTP with OAuth is a large part of the client crate.
+  <br>apify/mcp-client-capabilities `4406120` (2026-02-02) — Records stdio only. Streamable HTTP with OAuth is a large part of the client crate.
 
 ## Research notes
 

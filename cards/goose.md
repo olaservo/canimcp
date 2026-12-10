@@ -8,6 +8,7 @@ Open-source agent from Block, shipping as a desktop app and a CLI from one Rust 
 |---|---|
 | Registry id | `goose` |
 | Vendor | Block |
+| Curated declarations | [Apify’s client capability index at 4406120](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | agent-framework |
 | Platforms | windows, macos, linux |
@@ -248,7 +249,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 ## Where the evidence disagrees
 
 - **elicitation** — recorded as `full`, but declared-tier evidence at `2025-03-26` says `unsupported`.
-  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) `4406120` (2026-02-02) — No elicitation key on the goose record. Form and URL mode are implemented, and form is declared.
+  <br>apify/mcp-client-capabilities `4406120` (2026-02-02) — No elicitation key on the goose record. Form and URL mode are implemented, and form is declared.
 
 ## Research notes
 

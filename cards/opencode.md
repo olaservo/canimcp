@@ -8,6 +8,7 @@ Open-source terminal coding agent, TypeScript on the official MCP TypeScript SDK
 |---|---|
 | Registry id | `opencode` |
 | Vendor | Anomaly |
+| Curated declarations | [Apify’s client capability index at 4406120](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | cli |
 | Platforms | windows, macos, linux |
@@ -532,7 +533,7 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 ## Where the evidence disagrees
 
 - **transports.streamableHttp** — recorded as `full`, but declared-tier evidence at `2025-06-18` says `unsupported`.
-  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) `4406120` (2026-02-02) — Records stdio only, at 2025-06-18, on platform "web". opencode is a terminal agent on the three desktop platforms and negotiates 2025-11-25, and every remote server it connects to uses Streamable HTTP.
+  <br>apify/mcp-client-capabilities `4406120` (2026-02-02) — Records stdio only, at 2025-06-18, on platform "web". opencode is a terminal agent on the three desktop platforms and negotiates 2025-11-25, and every remote server it connects to uses Streamable HTTP.
 
 ## Research notes
 

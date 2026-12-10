@@ -8,6 +8,7 @@ Open-source coding agent shipping as a VS Code extension and a CLI from one mono
 |---|---|
 | Registry id | `cline` |
 | Vendor | Cline Bot Inc. |
+| Curated declarations | [Apify’s client capability index at 4406120](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | ide |
 | Platforms | windows, macos, linux |
@@ -180,11 +181,11 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 ## Where the evidence disagrees
 
 - **transports.sse** — recorded as `full`, but declared-tier evidence at `2025-06-18` says `unsupported`.
-  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) `4406120` (2026-02-02) — Records stdio only. The extension and the CLI both build SSE and Streamable HTTP transports from a url config, and both ship an OAuth flow that only applies to them.
+  <br>apify/mcp-client-capabilities `4406120` (2026-02-02) — Records stdio only. The extension and the CLI both build SSE and Streamable HTTP transports from a url config, and both ship an OAuth flow that only applies to them.
 - **transports.streamableHttp** — recorded as `full`, but declared-tier evidence at `2025-06-18` says `unsupported`.
-  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) `4406120` (2026-02-02) — Records stdio only. The extension and the CLI both build SSE and Streamable HTTP transports from a url config, and both ship an OAuth flow that only applies to them.
+  <br>apify/mcp-client-capabilities `4406120` (2026-02-02) — Records stdio only. The extension and the CLI both build SSE and Streamable HTTP transports from a url config, and both ship an OAuth flow that only applies to them.
 - **resources** — recorded as `partial`, but declared-tier evidence at `2025-06-18` says `full`.
-  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) `4406120` (2026-02-02) — Records resources as full. The read finds a list and a UI tab, and no path from either to the model or to the resource contents.
+  <br>apify/mcp-client-capabilities `4406120` (2026-02-02) — Records resources as full. The read finds a list and a UI tab, and no path from either to the model or to the resource contents.
 
 ## Research notes
 

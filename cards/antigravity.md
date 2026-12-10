@@ -8,6 +8,7 @@ Google's agentic IDE and CLI, the successor to Gemini CLI for consumer accounts.
 |---|---|
 | Registry id | `antigravity` |
 | Vendor | Google |
+| Curated declarations | [Apify’s client capability index at 2b28e97](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | ide |
 | Platforms | windows, macos, linux |
@@ -74,7 +75,7 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 ## Where the evidence disagrees
 
 - **elicitation** — recorded as `untested`, but declared-tier evidence at `2025-06-18` says `unsupported`.
-  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) `2b28e97` (2026-11-11) — No elicitation key on the antigravity-client record.
+  <br>apify/mcp-client-capabilities `2b28e97` (2026-11-11) — No elicitation key on the antigravity-client record.
 
 ## Research notes
 

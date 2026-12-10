@@ -8,6 +8,7 @@ Microsoft's editor. Its MCP client is hand-written in the workbench, with no MCP
 |---|---|
 | Registry id | `vscode` |
 | Vendor | Microsoft |
+| Curated declarations | [Apify’s client capability index at 2b28e97](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | ide |
 | Platforms | windows, macos, linux, web |

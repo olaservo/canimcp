@@ -8,6 +8,7 @@ Anthropic's coding agent for the terminal and IDEs. Closed source, so nothing he
 |---|---|
 | Registry id | `claude-code` |
 | Vendor | Anthropic |
+| Curated declarations | [Apify’s client capability index at 2b28e97](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | cli |
 | Licence | closed source |
@@ -71,7 +72,7 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 ## Where the evidence disagrees
 
 - **elicitation** — recorded as `untested`, but declared-tier evidence at `2025-06-18` says `unsupported`.
-  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) `2b28e97` (2026-11-15) — No elicitation key on the claude-code record.
+  <br>apify/mcp-client-capabilities `2b28e97` (2026-11-15) — No elicitation key on the claude-code record.
 
 ## Provenance
 
