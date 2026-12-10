@@ -341,30 +341,39 @@ function buildServer(read) {
       query: str.optional().describe('Keywords matched against note ids, titles and summaries. Example: session recovery'),
       client: str.optional().describe('Registry id of a client, to list only its notes. Example: opencode'),
       capability: str.optional().describe('Capability id, to list only notes about it. Example: roots.listChanged'),
+      assessment: z.enum(['any', 'met', 'not-met']).optional().describe('Require a spec assessment, optionally with this outcome. Omit to include unassessed notes.'),
+      level: z.enum(['MUST', 'MUST NOT', 'SHOULD', 'SHOULD NOT']).optional().describe('Normative level of the same assessed finding.'),
     }),
     outputSchema: z.object({
       notes: z.array(z.object({
         id: str, title: str, kind: str, status: str, summary: str, clients: z.array(str), capabilities: z.array(str),
         lastVerified: nullable(str), page: str,
+        specAssessments: z.array(z.object({
+          finding: str, level: str, outcome: str, clauses: z.array(str), evidence: str,
+        })).optional(),
       })),
     }),
-  }, async ({ query, client, capability }) => {
+  }, async ({ query, client, capability, assessment, level }) => {
     const index = await read('/data/research/index.json');
     const words = (query ?? '').toLowerCase().split(/[^a-z0-9./_-]+/).filter((w) => w.length > 1);
     const scored = [];
     for (const n of index) {
       if (client && !n.clients.includes(client)) continue;
       if (capability && !n.capabilities.some((c) => under(c, capability) || under(capability, c))) continue;
+      const matches = (n.specAssessments ?? []).filter((a) =>
+        (!assessment || assessment === 'any' || a.outcome === assessment) && (!level || a.level === level));
+      if ((assessment || level) && !matches.length) continue;
       const text = { title: n.title.toLowerCase(), id: n.id, summary: n.summary.toLowerCase() };
       const score = words.reduce((s, w) => s + (text.title.includes(w) ? 3 : 0) + (text.id.includes(w) ? 2 : 0) + (text.summary.includes(w) ? 1 : 0), 0);
       if (words.length && !score) continue;
-      scored.push({ score, note: n });
+      scored.push({ score, note: n, matches });
     }
     scored.sort((a, b) => b.score - a.score);
     return ok({
-      notes: scored.map(({ note: n }) => ({
+      notes: scored.map(({ note: n, matches }) => ({
         id: n.id, title: n.title, kind: n.kind, status: n.status, summary: n.summary, clients: n.clients,
         capabilities: n.capabilities, lastVerified: n.lastVerified, page: n.page,
+        ...(matches.length ? { specAssessments: matches } : {}),
       })),
     });
   });

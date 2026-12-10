@@ -296,7 +296,7 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
       path: '/data/research/index.json',
       tag: 'research',
       summary: 'List the research notes',
-      description: 'Every research note with its kind, status, one-paragraph summary, and the clients and capabilities it covers. The note itself is Markdown at the `markdown` URL.',
+      description: 'Every research note with its kind, status, summary, clients, capabilities and any per-finding spec assessments. Filter specAssessments by level and outcome. The note itself is Markdown at the `markdown` URL.',
       returns: 'The id, title and summary of every research note',
       schema: {
         type: 'array',
@@ -312,6 +312,7 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
             clients: { type: 'array', items: str, description: 'Registry ids.' },
             capabilities: { type: 'array', items: str, description: 'Capability ids.' },
             specVersions: { type: 'array', items: str },
+            specAssessments: schema('research-note.json#/properties/specAssessments'),
             lastVerified: { type: ['string', 'null'] },
             page: uri,
             markdown: { ...uri, description: 'The note as Markdown.' },

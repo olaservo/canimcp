@@ -170,6 +170,14 @@ const toolResultPages = [];
 }
 
 // Research notes.
+const assessmentOutcome = { met: 'Met', 'not-met': 'Not met' };
+function assessmentLinks(assessment) {
+  const clauses = assessment.clauses.map((url) => {
+    const revision = new URL(url).pathname.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+    return `[Spec${revision ? ' ' + revision : ' clause'}](${url})`;
+  });
+  return [...clauses, `[Evidence](${assessment.evidence})`].join(' · ');
+}
 const notes = [];
 const noteFiles = readdirSync(join(root, 'research')).filter((f) => f.endsWith('.md')).sort();
 for (const f of noteFiles) {
@@ -190,6 +198,12 @@ for (const f of noteFiles) {
     fm.specVersions?.length && `Revisions: ${fm.specVersions.map((v) => `\`${v}\``).join(', ')}`,
   ].filter(Boolean).join(' · ');
   body = body.replace(/^(# .+)$/m, `$1\n\n${meta}`);
+
+  if (fm.specAssessments?.length) {
+    const findings = fm.specAssessments.map((a) =>
+      `- **${assessmentOutcome[a.outcome]} · ${a.level}** — ${a.finding} ${assessmentLinks(a)}`);
+    body += `\n\n## Spec assessments\n\n${findings.join('\n')}`;
+  }
 
   if (fm.sources?.length && !/^## Sources$/m.test(body)) {
     const items = fm.sources.map((s) => {
@@ -317,6 +331,24 @@ const NOTE_KINDS = [
   const groups = NOTE_KINDS.map(([kind, label, meaning]) => ({ label, meaning, list: notes.filter((n) => n.fm.kind === kind) })).filter((g) => g.list.length);
   const row = (n) => `| [${n.fm.title}](${n.url})${n.fm.status === 'current' ? '' : ` (${n.fm.status})`} | ${(n.fm.clients ?? []).map(clientLink).join(', ')} | ${(n.fm.capabilities ?? []).map(capLink).join(', ')} | ${n.fm.lastVerified ?? ''} |`;
   const sections = groups.map((g) => `## ${g.label}\n\n${g.meaning}\n\n| Note | Clients | Capabilities | Verified |\n|---|---|---|---|\n${g.list.map(row).join('\n')}`).join('\n\n');
+  const assessmentRows = notes.flatMap(({ fm, url }) => (fm.specAssessments ?? []).map((a) =>
+    `| ${a.level} | ${assessmentOutcome[a.outcome]} | ${a.finding.replace(/\|/g, '\\|')} | [${fm.title.replace(/\|/g, '\\|')}](${url}#spec-assessments)${fm.status === 'current' ? '' : ' (' + fm.status + ')'} | ${assessmentLinks(a)} |`));
+  const assessmentIntro = '# Spec assessments\n\nThese research findings compare a specific client behavior with a dated MCP requirement. Each outcome applies to the cited implementation and clause. [All research notes](/research/).\n\n';
+  const assessmentTable = assessmentRows.length
+    ? ['| Level | Outcome | Finding | Note | Sources |', '|---|---|---|---|---|', ...assessmentRows].join('\n')
+    : 'No findings have a spec assessment yet.';
+  const levels = readJson('schema', 'research-note.schema.json').properties.specAssessments.items.properties.level.enum;
+  const assessmentFilters = `<form id="assessment-filters" hidden>
+<label>Requirement level <select name="level"><option value="">All levels</option>${levels.map((level) => `<option>${level}</option>`).join('')}</select></label>
+<label>Outcome <select name="assessment"><option value="">All outcomes</option>${Object.entries(assessmentOutcome).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}</select></label>
+<span role="status"></span>
+</form>`;
+  page({
+    url: '/research/assessments', title: 'Spec assessments', description: 'Research findings filtered by MCP requirement level and assessed outcome.',
+    md: assessmentIntro + assessmentTable + '\n',
+    humanMd: assessmentIntro + assessmentFilters + '\n\n' + assessmentTable + '\n',
+    lastmod: lastmod('research'),
+  });
   const noteClients = [...new Set(notes.flatMap((n) => n.fm.clients ?? []))].sort();
   const byClient = noteClients.map((c) => {
     const list = notes.filter((n) => (n.fm.clients ?? []).includes(c));
@@ -326,7 +358,7 @@ const NOTE_KINDS = [
     url: '/research/',
     title: 'Research notes',
     description: `${notes.length} notes on MCP client behaviour that a support matrix cannot express, each citing the source it was read from.`,
-    md: `# Research notes\n\n${notes.length} notes on client behaviour that a support matrix cannot express. Each cites the repository, commit and path it was read from.\n\n| Kind | Notes | What it is |\n|---|---|---|\n${groups.map((g) => `| [${g.label}](#${anchor(g.label)}) | ${g.list.length} | ${g.meaning} |`).join('\n')}\n\nThe same notes are listed [by client](#by-client) below. A note marked stale describes behaviour that has since changed.\n\n${sections}\n\n## By client\n\n| Client | Notes | Titles |\n|---|---|---|\n${byClient}\n`,
+    md: `# Research notes\n\n${notes.length} notes on client behaviour that a support matrix cannot express. Each cites the repository, commit and path it was read from. [Filter findings with a spec assessment](/research/assessments).\n\n| Kind | Notes | What it is |\n|---|---|---|\n${groups.map((g) => `| [${g.label}](#${anchor(g.label)}) | ${g.list.length} | ${g.meaning} |`).join('\n')}\n\nThe same notes are listed [by client](#by-client) below. A note marked stale describes behaviour that has since changed.\n\n${sections}\n\n## By client\n\n| Client | Notes | Titles |\n|---|---|---|\n${byClient}\n`,
     lastmod: newest(pages.filter((p) => p.url.startsWith('/research/')).map((p) => p.lastmod)),
   });
 }
@@ -443,6 +475,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : `<link rel="canonical"
 `}<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="stylesheet" href="/style.css">
 ${p.matrix ? `<link rel="stylesheet" href="/matrix.css"><script type="application/json" id="matrix-data">${JSON.stringify(p.matrix).replace(/</g, '\\u003c')}</script><script src="/matrix.js" defer></script>` : ''}
+${p.url === '/research/assessments' ? '<script src="/assessments.js" defer></script>' : ''}
 <script>${themeJs}</script>
 ${jsonLd}</head>
 <body>
@@ -475,7 +508,7 @@ for (const p of pages) {
   write('404.html', renderHtml({ url: '/404', title: h1(md), description: 'There is no page at this URL.', md, lastmod: lastmod('web/404.md') }, { robots: 'noindex' }));
   write('404.md', markdownLinks(md));
 }
-for (const f of ['style.css', 'matrix.css', 'matrix.js', 'icon.svg', 'og.png', 'mascot.gif', 'webring-ola.gif', 'webring-mcp.gif']) copyFileSync(join(root, 'web', f), join(out, f));
+for (const f of ['style.css', 'matrix.css', 'matrix.js', 'assessments.js', 'icon.svg', 'og.png', 'mascot.gif', 'webring-ola.gif', 'webring-mcp.gif']) copyFileSync(join(root, 'web', f), join(out, f));
 
 // --- data and schemas -------------------------------------------------------
 
@@ -519,6 +552,7 @@ write('data/lookup-snapshot.json', JSON.stringify(lookupSnapshot) + '\n');
 publishJson('data/research/index.json', notes.map(({ id, fm, url }) => ({
   id, title: fm.title, kind: fm.kind, status: fm.status, summary: fm.summary,
   clients: fm.clients ?? [], capabilities: fm.capabilities ?? [], specVersions: fm.specVersions ?? [],
+  ...(fm.specAssessments && { specAssessments: fm.specAssessments }),
   lastVerified: fm.lastVerified ?? null, page: `${ORIGIN}${url}`, markdown: `${ORIGIN}${url}.md`,
 })));
 publishJson('data/standings.json', standings);
@@ -687,6 +721,8 @@ ${capIndex.capabilities.map((c) => mdLink(c.id, `/capabilities/${c.slug}`, `${Ob
 write('research/llms.txt', `# ${SITE_NAME}: research notes
 
 > Notes on MCP client behaviour that a support matrix cannot express, each citing the source it was read from.
+
+${mdLink('Spec assessments', '/research/assessments', 'findings with a cited requirement, an outcome and implementation evidence')}
 
 ## Notes
 
