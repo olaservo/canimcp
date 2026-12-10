@@ -28,7 +28,7 @@ import { buildStandings, standingsPage } from './lib/standings.js';
 import { buildCapabilityIndex } from './lib/capability-index.js';
 import { capabilityJson, capabilityPage, indexJson, matrixPage, matrixUrl } from './lib/capability-pages.js';
 import { revisionViews } from './lib/capabilities.js';
-import { KIND_LABEL, KIND_MEANING, KINDS, kindOf, noteKindLabel } from './lib/kinds.js';
+import { KIND_LABEL, KIND_MEANING, KINDS, kindOf, showNoteKind } from './lib/kinds.js';
 import { parseFrontmatter } from './lib/frontmatter.js';
 import { SERVER as MCP_SERVER, TOOLS as MCP_TOOLS } from '../worker/mcp-tools.js';
 
@@ -191,7 +191,7 @@ for (const f of noteFiles) {
   let body = siteLinks(text.slice(block[0].length).trim(), 'research', `research/${f}`);
 
   const meta = [
-    `Kind: ${noteKindLabel(fm.kind)}`,
+    showNoteKind(fm.kind) && `Kind: ${fm.kind}`,
     `Status: ${fm.status}`,
     fm.lastVerified && `Last verified: ${fm.lastVerified}`,
     fm.clients?.length && `Clients: ${fm.clients.map((c) => (cardFiles.includes(`${c}.md`) ? `[${c}](${cardUrl(c)})` : c)).join(', ')}`,
@@ -317,7 +317,6 @@ const NOTE_KINDS = [
   ['idiosyncrasy', 'Idiosyncrasies', 'One client behaves unlike the others.'],
   ['nuance', 'Nuances', 'The status is right, and the behaviour has conditions that matter.'],
   ['gap', 'Gaps', 'Something the spec or the ecosystem does not cover, or covers badly.'],
-  ['misconception', 'Assumptions we revisited', 'What we learned when we checked our assumptions against client source code or our own probe runs.'],
   ['in-flight', 'In flight', 'Work under way in the spec repositories, a SEP or a working group.'],
 ];
 {
@@ -326,11 +325,12 @@ const NOTE_KINDS = [
   const clientLink = (c) => (cardFiles.includes(`${c}.md`) ? `[${titles[c] ?? c}](${cardUrl(c)})` : titles[c] ?? c);
   const capLink = (c) => (capPage[c] ? `[\`${c}\`](${capPage[c]})` : `\`${c}\``);
   const anchor = (label) => label.toLowerCase().replace(/\s+/g, '-');
-  const unknown = notes.filter((n) => !NOTE_KINDS.some(([k]) => k === n.fm.kind));
+  const groupedNotes = notes.filter((n) => showNoteKind(n.fm.kind));
+  const unknown = groupedNotes.filter((n) => !NOTE_KINDS.some(([k]) => k === n.fm.kind));
   if (unknown.length) throw new Error(`research/${unknown[0].id}.md: kind "${unknown[0].fm.kind}" has no section on the research index`);
-  const groups = NOTE_KINDS.map(([kind, label, meaning]) => ({ kind, label, meaning, list: notes.filter((n) => n.fm.kind === kind) })).filter((g) => g.list.length);
+  const groups = NOTE_KINDS.map(([kind, label, meaning]) => ({ label, meaning, list: groupedNotes.filter((n) => n.fm.kind === kind) })).filter((g) => g.list.length);
   const row = (n) => `| [${n.fm.title}](${n.url})${n.fm.status === 'current' ? '' : ` (${n.fm.status})`} | ${(n.fm.clients ?? []).map(clientLink).join(', ')} | ${(n.fm.capabilities ?? []).map(capLink).join(', ')} | ${n.fm.lastVerified ?? ''} |`;
-  const sections = groups.map((g) => `${g.kind === 'misconception' ? '<a id="misconceptions"></a>\n\n' : ''}## ${g.label}\n\n${g.meaning}\n\n| Note | Clients | Capabilities | Verified |\n|---|---|---|---|\n${g.list.map(row).join('\n')}`).join('\n\n');
+  const sections = groups.map((g) => `## ${g.label}\n\n${g.meaning}\n\n| Note | Clients | Capabilities | Verified |\n|---|---|---|---|\n${g.list.map(row).join('\n')}`).join('\n\n');
   const assessmentRows = notes.flatMap(({ fm, url }) => (fm.specAssessments ?? []).map((a) =>
     `| ${a.level} | ${assessmentOutcome[a.outcome]} | ${a.finding.replace(/\|/g, '\\|')} | [${fm.title.replace(/\|/g, '\\|')}](${url}#spec-assessments)${fm.status === 'current' ? '' : ' (' + fm.status + ')'} | ${assessmentLinks(a)} |`));
   const assessmentIntro = '# Spec assessments\n\nThese research findings compare a specific client behavior with a dated MCP requirement. Each outcome applies to the cited implementation and clause. [All research notes](/research/).\n\n';
@@ -358,7 +358,7 @@ const NOTE_KINDS = [
     url: '/research/',
     title: 'Research notes',
     description: `${notes.length} notes on MCP client behaviour that a support matrix cannot express, each citing the source it was read from.`,
-    md: `# Research notes\n\n${notes.length} notes on client behaviour that a support matrix cannot express. Each cites the repository, commit and path it was read from. [Filter findings with a spec assessment](/research/assessments).\n\n| Kind | Notes | What it is |\n|---|---|---|\n${groups.map((g) => `| [${g.label}](#${anchor(g.label)}) | ${g.list.length} | ${g.meaning} |`).join('\n')}\n\nThe same notes are listed [by client](#by-client) below. A note marked stale describes behaviour that has since changed.\n\n${sections}\n\n## By client\n\n| Client | Notes | Titles |\n|---|---|---|\n${byClient}\n`,
+    md: `# Research notes\n\n${notes.length} notes on client behaviour that a support matrix cannot express. Each cites the repository, commit and path it was read from. [Filter findings with a spec assessment](/research/assessments).\n\n| Kind | Notes | What it is |\n|---|---|---|\n${groups.map((g) => `| [${g.label}](#${anchor(g.label)}) | ${g.list.length} | ${g.meaning} |`).join('\n')}\n\nBrowse findings [by client](#by-client). A note marked stale describes behaviour that has since changed.\n\n${sections}\n\n<a id="assumptions-we-revisited"></a><a id="misconceptions"></a>\n\n## By client\n\n| Client | Notes | Titles |\n|---|---|---|\n${byClient}\n`,
     lastmod: newest(pages.filter((p) => p.url.startsWith('/research/')).map((p) => p.lastmod)),
   });
 }
