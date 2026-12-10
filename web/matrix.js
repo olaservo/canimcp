@@ -1,6 +1,6 @@
 // Enhance the server-rendered matrix. Its capability and client links also work without JS.
 (() => {
-  const { revision, clients, observedSources } = JSON.parse(document.querySelector('#matrix-data').textContent);
+  const { revision, definitions, clients, observedSources } = JSON.parse(document.querySelector('#matrix-data').textContent);
   const tools = document.querySelector('#matrix-tools');
   const grid = tools.nextElementSibling;
   const table = grid.querySelector('table');
@@ -80,7 +80,7 @@
     visible.forEach((show, i) => { heads[i + 2].hidden = !show; });
     let count = 0;
     for (const row of rows) {
-      row.hidden = !normalize(idOf(row)).includes(q);
+      row.hidden = !row.dataset.search.includes(q);
       if (!row.hidden) count++;
       visible.forEach((show, i) => { row.cells[i + 2].hidden = !show; });
     }
@@ -179,6 +179,7 @@
     panel.hidden=false; content.replaceChildren();
     tools.querySelector('#pocket-name').focus();
     add(content,'h3',client.title + ' · ' + capability);
+    add(content,'p',definitions[capability]);
     const tierList = [...raw].filter((c) => c in tierNames).map((c) => tierNames[c]);
     add(content,'p',[statusOf(raw),'MCP '+client.revision,...tierList].join(' · '));
     const details = add(content,'div');
@@ -213,6 +214,9 @@
     } else if (!raw) add(details,'p','This client has no recorded evidence for this capability.');
   }
   for (const row of rows) {
+    const id = idOf(row);
+    row.dataset.search = normalize(id) + ' ' + normalize(definitions[id]);
+    row.cells[0].querySelector('a').title = definitions[id];
     for (const [i,client] of clients.entries()) {
       const td=row.cells[i+2]; const mark=td.textContent.trim(); td.replaceChildren();
       const b=add(td,'button',mark || '—'); b.type='button'; b.tabIndex=-1; b.dataset.mark=mark;

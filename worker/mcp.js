@@ -116,7 +116,7 @@ function buildServer(read) {
     }),
     outputSchema: z.object({
       id: str, title: str, page: str,
-      answer: loose({ capability: str, status: str, page: str }).optional(),
+      answer: loose({ capability: str, definition: str, status: str, page: str }).optional(),
       revision: z.object({
         requested: str, negotiated: str,
         fromRecord: z.array(str).describe('Capability ids whose row comes from the client\'s record for the negotiated revision. Every other row is the same as on the baseline.'),
@@ -158,7 +158,7 @@ function buildServer(read) {
       const [research, snapshot] = await Promise.all([read('/data/research/index.json'), read('/data/lookup-snapshot.json')]);
       const answer = singleAnswer(nodes, hit, id, head.revision.negotiated, research, snapshot, REPO);
       head.revision.fromRecord = head.revision.fromRecord.filter((cap) => under(hit.id, cap));
-      return ok({ ...head, answer });
+      return ok({ ...head, answer: { ...answer, definition: hit.definition } });
     }
     const hits = nodes.filter((n) => under(n.id, hit.id));
     if (!hits.length) return fail(`${entry.title} has no record for "${capability}". That is not the same as unsupported. It has: ${nodes.map((n) => n.id).join(', ')}.`);
@@ -166,18 +166,19 @@ function buildServer(read) {
   });
 
   tool('list_capabilities', {
-    inputSchema: z.object({ revision: revisionArg }),
+    inputSchema: z.object({ revision: revisionArg, includeDefinitions: z.boolean().optional().describe('Include the plain-language meaning of every row.') }),
     outputSchema: z.object({
       revision: str.describe('The revision the counts are for.'),
       clientCount: z.number().describe('How many clients with a registry entry speak a revision at or below it.'),
       capabilities: z.array(z.object({
         id: str,
+        definition: str.optional(),
         introducedIn: nullable(str).describe('The protocol revision that introduced it, or null when it is not a protocol feature.'),
         statuses: z.record(str, z.number()).describe('How many clients record each status. Clients with no record are not counted.'),
         page: str,
       })),
     }),
-  }, async ({ revision }) => {
+  }, async ({ revision, includeDefinitions }) => {
     const [index, spec] = await Promise.all([read('/data/capabilities/index.json'), read('/data/spec-versions.json')]);
     const rev = revision ?? index.baseline;
     if (!knownRevision(spec, rev)) return badRevision(spec, rev);
@@ -189,7 +190,7 @@ function buildServer(read) {
         const counts = {};
         const statuses = c.byRevision?.[rev]?.statuses ?? c.statuses;
         for (const [client, status] of Object.entries(statuses)) if (speaks.has(client)) counts[status] = (counts[status] ?? 0) + 1;
-        return { id: c.id, introducedIn: c.introducedIn, statuses: counts, page: c.page };
+        return { id: c.id, ...(includeDefinitions && { definition: c.definition }), introducedIn: c.introducedIn, statuses: counts, page: c.page };
       }),
     });
   });
@@ -204,6 +205,8 @@ function buildServer(read) {
     }),
     outputSchema: z.object({
       capability: str,
+      definition: str,
+      definitionSources: z.array(z.object({ title: str, url: str })),
       revision: str.describe('The revision the registry rows are for.'),
       page: str,
       lifecycle: nullable(z.record(str, z.unknown())).describe('When the protocol introduced, changed, deprecated or removed it. Null when it is not a protocol feature.'),
@@ -232,6 +235,8 @@ function buildServer(read) {
     const unique = [...new Map(hits.map((h) => [h.id, h])).values()];
     const records = await Promise.all(unique.map((h) => read(`/data/capabilities/${h.slug}.json`)));
     const [record] = records;
+    const feature = { capability: record.capability, definition: record.definition, definitionSources: record.definitionSources,
+      revision: rev, page: record.page, lifecycle: record.lifecycle };
     if (clients || kind || alsoRequires) {
       const matches = clients ? clients.map((q) => resolveName(q, index.subjects, 'client')) : index.subjects;
       const missing = matches.find((m) => m.error);
@@ -240,7 +245,7 @@ function buildServer(read) {
       const registryIds = new Set(targets.filter((t) => t.registry).map((t) => t.id));
       const registry = await read('/data/clients.json');
       const rows = compareTargets(records, targets, rev, registry, extensionAliases(spec));
-      return ok({ capability: record.capability, revision: rev, page: record.page, lifecycle: record.lifecycle,
+      return ok({ ...feature,
         clients: rows, notRecorded: rows.filter((r) => ['not-recorded', 'evidence-only'].includes(r.coverage) && registryIds.has(r.id)).map((r) => r.id),
         research: record.research });
     }
@@ -255,7 +260,7 @@ function buildServer(read) {
     });
     for (const r of Object.values(replaced)) if (!rows.some((c) => c.id === r.id)) rows.push({ ...r, revision: negotiated(r.id) });
     return ok({
-      capability: record.capability, revision: rev, page: record.page, lifecycle: record.lifecycle, clients: rows,
+      ...feature, clients: rows,
       notRecorded: record.notRecorded.filter((id) => negotiated(id) && !replaced[id]), research: record.research,
     });
   });
@@ -336,30 +341,39 @@ function buildServer(read) {
       query: str.optional().describe('Keywords matched against note ids, titles and summaries. Example: session recovery'),
       client: str.optional().describe('Registry id of a client, to list only its notes. Example: opencode'),
       capability: str.optional().describe('Capability id, to list only notes about it. Example: roots.listChanged'),
+      assessment: z.enum(['any', 'met', 'not-met']).optional().describe('Require a spec assessment, optionally with this outcome. Omit to include unassessed notes.'),
+      level: z.enum(['MUST', 'MUST NOT', 'SHOULD', 'SHOULD NOT']).optional().describe('Normative level of the same assessed finding.'),
     }),
     outputSchema: z.object({
       notes: z.array(z.object({
         id: str, title: str, kind: str, status: str, summary: str, clients: z.array(str), capabilities: z.array(str),
         lastVerified: nullable(str), page: str,
+        specAssessments: z.array(z.object({
+          finding: str, level: str, outcome: str, clauses: z.array(str), evidence: str,
+        })).optional(),
       })),
     }),
-  }, async ({ query, client, capability }) => {
+  }, async ({ query, client, capability, assessment, level }) => {
     const index = await read('/data/research/index.json');
     const words = (query ?? '').toLowerCase().split(/[^a-z0-9./_-]+/).filter((w) => w.length > 1);
     const scored = [];
     for (const n of index) {
       if (client && !n.clients.includes(client)) continue;
       if (capability && !n.capabilities.some((c) => under(c, capability) || under(capability, c))) continue;
+      const matches = (n.specAssessments ?? []).filter((a) =>
+        (!assessment || assessment === 'any' || a.outcome === assessment) && (!level || a.level === level));
+      if ((assessment || level) && !matches.length) continue;
       const text = { title: n.title.toLowerCase(), id: n.id, summary: n.summary.toLowerCase() };
       const score = words.reduce((s, w) => s + (text.title.includes(w) ? 3 : 0) + (text.id.includes(w) ? 2 : 0) + (text.summary.includes(w) ? 1 : 0), 0);
       if (words.length && !score) continue;
-      scored.push({ score, note: n });
+      scored.push({ score, note: n, matches });
     }
     scored.sort((a, b) => b.score - a.score);
     return ok({
-      notes: scored.map(({ note: n }) => ({
+      notes: scored.map(({ note: n, matches }) => ({
         id: n.id, title: n.title, kind: n.kind, status: n.status, summary: n.summary, clients: n.clients,
         capabilities: n.capabilities, lastVerified: n.lastVerified, page: n.page,
+        ...(matches.length ? { specAssessments: matches } : {}),
       })),
     });
   });

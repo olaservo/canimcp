@@ -5,6 +5,7 @@
 
 import { evidenceUrl } from './data-sources.js';
 import { KIND_MEANING } from './kinds.js';
+import { DEFINITION_KINDS } from './capability-index.js';
 
 const STATUS_MARK = { full: '●', partial: '◐', 'opt-in': '◇', unsupported: '○', untested: '·' };
 const TIER_LETTER = { read: 'R', verified: 'V', observed: 'O', declared: 'D' };
@@ -57,13 +58,16 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
   const L = [];
 
   L.push(`# ${code(cap.id)} support in MCP clients`, '');
+  L.push(cap.definition, '');
+  const references = cap.definitionSources.map((s) => `[${s.title}](${s.url})`).join(' · ');
+  const label = DEFINITION_KINDS[cap.definitionKind];
+  L.push(`**${label}** · ${cap.definitionKind === 'client-behavior' ? 'Related documentation · ' : ''}${references}`, '');
   const intro = [
-    `Which MCP clients support ${code(cap.id)}, and how each claim is known.`,
-    life?.introducedIn ? `The protocol introduced it in ${code(life.introducedIn)}.` : 'It is not a protocol feature with its own lifecycle, so the registry tracks it on its own terms.',
+    life?.introducedIn && `The protocol introduced it in ${code(life.introducedIn)}.`,
     life?.deprecatedIn && `It was deprecated in ${code(life.deprecatedIn)}.`,
     life?.removedIn && `It was removed in ${code(life.removedIn)}.`,
   ].filter(Boolean).join(' ');
-  L.push(intro, '');
+  if (intro) L.push(intro, '');
   if (cap.parent || cap.children.length) {
     const rel = [cap.parent && `Part of ${link(byId[cap.parent])}.`, cap.children.length && `Has ${cap.children.map((c) => link(byId[c])).join(', ')}.`].filter(Boolean).join(' ');
     L.push(rel, '');
@@ -226,6 +230,7 @@ export function matrixPage(index, { origin, views = [index.revision], omitted = 
   const L = [];
   L.push(interactive ? '# Full compatibility matrix' : baseline ? '# Capabilities' : `# Capabilities on ${index.revision}`, '');
   L.push(`Which MCP clients support what${baseline ? '' : ` when the server's newest revision is ${code(index.revision)}`}. ${index.capabilities.length} capabilities down, the ${columns.length} clients with a registry entry across. Each capability links to a page with the evidence behind every cell.`, '');
+  L.push('[Client standings](/standings) ranks clients by how many current protocol and extension rows have full support recorded.', '');
   if (views.length > 1) L.push(revisionSwitch(index.revision, views), '');
   const marks = [
     `A client negotiates the newest revision it speaks at or below the server's. A column marked * negotiates an older one than ${code(index.revision)} and shows that revision: ${older.length ? older.map((s) => `${cellText(s.title)} (${code(s.revision)})`).join(', ') : 'none'}.`,
@@ -275,6 +280,8 @@ export function indexJson(index, { origin, views = [index.revision], at = {} }) 
     capabilities: index.capabilities.map((cap) => ({
       id: cap.id,
       slug: cap.slug,
+      definition: cap.definition,
+      definitionKind: cap.definitionKind,
       introducedIn: cap.lifecycle?.introducedIn ?? null,
       page: `${origin}${pageOf(cap)}`,
       data: `${origin}/data/capabilities/${cap.slug}.json`,
@@ -300,6 +307,9 @@ export function capabilityJson(cap, index, { origin, at = {} }) {
   return {
     capability: cap.id,
     slug: cap.slug,
+    definition: cap.definition,
+    definitionKind: cap.definitionKind,
+    definitionSources: cap.definitionSources,
     page: `${origin}${pageOf(cap)}`,
     lifecycle: cap.lifecycle,
     parent: cap.parent,

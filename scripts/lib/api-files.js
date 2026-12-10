@@ -26,6 +26,12 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
   const uri = { type: 'string', format: 'uri' };
   const str = { type: 'string' };
   const object = { type: 'object', additionalProperties: true };
+  const definitionFields = {
+    definition: { ...str, description: 'The plain-language question this matrix row answers.' },
+    definitionKind: { type: 'string', enum: ['protocol', 'extension', 'historical', 'client-behavior', 'vendor'] },
+  };
+  const strings = { type: 'array', items: str };
+  const count = { type: 'integer', minimum: 0 };
 
   const pathParam = (name, description, values) => ({
     name, in: 'path', required: true, description, schema: { type: 'string', enum: values }, example: values[0],
@@ -153,6 +159,29 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
       schema: schema('observed-evidence.json'),
     },
     {
+      id: 'getClientStandings',
+      path: '/data/standings.json',
+      tag: 'capabilities',
+      summary: 'Rank registry clients by recorded full feature support',
+      description: 'One point per eligible protocol or official extension row with full support. Ties share a rank. Each client includes its negotiated revision and the capability IDs behind its score.',
+      returns: 'Ranked clients, support counts and the eligible rows',
+      schema: {
+        type: 'object', required: ['revision', 'scoring', 'eligibleCapabilities', 'clients'],
+        properties: {
+          revision: str, scoring: str, eligibleCapabilities: strings,
+          clients: { type: 'array', items: {
+            type: 'object', required: ['rank', 'id', 'title', 'kind', 'revision', 'page', 'counts', 'fullCapabilities'],
+            properties: {
+              rank: { type: 'integer', minimum: 1 }, id: str, title: str, kind: str, revision: str, page: uri,
+              counts: { type: 'object', required: ['full', 'partial', 'opt-in', 'unsupported', 'unknown'],
+                properties: { full: count, partial: count, 'opt-in': count, unsupported: count, unknown: count } },
+              fullCapabilities: strings,
+            },
+          } },
+        },
+      },
+    },
+    {
       id: 'listCapabilities',
       path: '/data/capabilities/index.json',
       tag: 'capabilities',
@@ -187,10 +216,11 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
             type: 'array',
             items: {
               type: 'object',
-              required: ['id', 'slug', 'introducedIn', 'page', 'data', 'statuses', 'tiers'],
+              required: ['id', 'slug', 'definition', 'definitionKind', 'introducedIn', 'page', 'data', 'statuses', 'tiers'],
               properties: {
                 id: { ...str, description: 'Capability id, a dotted path such as elicitation.url.' },
                 slug: { ...str, description: 'The id with dots and slashes as hyphens, used in /data/capabilities/{slug}.json.' },
+                ...definitionFields,
                 introducedIn: { type: ['string', 'null'], description: 'The protocol revision that introduced it, or null when it is not a protocol feature.' },
                 page: uri,
                 data: uri,
@@ -223,10 +253,13 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
       parameters: [pathParam('slug', 'Capability slug, from listCapabilities.', capabilitySlugs)],
       schema: {
         type: 'object',
-        required: ['capability', 'slug', 'page', 'lifecycle', 'clients', 'notRecorded', 'research'],
+        required: ['capability', 'slug', 'definition', 'definitionKind', 'definitionSources', 'page', 'lifecycle', 'clients', 'notRecorded', 'research'],
         properties: {
           capability: str,
           slug: str,
+          ...definitionFields,
+          definitionSources: { type: 'array', items: { type: 'object', required: ['title', 'url'], properties: { title: str, url: uri } },
+            description: 'Primary references for the row. For client behavior, MCP references document the related protocol mechanism.' },
           page: uri,
           lifecycle: { type: ['object', 'null'], additionalProperties: true },
           parent: { type: ['string', 'null'] },
@@ -263,7 +296,7 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
       path: '/data/research/index.json',
       tag: 'research',
       summary: 'List the research notes',
-      description: 'Every research note with its kind, status, one-paragraph summary, and the clients and capabilities it covers. The note itself is Markdown at the `markdown` URL.',
+      description: 'Every research note with its kind, status, summary, clients, capabilities and any per-finding spec assessments. Filter specAssessments by level and outcome. The note itself is Markdown at the `markdown` URL.',
       returns: 'The id, title and summary of every research note',
       schema: {
         type: 'array',
@@ -273,12 +306,13 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
           properties: {
             id: str,
             title: str,
-            kind: { ...str, description: 'nuance, gap, misconception, idiosyncrasy or in-flight.' },
+            kind: { ...str, description: 'nuance, gap, misconception, idiosyncrasy or in-flight. The misconception kind records an assumption CanIMCP revisited.' },
             status: str,
             summary: str,
             clients: { type: 'array', items: str, description: 'Registry ids.' },
             capabilities: { type: 'array', items: str, description: 'Capability ids.' },
             specVersions: { type: 'array', items: str },
+            specAssessments: schema('research-note.json#/properties/specAssessments'),
             lastVerified: { type: ['string', 'null'] },
             page: uri,
             markdown: { ...uri, description: 'The note as Markdown.' },

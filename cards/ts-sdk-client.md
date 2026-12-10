@@ -421,7 +421,7 @@ When a server's newest revision is `2025-11-25`, TypeScript SDK Client negotiate
 ## Research notes
 
 - [A default TypeScript SDK Client runs the 2025 handshake and never probes server/discover](../research/ts-sdk-client-default-construction-speaks-2025-only.md) — *idiosyncrasy*. In @modelcontextprotocol/client 2.4.0 and at 5ee54ee3, versionNegotiation defaults to legacy, so new Client(info) sends initialize at 2025-11-25 and declares {}. Reaching 2026-07-28 takes mode auto or a pin, and on stdio auto spawns the server a second time for the probe.
-- [The probe's ts-sdk-client auto config ran the SDK's legacy default](../research/ts-sdk-client-probe-auto-config-ran-legacy.md) — *misconception*. probe/hosts/ts-sdk-client labels its auto config as server/discover first, but call.ts passes no versionNegotiation for it, so the SDK's legacy default ran. Both configs captured initialize at 2025-11-25 and no record exercises auto mode.
+- [The probe's ts-sdk-client auto config ran the SDK's legacy default](../research/ts-sdk-client-probe-auto-config-ran-legacy.md) — *an assumption we revisited*. probe/hosts/ts-sdk-client labels its auto config as server/discover first, but call.ts passes no versionNegotiation for it, so the SDK's legacy default ran. Both configs captured initialize at 2025-11-25 and no record exercises auto mode.
 
 ## Provenance
 

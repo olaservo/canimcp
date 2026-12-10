@@ -54,6 +54,14 @@ function configRows(runs) {
     .sort((a, b) => a.source.localeCompare(b.source) || CONFIG_KIND_ORDER.indexOf(a.configKind) - CONFIG_KIND_ORDER.indexOf(b.configKind) || String(a.config).localeCompare(String(b.config)));
 }
 
+export const DEFINITION_KINDS = {
+  protocol: 'MCP protocol',
+  extension: 'Official MCP extension',
+  historical: 'Earlier MCP revision',
+  'client-behavior': 'Client behavior tracked by CanIMCP',
+  vendor: 'Vendor extension',
+};
+
 /**
  * @param {object} o
  * @param {[string, object][]} o.clients registry entries as [id, entry]
@@ -64,10 +72,11 @@ function configRows(runs) {
  * @param {Record<string, object>} [o.probeSdks] probe/registry/sdks.json, for an SDK whose own client is probed
  * @param {{id:string, fm:object}[]} o.notes research notes with their frontmatter
  * @param {string} o.origin
+ * @param {object} o.glossary Definitions and source documents keyed by capability and source id.
  * @param {string[]} [o.seed] capability ids to include even when no entry records them at this revision
  * @param {string} [o.revision] read each registry entry as a server whose newest revision is this one sees it (entryAt). Without it, the top level.
  */
-export function buildCapabilityIndex({ clients, spec, verified, observed, probeClients, probeSdks = {}, notes, origin, revision, seed = [] }) {
+export function buildCapabilityIndex({ clients, spec, glossary, verified, observed, probeClients, probeSdks = {}, notes, origin, revision, seed = [] }) {
   const baseline = spec.protocolVersions.find((v) => v.status === 'current').version;
   const aliases = extensionAliases(spec);
   const subjects = new Map();
@@ -76,7 +85,19 @@ export function buildCapabilityIndex({ clients, spec, verified, observed, probeC
   // A protocol.<key> id is a key of spec.protocol, which holds the lifecycle of protocol-wide features.
   const lifecycle = (id) => spec.capabilities[id] ?? (id.startsWith('protocol.') ? spec.protocol?.[id.slice('protocol.'.length)] : undefined) ?? null;
   const capability = (id) => {
-    if (!capabilities.has(id)) capabilities.set(id, { id, slug: capabilitySlug(id), lifecycle: lifecycle(id), subjects: {} });
+    if (!capabilities.has(id)) {
+      const entry = glossary.definitions[id];
+      if (!entry?.definition?.trim() || !Object.hasOwn(DEFINITION_KINDS, entry.kind) || !entry.sources?.length) {
+        throw new Error('Missing or invalid capability definition for ' + id);
+      }
+      const definitionSources = entry.sources.map((key) => {
+        const source = glossary.sources[key];
+        if (!source?.title || !source.url?.startsWith('https://')) throw new Error('Invalid definition source ' + key + ' for ' + id);
+        return source;
+      });
+      capabilities.set(id, { id, slug: capabilitySlug(id), lifecycle: lifecycle(id), subjects: {},
+        definition: entry.definition, definitionKind: entry.kind, definitionSources });
+    }
     return capabilities.get(id);
   };
   const cell = (capId, subjectId) => (capability(capId).subjects[subjectId] ??= { subject: subjectId });

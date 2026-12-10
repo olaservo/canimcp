@@ -18,7 +18,7 @@
     "kind": {
       "type": "string",
       "enum": ["nuance", "gap", "misconception", "idiosyncrasy", "in-flight"],
-      "description": "nuance: the boolean is true but the behaviour has conditions worth knowing. gap: something the spec or ecosystem does not cover, or covers badly. misconception: a widely-held belief about MCP that is wrong. idiosyncrasy: one client behaves unlike the others. in-flight: actively being worked on in the spec repos, SEPs, or a working group — the note tracks the work rather than a settled fact."
+      "description": "nuance: the boolean is true but the behaviour has conditions worth knowing. gap: something the spec or ecosystem does not cover, or covers badly. misconception: an assumption CanIMCP revisited after checking the implementation or its own probe. idiosyncrasy: one client behaves unlike the others. in-flight: actively being worked on in the spec repos, SEPs, or a working group — the note tracks the work rather than a settled fact."
     },
     "summary": {
       "type": "string",
@@ -42,6 +42,27 @@
       "items": { "type": "string", "pattern": "^([0-9]{4}-[0-9]{2}-[0-9]{2}|draft)$" },
       "uniqueItems": true,
       "description": "Protocol revisions the note applies to. A note about stateless lifecycle behaviour is not portable back to the initialize handshake, and saying so is the point."
+    },
+    "specAssessments": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per assessed finding. Omit for unassessed findings. Each outcome applies only to the cited clause and reviewed implementation.",
+      "items": {
+        "type": "object",
+        "required": ["finding", "level", "outcome", "clauses", "evidence"],
+        "properties": {
+          "finding": { "type": "string", "minLength": 1, "description": "The specific client behavior assessed." },
+          "level": { "enum": ["MUST", "MUST NOT", "SHOULD", "SHOULD NOT"] },
+          "outcome": { "enum": ["met", "not-met"] },
+          "clauses": {
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "items": { "type": "string", "format": "uri", "pattern": "^https://" },
+            "description": "Links to the same requirement in each assessed edition of the specification."
+          },
+          "evidence": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Pinned source or run record supporting this finding." }
+        },
+        "additionalProperties": false
+      }
     },
     "tracking": {
       "type": "object",

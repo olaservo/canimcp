@@ -131,7 +131,7 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 
 ## Research notes
 
-- [VS Code sends no MCP-Protocol-Version header on Streamable HTTP requests](../research/vscode-omits-the-protocol-version-header.md) — *idiosyncrasy*. At 8e900494 VS Code's HTTP transport sends MCP-Protocol-Version only on OAuth metadata fetches. POST, GET and DELETE to the server carry none, so a server following 2025-06-18 or later assumes 2025-03-26. The client also never checks the protocolVersion the server returns.
+- [VS Code sends no MCP-Protocol-Version header on Streamable HTTP requests](../research/vscode-omits-the-protocol-version-header.md) — *idiosyncrasy*. VS Code's reviewed Streamable HTTP transport omits MCP-Protocol-Version after initialization. The client also accepts the server's returned protocolVersion without checking it.
 - [VS Code has one hand-written MCP client, and agent-host sessions use the embedded agent's client instead](../research/vscode-has-one-mcp-client-and-agent-sessions-bring-their-own.md) — *nuance*. At 8e900494 VS Code's hand-written MCP client serves Copilot Chat, which is vendored at extensions/copilot with no client of its own. Agent-host sessions hand server configs to the Claude, Codex or Copilot runtime's own client.
 - [notes/vscode-tool-result-handling.md](https://github.com/olaservo/structured-content-research/blob/f32f225c/notes/vscode-tool-result-handling.md) — *tools.result*, read 2026-11-20 at `f32f225c` in olaservo/structured-content-research. The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the VS Code source at d53b9e1d with Copilot Chat 0.75.0.
 
