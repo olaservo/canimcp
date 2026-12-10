@@ -3,14 +3,14 @@
 # user profile through the OS and list the operator's skills whatever HOME says, so their
 # captures are made here instead. Build context is probe/ (see compose.yaml).
 #
-# Defaults: goose built at d1438fd and codex 0.174.0-alpha.7 from npm over the 0.169.0-alpha.3
-# manifest, as in the Linux records of 2026-11-26, and opencode built at the v2.4.5 tag as a release build.
+# Defaults: goose built at v1.62.0 and codex 0.174.0-alpha.7 from npm over the 0.169.0-alpha.3
+# manifest, and opencode built at the v2.4.5 tag as a release build.
 
 ARG NODE_IMAGE=node:24-trixie-slim
 
 # goose: built from source, as on Windows. rust-toolchain.toml at the pin names 1.99.0.
 FROM rust:1.99-trixie AS goose
-ARG GOOSE_COMMIT=d1438fde28d6669e0f34cbd2ae90c5fbe903f8d1
+ARG GOOSE_COMMIT=12226d47d49606fae384e3e212c68f08ef862454
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential cmake pkg-config libssl-dev libdbus-1-dev libclang-dev \
       protobuf-compiler libprotobuf-dev ca-certificates git \
@@ -20,6 +20,7 @@ RUN git init -q . && git remote add origin https://github.com/aaif-goose/goose.g
     && git fetch -q --depth 1 origin "$GOOSE_COMMIT" && git checkout -q FETCH_HEAD
 ENV CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse
 RUN cargo build --release -p goose-cli --bin goose && cp target/release/goose /goose
+RUN printf '{"commit":"%s","channel":"source"}\n' "$GOOSE_COMMIT" > /goose.build.json
 
 # opencode: built from source at the pin with the bun its package.json names.
 FROM oven/bun:1.4.4 AS opencode
@@ -61,6 +62,7 @@ RUN cd hosts/codex && npm ci && if [ -n "$CODEX_VERSION" ]; then npm install --n
 RUN cd hosts/opencode && npm ci
 
 COPY --chown=node --from=goose /goose hosts/goose/bin/goose
+COPY --chown=node --from=goose /goose.build.json hosts/goose/bin/build.json
 COPY --chown=node --from=opencode /opencode hosts/opencode/bin/opencode
 COPY --chown=node --from=opencode /opencode.build.json hosts/opencode/bin/build.json
 
