@@ -65,7 +65,13 @@ export interface HostAdapter {
   /** Path to a mock-model script module, relative to the adapter directory, for clients that need extra turns. */
   mockScript?: string;
   /** The installed client version, or a reason it is not installed. */
-  version(): Promise<{ version: string; detail?: string; build?: { commit?: string; channel?: string } } | { missing: string }>;
+  version(): Promise<{
+    version: string;
+    /** Optional directory version for builds that report the same client version. */
+    captureVersion?: string;
+    detail?: string;
+    build?: { commit?: string; channel?: string };
+  } | { missing: string }>;
   run(ctx: RunContext): Promise<RunResult>;
 }
 
