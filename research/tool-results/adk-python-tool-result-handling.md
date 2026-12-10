@@ -1,6 +1,6 @@
 # How adk-python handles MCP tool results
 
-Notes from reading the Google ADK Python source (`clones/adk-python`, checked out at commit f1017e14dd3ae0a694457c6efd312b8319589420 (f1017e1), read on 2026-12-09). File references are relative to `src/google/adk/` unless they name `pyproject.toml`, `tests/` or an SDK file. SDK references are to `clones/python-sdk` at commit 77001c9 (the 2.x line). `pyproject.toml` declares `"mcp>=1.24,<3"` in the `mcp`, `all` and `test` extras and not in the core `dependencies`. The repository has no lockfile. The `uv pip compile --all-extras` outputs `constraints-3.11.txt` through `constraints-3.14.txt` pin `mcp==1.28.1`, and `constraints-3.15.txt` pins `mcp==2.3.0`.
+Notes from reading the Google ADK Python source (`clones/adk-python`, checked out at commit f56cef22cc58cf1d1bfdc2b8cc9995502f73b3c1 (f56cef2), read on 2026-12-10). File references are relative to `src/google/adk/` unless they name `pyproject.toml`, `tests/` or an SDK file. SDK references are to `clones/python-sdk` at commit 77001c9 (the 2.x line). `pyproject.toml` declares `"mcp>=1.24,<3"` in the `mcp`, `all` and `test` extras and not in the core `dependencies`. The repository has no lockfile. The `uv pip compile --all-extras` outputs `constraints-3.11.txt` through `constraints-3.14.txt` pin `mcp==1.28.1`, and `constraints-3.15.txt` pins `mcp==2.3.0`.
 
 ## Entry: results enter through the SDK `ClientSession`, then become a plain dict
 

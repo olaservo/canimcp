@@ -1,6 +1,6 @@
 # How goose handles MCP tool results
 
-Notes from reading the goose source (`clones/goose`, checked out at commit c8a5a0b, read on 2026-12-09). File references are relative to `crates/` in the clone root. goose is version 1.62.0 per the workspace `Cargo.toml`.
+Notes from reading the goose source (`clones/goose`, checked out at commit 1e8021b, read on 2026-12-10). File references are relative to `crates/` in the clone root. goose is version 1.63.0 per the workspace `Cargo.toml`.
 
 ## Entry: results enter through rmcp 3.11.0 and keep `structuredContent`
 
@@ -31,7 +31,7 @@ The ACP surface forwards it. `extract_tool_raw_output` in `goose/src/acp/server/
 
 ## Upstream history: the audience filter, code mode, and the maintainer's position
 
-The clone is shallow (one commit, c8a5a0b), so `git log` and `git blame` do not reach the history. The PRs below were found with `gh search prs` and `gh search issues` for `structuredContent`, `structured_content`, `audience` and `callback_result` in aaif-goose/goose, and the commit list for `crates/goose/src/conversation/message.rs`. No PR was found that chose `content` for the provider formatters, and none that made them read `structured_content`.
+The clone is shallow (one commit, 1e8021b), so `git log` and `git blame` do not reach the history. The PRs below were found with `gh search prs` and `gh search issues` for `structuredContent`, `structured_content`, `audience` and `callback_result` in aaif-goose/goose, and the commit list for `crates/goose/src/conversation/message.rs`. No PR was found that chose `content` for the provider formatters, and none that made them read `structured_content`.
 
 `filter_for_audience` came in with [#6646](https://github.com/aaif-goose/goose/pull/6646), merged 2026-01-22, for compaction. [Issue #6703](https://github.com/aaif-goose/goose/issues/6703) reported the developer shell tool's output reaching the model twice, once per audience-tagged block: "The `audience` annotation should filter content so only `assistant`-targeted content goes to the model, but currently both are included." [#6773](https://github.com/aaif-goose/goose/pull/6773), merged 2026-01-28, and [#6728](https://github.com/aaif-goose/goose/pull/6728), merged 2026-01-29, fixed it. #6728's summary reads "Move filtering to stream_response_from_provider() so providers receive pre-filtered messages."
 

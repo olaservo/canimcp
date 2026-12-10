@@ -1,6 +1,6 @@
 # How LibreChat handles MCP tool results
 
-Notes from reading the LibreChat source (`clones/librechat`, checked out at commit 7b580c48848bfefd26d5777eb8cd1ca87f8ac9d9 (7b580c4), read on 2026-12-04). File references are relative to `packages/api/src/` unless they start with `api/`, `client/` or `packages/data-provider/` or name `package-lock.json`. Agent-runtime references are to `@librechat/agents` 4.2.22 (`src/`), and SDK references are to `@modelcontextprotocol/sdk` 1.32.1 (`dist/esm/`); `package-lock.json` resolves both at those versions, and the SDK range is `"@modelcontextprotocol/sdk": "^1.32.1"` in `packages/api/package.json` and `api/package.json`.
+Notes from reading the LibreChat source (`clones/librechat`, checked out at commit 01941b57017f0e13031e7781ff3f6ebbce385494 (01941b5), read on 2026-12-10). File references are relative to `packages/api/src/` unless they start with `api/`, `client/` or `packages/data-provider/` or name `package-lock.json`. Agent-runtime references are to `@librechat/agents` 4.2.27 (`src/`), and SDK references are to `@modelcontextprotocol/sdk` 1.32.1 (`dist/esm/`); `package-lock.json` resolves both at those versions, and the SDK range is `"@modelcontextprotocol/sdk": "^1.32.1"` in `packages/api/package.json` and `api/package.json`.
 
 ## Entry: results enter through the SDK's raw `request`, cast to `MCPToolCallResponse`, with structuredContent kept
 
@@ -22,7 +22,7 @@ When `resolveVision` (`endpoints/vision.ts`) returns `false` for an agent (the a
 
 An `isError` result is tagged by `markMCPToolResultError` (`mcp/status.ts`), and `createMCPStructuredTool` returns it as a `ToolMessage` with `status: 'error'` and the same text.
 
-`formatToolContent` and `parseAsString` in `mcp/parsers.ts` do not read `annotations`, so a block with `audience: ["user"]` is handled like any other block of its type and reaches the model. No first-party file under `packages/api/src/`, `api/server/`, `client/src/` or `packages/data-provider/src/` reads a content-block `audience`. The only `audience` hits there are OAuth and JWT settings, in `auth/`, `mcp/oauth/`, `schedules/`, `middleware/`, `packages/data-provider/src/mcp.ts` and similar auth code. `@librechat/agents` 4.2.22 `src/` uses `audience` only for the remote SDK runtime JWT in `runtime/client.ts` and `runtime/server.ts`.
+`formatToolContent` and `parseAsString` in `mcp/parsers.ts` do not read `annotations`, so a block with `audience: ["user"]` is handled like any other block of its type and reaches the model. No first-party file under `packages/api/src/`, `api/server/`, `client/src/` or `packages/data-provider/src/` reads a content-block `audience`. The only `audience` hits there are OAuth and JWT settings, in `auth/`, `mcp/oauth/`, `schedules/`, `middleware/`, `packages/data-provider/src/mcp.ts` and similar auth code. `@librechat/agents` 4.2.27 `src/` uses `audience` only for the remote SDK runtime JWT in `runtime/client.ts` and `runtime/server.ts`.
 
 ## outputSchema: never read; no validation on the call path
 

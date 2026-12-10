@@ -1,5 +1,14 @@
 # Imported client refresh history
 
+## 2026-12-10 — notes only
+
+- opencode: a Code Mode script can call a direct tool outside its catalog when the same request offers it, and gets its `structuredContent` as for catalog tools; an opt-in `env_secrets` flag (off in every build) scrubs stored secret values from `content` text blocks, `output` and `metadata` after execution.
+- strands: the OpenAI Chat model's `_split_tool_message_media` moves PDF documents as well as images out of the tool message into the following user message; which field reaches the model is unchanged.
+- deepagents: deepagents-code's `js_eval` cuts a returned result at 40,000 characters (`INTERPRETER_MAX_RESULT_CHARS_DEFAULT`).
+- fast-agent: programmatic tool calling is on by default for `qwen/qwen4-35b-a3b` and `qwen/qwen4-35b-a3b-fp8`.
+- Paths and names only: eve `connections/runtime/`, `instrumentation/tracing/`, `hosts/workflow/` and `definitions/authoring/` moves and its `research/` listing; goose 1.63.0; zed 1.34.0; LibreChat `@librechat/agents` 4.2.27; pi-mcp 1.9.0.
+- Commit pins bumped with no behavioral changes: crewAI, kilocode, codex, mastra, vscode, adk-python, agent-framework, cline, hermes-agent, fx, sentry-mcp, github-mcp-server, playwright-mcp, serena. The clients page is unchanged; its pin bumps go in with the page rework.
+
 ## 2026-12-09 — notes only
 
 - opencode: an experimental `mcp_apps` flag (on in local and dev builds, off in releases) hides tools whose `_meta.ui.visibility` leaves out `"model"`. For a tool with a `ui://` view, it keeps `structuredContent`, the server's blocks and `_meta` in `metadata.mcpApp` for the view, never for the model. The clients page's opencode row is now incomplete; it goes in with the page rework.
