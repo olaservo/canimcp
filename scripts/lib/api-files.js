@@ -306,7 +306,7 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
           properties: {
             id: str,
             title: str,
-            kind: { ...str, description: 'nuance, gap, misconception, idiosyncrasy or in-flight.' },
+            kind: { ...str, description: 'nuance, gap, misconception, idiosyncrasy or in-flight. The misconception kind records an assumption CanIMCP revisited.' },
             status: str,
             summary: str,
             clients: { type: 'array', items: str, description: 'Registry ids.' },

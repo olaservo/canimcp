@@ -14,4 +14,7 @@ export const KIND_MEANING = {
   sdk: 'An MCP SDK. A capability row is the default every client on it inherits unless it overrides.',
 };
 
+// Research kind ids are stable in frontmatter and JSON.
+export const noteKindLabel = (kind) => kind === 'misconception' ? 'an assumption we revisited' : kind;
+
 export const kindOf = (entry) => entry.kind ?? 'host';

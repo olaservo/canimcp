@@ -18,7 +18,7 @@
     "kind": {
       "type": "string",
       "enum": ["nuance", "gap", "misconception", "idiosyncrasy", "in-flight"],
-      "description": "nuance: the boolean is true but the behaviour has conditions worth knowing. gap: something the spec or ecosystem does not cover, or covers badly. misconception: a widely-held belief about MCP that is wrong. idiosyncrasy: one client behaves unlike the others. in-flight: actively being worked on in the spec repos, SEPs, or a working group — the note tracks the work rather than a settled fact."
+      "description": "nuance: the boolean is true but the behaviour has conditions worth knowing. gap: something the spec or ecosystem does not cover, or covers badly. misconception: an assumption CanIMCP revisited after checking the implementation or its own probe. idiosyncrasy: one client behaves unlike the others. in-flight: actively being worked on in the spec repos, SEPs, or a working group — the note tracks the work rather than a settled fact."
     },
     "summary": {
       "type": "string",
