@@ -107,7 +107,7 @@ No check failed or passed because of the bridge. The same limits apply to every 
 
 ## Results: the no-auth set across the bridge, 2026-11-27
 
-Suite 0.2.0-alpha.12, no-auth scenarios: 15 scored runs (11 scenarios across their spec versions) and 8 skills runs. "Runs pass" counts scored runs only. Every client recorded no signal on the 8 skills runs except fast-agent `answer` and opencode `codemode-off-flags-all` (below). Each version has a summary and matching ingest preview. Existing unversioned files keep their original client version and URL. New versions use `<client>@<version>.json` with a URL-encoded version component.
+Suite 0.2.0-alpha.12, no-auth scenarios: 15 scored runs (11 scenarios across their spec versions) and 8 skills runs. "Runs pass" counts scored runs only. Every client recorded no signal on the 8 skills runs except fast-agent `answer` and opencode `codemode-off-flags-all` (below). Each version has a summary and matching ingest preview. Existing unversioned files keep their original client version and URL. New versions use `<client>@<version>.json`. Compound versions retain their literal plus sign. For Goose, pass the binary’s `--build-channel release|source` and `--build-commit <sha>`. The official release keeps the plain version link, source builds include `+source.<sha>`, and runs without build metadata include `+unidentified`. Earlier unversioned Goose files remain available at their original URLs.
 
 | Client (config) | Runs pass | Checks pass/fail | Fails because |
 |---|---|---|---|

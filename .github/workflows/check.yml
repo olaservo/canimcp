@@ -14,4 +14,4 @@ jobs:
       - run: npm run build
       - run: npm ci --prefix probe
       - run: npm --prefix probe run build
-      - run: node --test probe/observations/goose-1.62.0/catalog-check.test.mjs
+      - run: node --test probe/observations/goose-1.62.0/catalog-check.test.mjs probe/conformance/summary-filename.test.mjs

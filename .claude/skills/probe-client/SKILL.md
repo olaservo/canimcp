@@ -76,7 +76,7 @@ This prints one line of runner arguments per config, era and transport in the cl
 
 Put the lines in one script, each as `node dist/runner.js <line>` from `probe/`, or `docker compose -f probe/docker/compose.yaml run --rm probe <line>` for a Docker client. Run the script in one hc terminal. If a line exits non-zero, read `client-stderr.txt` in its run directory. A failure from the operator guard means the client read the operator's own files. Stop, and do not commit those captures.
 
-Conformance: read the matching files in `probe/conformance/summary/`. Rerun each distinct summary `client` and `config` pair once, using the command in `probe/conformance/README.md` and the `conformance` compose service for a Docker client. The filename can include a historical version. Pass the run's client ID to `node summarize.mjs` with its new version, config and harness. Add a dated line and link its version's summary in the README.
+Conformance: read the matching files in `probe/conformance/summary/`. Rerun each distinct summary `client` and `config` pair once, using the command in `probe/conformance/README.md` and the `conformance` compose service for a Docker client. The filename can include a historical version. Pass the run's client ID to `node summarize.mjs` with its new version, config, harness and the tested binary’s build commit and channel. Add a dated line and link its version's summary in the README.
 
 ## Step 5: Collect and push the records
 
@@ -89,15 +89,17 @@ npm run build
 
 `check-private --fix` replaces the home directory in the captures with `~`. A blocking finding means a capture holds an agent config path or an email address. Stop. Do not skip the pre-commit hook.
 
-Commit on sandyland, staging by name: the new `probe/runs/<client>@<version>/`, the pin and any adapter change, `data/verified/<client>.json`, the conformance summary, ingest preview and README, and the cards. Push with `git push -u origin probe-<client>-<version>`. sandyland's `gh` is signed in as olaservo.
+Commit on sandyland, staging by name: the exact capture directory printed by the runner, the pin and any adapter change, `data/verified/<client>.json`, the conformance summary, ingest preview and README, and the cards. Push with `git push -u origin probe-<client>-<version>`. sandyland's `gh` is signed in as olaservo.
 
 ## Step 6: Read what changed
 
 Work from the machine you are on. On LEGION7, run `git fetch origin && git switch probe-<client>-<version>` first.
 
 ```
-node .claude/skills/probe-client/runs.mjs compare <client> <old-version> <new-version>
+node .claude/skills/probe-client/runs.mjs compare <client> <old-capture-key> <new-capture-key>
 ```
+
+Use the part after `<client>@` in each actual capture directory as the key. For example, compare an official release with a source run using `1.62.0` and `1.62.0+source.<commit>`. Read each index to confirm its build.
 
 It lists each run whose note changed, each new run and each earlier run that was not repeated, with the platform each version ran on. A verdict that changed along with the platform may come from either. Where the earlier records are from Windows, check whether the change is in the client's code between the two versions before calling it a release change. For every CHANGED and NEW line, read the record and its `wire.jsonl` and `model.jsonl`. Then check the capability's row in `data/clients.json` and the research notes that cover it. A probe record outranks a source read. Where the new record contradicts a row or a note, fix it by hand under the rules in the `refresh-registry` skill: change only what the record shows, and mark a false note `status: stale`. Compare the conformance pass counts with the old summary the same way.
 

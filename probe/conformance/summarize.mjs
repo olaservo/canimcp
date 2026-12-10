@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from 
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import { summaryFilename } from './summary-filename.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../..');
@@ -33,9 +34,7 @@ const clientVersion = opt('client-version', 'unknown');
 // unversioned path can replace it. New versions receive independent files.
 const legacyFile = `${client}.json`;
 const legacySummary = resolve(here, 'summary', legacyFile);
-const outputFile = existsSync(legacySummary) && JSON.parse(readFileSync(legacySummary, 'utf8')).clientVersion === clientVersion
-  ? legacyFile
-  : `${client}@${encodeURIComponent(clientVersion)}.json`;
+const legacyVersion = existsSync(legacySummary) ? JSON.parse(readFileSync(legacySummary, 'utf8')).clientVersion : undefined;
 const config = opt('config', 'default');
 const harness = opt('harness');
 const registryId = opt('registry-id', client);
@@ -49,6 +48,7 @@ if (!configKind) {
   console.error(`no config ${config} on adapter ${registryId}; pass --config-kind default|setting|harness`);
   process.exit(2);
 }
+const outputFile = summaryFilename(client, clientVersion, legacyVersion, registryId, build);
 const SUITE_COMMIT = 'f44482ba17df816d3176962a11cdf36aec9bda00';
 // run.mjs records `<process.platform> node <version>` for the machine the client ran on.
 const runPlatform = raw.platform.split(' ')[0];
