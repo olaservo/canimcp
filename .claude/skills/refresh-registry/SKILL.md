@@ -13,7 +13,7 @@ All paths are relative to the repo root. Client source is in `../../_clients`. N
 
 - Change a sentence only when it states something the code no longer does. New text is only for new behaviour.
 - A status needs a source. A `read` evidence item needs the commit and the file or symbol it was read at.
-- Tool-result handling (`tools.result.*`) belongs to `GitHub/_research/structured-content-research`. Do not re-read it here.
+- Include the client’s `research/tool-results/` note and its `sources.json` pin in the same client review. Check the open client source-refresh PR first and use any completed read at the target upstream commit. Update the note in place, preserving the author’s wording. Propagate changes into the affected registry rows with a citation to the note commit. Keep probe evidence tied to its actual release and configuration.
 - One owner edits the shared files: `data/clients.json`, the schemas, `scripts/` and `probe/`. Agents return findings; the owner applies them.
 - Where the probe covers a capability, its records outrank a source read. A probe re-run after a pin moves is the better check than an agent reading the diff (the `probe-client` skill).
 

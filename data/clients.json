@@ -89,12 +89,12 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/0c0395d/notes/goose-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/165731077ce6fa3863b775bbd55e405a284f8788/research/tool-results/goose-tool-result-handling.md",
             "date": "2026-11-08",
-            "commit": "0c0395d",
-            "path": "notes/goose-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the goose source at 5bad61a."
+            "commit": "165731077ce6fa3863b775bbd55e405a284f8788",
+            "path": "research/tool-results/goose-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the goose source at 5bad61a."
           }
         ],
         "content": {
@@ -916,12 +916,12 @@
           {
             "tier": "read",
             "at": "2025-06-18",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/0c0395d/notes/codex-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/165731077ce6fa3863b775bbd55e405a284f8788/research/tool-results/codex-tool-result-handling.md",
             "date": "2026-11-08",
-            "commit": "0c0395d",
-            "path": "notes/codex-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Codex CLI source at 748ab55."
+            "commit": "165731077ce6fa3863b775bbd55e405a284f8788",
+            "path": "research/tool-results/codex-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Codex CLI source at 748ab55."
           }
         ],
         "structuredContent": {
@@ -1848,12 +1848,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/0c0395d/notes/opencode-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/165731077ce6fa3863b775bbd55e405a284f8788/research/tool-results/opencode-tool-result-handling.md",
             "date": "2026-11-08",
-            "commit": "0c0395d",
-            "path": "notes/opencode-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the opencode source at a98e3fa."
+            "commit": "165731077ce6fa3863b775bbd55e405a284f8788",
+            "path": "research/tool-results/opencode-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the opencode source at a98e3fa."
           },
           {
             "tier": "read",
@@ -2822,12 +2822,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/0c0395d/notes/cline-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/165731077ce6fa3863b775bbd55e405a284f8788/research/tool-results/cline-tool-result-handling.md",
             "date": "2026-11-08",
-            "commit": "0c0395d",
-            "path": "notes/cline-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Cline source at 94eecbb."
+            "commit": "165731077ce6fa3863b775bbd55e405a284f8788",
+            "path": "research/tool-results/cline-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Cline source at 94eecbb."
           }
         ],
         "content": {
@@ -3731,12 +3731,12 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/0c0395d/notes/fast-agent-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/165731077ce6fa3863b775bbd55e405a284f8788/research/tool-results/fast-agent-tool-result-handling.md",
             "date": "2026-11-08",
-            "commit": "0c0395d",
-            "path": "notes/fast-agent-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the fast-agent source at d89956d."
+            "commit": "165731077ce6fa3863b775bbd55e405a284f8788",
+            "path": "research/tool-results/fast-agent-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the fast-agent source at d89956d."
           }
         ],
         "structuredContent": {
@@ -5925,12 +5925,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/0c0395d/notes/hermes-agent-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/165731077ce6fa3863b775bbd55e405a284f8788/research/tool-results/hermes-agent-tool-result-handling.md",
             "date": "2026-11-08",
-            "commit": "0c0395d",
-            "path": "notes/hermes-agent-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Hermes Agent source at e0754412."
+            "commit": "165731077ce6fa3863b775bbd55e405a284f8788",
+            "path": "research/tool-results/hermes-agent-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Hermes Agent source at e0754412."
           }
         ],
         "content": {
@@ -7071,12 +7071,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/0c0395d/notes/kilocode-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/165731077ce6fa3863b775bbd55e405a284f8788/research/tool-results/kilocode-tool-result-handling.md",
             "date": "2026-11-08",
-            "commit": "0c0395d",
-            "path": "notes/kilocode-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Kilo Code source at b6a49d0."
+            "commit": "165731077ce6fa3863b775bbd55e405a284f8788",
+            "path": "research/tool-results/kilocode-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Kilo Code source at b6a49d0."
           },
           {
             "tier": "read",
@@ -7779,12 +7779,12 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/mastra-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/mastra-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/mastra-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Mastra source at 7277766d."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/mastra-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Mastra source at 7277766d."
           }
         ],
         "content": {
@@ -9296,12 +9296,12 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/fx-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/fx-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/fx-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the fx source at 3fd4905."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/fx-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the fx source at 3fd4905."
           }
         ],
         "content": {
@@ -10370,12 +10370,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/fx-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/fx-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/fx-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises the \"JS adapter\" section of its fx note, which read the fx source at 3fd4905."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/fx-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises the \"JS adapter\" section of its fx note, which read the fx source at 3fd4905."
           }
         ],
         "content": {
@@ -11175,12 +11175,12 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/eve-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/eve-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/eve-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the eve source at be1adda."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/eve-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the eve source at be1adda."
           }
         ],
         "content": {
@@ -11737,11 +11737,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/eve-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/eve-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/eve-tool-result-handling.md",
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/eve-tool-result-handling.md",
             "note": "The MCP Apps and visibility findings are in that note, which read the eve source at be1adda."
           }
         ]
@@ -12543,12 +12543,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/pi-mono-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/pi-mono-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/pi-mono-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the pi source at 8636e21."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/pi-mono-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the pi source at 8636e21."
           },
           {
             "tier": "read",
@@ -14128,12 +14128,12 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/strands-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/strands-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/strands-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Strands source at 46cbb8c."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/strands-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Strands source at 46cbb8c."
           },
           {
             "tier": "read",
@@ -15688,12 +15688,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/crewai-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/crewai-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/crewai-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the crewAI source at d7dfa0e. No file under lib/crewai/src/crewai/mcp, the two MCP tool classes or the crewai-tools adapter changed between d7dfa0e and 758b2c1d."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/crewai-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the crewAI source at d7dfa0e. No file under lib/crewai/src/crewai/mcp, the two MCP tool classes or the crewai-tools adapter changed between d7dfa0e and 758b2c1d."
           },
           {
             "tier": "read",
@@ -16165,12 +16165,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/crewai-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/crewai-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/crewai-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the crewAI source at d7dfa0e. No file under lib/crewai/src/crewai/mcp, the two MCP tool classes or the crewai-tools adapter changed between d7dfa0e and 758b2c1d."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/crewai-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the crewAI source at d7dfa0e. No file under lib/crewai/src/crewai/mcp, the two MCP tool classes or the crewai-tools adapter changed between d7dfa0e and 758b2c1d."
           },
           {
             "tier": "read",
@@ -16913,12 +16913,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/deepagents-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/deepagents-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/deepagents-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the deepagents source at a93aed4 with langchain 1.5.0, fastmcp 4.1.2 and mcp 2.3.0."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/deepagents-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the deepagents source at a93aed4 with langchain 1.5.0, fastmcp 4.1.2 and mcp 2.3.0."
           }
         ],
         "content": {
@@ -17477,11 +17477,11 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/deepagents-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/deepagents-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/deepagents-tool-result-handling.md",
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/deepagents-tool-result-handling.md",
             "note": "That note searched libs/ and langchain.mcp for ui://, resourceUri, io.modelcontextprotocol/ui and visibility at a93aed4 and found nothing MCP-related."
           },
           {
@@ -18190,12 +18190,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/adk-python-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/adk-python-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/adk-python-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the ADK source at 287c0b0. Between 287c0b0 and c6586f19 no file under src/google/adk/tools/mcp_tool changed."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/adk-python-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the ADK source at 287c0b0. Between 287c0b0 and c6586f19 no file under src/google/adk/tools/mcp_tool changed."
           }
         ],
         "content": {
@@ -19453,12 +19453,12 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/agent-framework-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/agent-framework-tool-result-handling.md",
             "date": "2026-11-16",
-            "commit": "711f1f6",
-            "path": "notes/agent-framework-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Agent Framework source at 92838b6. No commit between 92838b6 and 10801303 touches _mcp.py, dotnet/src/Microsoft.Agents.AI.Mcp, the declarative MCP handler or Directory.Packages.props."
+            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "path": "research/tool-results/agent-framework-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Agent Framework source at 92838b6. No commit between 92838b6 and 10801303 touches _mcp.py, dotnet/src/Microsoft.Agents.AI.Mcp, the declarative MCP handler or Directory.Packages.props."
           }
         ],
         "structuredContent": {
@@ -22604,12 +22604,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/f32f225c/notes/vscode-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/54bad4ebb8e722075cd0e1d3fa11d8a78fa547cb/research/tool-results/vscode-tool-result-handling.md",
             "date": "2026-11-20",
-            "commit": "f32f225c",
-            "path": "notes/vscode-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the VS Code source at d53b9e1d with Copilot Chat 0.75.0."
+            "commit": "54bad4ebb8e722075cd0e1d3fa11d8a78fa547cb",
+            "path": "research/tool-results/vscode-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the VS Code source at d53b9e1d with Copilot Chat 0.75.0."
           }
         ],
         "content": {
@@ -26318,12 +26318,12 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "olaservo/structured-content-research",
-            "url": "https://github.com/olaservo/structured-content-research/blob/f32f225c/notes/zed-tool-result-handling.md",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/54bad4ebb8e722075cd0e1d3fa11d8a78fa547cb/research/tool-results/zed-tool-result-handling.md",
             "date": "2026-11-20",
-            "commit": "f32f225c",
-            "path": "notes/zed-tool-result-handling.md",
-            "note": "The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Zed source at 0cfc4a4 (Zed 1.30.0)."
+            "commit": "54bad4ebb8e722075cd0e1d3fa11d8a78fa547cb",
+            "path": "research/tool-results/zed-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Zed source at 0cfc4a4 (Zed 1.30.0)."
           },
           {
             "tier": "read",

@@ -1,3 +1,5 @@
 # Generated files — keep line endings stable so --check is meaningful
 cards/*.md text eol=lf
 .githooks/* text eol=lf
+
+.github/workflows/*.lock.yml linguist-generated=true

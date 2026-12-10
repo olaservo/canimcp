@@ -114,7 +114,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 - [Zed hand-writes its MCP client, declares no capabilities and never answers a server request](../research/zed-hand-writes-its-mcp-client-and-answers-no-server-requests.md) — *idiosyncrasy*. At ad1058d7 Zed's MCP client is its own Rust code with no SDK. It sends clientInfo Zed 0.1.0 and an empty capabilities object, and its request handler table is never filled, so ping, roots/list and every other server-to-client request gets no response.
 - [Zed hands its MCP server list to external ACP agents, and OAuth sessions stay behind](../research/zed-passes-mcp-servers-to-external-agents-without-oauth.md) — *nuance*. Zed sends its configured MCP servers to an external ACP agent as stdio commands and HTTP URLs with static headers. The agent connects with its own MCP client, and Zed's OAuth tokens and timeouts are not passed.
-- [notes/zed-tool-result-handling.md](https://github.com/olaservo/structured-content-research/blob/f32f225c/notes/zed-tool-result-handling.md) — *tools.result*, read 2026-11-20 at `f32f225c` in olaservo/structured-content-research. The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the Zed source at 0cfc4a4 (Zed 1.30.0).
+- [research/tool-results/zed-tool-result-handling.md](https://github.com/olaservo/canimcp/blob/54bad4ebb8e722075cd0e1d3fa11d8a78fa547cb/research/tool-results/zed-tool-result-handling.md) — *tools.result*, read 2026-11-20 at `54bad4ebb8e722075cd0e1d3fa11d8a78fa547cb` in olaservo/canimcp. The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Zed source at 0cfc4a4 (Zed 1.30.0).
 
 ## Provenance
 
