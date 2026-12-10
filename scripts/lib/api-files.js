@@ -166,9 +166,9 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
       description: 'One point per eligible protocol or official extension row with full support. Ties share a rank. Each client includes its negotiated revision and the capability IDs behind its score.',
       returns: 'Ranked clients, support counts and the eligible rows',
       schema: {
-        type: 'object', required: ['revision', 'scoring', 'eligibleCapabilities', 'clients'],
+        type: 'object', required: ['revision', 'coverage', 'scoring', 'eligibleCapabilities', 'clients'],
         properties: {
-          revision: str, scoring: str, eligibleCapabilities: strings,
+          revision: str, coverage: str, scoring: str, eligibleCapabilities: strings,
           clients: { type: 'array', items: {
             type: 'object', required: ['rank', 'id', 'title', 'kind', 'revision', 'page', 'counts', 'fullCapabilities'],
             properties: {

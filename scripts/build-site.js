@@ -241,7 +241,7 @@ const olderIndexes = Object.fromEntries(views.slice(1).map((v) => [v, indexAt(v)
 // A capability recorded only on an older revision still gets a page.
 const capIndex = indexAt(views[0], Object.values(olderIndexes).flatMap((i) => i.capabilities.map((c) => c.id)));
 const standings = buildStandings(capIndex);
-page({ url: '/standings', title: 'Client standings', description: standings.scoring, md: standingsPage(standings), lastmod: lastmod('data') });
+page({ url: '/standings', title: 'Client standings', description: standings.coverage, md: standingsPage(standings), lastmod: lastmod('data') });
 {
   const slugs = new Set(capIndex.capabilities.map((c) => c.slug));
   if (slugs.size !== capIndex.capabilities.length) throw new Error('two capability ids share a page slug');
