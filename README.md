@@ -6,9 +6,9 @@ Addresses [modelcontextprotocol#1814](https://github.com/modelcontextprotocol/mo
 
 ## Why this is not just another matrix
 
-Existing sources answer one question — does client X support feature Y, yes or no. They disagree with each other, and none of them says where the answer came from.
+A client can advertise a feature, implement it and pass a test for it at different times. CanIMCP keeps the evidence for each claim.
 
-An example that is checkable today. The apify registry records Claude Code as having no elicitation support, pinned at protocol version `2025-06-18`. The Hugging Face MCP telemetry records Claude Code using elicitation, with 99.999% of its traffic on `2025-11-25`. Both are honest. One is a curated record last touched in February; the other is observed traffic from last week.
+For example, [Apify’s curated record](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) has no elicitation key for Claude Code at protocol revision `2025-06-18`. [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) records Claude Code declaring elicitation in traffic to Hugging Face’s MCP server. The [CanIMCP client card](cards/claude-code.md) links both records and explains why the registry still lists elicitation as untested.
 
 So a capability here is not a boolean. It carries evidence, and evidence carries a tier:
 

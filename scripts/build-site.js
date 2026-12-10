@@ -233,11 +233,21 @@ const capIndex = indexAt(views[0], Object.values(olderIndexes).flatMap((i) => i.
     const md = capabilityPage(cap, capIndex, { origin: ORIGIN, noteTitles, views, at: olderIndexes });
     page({ url: `/capabilities/${cap.slug}`, title: `${cap.id} support in MCP clients`, description: firstParagraph(md), md: `${md}\n`, lastmod: mod });
   }
+  const observedSources = observedOverlays.map((overlay) => ({
+    source: overlay.source, url: overlay.url,
+    capabilitiesByClient: Object.fromEntries(overlay.clients.filter((c) => c.registryId).map((c) => [c.registryId, Object.keys(c.capabilities)])),
+  }));
   for (const [revision, index] of [[views[0], capIndex], ...Object.entries(olderIndexes)]) {
     const omitted = capIndex.subjects.filter((s) => s.registry && !index.subjects.some((o) => o.id === s.id));
-    const md = matrixPage(index, { origin: ORIGIN, views, omitted });
-    const title = revision === views[0] ? 'Capabilities' : `Capabilities on ${revision}`;
-    page({ url: matrixUrl(revision, views), title, description: firstParagraph(md), md: `${md}\n`, lastmod: mod });
+    const report = observedOverlays.find((o) => o.source === 'evalstate/mcp-clients');
+    const credit = [`Curated declarations from [Apify](https://github.com/apify/mcp-client-capabilities).`,
+      report && `Observed client data from [evalstate](https://huggingface.co/datasets/evalstate/mcp-clients) on Hugging Face ([pinned report](${report.url})).`,
+      '[Sources and other matrices](/about#other-ways-to-compare-clients).'].filter(Boolean).join(' ');
+    const md = matrixPage(index, { origin: ORIGIN, views, omitted, credit });
+    const title = revision === views[0] ? 'Full compatibility matrix' : `Compatibility matrix on ${revision}`;
+    const matrix = { revision, observedSources, clients: index.subjects.filter((s) => s.registry).map(({ id, title, revision }) => ({ id, title, revision })) };
+    page({ url: matrixUrl(revision, views), title, description: firstParagraph(md), md: `${md}\n`, lastmod: mod,
+      humanMd: matrixPage(index, { origin: ORIGIN, views, omitted, credit, interactive: true }), matrix });
   }
 }
 
@@ -381,7 +391,7 @@ const PROVISIONAL_MD = `> **${PROVISIONAL.replace('contact page', `[contact page
 function renderHtml(p, { robots } = {}) {
   if (p.html) return p.html;
   slugs = new Map();
-  const body = marked.parse(p.md).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
+  const body = marked.parse(p.humanMd ?? p.md).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
   const canonical = `${ORIGIN}${p.url}`;
   const title = p.url === '/registry' ? `${SITE_NAME}: MCP client support, with evidence` : `${p.title} · ${SITE_NAME}`;
   const jsonLd = p.url !== '/registry' ? '' : `<script type="application/ld+json">${JSON.stringify({
@@ -427,15 +437,16 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : `<link rel="canonical"
 <meta name="twitter:card" content="summary_large_image">
 `}<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="stylesheet" href="/style.css">
+${p.matrix ? `<link rel="stylesheet" href="/matrix.css"><script type="application/json" id="matrix-data">${JSON.stringify(p.matrix).replace(/</g, '\\u003c')}</script><script src="/matrix.js" defer></script>` : ''}
 <script>${themeJs}</script>
 ${jsonLd}</head>
 <body>
-<aside class="provisional" role="note"><strong class="provisional-title">Alpha: work in progress</strong> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}</aside>
+${p.matrix ? '<details class="matrix-alpha"><summary>Alpha · About this data</summary>' : '<aside class="provisional" role="note">'} <strong class="provisional-title">Alpha: work in progress</strong> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}${p.matrix ? '</details>' : '</aside>'}
+<nav aria-label="Site">
+<a href="/registry">canimcp</a><a href="/capabilities/">Full matrix</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
+</nav>
 <main>
 ${body}</main>
-<nav aria-label="Site">
-<a href="/registry">canimcp</a><a href="/capabilities/">Capabilities</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
-</nav>
 <footer>
 <p>Updated ${p.lastmod}.${robots ? '' : ` <a href="${mdPath(p.url)}">This page as Markdown</a>.`} <a href="/llms.txt">llms.txt</a>. <a href="${REPO}">Source on GitHub</a>. Data and writing under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/contact">Contact</a>. <a href="/privacy">Privacy</a>.</p>
 </footer>
@@ -459,7 +470,7 @@ for (const p of pages) {
   write('404.html', renderHtml({ url: '/404', title: h1(md), description: 'There is no page at this URL.', md, lastmod: lastmod('web/404.md') }, { robots: 'noindex' }));
   write('404.md', markdownLinks(md));
 }
-for (const f of ['style.css', 'icon.svg', 'og.png', 'mascot.gif', 'webring-ola.gif', 'webring-mcp.gif']) copyFileSync(join(root, 'web', f), join(out, f));
+for (const f of ['style.css', 'matrix.css', 'matrix.js', 'icon.svg', 'og.png', 'mascot.gif', 'webring-ola.gif', 'webring-mcp.gif']) copyFileSync(join(root, 'web', f), join(out, f));
 
 // --- data and schemas -------------------------------------------------------
 
@@ -607,7 +618,8 @@ ${mdLink('Research notes', '/research/', `${notes.length} notes, each with a one
 - [Client index](${abs('/data/clients/index.json')}): ids, titles and the per-client JSON URLs
 - [Capability index](${abs('/data/capabilities/index.json')}): the matrix as JSON; one capability with its evidence is at \`${ORIGIN}/data/capabilities/<slug>.json\`
 - [Capability lifecycle](${abs('/data/spec-versions.json')}): each capability across protocol revisions
-- [Observed telemetry](${abs('/data/observed/hf-mcp-clients.json')}): the feed behind the observed tier
+- [Apify’s MCP client capability index](https://github.com/apify/mcp-client-capabilities): the curated list that seeded the registry and supplies cited declarations
+- [Observed telemetry](${abs('/data/observed/hf-mcp-clients.json')}): what clients declared in traffic to the Hugging Face MCP server, from [evalstate’s dataset](https://huggingface.co/datasets/evalstate/mcp-clients)
 - [Probe record index](${abs('/data/verified/index.json')}): the clients the probe has run; records are at \`${ORIGIN}/data/verified/<client>.json\`
 
 ## API

@@ -148,7 +148,7 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
       path: '/data/observed/hf-mcp-clients.json',
       tag: 'evidence',
       summary: 'Get the observed-tier telemetry',
-      description: 'Capabilities clients declared in real traffic, by client name and protocol revision, derived from the Hugging Face dataset evalstate/mcp-clients at the revision recorded in the file. The `policy` block states the rules behind every flag.',
+      description: 'Capabilities clients declared in real traffic, by client name and protocol revision, derived from evalstate’s MCP client dataset hosted on Hugging Face at the revision recorded in the file. The `policy` block states the rules behind every flag.',
       returns: 'Capabilities seen in real traffic, by client and revision',
       schema: schema('observed-evidence.json'),
     },

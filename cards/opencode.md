@@ -518,7 +518,7 @@ When a server's newest revision is `2025-11-25`, opencode negotiates it and thes
 
 ## Observed in traffic
 
-From `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. Grouped as `opencode` from wire names `opencode`. Tool calls by revision over the 30 days to 2026-11-26: `2026-07-28` 5.3%, `2025-11-25` 94.6%, `2025-06-18` <0.1%, `2025-03-26` <0.1%, `2024-11-05` <0.1%.
+From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. Grouped as `opencode` from wire names `opencode`. Tool calls by revision over the 30 days to 2026-11-26: `2026-07-28` 5.3%, `2025-11-25` 94.6%, `2025-06-18` <0.1%, `2025-03-26` <0.1%, `2024-11-05` <0.1%.
 
 | Capability | Observed | At | Registry | Note |
 |---|---|---|---|---|
@@ -532,7 +532,7 @@ From `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/eva
 ## Where the evidence disagrees
 
 - **transports.streamableHttp** — recorded as `full`, but declared-tier evidence at `2025-06-18` says `unsupported`.
-  <br>apify/mcp-client-capabilities `4406120` (2026-02-02) — Records stdio only, at 2025-06-18, on platform "web". opencode is a terminal agent on the three desktop platforms and negotiates 2025-11-25, and every remote server it connects to uses Streamable HTTP.
+  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) `4406120` (2026-02-02) — Records stdio only, at 2025-06-18, on platform "web". opencode is a terminal agent on the three desktop platforms and negotiates 2025-11-25, and every remote server it connects to uses Streamable HTTP.
 
 ## Research notes
 

@@ -15,6 +15,7 @@
 
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join } from 'path';
+import { evidenceUrl, observedSourceLabel } from './lib/data-sources.js';
 import { KIND_MEANING, kindOf } from './lib/kinds.js';
 import { newestRevision, recordedPerRevision } from './lib/capabilities.js';
 
@@ -267,7 +268,7 @@ function observedSection(entry, hits) {
   L.push('');
   for (const { overlay, client } of hits) {
     L.push(
-      `From \`${overlay.source}\` at [\`${overlay.revision.slice(0, 8)}\`](${overlay.url}), report generated ${overlay.generatedAt.slice(0, 10)}, window ${overlay.window.start} to ${overlay.window.end}. Grouped as \`${client.id}\` from wire names ${client.sourceNames.map((n) => `\`${n}\``).join(', ')}. Tool calls by revision over the 30 days to ${client.protocolMixDate}: ${protocolMixCell(client.protocolMix30d) || 'none'}.`,
+      `From ${observedSourceLabel(overlay.source)} at [\`${overlay.revision.slice(0, 8)}\`](${overlay.url}), report generated ${overlay.generatedAt.slice(0, 10)}, window ${overlay.window.start} to ${overlay.window.end}. Grouped as \`${client.id}\` from wire names ${client.sourceNames.map((n) => `\`${n}\``).join(', ')}. Tool calls by revision over the 30 days to ${client.protocolMixDate}: ${protocolMixCell(client.protocolMix30d) || 'none'}.`,
     );
     L.push('');
     L.push('| Capability | Observed | At | Registry | Note |');
@@ -294,7 +295,7 @@ function renderObserved(overlays, registry) {
   for (const o of overlays) {
     const ids = [...new Set(o.clients.flatMap((c) => Object.keys(c.capabilities)))];
     L.push(
-      `Generated from \`${OBSERVED_DIR}/${o.file}\`: \`${o.source}\` at [\`${o.revision.slice(0, 8)}\`](${o.url}), report generated ${o.generatedAt.slice(0, 10)}, window ${o.window.start} to ${o.window.end}. ${o.clients.length} clients, ${o.clients.filter((c) => c.registryId).length} with a registry entry.`,
+      `Generated from \`${OBSERVED_DIR}/${o.file}\`: ${observedSourceLabel(o.source)} at [\`${o.revision.slice(0, 8)}\`](${o.url}), report generated ${o.generatedAt.slice(0, 10)}, window ${o.window.start} to ${o.window.end}. ${o.clients.length} clients, ${o.clients.filter((c) => c.registryId).length} with a registry entry.`,
     );
     L.push('');
     L.push(
@@ -464,7 +465,8 @@ function statusCell(node) {
 
 /** A short human citation for one evidence record. */
 function citation(e) {
-  const bits = [e.source];
+  const url = evidenceUrl(e);
+  const bits = [e.source === 'apify/mcp-client-capabilities' && url ? `[Apify’s client capability index](${url})` : e.source];
   if (e.commit) bits.push(`\`${e.commit}\``);
   if (e.path) bits.push(`\`${e.path}\``);
   if (e.scenario) bits.push(e.scenario);

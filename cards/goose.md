@@ -248,7 +248,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 ## Where the evidence disagrees
 
 - **elicitation** — recorded as `full`, but declared-tier evidence at `2025-03-26` says `unsupported`.
-  <br>apify/mcp-client-capabilities `4406120` (2026-02-02) — No elicitation key on the goose record. Form and URL mode are implemented, and form is declared.
+  <br>[Apify’s client capability index](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) `4406120` (2026-02-02) — No elicitation key on the goose record. Form and URL mode are implemented, and form is declared.
 
 ## Research notes
 

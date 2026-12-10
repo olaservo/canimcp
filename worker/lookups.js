@@ -1,3 +1,4 @@
+import { evidenceUrl } from '../scripts/lib/data-sources.js';
 import { capabilityNodes, effectiveRevision, entryAt } from '../scripts/lib/capabilities.js';
 
 // A few common questions have names quite different from their wire fields.
@@ -62,7 +63,7 @@ export function singleAnswer(nodes, hit, client, revision, research, snapshot, r
   // Multiple symbols at a single cited revision share a citation in the summary.
   const citations = new Map();
   for (const { tier, at, source, date, commit, url, status } of evidence) {
-    const citation = { tier, at, source, date, commit, url, status };
+    const citation = { tier, at, source, date, commit, url: evidenceUrl({ source, url, commit }), status };
     citations.set(JSON.stringify(citation), citation);
   }
   return {
