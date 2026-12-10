@@ -61,24 +61,18 @@
     "tools": {
       "status": "full",
       "listChanged": {
-        "status": "full",
-        "notes": "on_tool_list_changed bumps a version counter that the tools cache is checked against, so a changed tool list is picked up mid-session.",
+        "status": "unsupported",
+        "notes": "Goose CLI 1.62.0, default settings over stdio: the server advertised listChanged. Goose listed tools once and opened no subscription. The added tool was absent from all three subsequent model turns over 62 seconds. HTTP and other surfaces were not tested in this comparison.",
         "evidence": [
           {
-            "tier": "read",
+            "tier": "verified",
             "at": "2026-07-28",
-            "source": "aaif-goose/goose",
-            "date": "2026-12-06",
-            "commit": "fa09753f",
-            "path": "crates/oi-kit-agent/src/mcp/client.rs:GooseClient.handle_tool_list_changed,GooseClient.on_tool_list_changed"
-          },
-          {
-            "tier": "read",
-            "at": "2026-07-28",
-            "source": "aaif-goose/goose",
-            "date": "2026-12-06",
-            "commit": "fa09753f",
-            "path": "crates/oi-kit-agent/src/mcp/mod.rs:Extension"
+            "source": "canimcp-probe",
+            "date": "2026-12-10",
+            "url": "https://github.com/olaservo/canimcp/tree/30c1d1127fbd57b8ed5114dc95bd714fefb0be78/probe/observations/goose-1.62.0/modern",
+            "clientVersion": "1.62.0",
+            "config": "default",
+            "note": "One tools/list, no subscriptions/listen. The SDK control received the same catalog change after subscribing."
           }
         ]
       },
@@ -162,23 +156,62 @@
       ]
     },
     "elicitation": {
-      "status": "full",
-      "notes": "Takes the session id from the current task and the tool-call request id echoed by the server, which must be a tool call active on this MCP connection, and returns INTERNAL_ERROR otherwise, so elicitation only works inside a tool call. Waits up to 300 seconds, and the request's cancellation ends the wait early. Declared as {\"form\": {}}.",
+      "status": "partial",
+      "notes": "Goose CLI 1.62.0 declares form elicitation on discovery and legacy initialization. The default action-required path attaches a prompt to an active tool call. A configured elicitation handler can handle the request before that lookup.",
       "form": {
-        "status": "full"
+        "status": "full",
+        "notes": "The interactive CLI collects form values. Headless goose run cannot collect interactive input."
       },
       "url": {
-        "status": "full",
-        "notes": "URL mode is flattened into the same prompt path as form mode, passed as {\"url\": url} rather than a requested schema. Handled but not declared: the elicitation capability names form only."
+        "status": "unsupported",
+        "notes": "Goose CLI 1.62.0 advertises only form mode. The generic CLI prompt does not display the URL from the request. The ACP bridge explicitly cancels URL requests. Desktop rendering was not tested.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "aaif-goose/goose",
+            "date": "2026-12-10",
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "path": "crates/goose-cli/src/session/elicitation.rs:collect_elicitation_input_inner"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "aaif-goose/goose",
+            "date": "2026-12-10",
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "path": "crates/goose/src/acp/server/elicitation.rs:handle_form_elicitation"
+          }
+        ]
       },
       "evidence": [
         {
           "tier": "read",
           "at": "2026-07-28",
           "source": "aaif-goose/goose",
-          "date": "2026-12-06",
-          "commit": "fa09753f",
-          "path": "crates/oi-kit-agent/src/mcp/client.rs:GooseClient"
+          "date": "2026-12-10",
+          "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+          "path": "crates/oi-kit-agent/src/mcp/client.rs:GooseClient.get_info,GooseClient.create_elicitation"
+        },
+        {
+          "tier": "declared",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-10",
+          "url": "https://github.com/olaservo/canimcp/tree/30c1d1127fbd57b8ed5114dc95bd714fefb0be78/probe/observations/goose-1.62.0/modern",
+          "clientVersion": "1.62.0",
+          "config": "default",
+          "note": "The request advertises elicitation.form only."
+        },
+        {
+          "tier": "declared",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-10",
+          "url": "https://github.com/olaservo/canimcp/tree/30c1d1127fbd57b8ed5114dc95bd714fefb0be78/probe/observations/goose-1.62.0/legacy",
+          "clientVersion": "1.62.0",
+          "config": "default",
+          "note": "The initialize request advertises elicitation.form only."
         },
         {
           "tier": "declared",
@@ -187,15 +220,7 @@
           "source": "apify/mcp-client-capabilities",
           "date": "2026-02-02",
           "commit": "4406120",
-          "note": "No elicitation key on the goose record. Form and URL mode are implemented, and form is declared."
-        },
-        {
-          "tier": "read",
-          "at": "2026-07-28",
-          "source": "aaif-goose/goose",
-          "date": "2026-12-06",
-          "commit": "fa09753f",
-          "path": "crates/oi-kit-agent/src/mcp/client.rs:GooseClient.resolve_tool_call_request_id"
+          "note": "No elicitation key on this February 2026 record. Goose CLI 1.62.0 later advertised form mode."
         }
       ],
       "research": [
@@ -588,6 +613,28 @@
         "research": [
           "goose-reads-one-page-of-prompts-and-resources"
         ]
+      }
+    },
+    "byProtocolVersion": {
+      "2025-11-25": {
+        "tools": {
+          "listChanged": {
+            "status": "full",
+            "notes": "In the default 1.62.0 CLI on stdio, a tools/list_changed notification triggered a second tools/list. The next model request offered the new tool. Only tool addition was exercised.",
+            "evidence": [
+              {
+                "tier": "verified",
+                "at": "2025-11-25",
+                "source": "canimcp-probe",
+                "date": "2026-12-10",
+                "url": "https://github.com/olaservo/canimcp/tree/30c1d1127fbd57b8ed5114dc95bd714fefb0be78/probe/observations/goose-1.62.0/legacy",
+                "clientVersion": "1.62.0",
+                "config": "default",
+                "note": "The server enabled catalog_after during the first call. The next model request offered it."
+              }
+            ]
+          }
+        }
       }
     }
   },
