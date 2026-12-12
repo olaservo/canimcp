@@ -1890,7 +1890,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "Code Mode is the default route: MCP tools are reachable only through the execute script tool, scripts receive structuredContent, and the model sees the script return value. Since v2.4.5 (#68086) the execute tool's first catalog lists each MCP server as a namespace with no tool signatures; since #68798 the namespace line carries no tool count. Only pinned tools are listed in full, and MCP tools are not pinned. The direct path applies with codemode: false.",
+        "notes": "Code Mode is the default route: MCP tools are reachable only through the execute script tool, scripts receive structuredContent, and the model sees the script return value. Since v2.4.5 (#68086) the execute tool's first catalog lists each MCP server as a namespace with no tool signatures; the namespace line carries a tool count through v2.5.1, and #68798, on main and not yet in a release, removes it. Only pinned tools are listed in full, and MCP tools are not pinned. The direct path applies with codemode: false.",
         "evidence": [
           {
             "tier": "read",
@@ -9338,7 +9338,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "The whole result goes to the model as one JSON string inside an envelope: {\"server\", \"tool\", \"result\": {content, structuredContent, isError}}. Since #2830, a non-error result that fits the tool result cap drops each content text item (without annotations or _meta) that is the same JSON as structuredContent; nothing else compares the two fields. An envelope over 16 KiB is stored, and the model gets a 4 KiB preview with a handle for read_tool_result. The files the note reads did not change between its pin and c3dc80c4, apart from one HTTP connection fix in src/mcp (29b9c67f).",
+        "notes": "The whole result goes to the model as one JSON string inside an envelope: {\"server\", \"tool\", \"result\": {content, structuredContent, isError}}. Since #2830, a non-error result that fits the tool result cap drops each content text item (without annotations or _meta) that is the same JSON as structuredContent; nothing else compares the two fields. An envelope over 16 KiB is stored, and the model gets a 4 KiB preview with a handle for read_tool_result.",
         "evidence": [
           {
             "tier": "read",
@@ -18273,7 +18273,7 @@
         },
         "outputSchema": {
           "status": "full",
-          "notes": "Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {\"error\": \"Unexpected error during MCP tool execution: ...\"}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off."
+          "notes": "Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {\"error\": \"Unexpected error during MCP tool execution: ...\"}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off. The size limit and the option are on main since cecb9de8 and not yet in a release (v2.16.1 lacks them)."
         },
         "audience": {
           "status": "unsupported",
@@ -19513,7 +19513,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "tool_result_content defaults to structured_first: when structuredContent is present, one JSON text block replaces every content block, except that a non-error result with a url_citation annotation (in structuredContent.annotations or a block's _meta.annotations) and non-empty text keeps every content block ahead of the JSON block (#10392). The other modes are content_first, content_only, structured_only and both, set per MCPTool, and parse_tool_results replaces the parser. .NET differs: the C# SDK's McpClientTool returns native content only when the result has no isError, no structuredContent and no application _meta, and otherwise the whole CallToolResult as JSON.",
+        "notes": "tool_result_content defaults to structured_first: when structuredContent is present, one JSON text block replaces every content block, except that a non-error result with a url_citation annotation (in structuredContent.annotations or a block's _meta.annotations) and non-empty text keeps every content block ahead of the JSON block (#10392, on main and not yet in a Python release; python-1.27.0 lacks it). The other modes are content_first, content_only, structured_only and both, set per MCPTool, and parse_tool_results replaces the parser. .NET differs: the C# SDK's McpClientTool returns native content only when the result has no isError, no structuredContent and no application _meta, and otherwise the whole CallToolResult as JSON.",
         "evidence": [
           {
             "tier": "read",
@@ -19537,11 +19537,11 @@
         ],
         "structuredContent": {
           "status": "full",
-          "notes": "Under the default mode, json.dumps of structuredContent is the only block the model receives whenever the field is not null, unless the url_citation exception keeps content ahead of it. A JSON null is treated as absent. .NET: it reaches the model inside the serialized CallToolResult."
+          "notes": "Under the default mode, json.dumps of structuredContent is the only block the model receives whenever the field is not null, unless the url_citation exception (not yet released) keeps content ahead of it. A JSON null is treated as absent. .NET: it reaches the model inside the serialized CallToolResult."
         },
         "content": {
           "status": "partial",
-          "notes": "Under the default mode content reaches the model only when structuredContent is absent, or when a url_citation annotation and non-empty text keep it ahead of the JSON block. content_first, content_only and both keep it. .NET: native content when nothing else is present, otherwise inside the JSON envelope."
+          "notes": "Under the default mode content reaches the model only when structuredContent is absent, or when a url_citation annotation and non-empty text keep it ahead of the JSON block (not yet released). content_first, content_only and both keep it. .NET: native content when nothing else is present, otherwise inside the JSON envelope."
         },
         "outputSchema": {
           "status": "full",
@@ -19557,7 +19557,7 @@
         },
         "media": {
           "status": "partial",
-          "notes": "Under the default mode non-text blocks are dropped with the text when structuredContent is present, except under the url_citation exception. Otherwise images and audio become data content, and the provider converter decides: Chat Completions drops them, Responses and Anthropic keep images."
+          "notes": "Under the default mode non-text blocks are dropped with the text when structuredContent is present, except under the url_citation exception (not yet released). Otherwise images and audio become data content, and the provider converter decides: Chat Completions drops them, Responses and Anthropic keep images."
         },
         "_meta": {
           "status": "unsupported",
