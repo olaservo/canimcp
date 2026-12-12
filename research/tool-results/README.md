@@ -1,6 +1,6 @@
 # Client tool-result handling
 
-These notes trace how clients handle one MCP tool response containing `content` blocks and an optional `structuredContent` object. Each source read covers the upstream commit shown in the table. CanIMCP keeps separate evidence for what a specific client build sent to a model. [Probe procedure](../../probe/README.md) · [Cross-client probe results](../../cards/tool-results.md)
+These notes trace how clients handle one MCP tool response containing `content` blocks and an optional `structuredContent` object. Each source read covers the upstream commit shown in the table. CanIMCP keeps separate evidence for what a specific client build sent to a model. [Summary across clients](summary.md) · [Probe procedure](../../probe/README.md) · [Cross-client probe results](../../cards/tool-results.md)
 
 | Client source note | Upstream commit |
 |---|---|

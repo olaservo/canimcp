@@ -85,6 +85,7 @@ const h1 = (md) => (md.match(/^# (.+)$/m) || [, ''])[1].trim();
 // --- links ------------------------------------------------------------------
 
 const cardUrl = (id) => (id === 'observed' || id === 'tool-results' ? `/${id}` : `/clients/${id}`);
+const SOURCE_READS = '/tool-results/source-reads';
 
 /** Rewrites a source file's relative links to site paths. `from` is `cards` or `research`. */
 function siteLinks(md, from, label) {
@@ -165,8 +166,47 @@ const toolResultPages = [];
     });
   }
   const list = toolResultPages.map((p) => `- [${p.title}](/tool-results/${p.slug}): ${p.summary}`).join('\n');
-  const md = `${head}\n\n## Every record\n\nThe full verdict line per run, with a link to the record and its captures, one page per client.\n\n${list}\n`;
+  const md = `${head}\n\n## Read from source\n\n[Tool result handling, read from source](${SOURCE_READS}) shows what each client's code does with the same fields, with one note per client.\n\n## Every record\n\nThe full verdict line per run, with a link to the record and its captures, one page per client.\n\n${list}\n`;
   page({ url: '/tool-results', title: h1(md), description: firstParagraph(md), md, lastmod: mod });
+}
+
+// Source reads: research/tool-results/summary.md, and one page per note
+// listed in sources.json, with the checklist and the Claude issue reports.
+{
+  const dir = ['research', 'tool-results'];
+  const sources = Object.entries(readJson(...dir, 'sources.json'));
+  const extra = { 'CHECKLIST.md': 'checklist', 'claude-tool-result-issues.md': 'claude-issues' };
+  const noteUrl = Object.fromEntries([
+    ...sources.map(([name, s]) => [s.note, `${SOURCE_READS}/${name}`]),
+    ...Object.entries(extra).map(([file, slug]) => [file, `${SOURCE_READS}/${slug}`]),
+  ]);
+  const links = (md, label) => md.replace(/\]\((?!https?:|mailto:|#|\/)([^)\s]+)\)/g, (_, target) => {
+    const [path, frag = ''] = target.split('#');
+    const hash = frag ? `#${frag}` : '';
+    if (noteUrl[path]) return `](${noteUrl[path]}${hash})`;
+    if (path === 'summary.md') return `](${SOURCE_READS}${hash})`;
+    if (path === '../../cards/tool-results.md') return `](/tool-results${hash})`;
+    if (path.startsWith('../../probe/')) return `](${REPO}/blob/main/${path.slice(6)}${hash})`;
+    if (/^[\w.-]+$/.test(path)) return `](${REPO}/blob/main/${dir.join('/')}/${path}${hash})`;
+    throw new Error(`${label}: no site path for relative link "${target}"`);
+  });
+  const notePage = (file, lead) => {
+    // A root-relative link in a note is quoted upstream text, so only its label is kept.
+    const text = read(...dir, file).replace(/\[([^\[\]]+)\]\(\/[^)\s]*\)/g, '$1');
+    const md = links(text, `${dir.join('/')}/${file}`).replace(/^(# .+)$/m, `$1\n\n${lead}`);
+    page({ url: noteUrl[file], title: h1(md), description: firstParagraph(md.replace(lead, '')), md, lastmod: lastmod(`${dir.join('/')}/${file}`) });
+    return h1(md);
+  };
+  const back = `[All clients](${SOURCE_READS}) · [Probe results](/tool-results)`;
+  const rows = sources.map(([name, s]) => {
+    const pin = `[\`${s.commit}\`](${s.repo}/commit/${s.commit})`;
+    notePage(s.note, `Source read at ${pin}. ${back}`);
+    return `- [${name}](${noteUrl[s.note]}): read at ${pin}`;
+  });
+  for (const file of Object.keys(extra)) rows.push(`- [${notePage(file, back)}](${noteUrl[file]})`);
+  rows.push(`- [Refresh history](${REPO}/blob/main/${dir.join('/')}/refresh-history.md)`);
+  const md = `${links(read(...dir, 'summary.md'), `${dir.join('/')}/summary.md`).trimEnd()}\n\n## Source notes\n\n${rows.join('\n')}\n`;
+  page({ url: SOURCE_READS, title: h1(md), description: firstParagraph(md), md, lastmod: lastmod(dir.join('/')) });
 }
 
 // Research notes.
@@ -642,6 +682,7 @@ ${mdLink('Client standings', '/standings', 'feature counts, ties and the rows be
 ${mdLink('Capabilities', '/capabilities/', `the matrix of ${capIndex.capabilities.length} capabilities by client; each capability has its own page with the evidence`)}
 - [Capability pages](${abs('/capabilities/llms.txt')}): the section index
 ${mdLink('Tool result handling, verified', '/tool-results', 'what reached the model when each client called a fixture tool; links to one record page per client')}
+${mdLink('Tool result handling, read from source', SOURCE_READS, 'what each client’s code does with content and structuredContent; links to one source note per client')}
 ${mdLink('Capabilities observed in traffic', '/observed', 'capabilities clients declare in real traffic, by protocol revision')}
 
 ## Research notes
