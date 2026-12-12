@@ -1,6 +1,6 @@
 # How fx handles MCP tool results
 
-Notes from reading the fx source (`clones/fx`, checked out at commit [a6ddbe5](https://github.com/vercel-labs/fx/tree/a6ddbe5b13595d5954bcadfb8aaeb39f598d648e), read 2026-12-10). File references are relative to the clone root. fx has two client paths. The native engine (`src/mcp/`, connected through `src/core/mcp_host/`) is the default, and it serves the terminal app, `fx ask`, and ACP editors. The JavaScript library libfx does not own an MCP connection: `sdk/mcp.js` `createMcpAdapter` wraps a client the host supplies.
+Notes from reading the fx source (`clones/fx`, checked out at commit [c2df822](https://github.com/vercel-labs/fx/tree/c2df822a24c3653c5d4fd86d6c1f59c88855bcfb), read 2026-12-12). File references are relative to the clone root. fx has two client paths. The native engine (`src/mcp/`, connected through `src/core/mcp_host/`) is the default, and it serves the terminal app, `fx ask`, and ACP editors. The JavaScript library libfx does not own an MCP connection: `sdk/mcp.js` `createMcpAdapter` wraps a client the host supplies.
 
 ## Entry: a hand-written Zig client that keeps three fields and drops `_meta`
 

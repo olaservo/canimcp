@@ -1,6 +1,6 @@
 # How hermes-agent handles MCP tool results
 
-Notes from reading the hermes-agent source (`clones/hermes-agent`, checked out at commit c78e1bdad78275ac02bd627efbcb351032603753 (c78e1bda), read on 2026-12-10). File references are relative to the clone root. SDK references are to the `mcp` 2.3.0 and `mcp-types` 2.3.0 wheels that `uv.lock` pins, read from a cached copy outside the clone.
+Notes from reading the hermes-agent source (`clones/hermes-agent`, checked out at commit 1eeaf656749b843caac22ab66e36b30e08dd4627 (1eeaf656), read on 2026-12-12). File references are relative to the clone root. SDK references are to the `mcp` 2.3.0 and `mcp-types` 2.3.0 wheels that `uv.lock` pins, read from a cached copy outside the clone.
 
 ## Entry: results enter through the official Python SDK, which keeps structuredContent as a typed field
 

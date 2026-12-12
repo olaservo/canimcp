@@ -1,6 +1,6 @@
 # How zed handles MCP tool results
 
-Notes from reading the Zed source (`clones/zed`, checked out at commit f556ceff869b3b4b21a36eb2732c4ca189b999a3 (f556cef), read on 2026-12-10). Zed's own version is 1.34.0 (`crates/zed/Cargo.toml`). File references are relative to `crates/`.
+Notes from reading the Zed source (`clones/zed`, checked out at commit 7d0c075aec33f8adcf0dd800eaf02e3ab7d1a586 (7d0c075), read on 2026-12-12). Zed's own version is 1.34.0 (`crates/zed/Cargo.toml`). File references are relative to `crates/`.
 
 ## Entry: results enter through a hand-rolled serde client; the type keeps structuredContent
 
