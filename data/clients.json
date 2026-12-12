@@ -1890,7 +1890,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "Code Mode is the default route: MCP tools are reachable only through the execute script tool, scripts receive structuredContent, and the model sees the script return value. Since v2.4.5 (#68086) the execute tool's first catalog lists each MCP server as a namespace with its tool count and no tool signatures. Only pinned tools are listed in full, and MCP tools are not pinned. The direct path applies with codemode: false.",
+        "notes": "Code Mode is the default route: MCP tools are reachable only through the execute script tool, scripts receive structuredContent, and the model sees the script return value. Since v2.4.5 (#68086) the execute tool's first catalog lists each MCP server as a namespace with no tool signatures; since #68798 the namespace line carries no tool count. Only pinned tools are listed in full, and MCP tools are not pinned. The direct path applies with codemode: false.",
         "evidence": [
           {
             "tier": "read",
@@ -1906,10 +1906,10 @@
             "tier": "read",
             "at": "2026-07-28",
             "source": "anomalyco/opencode",
-            "date": "2026-12-07",
-            "commit": "891bb1ba",
-            "path": "packages/core/src/codemode/catalog.ts:summarize",
-            "note": "INLINE_BUDGET is 0, so only pinned tools are listed in full."
+            "date": "2026-12-12",
+            "commit": "c542d43e5a345dab54128787c1b1b706686704b4",
+            "path": "packages/core/src/codemode/catalog.ts:build",
+            "note": "Only pinned tools get a signature line; namespaceBlocks lists each namespace by name and description with no tool count (#68798, 5eb41e6e5520d9d4ae66f2c673b9fd8e25ea4539)."
           },
           {
             "tier": "read",
@@ -9338,7 +9338,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "The whole result goes to the model as one JSON string inside an envelope: {\"server\", \"tool\", \"result\": {content, structuredContent, isError}}. Nothing compares the two fields. An envelope over 16 KiB is stored, and the model gets a 4 KiB preview with a handle for read_tool_result. The files the note reads did not change between its pin and c3dc80c4, apart from one HTTP connection fix in src/mcp (29b9c67f).",
+        "notes": "The whole result goes to the model as one JSON string inside an envelope: {\"server\", \"tool\", \"result\": {content, structuredContent, isError}}. Since #2830, a non-error result that fits the tool result cap drops each content text item (without annotations or _meta) that is the same JSON as structuredContent; nothing else compares the two fields. An envelope over 16 KiB is stored, and the model gets a 4 KiB preview with a handle for read_tool_result. The files the note reads did not change between its pin and c3dc80c4, apart from one HTTP connection fix in src/mcp (29b9c67f).",
         "evidence": [
           {
             "tier": "read",
@@ -9349,6 +9349,15 @@
             "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
             "path": "research/tool-results/fx-tool-result-handling.md",
             "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the fx source at 3fd4905."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel-labs/fx",
+            "date": "2026-12-12",
+            "commit": "c2df822a24c3653c5d4fd86d6c1f59c88855bcfb",
+            "path": "src/core/mcp/tool_result.zig:serialize_for_model",
+            "note": "The .model view set by tool_mcp_registry.call drops text items that only repeat structuredContent when the result is not an error and fits the cap whole (#2830, #3074); errors and the .as_sent view use serialize_capped."
           }
         ],
         "content": {
@@ -18243,6 +18252,15 @@
             "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
             "path": "research/tool-results/adk-python-tool-result-handling.md",
             "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the ADK source at 287c0b0. Between 287c0b0 and c6586f19 no file under src/google/adk/tools/mcp_tool changed."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "google/adk-python",
+            "date": "2026-12-12",
+            "commit": "1ae8dd33ed91f2d3d3cd4cafbea8f98f16ff357e",
+            "path": "src/google/adk/tools/mcp_tool/mcp_tool.py:McpTool._build_declaration",
+            "note": "include_output_schema None (default) drops an outputSchema whose compact JSON exceeds _MAX_RESPONSE_JSON_SCHEMA_LENGTH (16,384); True always sends it, False never does."
           }
         ],
         "content": {
@@ -18255,7 +18273,7 @@
         },
         "outputSchema": {
           "status": "full",
-          "notes": "Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {\"error\": \"Unexpected error during MCP tool execution: ...\"}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM."
+          "notes": "Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {\"error\": \"Unexpected error during MCP tool execution: ...\"}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off."
         },
         "audience": {
           "status": "unsupported",
@@ -19495,7 +19513,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "tool_result_content defaults to structured_first: when structuredContent is present, one JSON text block replaces every content block. The other modes are content_first, content_only, structured_only and both, set per MCPTool, and parse_tool_results replaces the parser. .NET differs: the C# SDK's McpClientTool returns native content only when the result has no isError, no structuredContent and no application _meta, and otherwise the whole CallToolResult as JSON.",
+        "notes": "tool_result_content defaults to structured_first: when structuredContent is present, one JSON text block replaces every content block, except that a non-error result with a url_citation annotation (in structuredContent.annotations or a block's _meta.annotations) and non-empty text keeps every content block ahead of the JSON block (#10392). The other modes are content_first, content_only, structured_only and both, set per MCPTool, and parse_tool_results replaces the parser. .NET differs: the C# SDK's McpClientTool returns native content only when the result has no isError, no structuredContent and no application _meta, and otherwise the whole CallToolResult as JSON.",
         "evidence": [
           {
             "tier": "read",
@@ -19506,15 +19524,24 @@
             "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
             "path": "research/tool-results/agent-framework-tool-result-handling.md",
             "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Agent Framework source at 92838b6. No commit between 92838b6 and 10801303 touches _mcp.py, dotnet/src/Microsoft.Agents.AI.Mcp, the declarative MCP handler or Directory.Packages.props."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "microsoft/agent-framework",
+            "date": "2026-12-12",
+            "commit": "b9385bb774ec1d3a19d736606c38618cc4c75f21",
+            "path": "python/packages/core/agent_framework/_mcp.py:_project_mcp_url_citations",
+            "note": "Called from the structured_first arm of MCPTool._parse_tool_result_from_mcp; returns content items followed by the JSON block when a url_citation is present and some text item is non-empty (#10392)."
           }
         ],
         "structuredContent": {
           "status": "full",
-          "notes": "Under the default mode, json.dumps of structuredContent is the only block the model receives whenever the field is not null. A JSON null is treated as absent. .NET: it reaches the model inside the serialized CallToolResult."
+          "notes": "Under the default mode, json.dumps of structuredContent is the only block the model receives whenever the field is not null, unless the url_citation exception keeps content ahead of it. A JSON null is treated as absent. .NET: it reaches the model inside the serialized CallToolResult."
         },
         "content": {
           "status": "partial",
-          "notes": "Under the default mode content reaches the model only when structuredContent is absent. content_first, content_only and both keep it. .NET: native content when nothing else is present, otherwise inside the JSON envelope."
+          "notes": "Under the default mode content reaches the model only when structuredContent is absent, or when a url_citation annotation and non-empty text keep it ahead of the JSON block. content_first, content_only and both keep it. .NET: native content when nothing else is present, otherwise inside the JSON envelope."
         },
         "outputSchema": {
           "status": "full",
@@ -19530,7 +19557,7 @@
         },
         "media": {
           "status": "partial",
-          "notes": "Under the default mode non-text blocks are dropped with the text when structuredContent is present. Otherwise images and audio become data content, and the provider converter decides: Chat Completions drops them, Responses and Anthropic keep images."
+          "notes": "Under the default mode non-text blocks are dropped with the text when structuredContent is present, except under the url_citation exception. Otherwise images and audio become data content, and the provider converter decides: Chat Completions drops them, Responses and Anthropic keep images."
         },
         "_meta": {
           "status": "unsupported",

@@ -1,6 +1,6 @@
 # How VS Code handles MCP tool results
 
-Notes from reading the VS Code source (`clones/vscode`, checked out at commit e4a7ad525e5c2943a96ead566a69b658db408886 (e4a7ad52), read on 2026-12-10). The clone is `code-oss-dev` 1.151.0 with the Copilot Chat extension vendored at `extensions/copilot` (`copilot-chat` 0.79.0). File references are relative to the clone root.
+Notes from reading the VS Code source (`clones/vscode`, checked out at commit 07f8a514cd947d774e8c77664fd2a223d5407878 (07f8a514), read on 2026-12-12). The clone is `code-oss-dev` 1.152.0 with the Copilot Chat extension vendored at `extensions/copilot` (`copilot-chat` 0.80.0). File references are relative to the clone root.
 
 ## Entry: hand-rolled JSON-RPC, typed straight into `MCP.CallToolResult`
 
@@ -42,7 +42,7 @@ The gate and the structured text part arrived with [microsoft/vscode#257161](htt
 
 [Issue #290063](https://github.com/microsoft/vscode/issues/290063), "MCP: structuredContent in tool result overrides content[].text sent to model", opened 2026-01-24, is open. The maintainer's reply on 2026-01-29: "It turns out structuredContent actually should not be presented to the model, its use case is PTC. Discussion here: https://github.com/modelcontextprotocol/modelcontextprotocol/issues/1624". Later comments report Microsoft Fabric Data Agent and Fabric IQ servers whose answer is in `content[].text` while `structuredContent` holds only metadata. [#342190](https://github.com/microsoft/vscode/pull/342190), opened 2026-10-16 and unmerged, would forward model-audience text blocks and send the serialized `structuredContent` only when no block is meant for the model. [Issue #297669](https://github.com/microsoft/vscode/issues/297669), closed 2026-02-25, reported the `TypeError` for a result without `content`; the maintainer replied "You are still [required](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/83be8b12f1f29a7983b84ded589e9b0b8453b6c2/schema/2025-11-25/schema.json#L211) to return a content array."
 
-The clone is shallow at depth 1, so `git log` and `git blame` reach only `e4a7ad52`. The history above comes from `gh api` commit listings for both file paths, `gh search issues` and `gh search prs` for `structuredContent` in `microsoft/vscode`, and `gh pr view` and `gh issue view` on the hits.
+The clone is shallow at depth 1, so `git log` and `git blame` reach only `07f8a514`. The history above comes from `gh api` commit listings for both file paths, `gh search issues` and `gh search prs` for `structuredContent` in `microsoft/vscode`, and `gh pr view` and `gh issue view` on the hits.
 
 ## Quirks
 

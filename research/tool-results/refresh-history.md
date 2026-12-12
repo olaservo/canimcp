@@ -1,5 +1,19 @@
 # Imported client refresh history
 
+## 2026-12-12 — notes and registry
+
+- agent-framework: under `structured_first` (and `structured_only`), a non-error result carrying a `url_citation` in `structuredContent.annotations` or a block's `_meta.annotations` goes through `_project_mcp_url_citations` in `python/packages/core/agent_framework/_mcp.py` (#10392): with any non-empty text item the model gets every `content` item followed by the JSON block, otherwise the JSON block alone, with the citations attached. The clients.json result, `structuredContent`, `content` and `media` rows now carry the exception.
+- adk-python: `McpTool`, `McpToolset` and `McpToolsetConfig` gain `include_output_schema`; with the default `None` an `outputSchema` whose compact JSON exceeds 16,384 characters is no longer sent as `response_json_schema` or rendered into the LiteLLM description, `True` always sends it and `False` never does. The clients.json `outputSchema` row is updated. Result routing is unchanged.
+- opencode: since #68798 the Code Mode catalog (`packages/core/src/codemode/catalog.ts` `build`) lists each MCP server namespace with no tool count; the clients.json result row and its `catalog.ts` citation are updated. Result routing is unchanged.
+- fx: the clients.json result row now records the #2830 text-copy drop that the note already described. `PostToolUse` and `PostToolUseFailure` hooks for an MCP tool also get `mcp_permission_name`; routing is unchanged.
+- codex: rmcp 3.12.1; `complete_tool_result` in `rmcp-client/src/request_input.rs` turns a successful reply without `content` into `content: []` keeping `_meta`, so an empty `{}` result reaches the model as the `Wall time` header alone instead of an `Unexpected response type` error. Which field reaches the model is unchanged.
+- deepagents: langchain-quickjs 0.4.2's `render_result` sends a `js_eval` final value that is an image object, or an array of only images and strings, to the model as image blocks; langchain 1.6.0 and langchain-core 1.9.4, with `langchain/mcp/` unchanged.
+- strands: image and embedded-blob MIME types are matched on the bare, lowercased media type (`_media_type` in `tools/mcp/mcp_client.py`), so `image/PNG` no longer fails the call; which field reaches the model is unchanged.
+- goose: for MCP App results, ACP forwards the server's result `_meta` to the desktop view (#14150); tools with Unicode Tag characters in a name or schema are dropped at discovery (#14059); a stdio server that closes during discovery is restarted on 2025-11-25 (#13956). Model routing is unchanged.
+- fast-agent: `gpt-6.3-astra` joins the PTC-default models (not on the OpenAI Chat Completions provider), and PTC stubs added after the first `exec_sandbox` description are announced in a `<fastagent:tool-definitions>` block. Routing is unchanged.
+- Paths and names only: eve `definitions/catalog.ts` → `compiler/stack/catalog.ts`; pi-mcp 1.10.0 and `codemode/src/names.ts`; vscode 1.152.0, Copilot Chat 0.80.0.
+- Commit pins bumped with no behavioral changes: crewAI, LibreChat, mastra, zed, kilocode, cline, hermes-agent. The clients page is unchanged; its pin bumps go in with the page rework.
+
 ## 2026-12-10 — notes only
 
 - opencode: a Code Mode script can call a direct tool outside its catalog when the same request offers it, and gets its `structuredContent` as for catalog tools; an opt-in `env_secrets` flag (off in every build) scrubs stored secret values from `content` text blocks, `output` and `metadata` after execution.

@@ -1,96 +1,96 @@
 {
   "adk-python": {
-    "commit": "f56cef2",
+    "commit": "1ae8dd3",
     "note": "adk-python-tool-result-handling.md",
     "repo": "https://github.com/google/adk-python"
   },
   "agent-framework": {
-    "commit": "1807b4f",
+    "commit": "b9385bb",
     "note": "agent-framework-tool-result-handling.md",
     "repo": "https://github.com/microsoft/agent-framework"
   },
   "cline": {
-    "commit": "271201e",
+    "commit": "e75f316",
     "note": "cline-tool-result-handling.md",
     "repo": "https://github.com/cline/cline"
   },
   "codex": {
-    "commit": "3ce49ef",
+    "commit": "640a5d9",
     "note": "codex-tool-result-handling.md",
     "repo": "https://github.com/openai/codex"
   },
   "crewai": {
-    "commit": "809e15d",
+    "commit": "a3bed5b",
     "note": "crewai-tool-result-handling.md",
     "repo": "https://github.com/crewAIInc/crewAI"
   },
   "deepagents": {
-    "commit": "019342e",
+    "commit": "dbea8af",
     "note": "deepagents-tool-result-handling.md",
     "repo": "https://github.com/langchain-ai/deepagents"
   },
   "eve": {
-    "commit": "49e869b",
+    "commit": "e09283b",
     "note": "eve-tool-result-handling.md",
     "repo": "https://github.com/vercel/eve"
   },
   "fast-agent": {
-    "commit": "2ffbd24",
+    "commit": "601b284",
     "note": "fast-agent-tool-result-handling.md",
     "repo": "https://github.com/evalstate/fast-agent"
   },
   "fx": {
-    "commit": "a6ddbe5",
+    "commit": "c2df822",
     "note": "fx-tool-result-handling.md",
     "repo": "https://github.com/vercel-labs/fx"
   },
   "goose": {
-    "commit": "1e8021b",
+    "commit": "b87aff2",
     "note": "goose-tool-result-handling.md",
     "repo": "https://github.com/aaif-goose/goose"
   },
   "hermes-agent": {
-    "commit": "c78e1bda",
+    "commit": "1eeaf656",
     "note": "hermes-agent-tool-result-handling.md",
     "repo": "https://github.com/NousResearch/hermes-agent"
   },
   "kilocode": {
-    "commit": "ab82cc1",
+    "commit": "f85ed2c",
     "note": "kilocode-tool-result-handling.md",
     "repo": "https://github.com/Kilo-Org/kilocode"
   },
   "librechat": {
-    "commit": "01941b5",
+    "commit": "0587a81",
     "note": "librechat-tool-result-handling.md",
     "repo": "https://github.com/danny-avila/LibreChat"
   },
   "mastra": {
-    "commit": "0ba133a9",
+    "commit": "ad04404f",
     "note": "mastra-tool-result-handling.md",
     "repo": "https://github.com/mastra-ai/mastra"
   },
   "opencode": {
-    "commit": "e160cfd4",
+    "commit": "c542d43e",
     "note": "opencode-tool-result-handling.md",
     "repo": "https://github.com/anomalyco/opencode"
   },
   "pi-mono": {
-    "commit": "57f0438",
+    "commit": "771646c",
     "note": "pi-mono-tool-result-handling.md",
     "repo": "https://github.com/earendil-works/pi"
   },
   "strands": {
-    "commit": "fb2cab3",
+    "commit": "2f68915",
     "note": "strands-tool-result-handling.md",
     "repo": "https://github.com/strands-agents/harness-sdk"
   },
   "vscode": {
-    "commit": "e4a7ad52",
+    "commit": "07f8a514",
     "note": "vscode-tool-result-handling.md",
     "repo": "https://github.com/microsoft/vscode"
   },
   "zed": {
-    "commit": "f556cef",
+    "commit": "7d0c075",
     "note": "zed-tool-result-handling.md",
     "repo": "https://github.com/zed-industries/zed"
   }

@@ -1,6 +1,6 @@
 # How opencode handles MCP tool results
 
-Notes from reading the opencode source (`clones/opencode`, checked out at commit e160cfd4488c3f75e425267d35228d0c5f1e4340 (e160cfd4), read on 2026-12-10). File references are relative to the clone root.
+Notes from reading the opencode source (`clones/opencode`, checked out at commit c542d43e5a345dab54128787c1b1b706686704b4 (c542d43e), read on 2026-12-12). File references are relative to the clone root.
 
 ## Entry: results enter through `@modelcontextprotocol/client` 2.4.0 and keep `structuredContent` as `structured`
 
