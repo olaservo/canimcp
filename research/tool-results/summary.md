@@ -10,7 +10,7 @@ One result can have several consumers: the model's context, a script the model w
 
 The twenty implementations come from nineteen open source repositories, and the tables use three example results. Each client links to its note, which has the file paths, the quoted source and the commit it was read at.
 
-Every row describes a default installation at the commit its note names, read from source against [a fixed checklist](CHECKLIST.md) and not run. Opt-in routes are marked. The cells were last reconciled with the notes at their 2026-12-10 commits. What built clients sent to a model for the same kinds of result is on [Tool result handling, verified](../../cards/tool-results.md).
+Every row describes a default installation at the commit its note names, read from source against [a fixed checklist](CHECKLIST.md) and not run. Opt-in routes are marked. The cells were last reconciled with the notes at their 2026-12-12 commits. What built clients sent to a model for the same kinds of result is on [Tool result handling, verified](../../cards/tool-results.md).
 
 ### Notation
 
@@ -124,6 +124,7 @@ The field the model reads is set in different places in different clients.
 | server | a non-text block in `content` | eve, where the blocks then win over `structuredContent` |
 | server | a private `_meta` key | codex (`codex/encryptedContent`), agent-framework .NET (any result `_meta` key forces the envelope) |
 | server | `audience: ["user"]` on a block | goose, VS Code |
+| server | a `url_citation` annotation on the result | agent-framework Python (with any non-empty text block, the model gets the `content` items followed by the data) |
 | server | the size of the result | fx (over the inline cap with no session store, only the text of `content` survives truncation; with a store, the model gets a 4 KiB preview of the envelope, which a long text mirror fills before `structuredContent` appears), VS Code (a text part over 8 KiB goes to disk and the model gets a pointer string), codex (a token budget truncates whichever payload was chosen), hermes-agent (over 50,000 characters the result goes to disk and the model gets a 1,500-character preview, in which `structuredContent` comes after the text) |
 | host | a constructor option | agent-framework Python (`tool_result_content`: five modes) |
 | host | a per-connection output function | eve (`toolCall.toModelOutput`) |
