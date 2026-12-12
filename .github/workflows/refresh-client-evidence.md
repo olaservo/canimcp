@@ -28,6 +28,8 @@ checkout:
 network:
   allowed:
     - defaults
+    - github
+    - node
 timeout-minutes: 90
 max-turns: 1500
 max-ai-credits: 3000
