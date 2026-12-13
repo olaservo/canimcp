@@ -9338,7 +9338,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "The whole result goes to the model as one JSON string inside an envelope: {\"server\", \"tool\", \"result\": {content, structuredContent, isError}}. Since #2830, a non-error result that fits the tool result cap drops each content text item (without annotations or _meta) that is the same JSON as structuredContent; nothing else compares the two fields. An envelope over 16 KiB is stored, and the model gets a 4 KiB preview with a handle for read_tool_result.",
+        "notes": "The whole result goes to the model as one JSON string inside an envelope: {\"server\", \"tool\", \"result\": {content, structuredContent, isError}}. Since #2830, a non-error result that fits the tool result cap drops each content text item (without annotations or _meta) that is the same JSON as structuredContent; nothing else compares the two fields. Through v0.0.20 an envelope over 16 KiB is stored, and the model gets a 4 KiB preview of its start with a handle for read_tool_result. Since #5853 and #5942 (on main and not yet in a release; v0.0.20 lacks them), a saved session keeps every result, an envelope over 16 KiB (or a lower max_tool_result_bytes) reaches the model as a preview of its start and end with a handle, and a --no-save run gets the same preview without one.",
         "evidence": [
           {
             "tier": "read",
@@ -9358,6 +9358,15 @@
             "commit": "c2df822a24c3653c5d4fd86d6c1f59c88855bcfb",
             "path": "src/core/mcp/tool_result.zig:serialize_for_model",
             "note": "The .model view set by tool_mcp_registry.call drops text items that only repeat structuredContent when the result is not an error and fits the cap whole (#2830, #3074); errors and the .as_sent view use serialize_capped."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel-labs/fx",
+            "date": "2026-12-13",
+            "commit": "913fe4aa5af7d672b9df27454f2f6489b55e3153",
+            "path": "src/core/session/result_store.zig:prepareStoredResult",
+            "note": "tool_result_limits.effectiveInlineCapForTool caps an mcp_ tool's view at min(max_tool_result_bytes, 16 KiB); over it the model gets a head-and-tail preview (previewHeadTailText), with a handle when saved and through prepareUnsavedPreview under --no-save (#5853 d5ae1c66df568d55a9f8a783e6f8071d016def1d, #5942 d9224614ba0be10e9d454fb910db63bed14d5b08). Not in v0.0.20."
           }
         ],
         "content": {
@@ -9366,7 +9375,7 @@
         },
         "structuredContent": {
           "status": "full",
-          "notes": "A JSON value in the envelope next to content, unvalidated, non-object values included. In a stored result's 4 KiB preview content comes first, so a text mirror longer than that leaves no structuredContent in the preview."
+          "notes": "A JSON value in the envelope next to content, unvalidated, non-object values included. Content comes first in the envelope. Through v0.0.20 a stored result's 4 KiB preview keeps only the start, so a text mirror longer than that leaves no structuredContent in the preview; since #5853 (on main and not yet in a release) the preview keeps the start and end, so the tail of structuredContent shows and the middle is cut."
         },
         "outputSchema": {
           "status": "unsupported",

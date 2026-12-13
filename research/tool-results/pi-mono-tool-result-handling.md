@@ -1,6 +1,6 @@
 # How pi-mono handles MCP tool results
 
-Notes from reading the pi-mono source (`clones/pi-mono`, checked out at commit 771646c50f1df26002779bd8f2e89f060e61b4bd (771646c), read on 2026-12-12). File references are relative to `packages/` in the clone root. The MCP client lives in `mcp/`, the model-facing adapter in `coding-agent/src/extensions/mcp/`, and the script path in `coding-agent/src/extensions/codemode/` and `codemode/`.
+Notes from reading the pi-mono source (`clones/pi-mono`, checked out at commit fd7752ffdf7d5bae8bbac2c57b529484b25c8d4b (fd7752f), read on 2026-12-13). File references are relative to `packages/` in the clone root. The MCP client lives in `mcp/`, the model-facing adapter in `coding-agent/src/extensions/mcp/`, and the script path in `coding-agent/src/extensions/codemode/` and `codemode/`.
 
 ## Entry: results enter through a hand-rolled client that keeps structuredContent as unknown
 

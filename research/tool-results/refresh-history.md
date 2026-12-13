@@ -1,5 +1,13 @@
 # Imported client refresh history
 
+## 2026-12-13 — notes and registry
+
+- fx: since #5853 and #5942 (on main, not in v0.0.20), every MCP result is kept when the session saves, and an envelope over 16 KiB (or a lower `max_tool_result_bytes`) reaches the model as a head-and-tail preview (`previewHeadTailText` in `src/core/session/result_store.zig`), with a handle when saved and without one under `--no-save`; `resultBytes` asks for 8 MiB in every run. A long text mirror no longer hides the end of `structuredContent`. The clients.json result and `structuredContent` rows and the summary's size cell are updated. Which fields reach the model is unchanged.
+- opencode: `packages/session-ui` (with `mcpAppToolResult`) and `packages/app` were removed in 29e0256e; the core still records `metadata.mcpApp` and serves the experimental app resource and call endpoints, but no code in the tree hands a result to a view. The summary's MCP Apps cells now list opencode as dormant. Routing to the model is unchanged.
+- deepagents: deepagents-code caches each server's tool list and declares stand-in tools for a server that fails to load (#8368), whose calls raise without a server result; the `js_eval` allowlist accepts `mcp:<server>` selectors for read-only tools (#8317). Routing is unchanged.
+- LibreChat: `@librechat/agents` 4.2.29; the suffix-free `environment` error text applies only to workspace errors, and the new PreToolUse gate on programmatic calls sees inputs only. Routing is unchanged.
+- Commit pins bumped with no behavioral changes: adk-python, cline, codex, eve, fast-agent, hermes-agent, kilocode, mastra, pi, vscode, zed. agent-framework, crewAI, goose and strands were already at upstream HEAD.
+
 ## 2026-12-12 — notes and registry
 
 - agent-framework: under `structured_first` (and `structured_only`), a non-error result carrying a `url_citation` in `structuredContent.annotations` or a block's `_meta.annotations` goes through `_project_mcp_url_citations` in `python/packages/core/agent_framework/_mcp.py` (#10392): with any non-empty text item the model gets every `content` item followed by the JSON block, otherwise the JSON block alone, with the citations attached. The clients.json result, `structuredContent`, `content` and `media` rows now carry the exception.
