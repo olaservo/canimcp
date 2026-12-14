@@ -670,7 +670,7 @@ write('.well-known/ai-catalog.json', json(api.ard));
 // --- MCP Registry -----------------------------------------------------------
 
 // The proof record for the Registry's HTTP authentication. It holds a public
-// key and is absent until one is generated; see "MCP Registry" in the README.
+// key and is absent until one is generated; see ops/mcp-registry.md.
 const registryAuth = existsSync(join(root, 'web', 'mcp-registry-auth')) ? read('web', 'mcp-registry-auth').trim() : null;
 if (registryAuth !== null) {
   if (!/^v=MCPv1; k=(ed25519|ecdsap384); p=[A-Za-z0-9+/=]+$/.test(registryAuth)) throw new Error('web/mcp-registry-auth: not an MCPv1 proof record');
