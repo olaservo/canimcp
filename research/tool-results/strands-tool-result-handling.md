@@ -1,6 +1,6 @@
 # How strands handles MCP tool results
 
-Notes from reading the Strands Agents Python SDK source (`clones/strands`, checked out at commit 2f6891528aec8376475ad3a1a7eed9cc0dacb97e (2f68915), read on 2026-12-12). Only the Python package in `strands-py/` is covered. File references are relative to `strands-py/src/strands/` unless they name `pyproject.toml` or an SDK file. `strands-py/pyproject.toml` declares `"mcp>=1.23.0,<2.4"` and there is no lockfile; today that range resolves to the `mcp` 2.3.0 wheel with `mcp-types==2.3.0`, and the newest 1.x release is 1.30.0. SDK references are to those two wheels.
+Notes from reading the Strands Agents Python SDK source (`clones/strands`, checked out at commit a92515cbade84e2a2631b8c80284b8d282a5e83f (a92515c), read on 2026-12-15). Only the Python package in `strands-py/` is covered. File references are relative to `strands-py/src/strands/` unless they name `pyproject.toml` or an SDK file. `strands-py/pyproject.toml` declares `"mcp>=1.23.0,<2.4"` and there is no lockfile; today that range resolves to the `mcp` 2.3.0 wheel with `mcp-types==2.3.0`, and the newest 1.x release is 1.30.0. SDK references are to those two wheels.
 
 ## Entry: results enter through the SDK `ClientSession`, typed as `CallToolResult`, read through a version shim
 

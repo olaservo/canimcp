@@ -1,6 +1,6 @@
 # How codex handles MCP tool results
 
-Notes from reading the codex source (`clones/codex`, checked out at commit ef5c0178b76343c8727a907f4ea56066b95fc2a7 (ef5c017), read 2026-12-13). File references are relative to `codex-rs/`.
+Notes from reading the codex source (`clones/codex`, checked out at commit b0d9131e0e76883ce5fb22912fda87b00be0c73f (b0d9131), read 2026-12-15). File references are relative to `codex-rs/`.
 
 ## Entry: results enter through rmcp 3.12.1 and are copied into a four-field struct that keeps structuredContent
 

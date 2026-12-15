@@ -1,6 +1,6 @@
 # How LibreChat handles MCP tool results
 
-Notes from reading the LibreChat source (`clones/librechat`, checked out at commit bb784041205eae78eeb96060e8bd9ef45b3cb63a (bb78404), read on 2026-12-13). File references are relative to `packages/api/src/` unless they start with `api/`, `client/` or `packages/data-provider/` or name `package-lock.json`. Agent-runtime references are to `@librechat/agents` 4.2.29 (`src/`), and SDK references are to `@modelcontextprotocol/sdk` 1.32.1 (`dist/esm/`); `package-lock.json` resolves both at those versions, and the SDK range is `"@modelcontextprotocol/sdk": "^1.32.1"` in `packages/api/package.json` and `api/package.json`.
+Notes from reading the LibreChat source (`clones/librechat`, checked out at commit e431522b4d414f09855f7e915a8396336e574f6f (e431522), read on 2026-12-15). File references are relative to `packages/api/src/` unless they start with `api/`, `client/` or `packages/data-provider/` or name `package-lock.json`. Agent-runtime references are to `@librechat/agents` 4.2.29 (`src/`), and SDK references are to `@modelcontextprotocol/sdk` 1.32.1 (`dist/esm/`); `package-lock.json` resolves both at those versions, and the SDK range is `"@modelcontextprotocol/sdk": "^1.32.1"` in `packages/api/package.json` and `api/package.json`.
 
 ## Entry: results enter through the SDK's raw `request`, cast to `MCPToolCallResponse`, with structuredContent kept
 

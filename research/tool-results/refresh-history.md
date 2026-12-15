@@ -1,5 +1,15 @@
 # Imported client refresh history
 
+## 2026-12-15 — notes and registry
+
+- eve: `normalizeToolModelOutput` in `execution/tool-port/tool-model-output.ts` replaces the zod `toolModelOutputSchema` with the same rules; `capToolResults` became `capToolResult` through `mapToolResults`, and `moveToolResultFilesToUserMessages` moved to `execution/model-port/call/request.ts`. A harness with `extends: false` gets `standaloneCatalogLayer`, with no `eve__search` or `eve__tool` (#7750); the opt-in `referenceCompaction()` writes compacted transcripts with each tool output cut at 100,000 characters (#7261). Lockfile: `@ai-sdk/mcp` 2.0.114, `ai` 7.1.4. Which field reaches the model is unchanged. Separately, the clients.json `outputSchema` row said "Never validated"; it now says calls from `workflow({ mode: "execute", tools: true })` programs are validated (`programOutput` in `execution/code-mode/program-step.ts`), as the note already recorded.
+- fx: hooks load only from the profile's `hooks.json` and the workspace's `.fx/hooks.json`; Claude Code settings files are no longer read (#6411). The ACP preview strips terminal escapes before its 200-byte cut. The result path is unchanged.
+- mastra: `MessageList` passes a stored `providerMetadata.mastra.modelOutput` through `repairStoredToolModelOutput` before replay (#33219); tagged outputs, which cover everything the MCP mapper stores, are used unchanged. Routing is unchanged.
+- opencode: the Code Mode `execute` tool erases type-only TypeScript syntax instead of rejecting it (#70955). Routing is unchanged.
+- deepagents: deepagents-code declares placeholder tools for Anthropic models when earlier messages reference tools no longer offered (#8476). Tool results are unchanged.
+- fast-agent: the `exec_sandbox` status text gains a `Media: N staged for next turn` line when a script calls the built-in `attach_media` (#1164). MCP result handling is unchanged.
+- Commit pins bumped with no behavioral changes: adk-python, agent-framework, codex, crewAI, goose, hermes-agent, kilocode, LibreChat, pi, strands, vscode, zed. cline was already at upstream HEAD.
+
 ## 2026-12-13 — notes and registry
 
 - fx: since #5853 and #5942 (on main, not in v0.0.20), every MCP result is kept when the session saves, and an envelope over 16 KiB (or a lower `max_tool_result_bytes`) reaches the model as a head-and-tail preview (`previewHeadTailText` in `src/core/session/result_store.zig`), with a handle when saved and without one under `--no-save`; `resultBytes` asks for 8 MiB in every run. A long text mirror no longer hides the end of `structuredContent`. The clients.json result and `structuredContent` rows and the summary's size cell are updated. Which fields reach the model is unchanged.

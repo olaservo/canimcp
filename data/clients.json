@@ -11246,6 +11246,15 @@
             "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
             "path": "research/tool-results/eve-tool-result-handling.md",
             "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the eve source at be1adda."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-15",
+            "commit": "d30f89f2221758459fc752de9a1ca06a4ed7429f",
+            "path": "packages/eve/src/execution/code-mode/program-step.ts:programOutput",
+            "note": "Calls from a workflow({ mode: \"execute\", tools: true }) program are checked against the tool's outputSchema and a mismatch throws InvalidToolOutput; the model path passes no schemas to toolsFromDefinitions and is not checked."
           }
         ],
         "content": {
@@ -11258,7 +11267,7 @@
         },
         "outputSchema": {
           "status": "unsupported",
-          "notes": "Never validated, because eve does not pass schemas to the SDK's toolsFromDefinitions. The schema is rendered into the signature eve__search returns, and its presence turns off JSON parsing of text-only results."
+          "notes": "Not validated on the model path, because eve does not pass schemas to the SDK's toolsFromDefinitions. Calls from workflow({ mode: \"execute\", tools: true }) programs are validated, and a mismatch throws InvalidToolOutput. The schema is rendered into the signature eve__search returns, and its presence turns off JSON parsing of text-only results."
         },
         "audience": {
           "status": "unsupported",

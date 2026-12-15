@@ -1,6 +1,6 @@
 # How Mastra handles MCP tool results
 
-Notes from reading the Mastra monorepo (`clones/mastra`, checked out at commit ab33e46c7618b218d73caaa2576bb1fae77114e6 (ab33e46c), read on 2026-12-13). File references are relative to the repo root. SDK references are to the `@modelcontextprotocol/client@2.4.0` tag of `modelcontextprotocol/typescript-sdk` at 2094c44, whose `packages/client/package.json` reads 2.4.0, the version `pnpm-lock.yaml` pins for `@modelcontextprotocol/client` and `@modelcontextprotocol/core` under `packages/mcp`.
+Notes from reading the Mastra monorepo (`clones/mastra`, checked out at commit 4e42437c8975d72603f8e25969232f8a189d3d8e (4e42437c), read on 2026-12-15). File references are relative to the repo root. SDK references are to the `@modelcontextprotocol/client@2.4.0` tag of `modelcontextprotocol/typescript-sdk` at 2094c44, whose `packages/client/package.json` reads 2.4.0, the version `pnpm-lock.yaml` pins for `@modelcontextprotocol/client` and `@modelcontextprotocol/core` under `packages/mcp`.
 
 ## Entry: results enter through the SDK `Client.callTool` and are reshaped inside each tool's `execute`
 
@@ -44,7 +44,7 @@ Agent tool hooks see the `execute` return and cannot change it after the call. `
 
 The switches that change which field the model gets are the declared `outputSchema` and the `onToolError` option. The other `MCPClient` server options in `packages/mcp/src/client/types.ts` (`requireToolApproval`, `jsonSchemaValidator`, `tasks`, `forwardInstructions` and the rest) do not touch the result routing.
 
-History keeps the `execute` return as the tool invocation `result` and the mapped value at `providerMetadata.mastra.modelOutput`. Replay uses the stored `modelOutput`, so a reloaded thread sends the model what the live turn sent.
+History keeps the `execute` return as the tool invocation `result` and the mapped value at `providerMetadata.mastra.modelOutput`. Replay uses the stored `modelOutput`, so a reloaded thread sends the model what the live turn sent. Since [#33219](https://github.com/mastra-ai/mastra/pull/33219), `MessageList` passes the stored value through `repairStoredToolModelOutput` (`packages/core/src/agent/message-list/utils/repair-stored-tool-model-output.ts`) before substituting it. A tagged `text`, `json`, `error-text`, `error-json`, `content` or `execution-denied` output is used unchanged, which covers every value the MCP mapper and the validation path store. A legacy untagged `{ error }` becomes `error-text`, and any other untagged value is dropped so the raw tool result is converted instead.
 
 ## MCP tasks: a task's final result takes the same return path, without the SDK check
 
