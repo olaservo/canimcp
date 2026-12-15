@@ -1,5 +1,12 @@
 # Imported client refresh history
 
+## 2026-12-15 — later heads, notes only
+
+- goose: since #13624 (on main after 1.63.0), `emit_post_tool_use` in `goose/src/agents/state_machine/tool_hooks.rs` hands `PostToolUse` hooks, and `PostToolUseFailure` hooks when the tool returned a result, the whole serialized `CallToolResult` as `tool_output` (`content`, `structuredContent`, `isError`, `_meta`), and `PostToolUseFailure` an `error` string (the call's error message, or the joined text of an `isError` result). Hooks still run after the result is recorded and cannot change what the model gets. Routing is unchanged.
+- opencode: with the experimental `session_asset` flag (on in local and dev builds, off in releases), `packages/core/src/session/asset.ts` indexes the `file` items of completed tool results, including MCP images and PDFs and files flattened onto `execute`, for `GET /api/experimental/session/:sessionID/asset` (#69730). Routing is unchanged.
+- pi: the `audience` grep also finds a column name in `chord/test/store/read-plan.test.ts` (present before this range); no code reads `audience`. pi-mcp gains OAuth `fetch` options and stays at 1.10.0.
+- Commit pins bumped with no behavioral changes: adk-python, agent-framework, codex, crewAI, deepagents, eve, fx, hermes-agent, kilocode (v7.9.0), mastra, vscode, zed. cline, fast-agent, LibreChat and strands were already at upstream HEAD.
+
 ## 2026-12-15 — notes and registry
 
 - eve: `normalizeToolModelOutput` in `execution/tool-port/tool-model-output.ts` replaces the zod `toolModelOutputSchema` with the same rules; `capToolResults` became `capToolResult` through `mapToolResults`, and `moveToolResultFilesToUserMessages` moved to `execution/model-port/call/request.ts`. A harness with `extends: false` gets `standaloneCatalogLayer`, with no `eve__search` or `eve__tool` (#7750); the opt-in `referenceCompaction()` writes compacted transcripts with each tool output cut at 100,000 characters (#7261). Lockfile: `@ai-sdk/mcp` 2.0.114, `ai` 7.1.4. Which field reaches the model is unchanged. Separately, the clients.json `outputSchema` row said "Never validated"; it now says calls from `workflow({ mode: "execute", tools: true })` programs are validated (`programOutput` in `execution/code-mode/program-step.ts`), as the note already recorded.

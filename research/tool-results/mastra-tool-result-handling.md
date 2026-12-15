@@ -1,6 +1,6 @@
 # How Mastra handles MCP tool results
 
-Notes from reading the Mastra monorepo (`clones/mastra`, checked out at commit 4e42437c8975d72603f8e25969232f8a189d3d8e (4e42437c), read on 2026-12-15). File references are relative to the repo root. SDK references are to the `@modelcontextprotocol/client@2.4.0` tag of `modelcontextprotocol/typescript-sdk` at 2094c44, whose `packages/client/package.json` reads 2.4.0, the version `pnpm-lock.yaml` pins for `@modelcontextprotocol/client` and `@modelcontextprotocol/core` under `packages/mcp`.
+Notes from reading the Mastra monorepo (`clones/mastra`, checked out at commit 0f39af2e4640fb86a03e05b9eae733a85d79e127 (0f39af2e), read on 2026-12-15). File references are relative to the repo root. SDK references are to the `@modelcontextprotocol/client@2.4.0` tag of `modelcontextprotocol/typescript-sdk` at 2094c44, whose `packages/client/package.json` reads 2.4.0, the version `pnpm-lock.yaml` pins for `@modelcontextprotocol/client` and `@modelcontextprotocol/core` under `packages/mcp`.
 
 ## Entry: results enter through the SDK `Client.callTool` and are reshaped inside each tool's `execute`
 

@@ -1,6 +1,6 @@
 # How crewAI handles MCP tool results
 
-Notes from reading the crewAI source (`clones/crewai`, checked out at commit f80a0fc2ef2704db64432ff11b74a7ee33db0915 (f80a0fc), read on 2026-12-15). File references are relative to `lib/` unless they name `uv.lock` or an SDK file. SDK references are to the `mcp` 1.30.0 wheel, which `crewai/pyproject.toml` requires as `"mcp>=1.30.0,<2"` and `uv.lock` resolves to `version = "1.30.0"`. The `mcp` extra in `crewai-tools/pyproject.toml` adds `"mcpadapt>=0.1.9"`, locked at 0.1.19 or 0.1.20 depending on the Python version.
+Notes from reading the crewAI source (`clones/crewai`, checked out at commit 64b8e4e5dd85963d5be0e947cd3d4bc1e71113fb (64b8e4e), read on 2026-12-15). File references are relative to `lib/` unless they name `uv.lock` or an SDK file. SDK references are to the `mcp` 1.30.0 wheel, which `crewai/pyproject.toml` requires as `"mcp>=1.30.0,<2"` and `uv.lock` resolves to `version = "1.30.0"`. The `mcp` extra in `crewai-tools/pyproject.toml` adds `"mcpadapt>=0.1.9"`, locked at 0.1.19 or 0.1.20 depending on the Python version.
 
 ## Entry: three SDK client paths, all typed as `mcp.types.CallToolResult`
 

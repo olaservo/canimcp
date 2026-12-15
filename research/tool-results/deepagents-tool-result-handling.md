@@ -1,6 +1,6 @@
 # How deepagents handles MCP tool results
 
-Notes from reading the deepagents source (`clones/deepagents`, checked out at commit 2129705f121affbbb097c72668d57727ac5da252 (2129705), read on 2026-12-15). File references are relative to `libs/` unless they name a dependency file. Dependency references are to the wheels pinned in `code/uv.lock`, read from downloads whose sha256 matches the lockfile: langchain 1.6.0 (`langchain/mcp/`), langchain-core 1.9.4, langgraph-prebuilt 1.1.3, fastmcp 4.1.2 (a metapackage over fastmcp-slim 4.1.2), mcp 2.3.0 and mcp-types 2.3.0. `code/pyproject.toml` declares `"fastmcp>=4.0.0b4"` and `"mcp>=2.0.0"`. langchain-mcp-adapters is not in the lockfile.
+Notes from reading the deepagents source (`clones/deepagents`, checked out at commit 968920ac048c4c1dee907861e53d6be3058f7236 (968920a), read on 2026-12-15). File references are relative to `libs/` unless they name a dependency file. Dependency references are to the wheels pinned in `code/uv.lock`, read from downloads whose sha256 matches the lockfile: langchain 1.6.0 (`langchain/mcp/`), langchain-core 1.9.4, langgraph-prebuilt 1.1.3, fastmcp 4.1.2 (a metapackage over fastmcp-slim 4.1.2), mcp 2.3.0 and mcp-types 2.3.0. `code/pyproject.toml` declares `"fastmcp>=4.0.0b4"` and `"mcp>=2.0.0"`. langchain-mcp-adapters is not in the lockfile.
 
 ## Entry: results enter through a FastMCP router and `langchain.mcp`, typed as a FastMCP `CallToolResult`
 
