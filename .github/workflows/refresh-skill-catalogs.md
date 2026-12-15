@@ -4,12 +4,11 @@ description: Check the skill catalog notes and pages against client source once 
 on:
   schedule: weekly on monday around 06:00 utc-7
   workflow_dispatch:
-engine: copilot
-model: claude-opus-5.5
+engine: claude
+model: claude-opus-5-5
 permissions:
   contents: read
   pull-requests: read
-  copilot-requests: write
 tools:
   bash: true
   edit: true

@@ -3,12 +3,11 @@ name: Refresh client tool-result evidence
 description: Update client source notes and their pins in one CanIMCP review.
 on:
   workflow_dispatch:
-engine: copilot
-model: claude-opus-5.5
+engine: claude
+model: claude-opus-5-5
 permissions:
   contents: read
   pull-requests: read
-  copilot-requests: write
 tools:
   bash: true
   edit: true
