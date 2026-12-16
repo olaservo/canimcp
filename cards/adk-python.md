@@ -36,14 +36,14 @@ Google's Agent Development Kit for Python. An LlmAgent reaches MCP servers throu
 | &nbsp;&nbsp;↳ header | ● full | read | `2025-11-25` |
 | **Tools** | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ listChanged | ○ unsupported | read | `2025-11-25` |
-| &nbsp;&nbsp;↳ result | ● full | read | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ content | ● full | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ structuredContent | ● full | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ outputSchema | ● full | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ audience | ○ unsupported | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ isError | ● full | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ media | ◐ partial | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ _meta | ● full | read ⇧ | `2025-11-25` |
+| &nbsp;&nbsp;↳ result | ● full | read | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ content | ● full | read ⇧ | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ structuredContent | ● full | read ⇧ | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ outputSchema | ● full | read ⇧ | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ audience | ○ unsupported | read ⇧ | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ isError | ● full | read ⇧ | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ media | ◐ partial | read ⇧ | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ _meta | ● full | read ⇧ | `2025-11-25`, `2026-07-28` |
 | **Resources** | ◇ opt-in | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ listChanged | ○ unsupported | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ subscribe | ○ unsupported | read | `2025-11-25` |
@@ -110,7 +110,7 @@ When a server's newest revision is `2025-11-25`, Google ADK (Python) negotiates 
 - **tools.result** — The SDK CallToolResult is dumped to a plain dict with content, structuredContent, isError and meta, and the whole dict is the function response. What the model receives then depends on the model backend. The default Gemini backend sends the dict as built. AnthropicLlm sends the content text when content is non-empty.
 - **tools.result.content** — The Gemini, Interactions, LiteLLM and Apigee backends receive the whole dict, content included. AnthropicLlm sends the text of the content blocks joined with newlines, and the JSON of the whole dict when content is empty. No placeholder stands in for an empty array.
 - **tools.result.structuredContent** — A key of the same dict on the Gemini, Interactions, LiteLLM and Apigee backends, next to content and with no deduplication. AnthropicLlm drops it whenever content is non-empty. A null value is removed by the dump. On a handshake session the SDK rejects a non-object value and the model receives an error dict.
-- **tools.result.outputSchema** — Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {"error": "Unexpected error during MCP tool execution: ..."}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off. The size limit and the option are on main since cecb9de8 and not yet in a release (v2.16.1 lacks them).
+- **tools.result.outputSchema** — Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {"error": "Unexpected error during MCP tool execution: ..."}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off. The size limit and the option are on main since cecb9de8 and not yet in a release (v2.16.1 lacks them). Since a646e88 and 9c47fbb (on main), the experimental, off-by-default feature TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION also renders the schema into the tool description on Anthropic and Apigee (Apigee caps the description at 1,024 characters).
 - **tools.result.audience** — Nothing on the model path reads annotations.audience. The annotations stay inside each block dict.
 - **tools.result.isError** — The flag is one key of the dict and the error text stays in content. The Anthropic and Interactions backends also set is_error on the tool result.
 - **tools.result.media** — Image, audio and embedded-resource blocks stay dicts inside content. They reach the model as JSON with inline base64, or as the Python str() of the dict on Anthropic. None is converted to a media part.

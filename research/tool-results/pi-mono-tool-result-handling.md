@@ -1,6 +1,6 @@
 # How pi-mono handles MCP tool results
 
-Notes from reading the pi-mono source (`clones/pi-mono`, checked out at commit 55431d8fc13944e44e56a32a451053b9635e51fa (55431d8), read on 2026-12-15). File references are relative to `packages/` in the clone root. The MCP client lives in `mcp/`, the model-facing adapter in `coding-agent/src/extensions/mcp/`, and the script path in `coding-agent/src/extensions/codemode/` and `codemode/`.
+Notes from reading the pi-mono source (`clones/pi-mono`, checked out at commit b450987f1adb1b9c9bf450a7d1f4a72811d8de92 (b450987), read on 2026-12-16). File references are relative to `packages/` in the clone root. The MCP client lives in `mcp/`, the model-facing adapter in `coding-agent/src/extensions/mcp/`, and the script path in `coding-agent/src/extensions/codemode/` and `codemode/`. Out of scope: the separate p4 app (`apps/p4`, published to npm as `@earendil-works/p4` 1.10.0 by `.github/workflows/build-binaries.yml`) has its own MCP plugin, `apps/p4/plugins/mcp/`, whose code-mode tools call servers through pi-mcp and answer a script with `answerOf` in `apps/p4/plugins/mcp/code-mode-tools.ts`: the `toMcpModelContent` blocks as `output` (with `The MCP tool <server>/<tool> failed.` added to an `isError` result with no text), and the whole result minus `_meta` as `structuredOutput`. It was not read further.
 
 ## Entry: results enter through a hand-rolled client that keeps structuredContent as unknown
 

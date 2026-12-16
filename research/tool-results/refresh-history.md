@@ -1,5 +1,15 @@
 # Imported client refresh history
 
+## 2026-12-16 — notes and registry
+
+- codex: the under-development, off-by-default feature `mcp_direct_call_mixed_output` (#68392) makes `as_function_call_output_payload` in `protocol/src/models.rs` send the serialized `structuredContent` first and then the `content` blocks, skipping a successful result's bare text block that equals the JSON (`is_json_fallback`). The default still replaces `content` with `structuredContent`. 2026-07-28 tool calls can return a task, polled through `tasks/get` in `rmcp-client/src/tool_task.rs` (#68372). rmcp moves to 3.14.0, with no change to the `CallToolResult` deserializer. The clients.json `content` row and the summary's "Who can change the answer" table gain the flag.
+- opencode: for an `isError` result, `McpTool` in `packages/core/src/tool/mcp.ts` builds the error text from `JSON.stringify(structuredContent)` on the Code Mode route, and on the direct path when the result has no text (#71425). The clients.json `structuredContent` row is updated.
+- adk-python: with the experimental, off-by-default feature `TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION`, the Anthropic and Apigee adapters render `outputSchema` into the tool description (a646e88, 9c47fbb); LiteLLM's rendering moved to `utils/_schema_utils.py` and stays inside the MCP description fence. The clients.json `outputSchema` row is updated.
+- deepagents: Talon's `DeferredMCPMiddleware` offers `list_mcp_tools`, `describe_mcp_tools` and `call_mcp_tool` and is on for any catalog; valid `call_mcp_tool` calls are rewritten to the real tool, so results take the same content/artifact split (#8521). Routing is unchanged.
+- fast-agent: PTC sends a `<fastagent:tool-changes>` block with updated stubs when a tool's definition, `outputSchema` included, changes (#1172); the `exec_sandbox` result is a `SandboxResult` that serializes like a `CallToolResult` (#1173). Routing is unchanged.
+- pi: the scope paragraph mentions the p4 app's MCP code-mode tools (`apps/p4/plugins/mcp/code-mode-tools.ts`), not read further. goose: 1.64.0.
+- Commit pins bumped with no behavioral changes: agent-framework, crewAI, eve, fx, goose, hermes-agent, kilocode, LibreChat, mastra, pi, strands, vscode, zed. cline was already at upstream HEAD.
+
 ## 2026-12-15 — later heads, notes only
 
 - goose: since #13624 (on main after 1.63.0), `emit_post_tool_use` in `goose/src/agents/state_machine/tool_hooks.rs` hands `PostToolUse` hooks, and `PostToolUseFailure` hooks when the tool returned a result, the whole serialized `CallToolResult` as `tool_output` (`content`, `structuredContent`, `isError`, `_meta`), and `PostToolUseFailure` an `error` string (the call's error message, or the joined text of an `isError` result). Hooks still run after the result is recorded and cannot change what the model gets. Routing is unchanged.

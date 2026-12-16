@@ -126,6 +126,7 @@ The field the model reads is set in different places in different clients.
 | server | a `url_citation` annotation on the result | agent-framework Python (with any non-empty text block, the model gets the `content` items followed by the data) |
 | server | the size of the result | fx (an envelope over 16 KiB, or a lower `max_tool_result_bytes`, reaches the model as a head-and-tail preview, with a handle when the session saves, so a long text mirror fills the head and the tail of `structuredContent` shows at the end), VS Code (a text part over 8 KiB goes to disk and the model gets a pointer string), codex (a token budget truncates whichever payload was chosen), hermes-agent (over 50,000 characters the result goes to disk and the model gets a 1,500-character preview, in which `structuredContent` comes after the text) |
 | host | a constructor option | agent-framework Python (`tool_result_content`: five modes) |
+| host | an off-by-default feature flag | codex (`mcp_direct_call_mixed_output`, under development: the data first, then the `content` blocks, minus a bare text copy of the same JSON) |
 | host | a per-connection output function | eve (`toolCall.toModelOutput`) |
 | host | the model backend | adk-python |
 | host | code mode on or off | opencode, kilocode, mastra, fast-agent |

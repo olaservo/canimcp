@@ -1,6 +1,6 @@
 # How eve handles MCP tool results
 
-Notes from reading the eve source (`clones/eve`, checked out at commit f58a87d9a1ea38cb5ce0210182003cee956a0e39 (f58a87d), read on 2026-12-15). File references are relative to `packages/eve/src/` in the clone root unless they start with `docs/`. The MCP client wrapper is `connections/runtime/mcp-client.ts`, the deciding function is `toConnectionToolResult` in `connections/runtime/tool-result.ts`, and the catalog entry that joins them is `execution/catalog/connection-entry.ts`. The SDK and provider code is not in the clone. It was read from the published packages at the versions in `pnpm-lock.yaml`: `@ai-sdk/mcp@2.0.114`, `ai@7.1.4`, `@ai-sdk/anthropic@4.0.119`, `@ai-sdk/openai@4.0.133`, `@ai-sdk/google@4.0.138`.
+Notes from reading the eve source (`clones/eve`, checked out at commit 6a2434e07940a883b71ad9d850d2e9da43cc4642 (6a2434e), read on 2026-12-16). File references are relative to `packages/eve/src/` in the clone root unless they start with `docs/`. The MCP client wrapper is `connections/runtime/mcp-client.ts`, the deciding function is `toConnectionToolResult` in `connections/runtime/tool-result.ts`, and the catalog entry that joins them is `execution/catalog/connection-entry.ts`. The SDK and provider code is not in the clone. It was read from the published packages at the versions in `pnpm-lock.yaml`: `@ai-sdk/mcp@2.0.114`, `ai@7.1.4`, `@ai-sdk/anthropic@4.0.119`, `@ai-sdk/openai@4.0.133`, `@ai-sdk/google@4.0.138`.
 
 ## Entry: results enter through `@ai-sdk/mcp` and arrive unchanged at `toConnectionToolResult`
 

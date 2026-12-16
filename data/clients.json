@@ -969,6 +969,15 @@
             "commit": "165731077ce6fa3863b775bbd55e405a284f8788",
             "path": "research/tool-results/codex-tool-result-handling.md",
             "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Codex CLI source at 748ab55."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "openai/codex",
+            "date": "2026-12-16",
+            "commit": "5158940af5b2ca4289ee7b273f1b3daeb320aa8f",
+            "path": "codex-rs/protocol/src/models.rs:as_function_call_output_payload",
+            "note": "McpOutputMode::PreserveBoth, selected by Feature::McpDirectCallMixedOutput (features/src/lib.rs, key mcp_direct_call_mixed_output, Stage::UnderDevelopment, default_enabled: false), puts the serialized structuredContent first and then the content items; on a successful result a bare text block equal as JSON to structuredContent is skipped (is_json_fallback in protocol/src/models/mcp_content.rs). Added in #68392 (cdb45df)."
           }
         ],
         "structuredContent": {
@@ -977,7 +986,7 @@
         },
         "content": {
           "status": "partial",
-          "notes": "Dropped whenever structuredContent is non-null. Reaches the model only when structuredContent is absent or null, or when a block carries the private _meta key codex/encryptedContent."
+          "notes": "Dropped whenever structuredContent is non-null. Reaches the model only when structuredContent is absent or null, or when a block carries the private _meta key codex/encryptedContent. Under the off-by-default, under-development feature mcp_direct_call_mixed_output (#68392, on main and not yet in a release), the model gets the serialized structuredContent first and then the content blocks, with a successful result's bare text copy of the same JSON skipped."
         },
         "audience": {
           "status": "unsupported",
@@ -1919,6 +1928,15 @@
             "commit": "891bb1ba",
             "path": "packages/core/src/codemode/tool.ts:isPinned",
             "note": "Pinned comes from a tool registration's codemode option. MCP tools are registered without it."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-16",
+            "commit": "839093d5c18f3e70bb3654d1e4402b4ccbda5dc9",
+            "path": "packages/core/src/tool/mcp.ts",
+            "note": "McpTool execute builds the ToolFailure message for an isError result from JSON.stringify(result.structured) when structuredContent is non-null and the call runs under Code Mode (context.codemode) or the result has no text; otherwise the joined text, then 'MCP tool returned an error' (#71425, b38527ec)."
           }
         ],
         "content": {
@@ -1927,7 +1945,7 @@
         },
         "structuredContent": {
           "status": "partial",
-          "notes": "On the direct path it fills in as one text block of JSON.stringify(structuredContent) only when content is empty, and is otherwise held in a tool output field that is not persisted. On the default Code Mode route scripts receive it directly."
+          "notes": "On the direct path it fills in as one text block of JSON.stringify(structuredContent) only when content is empty, and is otherwise held in a tool output field that is not persisted. On the default Code Mode route scripts receive it directly. For an isError result it becomes the error text as compact JSON on the Code Mode route, and on the direct path when the result has no text (#71425, on main)."
         }
       },
       "evidence": [
@@ -18279,6 +18297,15 @@
             "commit": "1ae8dd33ed91f2d3d3cd4cafbea8f98f16ff357e",
             "path": "src/google/adk/tools/mcp_tool/mcp_tool.py:McpTool._build_declaration",
             "note": "include_output_schema None (default) drops an outputSchema whose compact JSON exceeds _MAX_RESPONSE_JSON_SCHEMA_LENGTH (16,384); True always sends it, False never does."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "google/adk-python",
+            "date": "2026-12-16",
+            "commit": "2459a46e3307eef28e8a027ae39e727d557c1521",
+            "path": "src/google/adk/models/anthropic_llm.py:function_declaration_to_tool_param",
+            "note": "With FeatureName.TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION (features/_feature_registry.py, EXPERIMENTAL, default_on=False) enabled, _schema_utils.append_response_schema_to_description adds the response schema to the tool description; apigee_llm.py CompletionsHTTPClient._function_declaration_to_tool does the same with max_length 1024 (a646e88, 9c47fbb)."
           }
         ],
         "content": {
@@ -18291,7 +18318,7 @@
         },
         "outputSchema": {
           "status": "full",
-          "notes": "Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {\"error\": \"Unexpected error during MCP tool execution: ...\"}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off. The size limit and the option are on main since cecb9de8 and not yet in a release (v2.16.1 lacks them)."
+          "notes": "Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {\"error\": \"Unexpected error during MCP tool execution: ...\"}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off. The size limit and the option are on main since cecb9de8 and not yet in a release (v2.16.1 lacks them). Since a646e88 and 9c47fbb (on main), the experimental, off-by-default feature TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION also renders the schema into the tool description on Anthropic and Apigee (Apigee caps the description at 1,024 characters)."
         },
         "audience": {
           "status": "unsupported",

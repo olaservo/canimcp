@@ -1,6 +1,6 @@
 # How VS Code handles MCP tool results
 
-Notes from reading the VS Code source (`clones/vscode`, checked out at commit e2e846c70b8b2d5f706683c2e2c363e5b7a32834 (e2e846c7), read on 2026-12-15). The clone is `code-oss-dev` 1.152.0 with the Copilot Chat extension vendored at `extensions/copilot` (`copilot-chat` 0.80.0). File references are relative to the clone root.
+Notes from reading the VS Code source (`clones/vscode`, checked out at commit 26ed3bf30ffb0add24f2da4f5e49d1ccb50cd51b (26ed3bf3), read on 2026-12-16). The clone is `code-oss-dev` 1.152.0 with the Copilot Chat extension vendored at `extensions/copilot` (`copilot-chat` 0.80.0). File references are relative to the clone root.
 
 ## Entry: hand-rolled JSON-RPC, typed straight into `MCP.CallToolResult`
 
