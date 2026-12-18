@@ -12,7 +12,7 @@
 body {
   margin: 0 auto;
   padding: 0 16px 48px;
-  max-width: 72rem;
+  max-width: 80rem;
   display: flex;
   flex-direction: column;
   font: 16px/1.55 system-ui, sans-serif;
@@ -36,6 +36,7 @@ td code, th code { white-space: nowrap; }
 pre { background: var(--code); padding: 12px; overflow-x: auto; }
 pre code { padding: 0; background: none; }
 .scroll { overflow-x: auto; }
+.scroll > table { min-width: 100%; }
 table { border-collapse: collapse; font-size: 14px; }
 th, td { border: 1px solid var(--rule); padding: 4px 8px; text-align: left; vertical-align: top; }
 th { background: var(--code); }
