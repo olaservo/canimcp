@@ -453,7 +453,7 @@ const RESEARCH_SECTIONS = [
     url: '/research/',
     title: 'Research notes',
     description: 'Distinctive MCP client behavior and the conditions that qualify feature support.',
-    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a><a id="assumptions-we-revisited"></a><a id="misconceptions"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\n${sections}\n`,
+    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a><a id="assumptions-we-revisited"></a><a id="misconceptions"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\nAcross clients: [Tool result handling, verified](/tool-results) · [Tool result handling, read from source](${SOURCE_READS}) · [Skill catalogs, read from source](${SKILL_CATALOGS}) · [Capabilities observed in traffic](/observed)\n\n${sections}\n`,
     lastmod: newest(pages.filter((p) => p.url.startsWith('/research/')).map((p) => p.lastmod)),
   });
 }
@@ -577,11 +577,12 @@ ${jsonLd}</head>
 <body>
 <details class="provisional"${p.url === '/about' ? ' open' : ''}><summary>Alpha · About this data</summary> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}</details>
 <nav aria-label="Site">
-<a href="/registry">canimcp</a><a href="/capabilities/">Full matrix</a><a href="/standings">Standings</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
+<a href="/registry">canimcp</a><a href="/capabilities/">Matrix</a><a href="/clients/">Clients</a><a href="/research/">Research</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
 </nav>
 <main>
 ${body}</main>
 <footer>
+<p><a href="/standings">Standings</a> · <a href="/tool-results">Tool results</a> · <a href="${SKILL_CATALOGS}">Skill catalogs</a> · <a href="/observed">Observed in traffic</a> · <a href="/api">API</a></p>
 <p>Updated ${p.lastmod}.${robots ? '' : ` <a href="${mdPath(p.url)}">This page as Markdown</a>.`} <a href="/llms.txt">llms.txt</a>. <a href="${REPO}">Source on GitHub</a>. Data and writing under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/contact">Contact</a>. <a href="/privacy">Privacy</a>.</p>
 </footer>
 </body>

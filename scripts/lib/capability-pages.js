@@ -236,7 +236,7 @@ export function matrixPage(index, { origin, views = [index.revision], omitted = 
   const L = [];
   L.push(interactive ? '# Full compatibility matrix' : baseline ? '# Capabilities' : `# Capabilities on ${index.revision}`, '');
   L.push(`Which MCP clients support what${baseline ? '' : ` when the server's newest revision is ${code(index.revision)}`}. ${index.capabilities.length} capabilities down, the ${columns.length} clients with a registry entry across. Each capability links to a page with the evidence behind every cell.`, '');
-  L.push('[Client standings](/standings) ranks clients by how many current protocol and extension rows have full support recorded.', '');
+  L.push('[Client standings](/standings) ranks clients by how many current protocol and extension rows have full support recorded. [Tool result handling, verified](/tool-results) has what reached the model when each client called a tool. [Capabilities observed in traffic](/observed) has what clients declare in real traffic.', '');
   if (views.length > 1) L.push(revisionSwitch(index.revision, views), '');
   const marks = [
     `A client negotiates the newest revision it speaks at or below the server's. A column marked * negotiates an older one than ${code(index.revision)} and shows that revision: ${older.length ? older.map((s) => `${cellText(s.title)} (${code(s.revision)})`).join(', ') : 'none'}.`,
