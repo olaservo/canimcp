@@ -29,9 +29,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: agent/tool_executor.py, binding the clarify callback per tool call
-    commit: ae260598
+    commit: a4c1df0f
     path: agent/tool_executor.py:_dispatch_authorized_once
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/modelcontextprotocol/python-sdk/tree/v2.3.0
     title: mcp 2.3.0, ClientSession._build_capabilities
     commit: 2118f14f

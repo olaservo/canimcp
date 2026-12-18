@@ -20,8 +20,8 @@ Open-source agent from Block, shipping as a desktop app and a CLI from one Rust 
 | Prefers | `2026-07-28` |
 | Speaks | `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-12-04 |
-| Last read | 2026-12-06 |
+| Source last updated | 2026-12-17 |
+| Last read | 2026-12-18 |
 | Probed | `1.61.0`, `1.62.0` (see below) |
 
 ## Capabilities
@@ -84,6 +84,8 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 
 ## What the table flattens
 
+- **transports.stdio** — Since v1.64.0, when no protocol version is pinned and the server closes the connection during the discover or initialize exchange, goose starts the server process a second time and initializes with 2025-11-25.
+- **tools** — Since v1.64.0, goose drops a listed tool whose name, schema keys or non-descriptive schema values contain Unicode Tag characters (U+E0000 to U+E007F), and strips those characters from the descriptions and titles of the other tools.
 - **tools.listChanged** — Goose CLI 1.62.0, default settings over stdio: the server advertised listChanged. Goose listed tools once and opened no subscription. The added tool was absent from all three subsequent model turns over 62 seconds. HTTP and other surfaces were not tested in this comparison.
 - **tools.result** — content only. Code mode also reads content text only.
 - **tools.result.content** — Every content block reaches the model, filtered by audience annotation. When nothing non-empty is left the placeholder text (empty result) is sent instead.
@@ -97,18 +99,18 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 - **roots.listChanged** — Not declared and never sent. The notify_roots_list_changed call was removed in 5bd5e548e (2026-10-05, #12161), and each MCP client keeps the working directory it was connected with.
 - **logging** — on_logging_message fans notifications out to subscribers. Marked #[expect(deprecated)] — logging is deprecated as of 2026-07-28 (SEP-2577).
 - **instructions** — Server instructions are carried through into the system prompt as a per-extension block.
-- **extensions.io.modelcontextprotocol/ui** — Declared by goose Desktop, not by goose CLI. Advertised with mimeTypes ["text/html;profile=mcp-app"]. An embedder passing explicit host extensions overrides the default either way.
+- **extensions.io.modelcontextprotocol/ui** — Declared by goose Desktop, not by goose CLI. Advertised with mimeTypes ["text/html;profile=mcp-app"]. An embedder passing explicit host extensions overrides the default either way. Since v1.64.0, for a tool result attached to an MCP App, the ACP bridge forwards the server's result _meta to the ACP client under _meta.goose.toolResultMeta, leaving out goose's internal keys.
 - **extensions.io.modelcontextprotocol/tasks** — Not declared and not implemented. rmcp 3.11.0 implements the SEP-2663 client side (call_tool_once, get_task, update_task, cancel_task and ClientCapabilitiesBuilder::enable_tasks), and goose uses none of it. The client capabilities are built with roots, the extensions map and elicitation, and the extensions map holds only io.modelcontextprotocol/ui. On 2026-07-28 goose sends tools/call through rmcp's call_tool, which returns UnexpectedResponse for a task result. On 2025-11-25 goose sends a plain CallToolRequest, and rmcp 3.11.0 has no task-augmented request form.
 - **extensions.io.modelcontextprotocol/tasks.list** — No tasks/list. rmcp 3.11.0 does not define it.
 - **extensions.io.modelcontextprotocol/tasks.cancel** — goose never calls rmcp's cancel_task.
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented. rmcp 3.11.0 has list_skills and get_skill, and goose calls neither. goose's own skills come from SKILL.md files under ~/.agents/skills, installed plugins and the project's .agents/skills, through a single SkillSource implementation that does not read MCP servers.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. goose sends no events/list, events/poll, events/stream or events/subscribe, and rmcp 3.11.0 defines none of these methods.
-- **prompts** — goose lists prompts with prompts/list and no cursor, so only the first page is read. Prompts are offered as commands, listed afresh on each command, and the CLI caches prompt names for completion.
+- **prompts** — In goose 1.64.0 and earlier, goose lists prompts with prompts/list and no cursor, so only the first page is read. On main and not yet in a release (v1.64.0 lacks it), goose follows nextCursor until none is returned or a cursor repeats. Prompts are offered as commands, listed afresh on each command, and the CLI caches prompt names for completion.
 - **prompts.listChanged** — Not handled. The CLI's prompt-name completion cache is not refreshed by a notification.
-- **resources** — resources/list is sent with no cursor, so only the first page is read, for the model-facing tools and for MCP Apps ui:// resources alike. The model reaches resources through two tools, list_resources and read_resource, offered only when some extension has resources. list_resources takes only an extension name, and read_resource returns text contents only.
+- **resources** — In goose 1.64.0 and earlier, resources/list is sent with no cursor, so only the first page is read, for the model-facing tools and for MCP Apps ui:// resources alike. On main and not yet in a release (v1.64.0 lacks it), goose follows nextCursor for both until none is returned or a cursor repeats. The model reaches resources through two tools, list_resources and read_resource, offered only when some extension has resources. list_resources takes only an extension name, and read_resource returns text contents only.
 - **resources.listChanged** — Not handled; resources are listed afresh when asked.
 - **resources.subscribe** — Nothing sends resources/subscribe or handles notifications/resources/updated.
-- **bonusFeatures.modelInitiatedResourceRead** — Two tools, list_resources and read_resource, offered only when some extension has resources. The list is one page per extension and the read returns text contents only.
+- **bonusFeatures.modelInitiatedResourceRead** — Two tools, list_resources and read_resource, offered only when some extension has resources. The list is one page per extension in goose 1.64.0 and earlier, and every page on main, which is not yet in a release. The read returns text contents only.
 
 ## Verified by the probe
 
@@ -392,12 +394,12 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 - [Goose CLI advertises form elicitation and ties its default prompt to a tool call](../research/goose-elicitation-needs-tool-call-context.md) — *nuance*. Goose CLI 1.62.0 advertises form mode. The default path requires an active tool call, while a supplied handler runs first. The CLI form collector does not present a URL and the ACP bridge cancels URL requests.
 - [goose emits a roots notification that 2026-07-28 removed, and rmcp does not stop it](../research/goose-sends-removed-roots-notification.md) — *idiosyncrasy*. notify_roots_list_changed fires on every working-directory change with no version check, goose prefers 2026-07-28 where the notification no longer exists, and rmcp 3.1.4 gates nothing on the outbound notification path.
 - [goose never sends the client name every registry lists it under](../research/goose-client-name-varies-by-surface.md) — *idiosyncrasy*. goose sends clientInfo.name as goose-app, goose-desktop or goose-cli, not goose, and an embedder can override it entirely. The two surfaces also differ on MCP Apps support.
-- [goose follows the tools/list cursor but reads one page of prompts and of resources](../research/goose-reads-one-page-of-prompts-and-resources.md) — *idiosyncrasy*. goose pages tools/list to the end, but sends prompts/list and resources/list once with no cursor. A prompt, ui:// app or resource past the first page never reaches the user or the model, and prompt and resource list_changed are ignored.
+- [goose follows the tools/list cursor but reads one page of prompts and of resources](../research/goose-reads-one-page-of-prompts-and-resources.md) — *idiosyncrasy*. Through 1.64.0 goose pages tools/list to the end, but sends prompts/list and resources/list once with no cursor. A prompt, ui:// app or resource past the first page never reaches the user or the model. Main pages both. Prompt and resource list_changed are ignored.
 - [research/tool-results/goose-tool-result-handling.md](https://github.com/olaservo/canimcp/blob/165731077ce6fa3863b775bbd55e405a284f8788/research/tool-results/goose-tool-result-handling.md) — *tools.result*, read 2026-11-08 at `165731077ce6fa3863b775bbd55e405a284f8788` in olaservo/canimcp. The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the goose source at 5bad61a.
 
 ## Provenance
 
-Read at `fa09753f` on 2026-12-06, from `main` of https://github.com/aaif-goose/goose.git. That commit was authored 2026-12-04.
+Read at `a01ae3bf` on 2026-12-18, from `main` of https://github.com/aaif-goose/goose.git. That commit was authored 2026-12-17.
 
 **SDK.** The workspace declares rmcp "3.9.0" as a caret requirement and the lockfile resolves it to 3.11.0, so behavioural claims cite 3.11.0. The lockfile holds one copy of rmcp. [patch.crates-io] exists but covers only cudaforge, not rmcp. goose names ProtocolVersion::V_2026_07_28 and V_2025_11_25 itself rather than inheriting a version from rmcp, and names V_2025_11_25 as the legacy fallback.
 

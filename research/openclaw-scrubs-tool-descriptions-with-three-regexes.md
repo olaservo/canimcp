@@ -17,19 +17,19 @@ sources:
     date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-catalog-projection.ts, applied to tool.description
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/agent-bundle-mcp-catalog-projection.ts:projectBundleMcpServerCatalog
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/mcp.ts, applied on the node host surface
-    commit: aa899639
+    commit: c40d6968
     path: src/node-host/mcp.ts:buildNodeMcpToolDescriptors
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-materialize.ts, server instructions take a different path
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/agent-bundle-mcp-materialize.ts:buildBundleMcpToolsFromCatalog
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:

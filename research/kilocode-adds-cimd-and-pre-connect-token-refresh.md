@@ -24,9 +24,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/src/mcp/index.ts, connectRemote
-    commit: 8bcf55bd
+    commit: b7cd003b
     path: packages/opencode/src/mcp/index.ts:connectRemote
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://www.npmjs.com/package/@modelcontextprotocol/sdk/v/1.32.1
     title: "@modelcontextprotocol/sdk 1.32.1, dist/esm/client/auth.js"
     path: dist/esm/client/auth.js

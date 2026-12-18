@@ -38,9 +38,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/microsoft/agent-framework
     title: dotnet/Directory.Packages.props, the two ModelContextProtocol packages referenced
-    commit: 567e4d45
+    commit: e48a96ed
     path: dotnet/Directory.Packages.props
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-16
 related:

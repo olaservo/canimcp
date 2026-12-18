@@ -27,9 +27,9 @@ sources:
     date: 2026-08-24
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, failure
-    commit: e243abbf
+    commit: 5f9e262c
     path: packages/core/src/mcp/client.ts:connect
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/connection.ts, recover and recovering
     commit: 5f9e262c

@@ -26,9 +26,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_errors.py, _is_streamable_http_rejection
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/mcp/errors.py:InvalidMcpUrlError
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool.py, the streamable_http_client and streamablehttp_client probes
     commit: a4c1df0f

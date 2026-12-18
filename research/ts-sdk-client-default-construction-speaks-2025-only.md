@@ -2,7 +2,7 @@
 id: ts-sdk-client-default-construction-speaks-2025-only
 title: A default TypeScript SDK Client runs the 2025 handshake and never probes server/discover
 kind: idiosyncrasy
-summary: In @modelcontextprotocol/client 2.4.0 and at 5ee54ee3, versionNegotiation defaults to legacy, so new Client(info) sends initialize at 2025-11-25 and declares {}. Reaching 2026-07-28 takes mode auto or a pin, and on stdio auto spawns the server a second time for the probe.
+summary: In @modelcontextprotocol/client 2.4.0 to 2.6.0 (fae78de4), versionNegotiation defaults to legacy, so new Client(info) sends initialize at 2025-11-25 and declares {}. Reaching 2026-07-28 takes mode auto or a pin, and on stdio auto spawns the server a second time for the probe.
 capabilities:
   - transports.stdio
   - transports.streamableHttp
@@ -54,7 +54,7 @@ related:
 
 # A default TypeScript SDK Client runs the 2025 handshake and never probes server/discover
 
-`ClientOptions.versionNegotiation` is documented as opt-in, and `DEFAULT_VERSION_NEGOTIATION_MODE` is `'legacy'` in both the 2.4.0 tarball and HEAD at 5ee54ee3. A client built with `new Client({ name, version })` and no options sends `initialize` with `protocolVersion` 2025-11-25, `capabilities: {}` and the application's `clientInfo`. It accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07 in the reply. No `server/discover` is sent, no 2026 header is set, and `MCP-Protocol-Version` is set from the reply after the handshake.
+`ClientOptions.versionNegotiation` is documented as opt-in, and `DEFAULT_VERSION_NEGOTIATION_MODE` is `'legacy'` in both the 2.4.0 tarball and HEAD at fae78de4, the 2.6.0 release commit. A client built with `new Client({ name, version })` and no options sends `initialize` with `protocolVersion` 2025-11-25, `capabilities: {}` and the application's `clientInfo`. It accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07 in the reply. No `server/discover` is sent, no 2026 header is set, and `MCP-Protocol-Version` is set from the reply after the handshake.
 
 The SDK has no default `clientInfo`. The constructor takes it as a required argument, so the wire name is whatever the application passes.
 
@@ -72,4 +72,4 @@ In `auto` mode on the base `StdioClientTransport`, the probe runs on a sibling p
 
 ## After 2.4.0
 
-The eight commits on `main` after the 2.4.0 tag do not touch the negotiation default. The comment beside the constant says changing it is a one-line flip.
+The commits on `main` after the 2.4.0 tag, through the 2.6.0 release at fae78de4, do not touch the negotiation default. The comment beside the constant says changing it is a one-line flip.

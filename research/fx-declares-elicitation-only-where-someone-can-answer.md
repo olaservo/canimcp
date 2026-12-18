@@ -15,9 +15,9 @@ specVersions:
 sources:
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/runtime.zig, Options.questions and declaredCapabilities
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/core/mcp_host/runtime.zig:Options,start,declaredCapabilities
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/main.zig, loadMcpHost for the terminal app
     commit: 7f281fdb
@@ -25,9 +25,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/core/cli/cli_ask.zig, askElicitationCapabilities
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/core/cli/cli_ask.zig:askElicitationCapabilities,runPromptInternal
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp/elicitation.zig, parseAcpCapabilities
     commit: 7f281fdb
@@ -35,9 +35,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/acp/mcp_servers.zig, prepare
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/acp/mcp_servers.zig:prepare
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/protocol/mrtr.zig, supported
     commit: 7f281fdb

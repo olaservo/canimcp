@@ -15,9 +15,9 @@ specVersions:
 sources:
   - url: https://github.com/langchain-ai/deepagents
     title: libs/deepagents/pyproject.toml, the core library's dependencies
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/deepagents/pyproject.toml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/deepagents_code/mcp_tools.py, module docstring and _mount_backends
     commit: e81a51f7
@@ -25,9 +25,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/pyproject.toml and uv.lock, fastmcp, mcp and langchain
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/code/pyproject.toml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/CHANGELOG.md, the 0.1.71 entry
     commit: e81a51f7
@@ -35,14 +35,14 @@ sources:
     date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/talon/deepagents_talon/mcp.py, load_mcp_tools
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/talon/deepagents_talon/mcp.py:load_mcp_tools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/evals/deepagents_harbor/langgraph_project/langgraph_agent.py, _mcp_tools, make_bare_graph and make_tau3_graph
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/evals/deepagents_harbor/langgraph_project/langgraph_agent.py:make_bare_graph,_mcp_tools,make_tau3_graph
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/acp/deepagents_acp/server.py, _session_mcp_servers
     commit: e81a51f7

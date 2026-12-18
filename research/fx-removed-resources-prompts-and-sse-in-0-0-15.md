@@ -17,14 +17,14 @@ specVersions:
 sources:
   - url: https://github.com/vercel-labs/fx
     title: CHANGELOG.md, 0.0.15 breaking changes
-    commit: 0057403e
+    commit: 7f281fdb
     path: CHANGELOG.md:Breaking Changes
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: CHANGELOG.md, 0.0.8 entries on resources and prompts
-    commit: 0057403e
+    commit: 7f281fdb
     path: CHANGELOG.md:New Features,Security
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, the What union and onMessage
     commit: 7f281fdb
@@ -32,9 +32,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, answerServerRequest
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/mcp/server.zig:Server
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/config.zig, the Held reasons and heldFor
     commit: 7f281fdb

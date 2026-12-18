@@ -13,14 +13,14 @@ specVersions:
 sources:
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, InternalMastraMCPClient constructor
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/client.ts:InternalMastraMCPClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/configuration.ts, MCPClientOptions.clientInfo and getOrCreateClient
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/configuration.ts:MCPClientOptions,MCPClient.getOrCreateClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/types.ts, MCPClientInfo and the per-server override
     commit: 1060ee0a

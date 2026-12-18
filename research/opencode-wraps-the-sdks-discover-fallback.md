@@ -15,14 +15,14 @@ specVersions:
 sources:
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, connect, the stdio respawn and negotiate
-    commit: e243abbf
+    commit: 5f9e262c
     path: packages/core/src/mcp/client.ts:connect
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, negotiation and the probe cap
-    commit: e243abbf
-    path: packages/core/src/mcp/client.ts:negotiation,PROBE_TIMEOUT,DEFAULT_STARTUP_TIMEOUT
-    date: 2026-12-06
+    commit: 5f9e262c
+    path: packages/core/src/mcp/client.ts:negotiation,ProbeTimeout,DEFAULT_STARTUP_TIMEOUT
+    date: 2026-12-18
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/stdio.ts, the pid and stderr accessors
     commit: 5f9e262c

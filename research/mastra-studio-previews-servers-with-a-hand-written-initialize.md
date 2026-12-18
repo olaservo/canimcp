@@ -25,9 +25,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, the SDK-based client
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/client.ts:negotiationMode,InternalMastraMCPClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/editor/src/namespaces/agent.ts, stored MCP clients resolved through MCPClient
     commit: 1060ee0a

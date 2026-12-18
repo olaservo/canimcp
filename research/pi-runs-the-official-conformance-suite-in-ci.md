@@ -37,9 +37,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: .github/workflows/ci.yml, the mcp-conformance job
-    commit: 38884a82
+    commit: 9f191f94
     path: .github/workflows/ci.yml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/protocol/types.ts, SUPPORTED_PROTOCOL_VERSIONS
     commit: 9f191f94
@@ -55,7 +55,7 @@ sources:
     commit: a4715ec9
     date: 2026-11-16
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 related:
   - pi-dropped-no-mcp-and-shipped-its-own-client
   - pi-uses-a-per-server-client-id-document-without-iss

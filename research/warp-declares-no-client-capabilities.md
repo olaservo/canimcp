@@ -23,9 +23,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/warpdotdev/warp
     title: crates/mcp/src/runtime.rs, every serve call
-    commit: 46ce2b20
+    commit: 6d363ca2
     path: crates/mcp/src/runtime.rs:spawn_server,serve_streamable_http
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://crates.io/crates/rmcp/3.5.0
     title: rmcp 3.5.0, src/handler/client.rs, ClientHandler defaults and the impl for ClientConfig
     path: src/handler/client.rs

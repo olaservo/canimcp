@@ -34,9 +34,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/textGeneration/mcp/runMcpFlow.ts, runMcpFlow
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/textGeneration/mcp/runMcpFlow.ts:runMcpFlow
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: scripts/probe-model.ts, hubTools
     commit: cb524e11

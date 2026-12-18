@@ -52,9 +52,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/main.zig, no MCP host on WebAssembly
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/main.zig:init
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: sdk/NAPI.md, capability profile
     commit: 7f281fdb

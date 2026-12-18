@@ -25,9 +25,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/talon/deepagents_talon/mcp.py, load_mcp_tools
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/talon/deepagents_talon/mcp.py:load_mcp_tools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/talon/deepagents_talon/mcp_auth.py, _request_json
     commit: e81a51f7

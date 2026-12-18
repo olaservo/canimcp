@@ -31,9 +31,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/CHANGELOG.md, 2.0.0 OAuth change and the 1.0.0 provider description
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/CHANGELOG.md:Major Changes,Minor Changes
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: mastracode/sdk/src/mcp/manager.ts, Mastra Code's provider construction
     commit: 1060ee0a

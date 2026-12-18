@@ -27,9 +27,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, sendLegacy
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/mcp/server.zig:Server
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/runtime.zig, the engine options fx passes
     commit: 7f281fdb

@@ -44,9 +44,14 @@ sources:
     date: 2026-12-18
   - url: https://github.com/n8n-io/n8n
     title: Instance AI reads name=url pairs from N8N_INSTANCE_AI_MCP_SERVERS
-    commit: a6dfac00
+    commit: 395f1240
     path: packages/cli/src/modules/instance-ai/turn-setup/assistant-agent.factory.ts:AssistantAgentFactory
-    date: 2026-12-06
+    date: 2026-12-18
+  - url: https://github.com/n8n-io/n8n
+    title: mcp-guard, a third SDK client named mcp-guard
+    commit: 395f1240
+    path: packages/cli/src/modules/mcp-guard/mcp-upstream.ts:createMcpCaller
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 ---
@@ -63,5 +68,7 @@ The workflow MCP nodes share one connect function, `connectMcpClientForCredentia
 The version is the node's type version, not the n8n release. A telemetry feed that joins on name sees an open set of `@n8n/mcp-registry.` names. The registry entry lists the fixed names only.
 
 A second MCP client lives in `@n8n/agents`, the code-first agent runtime. The Agents module builds one per JSON-config server, and Instance AI builds them from `N8N_INSTANCE_AI_MCP_SERVERS` and the MCP registry. It sends `@n8n/agents` with version `0.1.0`, on the same SDK 1.32.0, also with `capabilities: {}`. It differs from the node path in three ways: it reads only the first `tools/list` page, it falls back from Streamable HTTP to SSE on a 404 or 405 when no transport is configured, and it has a stdio path for a config with a `command`. No n8n surface traced at this commit supplies a command: the Agent JSON schema and the Instance AI variable carry URLs.
+
+A third SDK client is in the `mcp-guard` module of `cli`, in releases from n8n 3.5.0 and at 395f1240. `createMcpCaller` builds a `Client` named `mcp-guard`, version `0.1.0`, with no capabilities argument, over Streamable HTTP with a bearer header, and opens one session per `tools/list` or `tools/call`. It runs only in the Agent Builder preview chat when `MCP_GUARD_HYDRATION=plan` is set, and the variable is unset by default. The guard answers the agent's Linear and Notion MCP calls from a simulator and sends reads to the real server under this name.
 
 The Apify seed list has an entry named `n8n-mcp-client` with stdio support. That string does not appear in `packages/` at this commit, and the n8n nodes have no stdio transport. It may name a community node or an older release. I did not trace which.

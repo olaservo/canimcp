@@ -21,9 +21,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/kilo-vscode/src/services/cli-backend/server-manager.ts, spawning the CLI backend
-    commit: 8bcf55bd
+    commit: b7cd003b
     path: packages/kilo-vscode/src/services/cli-backend/server-manager.ts:ServerManager.startServer
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/Kilo-Org/kilocode
     title: KiloBackendCliManager.kt, spawning the CLI backend from JetBrains
     commit: b7cd003b
@@ -31,9 +31,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/package.json, the SDK pin
-    commit: 8bcf55bd
+    commit: b7cd003b
     path: packages/opencode/package.json
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/Kilo-Org/kilocode/tree/v2
     title: v2 branch, packages/core/package.json and packages/client/package.json
     commit: efd2a06b

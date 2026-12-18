@@ -16,14 +16,14 @@ specVersions:
 sources:
   - url: https://github.com/langflow-ai/langflow
     title: src/backend/base/pyproject.toml, the mcp base dependency and the langchain-mcp-adapters extra
-    commit: effd1a5d
+    commit: 4319299e
     path: src/backend/base/pyproject.toml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/pyproject.toml, the mcp base dependency of lfx
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/pyproject.toml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, ClientSession construction on the stdio, Streamable HTTP and SSE paths
     commit: 4319299e

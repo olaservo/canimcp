@@ -14,24 +14,24 @@ specVersions:
 sources:
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/pyproject.toml, the mcp requirement of lfx
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/pyproject.toml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/backend/base/pyproject.toml, the mcp requirement of langflow-base and its mcp extra
-    commit: effd1a5d
+    commit: 4319299e
     path: src/backend/base/pyproject.toml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: uv.lock, mcp 1.30.0
-    commit: effd1a5d
+    commit: 4319299e
     path: uv.lock
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: pyproject.toml, [tool.uv] constraint and override lists with no mcp entry
-    commit: effd1a5d
+    commit: 4319299e
     path: pyproject.toml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/uvx.py, the injected SDK constraint and its reason
     commit: 4319299e

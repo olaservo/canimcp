@@ -18,9 +18,9 @@ specVersions:
 sources:
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, the capability object and the only request handler
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/client.ts:InternalMastraMCPClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/types.ts, MCPClientCapabilities
     commit: 1060ee0a

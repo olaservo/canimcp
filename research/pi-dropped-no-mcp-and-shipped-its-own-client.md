@@ -32,9 +32,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/index.ts, session_start and the deferred runtime load
-    commit: 38884a82
+    commit: 9f191f94
     path: packages/coding-agent/src/extensions/mcp/index.ts:createMcpExtension
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/runtime.ts, the McpClient options
     commit: 9f191f94
@@ -42,9 +42,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/package.json, the runtime dependencies
-    commit: 38884a82
+    commit: 9f191f94
     path: packages/mcp/package.json
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/README.md, the no-SDK statement and the OAuth attribution
     commit: 9f191f94
@@ -52,9 +52,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/README.md, the feature sentence at HEAD
-    commit: 38884a82
+    commit: 9f191f94
     path: packages/coding-agent/README.md:Pi
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/docs/mcp.md, replacing or disabling the built-in support
     commit: 9f191f94
@@ -71,7 +71,7 @@ sources:
     path: apps/p2/plugins/mcp/server.ts:clientInfo
     date: 2026-12-18
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 related:
   - pi-keeps-mcp-tools-out-of-the-models-tool-list
   - pi-runs-the-official-conformance-suite-in-ci

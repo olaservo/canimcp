@@ -23,14 +23,14 @@ sources:
     date: 2026-12-18
   - url: https://github.com/microsoft/vscode
     title: Agent host Claude session, external MCP servers passed to the SDK
-    commit: 4902d213
+    commit: a20760f3
     path: src/vs/platform/agentHost/node/claude/claudeAgentSession.ts:ClaudeAgentSession._buildStartupToolWiring,ClaudeAgentSession
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/microsoft/vscode
     title: Agent host Codex session, mcp_servers in thread/start config
-    commit: 4902d213
+    commit: a20760f3
     path: src/vs/platform/agentHost/node/codex/codexAgent.ts
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:
@@ -41,7 +41,7 @@ related:
 
 VS Code uses no MCP SDK for its client. `McpServerRequestHandler` in `src/vs/workbench/contrib/mcp/common/` sends `initialize` over the generic `JsonRpcProtocol`, with types from a generated copy of the spec schema in `src/vs/platform/mcp/common/modelContextProtocol.ts`. Transports live in the extension host: `extHostMcpNode.ts` for stdio and `extHostMcp.ts` for Streamable HTTP and legacy SSE. The wire name is `productService.nameLong`, so it is `Visual Studio Code`, `Visual Studio Code - Insiders` or `Code - OSS` depending on the build.
 
-`@modelcontextprotocol/sdk` appears twice in the tree and neither copy is on the client path. The root devDependency (1.29.0) serves the agent host's Claude integration. Copilot Chat's devDependency (1.30.0) serves the in-process MCP server it runs for the Copilot CLI.
+`@modelcontextprotocol/sdk` appears twice in the tree and neither copy is on the client path. The root devDependency (1.32.2) serves the agent host's Claude integration. Copilot Chat's dependency (1.32.2) serves the in-process MCP server it runs for the Copilot CLI.
 
 Copilot Chat is vendored in this repo at `extensions/copilot` (0.76.0 at this commit). It has no MCP client. It registers a definition provider for the GitHub MCP server through `lm.registerMcpServerDefinitionProvider`, and VS Code's client connects to it. It reads MCP tools through the language model tool API and renders their results.
 

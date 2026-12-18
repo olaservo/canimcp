@@ -1,23 +1,23 @@
 # Capabilities observed in traffic
 
-Generated from `data/observed/hf-mcp-clients.json`: [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. 12 clients, 11 with a registry entry.
+Generated from `data/observed/hf-mcp-clients.json`: [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`6a13a612`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/6a13a612cc942d55a1cfff8b0e5e9e8d87f2755a/reports/dashboard-v1.json), report generated 2026-12-10, window 2026-10-11 to 2026-12-09. 12 clients, 11 with a registry entry.
 
 A flag is set when more than 50% of a client's `2026-07-28` tool calls in the window declare the capability, or when a backfill has it. The initialize-era backfill (2026-06-07 to 2026-07-26) can set elicitation, elicitation_url, mcp_apps for a client even though it lies outside the window. Where a backfill could have set a flag the At column is `?`, because the report does not say which path did. `skills` is set by a successful `skills/list` call, so an unset skills flag is not recorded as unsupported. A client with no `2026-07-28` traffic in the window gets no record for an unset flag.
 
 | Client | Wire names | Tool calls by revision, 30d | elicitation | elicitation.url | apps | tasks |
 |---|---|---|---|---|---|---|
-| [Claude Code](claude-code.md) | `claude-code` | `2026-07-28` 99.2%, `2025-11-25` 0.8%, `2025-06-18` <0.1%, `2025-03-26` <0.1% | ● ? | ● | ○ | ○ |
-| [Claude.ai](claude-ai.md) | `Anthropic/ClaudeAI` | `2026-07-28` 99.3%, `2025-11-25` 0.7% | ○ | ○ | ● ? | ○ |
-| [Codex CLI](openai-codex.md) | `codex-mcp-client` | `2026-07-28` 0.2%, `2025-06-18` 99.8% | ● ? | ● ? | ● | ○ |
-| [Codex Desktop](codex-desktop.md) | `openai-mcp (Codex)` | `2026-07-28` 97.4%, `2025-11-25` 2.6%, `2025-03-26` <0.1% | ● | ● | ● ? | ○ |
-| [OpenAI ChatGPT](chatgpt.md) | `openai-mcp` | `2026-07-28` 66.1%, `2025-11-25` 33.9%, `2025-03-26` <0.1% | ○ | ○ | ● ? | ○ |
+| [Claude Code](claude-code.md) | `claude-code` | `2026-07-28` 99.4%, `2025-11-25` 0.6%, `2025-06-18` <0.1% | ● ? | ● | ○ | ○ |
+| [Claude.ai](claude-ai.md) | `Anthropic/ClaudeAI` | `2026-07-28` 99%, `2025-11-25` 1% | ○ | ○ | ● ? | ○ |
+| [Codex CLI](openai-codex.md) | `codex-mcp-client` | `2026-07-28` 0.3%, `2025-06-18` 99.7% | ● ? | ● ? | ● | ○ |
+| [Codex Desktop](codex-desktop.md) | `openai-mcp (Codex)` | `2026-07-28` 97.7%, `2025-11-25` 2.3%, `2025-03-26` <0.1% | ● | ● | ● ? | ○ |
+| [OpenAI ChatGPT](chatgpt.md) | `openai-mcp` | `2026-07-28` 83.9%, `2025-11-25` 16.1%, `2025-03-26` <0.1% | ○ | ○ | ● ? | ○ |
 | [Hugging Face ChatUI](huggingface-chat-ui.md) | `chat-ui-mcp` | `2026-07-28` 100% | ● | ● | ○ | ○ |
-| [OpenCode](opencode.md) | `opencode` | `2026-07-28` 5.3%, `2025-11-25` 94.6%, `2025-06-18` <0.1%, `2025-03-26` <0.1%, `2024-11-05` <0.1% | ● | ● | ○ | ○ |
-| [Cursor](cursor.md) | `Cursor`, `Cursor MCP Availability`, `cursor-check`, `cursor-diag`, `cursor-hf-check`, `cursor-mcp-sync-check`, `cursor-public-preflight`, `cursor-test`, `cursor-vscode` | `2026-07-28` <0.1%, `2025-11-25` 100%, `2025-03-26` <0.1% | ● ? | ○ | ● ? | ○ |
+| [OpenCode](opencode.md) | `opencode` | `2026-07-28` 48.3%, `2025-11-25` 51.7%, `2025-06-18` <0.1%, `2024-11-05` <0.1% | ● | ● | ○ | ○ |
+| [Cursor](cursor.md) | `Cursor`, `Cursor MCP Availability`, `cursor-check`, `cursor-diag`, `cursor-hf-check`, `cursor-mcp-sync-check`, `cursor-public-preflight`, `cursor-test`, `cursor-vscode` | `2026-07-28` <0.1%, `2025-11-25` 100% | ● ? | ○ | ● ? | ○ |
 | [Visual Studio Code](vscode.md) | `Visual Studio Code`, `Visual Studio Code - Insiders` | `2025-11-25` 100% | ● ? | ● ? | ● ? |  |
-| Llama UI | `llama-ui-mcp` | `2026-07-28` 0.3%, `2025-11-25` 99.7% | ○ | ○ | ○ | ○ |
-| [fast-agent](fast-agent.md) | `fast-agent-mcp` | `2026-07-28` 100%, `2025-11-25` <0.1% | ● ? | ● ? | ○ | ○ |
-| [Antigravity](antigravity.md) | `Antigravity`, `Antigravity-Client`, `antigravity`, `antigravity-client` | `2026-07-28` 97.7%, `2025-11-25` 1.9%, `2025-03-26` <0.1%, `2024-11-05` 0.4% | ● ? | ● ? | ○ | ○ |
+| Llama UI | `llama-ui-mcp` | `2026-07-28` 0.8%, `2025-11-25` 99.2% | ○ | ○ | ○ | ○ |
+| [fast-agent](fast-agent.md) | `fast-agent-mcp` | `2026-07-28` 100%, `2025-11-25` <0.1%, `2025-06-18` <0.1% | ● ? | ● ? | ○ | ○ |
+| [Antigravity](antigravity.md) | `Antigravity`, `Antigravity-Client`, `antigravity`, `antigravity-client` | `2026-07-28` 97.9%, `2025-11-25` 2.1%, `2024-11-05` <0.1% | ● ? | ● ? | ○ | ○ |
 
 `●` set, observed at `2026-07-28` · `● ?` set, revision unknown · `○` not set · blank: no record.
 

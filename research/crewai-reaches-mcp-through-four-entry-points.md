@@ -37,9 +37,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/agents/agent_builder/base_agent.py, validate_mcps
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/agents/agent_builder/base_agent.py:BaseAgent
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/project/crew_base.py, get_mcp_tools on a CrewBase class
     commit: 9368f4b4

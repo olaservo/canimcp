@@ -25,9 +25,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/n8n-io/n8n
     title: oauth.service.ts, registerClient (AS metadata, CIMD, DCR)
-    commit: a6dfac00
+    commit: 395f1240
     path: packages/cli/src/oauth/oauth.service.ts:OauthService
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/n8n-io/n8n
     title: auth.config.ts, N8N_OAUTH_CIMD_ENABLED
     commit: 395f1240

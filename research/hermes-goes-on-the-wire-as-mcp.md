@@ -31,9 +31,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_transport.py, the non-MCP-endpoint probe frame
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/mcp/transport.py
-    date: 2026-12-06
+    date: 2026-12-18
 status: stale
 lastVerified: 2026-11-27
 related:

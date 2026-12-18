@@ -14,9 +14,9 @@ specVersions:
 sources:
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/http_client_adapter.rs, SessionExpired404
-    commit: 57a86aa4
+    commit: dee711f1
     path: codex-rs/rmcp-client/src/http_client_adapter.rs:StreamableHttpClientAdapterError,StreamableHttpClientAdapter.post_message_inner
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/rmcp_client.rs, the operation wrapper and session recovery
     commit: dee711f1
@@ -66,7 +66,7 @@ The next operation finds the session expired and re-initializes in `ExpiredReply
 
 `3d5a786a` (openai/codex#64011, the same day) added `RecoveryHandshakeCleanup`. In `ExpiredReplyRecovery` mode, a session id the server assigns during a handshake that then fails or is cancelled gets a `DELETE`, so the abandoned session does not hold a slot on the server.
 
-`358e3dd0` first shipped in `rust-v0.174.0-alpha.6` and `3d5a786a` in `rust-v0.174.0-alpha.7`. The newest stable tag at `57b493a6`, `rust-v0.172.0`, has neither.
+`358e3dd0` first shipped in `rust-v0.174.0-alpha.6` and `3d5a786a` in `rust-v0.174.0-alpha.7`. The newest stable tag at `57b493a6`, `rust-v0.172.0`, has neither, and `rust-v0.175.0` has both.
 
 ## Compared with other clients
 

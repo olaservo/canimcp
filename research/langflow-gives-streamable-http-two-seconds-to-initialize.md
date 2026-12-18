@@ -18,9 +18,9 @@ sources:
     date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, attempt count, retry delay, and the transient and SSE-fallback tests
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/base/mcp/util.py:_convert_mcp_result
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, the SSE path and the per-server transport preference
     commit: 4319299e

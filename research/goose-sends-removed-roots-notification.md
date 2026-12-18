@@ -18,9 +18,9 @@ sources:
     date: 2026-08-23
   - url: https://github.com/aaif-goose/goose
     title: crates/oi-kit-agent/src/mcp/client.rs, no notify_roots_list_changed call and a fixed working_dir
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/oi-kit-agent/src/mcp/client.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://crates.io/crates/rmcp/3.1.4
     title: rmcp 3.1.4 source, service/client.rs and service.rs
     path: src/service/client.rs
