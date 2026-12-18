@@ -20159,7 +20159,7 @@
     "authentication": {
       "oauth": {
         "status": "unsupported",
-        "notes": "MCPStreamableHTTPTool has no auth parameter, and no file under python/packages imports mcp.client.auth. An application can pass its own httpx2.AsyncClient through http_client and attach the SDK's OAuth provider to it. The framework does not set that up. FoundryToolbox authenticates with a bearer token from an Azure credential. Since python-1.28.0, when agent-framework-foundry-hosting is installed, a tools/call that fails with the Foundry gateway's consent error (-32006, CONSENT_REQUIRED) raises UserInputRequiredException carrying the consent link. That is a Foundry contract and not MCP authorization. .NET: neither client the framework builds sets HttpClientTransportOptions.OAuth. The Agent_MCP_Server_Auth sample sets it on a transport the application builds, which is the C# SDK's feature.",
+        "notes": "MCPStreamableHTTPTool has no auth parameter, and no file under python/packages imports mcp.client.auth. An application can pass its own httpx2.AsyncClient through http_client and attach the SDK's OAuth provider to it. The framework does not set that up. FoundryToolbox authenticates with a bearer token from an Azure credential. Since python-1.28.0 it sends the token only to the origin of the configured endpoint and removes Authorization, Proxy-Authorization and Cookie from a request to any other origin. It rejects an endpoint that is not HTTPS on *.services.ai.azure.com or *.cognitiveservices.azure.com unless allow_non_foundry_endpoint=True. Since python-1.28.0, when agent-framework-foundry-hosting is installed, a tools/call that fails with the Foundry gateway's consent error (-32006, CONSENT_REQUIRED) raises UserInputRequiredException carrying the consent link. That is a Foundry contract and not MCP authorization. .NET: neither client the framework builds sets HttpClientTransportOptions.OAuth. The Agent_MCP_Server_Auth sample sets it on a transport the application builds, which is the C# SDK's feature.",
         "evidence": [
           {
             "tier": "read",
@@ -20212,6 +20212,15 @@
             "commit": "e48a96ed",
             "path": "python/packages/foundry/agent_framework_foundry/_toolbox.py:FoundryToolbox._invoke_tool",
             "note": "Catches MCPError from tools/call and raises UserInputRequiredException with Content.from_oauth_consent_request items when the consent parser recognises it."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "microsoft/agent-framework",
+            "date": "2026-12-18",
+            "commit": "e48a96ed",
+            "path": "python/packages/foundry/agent_framework_foundry/_toolbox.py:_ToolboxAuth,_validate_toolbox_endpoint",
+            "note": "The token is pinned to the endpoint origin and the endpoint host is checked. In tag python-1.28.0, absent from python-1.27.0."
           }
         ]
       },
