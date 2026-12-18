@@ -12,19 +12,19 @@ specVersions:
 sources:
   - url: https://github.com/vercel-labs/fx
     title: sdk/mcp.js, the execute function of an adapted tool
-    commit: 0057403e
+    commit: 7f281fdb
     path: sdk/mcp.js:execute
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: sdk/types/mcp.d.ts, McpClient.callTool
-    commit: 0057403e
+    commit: 7f281fdb
     path: sdk/types/mcp.d.ts:McpClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: sdk/tests/test-mcp-adapter.mjs, the test client's callTool
-    commit: 0057403e
+    commit: 7f281fdb
     path: sdk/tests/test-mcp-adapter.mjs:callTool
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://www.npmjs.com/package/@modelcontextprotocol/sdk/v/1.32.2
     title: "@modelcontextprotocol/sdk 1.32.2, Client.callTool"
     path: dist/esm/client/index.js
@@ -34,7 +34,7 @@ sources:
     path: dist/public-CvV4ZHkX.mjs
     date: 2026-11-16
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 related:
   - libfx-has-no-mcp-client-of-its-own
 ---

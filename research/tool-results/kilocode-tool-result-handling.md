@@ -1,6 +1,6 @@
 # How kilocode handles MCP tool results
 
-Notes from reading the kilocode source (`clones/kilocode`, checked out at commit f85ed2c, read 2026-12-12). File references are relative to `packages/opencode/src/` unless they start with `packages/` or `patches/`.
+Notes from reading the kilocode source (`clones/kilocode`, checked out at commit db3eb8aac9a330ed1de0b33816e618cc71067709 (db3eb8a), read 2026-12-16). File references are relative to `packages/opencode/src/` unless they start with `packages/` or `patches/`.
 
 ## Entry: TypeScript SDK 1.32.1 with a local patch, `CallToolResultSchema` keeps `structuredContent`
 

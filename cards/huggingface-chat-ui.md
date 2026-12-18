@@ -21,7 +21,7 @@ Hugging Face's open-source chat interface, the app behind HuggingChat. Its Svelt
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 | Source last updated | 2026-12-04 |
 | Last read | 2026-12-06 |
-| In traffic | evalstate/mcp-clients, window ending 2026-11-26 (see below) |
+| In traffic | evalstate/mcp-clients, window ending 2026-12-09 (see below) |
 
 ## Capabilities
 
@@ -105,7 +105,7 @@ When a server's newest revision is `2025-11-25`, Hugging Face Chat UI negotiates
 - **transports.streamableHttp** — Tried first for every server. Requests go through a fetch wrapper that refuses non-HTTPS and private-network URLs unless MCP_ALLOW_INSECURE_URLS is set, and that passes error responses to the OAuth scope-challenge handler. A pooled client sends DELETE for its session when it is disposed.
 - **authentication.oauth** — Chat UI runs discovery itself when a user adds a server: a hand-written initialize at 2025-11-25 under the name chat-ui-mcp-probe looks for a 401 or 403, then RFC 9728 and RFC 8414 metadata through SDK helpers. The authorization server must advertise PKCE S256. The client is a CIMD document the app serves at /api/mcp/oauth/client-metadata when the server advertises client_id_metadata_document_supported and the app's origin is HTTPS, else DCR, else a client the user types in. The callback checks state and the RFC 9207 iss parameter. Tokens live in MongoDB, encrypted when MCP_OAUTH_ENCRYPTION_KEY is set, and are refreshed before a send. An insufficient_scope challenge on any MCP response records the scope and asks the user to authorize again, at most three times.
 - **authentication.header** — A headers map on an MCP_SERVERS entry or a user-added server is sent on every request. With MCP_FORWARD_HF_USER_TOKEN=true the signed-in user's Hugging Face token is added as a bearer header to Hugging Face MCP URLs that carry ?login, unless an Authorization header is already set. A server cannot use an OAuth connection and a manual Authorization header together.
-- **tools** — Tools are listed on a separate client that connects, calls tools/list with no cursor and closes. The SDK walks every page of that call, up to 64. Each server's listing is cached for 60 seconds, keyed on URL, OAuth connection and headers. Names are rewritten to ^[a-zA-Z0-9_-]{1,64}$ with a server-name suffix on a collision, and input schemas are sanitized for strict providers before they reach the model. Calls go over a pooled client. Tool annotations are kept in the mapping and not sent to the model. No tool-result note for Chat UI exists in olaservo/structured-content-research at f32f225, so tools.result is not recorded here.
+- **tools** — Tools are listed on a separate client that connects, calls tools/list with no cursor and closes. The SDK walks every page of that call, up to 64. Each server's listing is cached for 60 seconds, keyed on URL, OAuth connection and headers. Since d516c654 on main, which is not in a release (the latest tag, v0.10.0, predates it), a listing that fails is tried once more under a shared 30-second deadline, and a server whose listing still fails is cached with no tools for 30 seconds. Names are rewritten to ^[a-zA-Z0-9_-]{1,64}$ with a server-name suffix on a collision, and input schemas are sanitized for strict providers before they reach the model. Calls go over a pooled client. Tool annotations are kept in the mapping and not sent to the model. No tool-result note for Chat UI exists in olaservo/structured-content-research at f32f225, so tools.result is not recorded here.
 - **tools.listChanged** — The client is built without the SDK's listChanged option and registers no handler, and the listing client is closed right after tools/list. A changed list is picked up when the 60-second cache entry expires.
 - **resources** — Nothing calls resources/list, resources/templates/list or resources/read. Resource support was added in 7b0682fe and reverted in 890cfdf9 in August 2026.
 - **resources.listChanged** — No handler is registered.
@@ -131,7 +131,7 @@ When a server's newest revision is `2025-11-25`, Hugging Face Chat UI negotiates
 
 ## Observed in traffic
 
-From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. Grouped as `huggingface-chatui` from wire names `chat-ui-mcp`. Tool calls by revision over the 30 days to 2026-11-26: `2026-07-28` 100%.
+From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`6a13a612`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/6a13a612cc942d55a1cfff8b0e5e9e8d87f2755a/reports/dashboard-v1.json), report generated 2026-12-10, window 2026-10-11 to 2026-12-09. Grouped as `huggingface-chatui` from wire names `chat-ui-mcp`. Tool calls by revision over the 30 days to 2026-12-09: `2026-07-28` 100%.
 
 | Capability | Observed | At | Registry | Note |
 |---|---|---|---|---|

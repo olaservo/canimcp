@@ -2,7 +2,7 @@
 id: fast-agent-ships-skills-over-mcp-ahead-of-the-sdk
 title: fast-agent implements SEP-2640 skills over MCP with wire types it defines itself
 kind: in-flight
-summary: fast-agent calls `skills/list`, `skills/get` and `resources/directory/read` against servers declaring the `io.modelcontextprotocol/skills` extension, verifying every resource against a SHA-256 digest. The Python SDK has none of these types, so fast-agent declares them itself.
+summary: fast-agent calls `skills/list`, `skills/get` and `resources/directory/read` against servers declaring the `io.modelcontextprotocol/skills` extension, verifying static resources against a SHA-256 digest. The Python SDK has none of these types, so fast-agent declares them itself.
 capabilities: []
 clients:
   - fast-agent
@@ -15,19 +15,24 @@ tracking:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/skills_extension.py, local wire models
-    commit: 77e9b629
+    commit: 9bcfd219
     path: src/fast_agent/mcp/skills_extension.py
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/skills/mcp_registry.py, scan_mcp_skill_registry and the install limits
-    commit: 77e9b629
+    commit: 9bcfd219
     path: src/fast_agent/skills/mcp_registry.py:_validate_resource_set,_refresh_before_fetch,_stage_verified_mcp_skill
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/client_connection.py, list_skills / get_skill / read_directory
-    commit: 77e9b629
+    commit: 9bcfd219
     path: src/fast_agent/mcp/client_connection.py:MCPClientConnection
-    date: 2026-12-06
+    date: 2026-12-18
+  - url: https://github.com/evalstate/fast-agent
+    title: src/fast_agent/skills/mcp_runtime.py, runtime reads through read_mcp_skill
+    commit: 9bcfd219
+    path: src/fast_agent/skills/mcp_runtime.py:McpSkillRuntimeManager
+    date: 2026-12-18
   - url: https://modelcontextprotocol.io/extensions/skills/overview
     title: Skills extension overview, which records SEP-2640 as Final
     date: 2026-11-20
@@ -53,7 +58,7 @@ Support is detected from the server's `io.modelcontextprotocol/skills` extension
 
 ## The install path is content-addressed
 
-Every entry in a skill's resource manifest must carry a `sha256:` digest matching `^sha256:[0-9a-f]{64}$`, and the downloaded bytes are hashed and compared before anything is written. Each entry also carries a `size`, and the byte count is checked against it before the hash. A skill whose manifest is `dynamic` is listed and cannot be installed. A skill's own identity is a digest over its canonicalized manifest.
+Every entry in a skill's resource manifest must carry a `sha256:` digest matching `^sha256:[0-9a-f]{64}$`, and the downloaded bytes are hashed and compared before anything is written. Each entry also carries a `size`, and the byte count is checked against it before the hash. A skill whose manifest is `dynamic` is listed and cannot be installed. A skill's own identity is a digest over its canonicalized manifest. Since v0.10.82 skills are also read at runtime through a `read_mcp_skill` tool, where a static file gets the same size and digest check and a `dynamic` skill's files are read with none unless `skills.mcp.allow_dynamic` is false or the server entry sets `skills: static_only`.
 
 The scan is bounded in five directions: 1,000 list pages, 10,000 entries, 16 MiB for a SKILL.md, 16 MiB for one resource, 50 MiB for one skill, 200 MiB for one server. Resource paths are checked for encoded separators, Windows-reserved names and invalid characters before they reach the filesystem.
 

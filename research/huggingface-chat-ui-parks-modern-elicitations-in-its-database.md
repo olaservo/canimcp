@@ -16,36 +16,36 @@ specVersions:
 sources:
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/client.ts, createMcpClient
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/client.ts:createMcpClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/httpClient.ts, callMcpTool
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/httpClient.ts:callMcpTool
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/elicitation.ts, openDurableElicitation, handleElicitationRequest and routeTo
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/elicitation.ts:openDurableElicitation,handleElicitationRequest,routeTo
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/resumeElicitation.ts, resumeParkedToolCall
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/resumeElicitation.ts:resumeParkedToolCall
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/clientPool.ts, getAttributableClient
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/clientPool.ts:getAttributableClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/elicitationConfig.ts, getElicitationTimeoutMs
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/elicitationConfig.ts:getElicitationTimeoutMs
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 ---
 
 # Hugging Face Chat UI answers 2026-07-28 elicitations after the tool call has returned

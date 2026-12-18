@@ -18,19 +18,19 @@ specVersions:
 sources:
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/deepagents_code/mcp_tools.py, _mount_backends
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/code/deepagents_code/mcp_tools.py:connect,_mount_backends
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/deepagents_code/mcp_tools.py, _build_mcp_tool
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/code/deepagents_code/mcp_tools.py:_build_mcp_tool
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/talon/deepagents_talon/mcp.py, MCPAdapter and _cancel_mcp_elicitation
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/talon/deepagents_talon/mcp.py:load_mcp_tools,_cancel_mcp_elicitation
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/PrefectHQ/fastmcp
     title: fastmcp-slim 4.1.2 wheel, fastmcp/server/providers/proxy.py, the default proxy handlers and ProxyClient.__init__
     path: fastmcp/server/providers/proxy.py

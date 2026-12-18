@@ -108,7 +108,7 @@ Seven clients render `outputSchema` as a return type the model sees before it wr
 | the view receives `structuredContent` | goose, LibreChat°, VS Code, mastra (Studio) |
 | the view receives the call, not the result | adk-python |
 | both fields passed on to app-server clients, no view of its own | codex |
-| a route exists behind a flag that is off in release builds | opencode |
+| the server side sits behind a flag that is off in release builds, and no view is in the tree | opencode |
 | a route exists but nothing turns it on | kilocode, cline |
 | no MCP Apps route | zed, strands, crewAI, deepagents, pi, fast-agent, agent-framework, eve, hermes-agent, fx |
 
@@ -125,8 +125,9 @@ The field the model reads is set in different places in different clients.
 | server | a private `_meta` key | codex (`codex/encryptedContent`), agent-framework .NET (any result `_meta` key forces the envelope) |
 | server | `audience: ["user"]` on a block | goose, VS Code |
 | server | a `url_citation` annotation on the result | agent-framework Python (with any non-empty text block, the model gets the `content` items followed by the data) |
-| server | the size of the result | fx (over the inline cap with no session store, only the text of `content` survives truncation; with a store, the model gets a 4 KiB preview of the envelope, which a long text mirror fills before `structuredContent` appears), VS Code (a text part over 8 KiB goes to disk and the model gets a pointer string), codex (a token budget truncates whichever payload was chosen), hermes-agent (over 50,000 characters the result goes to disk and the model gets a 1,500-character preview, in which `structuredContent` comes after the text) |
+| server | the size of the result | fx (an envelope over 16 KiB, or a lower `max_tool_result_bytes`, reaches the model as a head-and-tail preview, with a handle when the session saves, so a long text mirror fills the head and the tail of `structuredContent` shows at the end), VS Code (a text part over 8 KiB goes to disk and the model gets a pointer string), codex (a token budget truncates whichever payload was chosen), hermes-agent (over 50,000 characters the result goes to disk and the model gets a 1,500-character preview, in which `structuredContent` comes after the text) |
 | host | a constructor option | agent-framework Python (`tool_result_content`: five modes) |
+| host | an off-by-default feature flag | codex (`mcp_direct_call_mixed_output`, under development: the data first, then the `content` blocks, minus a bare text copy of the same JSON) |
 | host | a per-connection output function | eve (`toolCall.toModelOutput`) |
 | host | the model backend | adk-python |
 | host | code mode on or off | opencode, kilocode, mastra, fast-agent |
@@ -152,7 +153,7 @@ The model columns show the default.
 | [deepagents](deepagents-tool-result-handling.md) | `[…]` | empty | `[…]`° | — |
 | [LibreChat](librechat-tool-result-handling.md) | `[…]` | `{…}` | text to parse? | `⟨…⟩`° |
 | [kilocode](kilocode-tool-result-handling.md) | `[…]` | `{…}` | `{…}`° typed | dormant |
-| [opencode](opencode-tool-result-handling.md) | script output; `[…]` on the direct path | `{…}` on the direct path | `{…}` typed | `⟨…⟩`° |
+| [opencode](opencode-tool-result-handling.md) | script output; `[…]` on the direct path | `{…}` on the direct path | `{…}` typed | dormant |
 | [pi](pi-mono-tool-result-handling.md) | `[…]` | `{…}` | `⟨…⟩`? typed | — |
 | [mastra](mastra-tool-result-handling.md) | `[…]` with `outputSchema`, `{…}` without | `{…}` | `{…}`° typed | `{…}` |
 | [codex](codex-tool-result-handling.md) | `{…}` | `{…}` | `⟨…⟩`? typed | passes `[…]{…}` on |

@@ -18,29 +18,29 @@ specVersions:
 sources:
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, the capability object and the only request handler
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/client.ts:InternalMastraMCPClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/types.ts, MCPClientCapabilities
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/types.ts:MCPClientCapabilities
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, negotiationMode and the transport choice
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/client.ts:negotiationMode,InternalMastraMCPClient.connectHttp,InternalMastraMCPClient.connect
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/configuration.ts, isModelVisible
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/configuration.ts:isModelVisible,modelVisibleTools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/CHANGELOG.md, the 2.0.0 entry
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/CHANGELOG.md:2.0.0
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.4.0
     title: "@modelcontextprotocol/client 2.4.0, dist/public-CvV4ZHkX.mjs, Client class comment and DEFAULT_VERSION_NEGOTIATION_MODE"
     path: dist/public-CvV4ZHkX.mjs

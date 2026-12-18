@@ -18,24 +18,24 @@ specVersions:
 sources:
   - url: https://github.com/google/adk-python
     title: src/google/adk/tools/mcp_tool/session_context.py, the ClientSession construction
-    commit: b454d287
+    commit: b1f08e60
     path: src/google/adk/tools/mcp_tool/session_context.py:SessionContext._run
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/google/adk-python
     title: src/google/adk/tools/mcp_tool/mcp_toolset.py, the McpToolset constructor and McpToolsetConfig
-    commit: b454d287
+    commit: b1f08e60
     path: src/google/adk/tools/mcp_tool/mcp_toolset.py:McpToolset.__init__,McpToolsetConfig
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/google/adk-python
     title: src/google/adk/agents/mcp_instruction_provider.py, a session manager with no callbacks
-    commit: b454d287
+    commit: b1f08e60
     path: src/google/adk/agents/mcp_instruction_provider.py:McpInstructionProvider.__init__
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/google/adk-python
     title: src/google/adk/tools/mcp_tool/mcp_tool.py, the tools/call request and the error boundary
-    commit: b454d287
+    commit: b1f08e60
     path: src/google/adk/tools/mcp_tool/mcp_tool.py:McpTool.run_async,McpTool._run_async_impl,McpTool._call_tool_on_session
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/2.3.0/
     title: mcp 2.3.0, _build_capabilities, call_tool and the input_required driver
     path: mcp/client/session.py, mcp/client/_input_required.py

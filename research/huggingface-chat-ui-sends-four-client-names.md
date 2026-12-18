@@ -14,34 +14,34 @@ specVersions:
 sources:
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/client.ts, CLIENT_INFO and createMcpClient
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/client.ts:CLIENT_INFO,createMcpClient,mcpClientCapabilities
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/clientPool.ts, keyOf
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/clientPool.ts:keyOf
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/oauth/discover.ts, probeBody and probeMcpServer
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/mcp/oauth/discover.ts:probeBody,probeMcpServer
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/routes/api/mcp/health/+server.ts, POST
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/routes/api/mcp/health/+server.ts:POST
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/textGeneration/mcp/runMcpFlow.ts, runMcpFlow
-    commit: e1e11fdd
+    commit: cb524e11
     path: src/lib/server/textGeneration/mcp/runMcpFlow.ts:runMcpFlow
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/huggingface/chat-ui
     title: scripts/probe-model.ts, hubTools
-    commit: e1e11fdd
+    commit: cb524e11
     path: scripts/probe-model.ts:hubTools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://huggingface.co/datasets/evalstate/mcp-clients/blob/904917c5574ca3c830de12131ed318dec05ea179/reports/dashboard-v1.json
     title: HF MCP client telemetry, huggingface-chatui row
     date: 2026-11-26

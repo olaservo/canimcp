@@ -23,14 +23,14 @@ sources:
     date: 2026-08-23
   - url: https://github.com/openai/codex
     title: codex-rs/core/src/tools/spec_plan.rs, the three built-in resource tools
-    commit: 57a86aa4
+    commit: dee711f1
     path: codex-rs/core/src/tools/spec_plan.rs:add_mcp_resource_tools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/tool/plugin/mcp-resource.ts, the two resource tools
-    commit: e243abbf
+    commit: 5f9e262c
     path: packages/core/src/tool/plugin/mcp-resource.ts:Plugin
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:

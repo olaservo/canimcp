@@ -1,6 +1,6 @@
 # Codex Desktop
 
-OpenAI's Codex outside the CLI. Closed source, so nothing here is a read. Apify has no record for it, so the entry rests on Hugging Face MCP traffic alone. 96.5% of its tool calls in the feed are at 2026-07-28. What the traffic declares is on the capability pages. The feed labels the wire name `openai-mcp (Codex)` as Codex Desktop, under the id codex-web, and that label is the only source here for which product this is. Codex CLI has its own entry.
+OpenAI's Codex outside the CLI. Closed source, so nothing here is a read. Apify has no record for it, so the entry rests on Hugging Face MCP traffic alone. 97.7% of its tool calls in the feed are at 2026-07-28. What the traffic declares is on the capability pages. The feed labels the wire name `openai-mcp (Codex)` as Codex Desktop, under the id codex-web, and that label is the only source here for which product this is. Codex CLI has its own entry.
 
 ## At a glance
 
@@ -16,7 +16,7 @@ OpenAI's Codex outside the CLI. Closed source, so nothing here is a read. Apify 
 | Prefers | `2026-07-28` |
 | Speaks | `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
-| In traffic | evalstate/mcp-clients, window ending 2026-11-26 (see below) |
+| In traffic | evalstate/mcp-clients, window ending 2026-12-09 (see below) |
 
 ## Capabilities
 
@@ -56,7 +56,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Observed in traffic
 
-From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. Grouped as `codex-web` from wire names `openai-mcp (Codex)`. Tool calls by revision over the 30 days to 2026-11-26: `2026-07-28` 97.4%, `2025-11-25` 2.6%, `2025-03-26` <0.1%.
+From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`6a13a612`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/6a13a612cc942d55a1cfff8b0e5e9e8d87f2755a/reports/dashboard-v1.json), report generated 2026-12-10, window 2026-10-11 to 2026-12-09. Grouped as `codex-web` from wire names `openai-mcp (Codex)`. Tool calls by revision over the 30 days to 2026-12-09: `2026-07-28` 97.7%, `2025-11-25` 2.3%, `2025-03-26` <0.1%.
 
 | Capability | Observed | At | Registry | Note |
 |---|---|---|---|---|

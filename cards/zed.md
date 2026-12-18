@@ -75,7 +75,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## What the table flattens
 
-- **transports.stdio** — Launched through the system shell with piped stdin, stdout and stderr; stderr goes to the log. A server marked remote: true in a remote project is launched on the remote host through Zed's remote stdio launcher. Extensions can supply the command.
+- **transports.stdio** — Launched through the system shell with piped stdin, stdout and stderr; stderr goes to the log. A server marked remote: true in a remote project is launched on the remote host through Zed's remote stdio launcher. Extensions can supply the command. On main and not yet in a release (1.33.0 and the 1.34.0 preview lack it), a guest in a shared collab project gets no context servers from the host's project settings, only those in its own user settings (#68319).
 - **transports.sse** — A url server always uses the Streamable HTTP transport. There is no legacy HTTP+SSE transport and no fallback to one.
 - **transports.streamableHttp** — POSTs each message with Accept for JSON and event-stream and reads either kind of response. Keeps Mcp-Session-Id and sends DELETE on drop. Sends MCP-Protocol-Version only after negotiating 2025-06-18 or 2025-11-25. Never opens the GET stream, so server messages arrive only on the SSE response to a POST. A 404 for an expired session is reported as an error with no re-initialize.
 - **authentication.oauth** — Starts on a 401 at initialize or later, unless a static Authorization header is configured. Discovers protected resource metadata, then authorization server metadata by RFC 8414 and OIDC URLs, and requires S256 PKCE. Uses CIMD (https://zed.dev/oauth/client-metadata.json) when the server advertises it, DCR otherwise, or a pre-registered client_id and secret from settings. Sends resource on the authorization, token and refresh requests. The callback is a loopback server, the session is stored in the system keychain, and a 401 triggers one refresh and retry. The callback's iss parameter is not checked.
@@ -108,7 +108,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented. The hand-written context_server client has no extensions field in its capabilities and no skills/list, skills/get or resources/directory/read request. Zed's agent skills load from ~/.agents/skills through the agent_skills crate, which does not depend on context_server.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. The hand-written context_server client has no extensions field in its capabilities and no events/list, events/poll, events/stream or events/subscribe request.
 - **bonusFeatures.modelInitiatedResourceRead** — No resource tools are offered to the model.
-- **bonusFeatures.toolCallCancellation** — A request that times out sends notifications/cancelled with a reason and drops its handler, except initialize. Tool calls always carry a timeout, context_server_timeout or 60 s. A user cancel of a tool call still drops the pending request without notifying the server. On main since #67919 (344bcda0), in no release yet.
+- **bonusFeatures.toolCallCancellation** — A request that times out sends notifications/cancelled with a reason and drops its handler, except initialize. Tool calls always carry a timeout, context_server_timeout or 60 s. A user cancel of a tool call still drops the pending request without notifying the server. Released in Zed 1.33.0 (#67919).
 
 ## Research notes
 
@@ -120,7 +120,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 Read at `344bcda0` on 2026-12-06, from `main` of https://github.com/zed-industries/zed.git. That commit was authored 2026-12-06.
 
-**SDK.** Hand-written. The context_server crate depends on serde, serde_json and schemars and implements JSON-RPC, the lifecycle, both transports and OAuth itself. Cargo.lock has no rmcp or other MCP crate. The workspace [patch.crates-io] section patches cpal, tree-sitter-language, async-process, async-task, windows-capture and calloop, none of them MCP. LATEST_PROTOCOL_VERSION is Zed's own constant. clientInfo.version is the context_server crate's CARGO_PKG_VERSION, 0.1.0, not Zed's version (1.32.0 at this commit). The crate also holds an MCP server half (listener.rs) that nothing outside the crate uses at this commit.
+**SDK.** Hand-written. The context_server crate depends on serde, serde_json and schemars and implements JSON-RPC, the lifecycle, both transports and OAuth itself. Cargo.lock has no rmcp or other MCP crate. The workspace [patch.crates-io] section patches tree-sitter-language, async-process, windows-capture, calloop, livekit, libwebrtc, notify, notify-types, webrtc-sys, khronos-egl and crash-context, none of them MCP. LATEST_PROTOCOL_VERSION is Zed's own constant. clientInfo.version is the context_server crate's CARGO_PKG_VERSION, 0.1.0, not Zed's version (1.35.0 at this commit). The crate also holds an MCP server half (listener.rs) that nothing outside the crate uses at this commit.
 
 Paths read:
 

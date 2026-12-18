@@ -32,9 +32,9 @@ sources:
     date: 2026-11-26
   - url: https://github.com/pollen-robotics/reachy_mini_conversation_app
     title: profiles/default/profile.md, default_tools
-    commit: 622a3a67
+    commit: 2679150e
     path: profiles/default/profile.md:3-23
-    date: 2026-11-26
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/2.2.0/
     title: mcp 2.2.0, DEFAULT_CLIENT_INFO and the client_info fallback
     path: mcp/client/session.py:67,424

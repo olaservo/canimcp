@@ -15,19 +15,19 @@ specVersions:
 sources:
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, the Client construction
-    commit: 567e4d45
+    commit: e48a96ed
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, sampling_callback and the approval gate
-    commit: 567e4d45
+    commit: e48a96ed
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, default caps and the deprecation message
-    commit: 567e4d45
+    commit: e48a96ed
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/modelcontextprotocol/python-sdk
     title: mcp 2.3.0 wheel, mcp/client/session.py, _build_capabilities
     path: mcp/client/session.py

@@ -13,14 +13,14 @@ specVersions:
 sources:
   - url: https://github.com/google/adk-python
     title: src/google/adk/tools/load_mcp_resource_tool.py, LoadMcpResourceTool
-    commit: b454d287
+    commit: b1f08e60
     path: src/google/adk/tools/load_mcp_resource_tool.py:LoadMcpResourceTool
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/google/adk-python
     title: src/google/adk/tools/mcp_tool/mcp_toolset.py, use_mcp_resources and the three resource methods
-    commit: b454d287
+    commit: b1f08e60
     path: src/google/adk/tools/mcp_tool/mcp_toolset.py:McpToolset.__init__,McpToolset
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:

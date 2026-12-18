@@ -13,29 +13,29 @@ specVersions:
 sources:
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/agents/extension_manager/mod.rs, client_context
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/agents/extension_manager/mod.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/agents/services.rs, GoosePlatform and its Display impl
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/agents/services.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/acp/server.rs, the ACP client's clientInfo becomes GooseMcpHostInfo
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/acp/server.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: ui/desktop/src/acp/acpConnection.ts, the desktop app's ACP initialize
-    commit: fa09753f
+    commit: a01ae3bf
     path: ui/desktop/src/acp/acpConnection.ts
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/oi-kit-agent/src/mcp/client.rs, resolved_extensions and resolved_client_info
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/oi-kit-agent/src/mcp/client.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/apify/mcp-client-capabilities
     title: mcp-clients.json, goose record
     commit: "4406120"

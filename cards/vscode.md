@@ -22,7 +22,7 @@ Microsoft's editor. Its MCP client is hand-written in the workbench, with no MCP
 | Rows describe | `2025-11-25`, the newest revision it speaks |
 | Source last updated | 2026-12-06 |
 | Last read | 2026-12-06 |
-| In traffic | evalstate/mcp-clients, window ending 2026-11-26 (see below) |
+| In traffic | evalstate/mcp-clients, window ending 2026-12-09 (see below) |
 
 ## Capabilities
 
@@ -83,7 +83,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **transports.stdio** — Spawned from the Node extension host with envFile and env merged over process.env. stdout is split on newlines. stderr lines go to the server's output log as warnings. Not available in the web build, which registers only the common HTTP service.
 - **transports.sse** — Fallback when the first POST to the URL returns a 4xx other than 401 or 403, or when a POST response carries an SSE endpoint event. The legacy SSE stream then holds the session.
 - **transports.streamableHttp** — Tried first for every HTTP server. Handles Mcp-Session-Id, the GET backchannel with Last-Event-ID, DELETE on close, and a 400 or 404 on a session id as a reason to re-initialize. Requests do not carry the MCP-Protocol-Version header that 2025-06-18 and later require after initialize. Only the OAuth metadata fetches send it.
-- **authentication.oauth** — On a 401 or 403 the client reads resource_metadata from WWW-Authenticate, falls back to the well-known protected resource paths, then to authorization server metadata, then to default endpoints derived from the URL. A stored client id wins. Without one, CIMD is used when the server advertises client_id_metadata_document_supported and the product sets authClientIdMetadataUrl; the Code - OSS product.json does not set it, and the Microsoft builds' product.json is not in the repo. Otherwise DCR, and if DCR fails the user is prompted for a client id and secret. The DCR request lists device_code among its grant types, and no device flow was found in the dynamic provider. Enterprise-managed servers can use cross-app access through a configured IdP.
+- **authentication.oauth** — On a 401 or 403 the client reads resource_metadata from WWW-Authenticate, falls back to the well-known protected resource paths, then to authorization server metadata, then to default endpoints derived from the URL. A stored client id wins. Without one, CIMD is used when the server advertises client_id_metadata_document_supported and the product sets authClientIdMetadataUrl; the Code - OSS product.json does not set it, and the Microsoft builds' product.json is not in the repo. Otherwise DCR, and if DCR fails the user is prompted for a client id and secret. The DCR request lists device_code among its grant types, and no device flow was found in the dynamic provider. Enterprise-managed servers can use cross-app access through a configured IdP. On main and not yet in a release (1.151.0 lacks it), a stored session is removed after a failed refresh when the token endpoint answers invalid_grant or invalid_client. After any other failure the token is kept and the refresh is retried after 30 seconds, doubling up to 5 minutes.
 - **authentication.header** — Configured headers go on every POST, GET and DELETE. A server definition can also name an authentication provider id and scopes, whose token becomes the Authorization header. Configured headers and credentials are stripped on a cross-origin redirect.
 - **tools** — Hugging Face traffic includes tool calls from this client. tools/list is called only when the server declares tools, and follows nextCursor with no duplicate-cursor guard. Each inputSchema is validated against the draft-07 meta-schema and a tool that fails is dropped with a warning. Tool lists are cached so tools show before a server starts. Calls carry progressToken, vscode.conversationId, vscode.requestId and W3C trace context in _meta.
 - **tools.listChanged** — Re-lists tools on notifications/tools/list_changed. After each tool call the client also waits for a pending refresh.
@@ -119,7 +119,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Observed in traffic
 
-From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. Grouped as `visual-studio-code` from wire names `Visual Studio Code`, `Visual Studio Code - Insiders`. Tool calls by revision over the 30 days to 2026-11-26: `2025-11-25` 100%.
+From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`6a13a612`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/6a13a612cc942d55a1cfff8b0e5e9e8d87f2755a/reports/dashboard-v1.json), report generated 2026-12-10, window 2026-10-11 to 2026-12-09. Grouped as `visual-studio-code` from wire names `Visual Studio Code`, `Visual Studio Code - Insiders`. Tool calls by revision over the 30 days to 2026-12-09: `2025-11-25` 100%.
 
 | Capability | Observed | At | Registry | Note |
 |---|---|---|---|---|
@@ -139,7 +139,7 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 
 Read at `4902d213` on 2026-12-06, from `main` of https://github.com/microsoft/vscode.git. That commit was authored 2026-12-06.
 
-**SDK.** The client is hand-written: JSON-RPC through src/vs/base/common/jsonRpcProtocol.ts, with types from a generated copy of the spec schema in src/vs/platform/mcp/common/modelContextProtocol.ts (LATEST_PROTOCOL_VERSION 2025-11-25), re-exported under workbench/contrib/mcp. The root package.json has @modelcontextprotocol/sdk ^1.29.0 as a devDependency, resolved to 1.29.0, used by the agent host's Claude integration. extensions/copilot declares ^1.30.0, resolved to 1.30.0, used only for the server Copilot Chat runs for the Copilot CLI. Neither is on the client path. pnpm patchedDependencies patches only foundry-local-sdk.
+**SDK.** The client is hand-written: JSON-RPC through src/vs/base/common/jsonRpcProtocol.ts, with types from a generated copy of the spec schema in src/vs/platform/mcp/common/modelContextProtocol.ts (LATEST_PROTOCOL_VERSION 2025-11-25), re-exported under workbench/contrib/mcp. The root package.json has @modelcontextprotocol/sdk ^1.32.2 as a devDependency, resolved to 1.32.2, used by the agent host's Claude integration. extensions/copilot declares ^1.32.2, resolved to 1.32.2, used only for the server Copilot Chat runs for the Copilot CLI. Both are in the 1.151.0 release. Neither is on the client path. pnpm patchedDependencies patches only foundry-local-sdk.
 
 Paths read:
 

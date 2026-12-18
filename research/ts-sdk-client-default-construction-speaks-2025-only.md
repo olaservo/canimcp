@@ -2,7 +2,7 @@
 id: ts-sdk-client-default-construction-speaks-2025-only
 title: A default TypeScript SDK Client runs the 2025 handshake and never probes server/discover
 kind: idiosyncrasy
-summary: In @modelcontextprotocol/client 2.4.0 and at 5ee54ee3, versionNegotiation defaults to legacy, so new Client(info) sends initialize at 2025-11-25 and declares {}. Reaching 2026-07-28 takes mode auto or a pin, and on stdio auto spawns the server a second time for the probe.
+summary: In @modelcontextprotocol/client 2.4.0 to 2.6.0 (fae78de4), versionNegotiation defaults to legacy, so new Client(info) sends initialize at 2025-11-25 and declares {}. Reaching 2026-07-28 takes mode auto or a pin, and on stdio auto spawns the server a second time for the probe.
 capabilities:
   - transports.stdio
   - transports.streamableHttp
@@ -17,35 +17,35 @@ specVersions:
 sources:
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/versionNegotiation.ts, the three modes and DEFAULT_VERSION_NEGOTIATION_MODE
-    commit: 5ee54ee3
+    commit: fae78de4
     path: packages/client/src/client/versionNegotiation.ts:VersionNegotiationMode,VersionNegotiationOptions,DEFAULT_VERSION_NEGOTIATION_MODE
-    date: 2026-11-20
+    date: 2026-12-18
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/versionNegotiation.ts, resolveVersionNegotiation and the probe request
-    commit: 5ee54ee3
+    commit: fae78de4
     path: packages/client/src/client/versionNegotiation.ts:resolveVersionNegotiation,buildProbeRequest
-    date: 2026-11-20
+    date: 2026-12-18
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/versionNegotiation.ts, negotiateStdioViaSibling
-    commit: 5ee54ee3
+    commit: fae78de4
     path: packages/client/src/client/versionNegotiation.ts:negotiateStdioViaSibling
-    date: 2026-11-20
+    date: 2026-12-18
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/client.ts, connect, the legacy handshake and the negotiated connect
-    commit: 5ee54ee3
+    commit: fae78de4
     path: packages/client/src/client/client.ts:Client.connect,Client._legacyHandshake,Client._connectNegotiated
-    date: 2026-11-20
+    date: 2026-12-18
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/core/src/constants.ts, LATEST_PROTOCOL_VERSION and SUPPORTED_PROTOCOL_VERSIONS
-    commit: 5ee54ee3
+    commit: fae78de4
     path: packages/core/src/constants.ts:LATEST_PROTOCOL_VERSION,DEFAULT_NEGOTIATED_PROTOCOL_VERSION,SUPPORTED_PROTOCOL_VERSIONS
-    date: 2026-11-20
+    date: 2026-12-18
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.4.0
     title: "@modelcontextprotocol/client 2.4.0, dist/public-CvV4ZHkX.mjs, DEFAULT_VERSION_NEGOTIATION_MODE"
     path: dist/public-CvV4ZHkX.mjs
     date: 2026-11-20
 status: current
-lastVerified: 2026-11-20
+lastVerified: 2026-12-18
 related:
   - ts-sdk-client-probe-auto-config-ran-legacy
   - mastra-declares-only-mcp-apps-and-dropped-roots-and-sampling
@@ -54,7 +54,7 @@ related:
 
 # A default TypeScript SDK Client runs the 2025 handshake and never probes server/discover
 
-`ClientOptions.versionNegotiation` is documented as opt-in, and `DEFAULT_VERSION_NEGOTIATION_MODE` is `'legacy'` in both the 2.4.0 tarball and HEAD at 5ee54ee3. A client built with `new Client({ name, version })` and no options sends `initialize` with `protocolVersion` 2025-11-25, `capabilities: {}` and the application's `clientInfo`. It accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07 in the reply. No `server/discover` is sent, no 2026 header is set, and `MCP-Protocol-Version` is set from the reply after the handshake.
+`ClientOptions.versionNegotiation` is documented as opt-in, and `DEFAULT_VERSION_NEGOTIATION_MODE` is `'legacy'` in both the 2.4.0 tarball and HEAD at fae78de4, the 2.6.0 release commit. A client built with `new Client({ name, version })` and no options sends `initialize` with `protocolVersion` 2025-11-25, `capabilities: {}` and the application's `clientInfo`. It accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07 in the reply. No `server/discover` is sent, no 2026 header is set, and `MCP-Protocol-Version` is set from the reply after the handshake.
 
 The SDK has no default `clientInfo`. The constructor takes it as a required argument, so the wire name is whatever the application passes.
 
@@ -72,4 +72,4 @@ In `auto` mode on the base `StdioClientTransport`, the probe runs on a sibling p
 
 ## After 2.4.0
 
-The eight commits on `main` after the 2.4.0 tag do not touch the negotiation default. The comment beside the constant says changing it is a one-line flip.
+The commits on `main` after the 2.4.0 tag, through the 2.6.0 release at fae78de4, do not touch the negotiation default. The comment beside the constant says changing it is a one-line flip.

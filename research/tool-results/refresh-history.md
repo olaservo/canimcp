@@ -1,5 +1,40 @@
 # Imported client refresh history
 
+## 2026-12-16 — notes and registry
+
+- codex: the under-development, off-by-default feature `mcp_direct_call_mixed_output` (#68392) makes `as_function_call_output_payload` in `protocol/src/models.rs` send the serialized `structuredContent` first and then the `content` blocks, skipping a successful result's bare text block that equals the JSON (`is_json_fallback`). The default still replaces `content` with `structuredContent`. 2026-07-28 tool calls can return a task, polled through `tasks/get` in `rmcp-client/src/tool_task.rs` (#68372). rmcp moves to 3.14.0, with no change in what the `CallToolResult` deserializer accepts. The clients.json `content` row and the summary's "Who can change the answer" table gain the flag.
+- opencode: for an `isError` result, `McpTool` in `packages/core/src/tool/mcp.ts` builds the error text from `JSON.stringify(structuredContent)` on the Code Mode route, and on the direct path when the result has no text (#71425). The clients.json `structuredContent` row is updated.
+- adk-python: with the experimental, off-by-default feature `TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION`, the Anthropic and Apigee adapters render `outputSchema` into the tool description (a646e88, 9c47fbb); LiteLLM's rendering moved to `utils/_schema_utils.py` and stays inside the MCP description fence. The clients.json `outputSchema` row is updated.
+- deepagents: Talon's `DeferredMCPMiddleware` offers `list_mcp_tools`, `describe_mcp_tools` and `call_mcp_tool` and is on for any catalog; valid `call_mcp_tool` calls are rewritten to the real tool, so results take the same content/artifact split (#8521). Routing is unchanged.
+- fast-agent: PTC sends a `<fastagent:tool-changes>` block with updated stubs when a tool's definition, `outputSchema` included, changes (#1172); the `exec_sandbox` result is a `SandboxResult` that serializes like a `CallToolResult` (#1173). Routing is unchanged.
+- pi: the scope paragraph mentions the p4 app's MCP code-mode tools (`apps/p4/plugins/mcp/code-mode-tools.ts`), not read further. goose: 1.64.0.
+- Commit pins bumped with no behavioral changes: agent-framework, crewAI, eve, fx, goose, hermes-agent, kilocode, LibreChat, mastra, pi, strands, vscode, zed. cline was already at upstream HEAD.
+
+## 2026-12-15 — later heads, notes only
+
+- goose: since #13624 (on main after 1.63.0), `emit_post_tool_use` in `goose/src/agents/state_machine/tool_hooks.rs` hands `PostToolUse` hooks, and `PostToolUseFailure` hooks when the tool returned a result, the whole serialized `CallToolResult` as `tool_output` (`content`, `structuredContent`, `isError`, `_meta`), and `PostToolUseFailure` an `error` string (the call's error message, or the joined text of an `isError` result). Hooks still run after the result is recorded and cannot change what the model gets. Routing is unchanged.
+- opencode: with the experimental `session_asset` flag (on in local and dev builds, off in releases), `packages/core/src/session/asset.ts` indexes the `file` items of completed tool results, including MCP images and PDFs and files flattened onto `execute`, for `GET /api/experimental/session/:sessionID/asset` (#69730). Routing is unchanged.
+- pi: the `audience` grep also finds a column name in `chord/test/store/read-plan.test.ts` (present before this range); no code reads `audience`. pi-mcp gains OAuth `fetch` options and stays at 1.10.0.
+- Commit pins bumped with no behavioral changes: adk-python, agent-framework, codex, crewAI, deepagents, eve, fx, hermes-agent, kilocode (v7.9.0), mastra, vscode, zed. cline, fast-agent, LibreChat and strands were already at upstream HEAD.
+
+## 2026-12-15 — notes and registry
+
+- eve: `normalizeToolModelOutput` in `execution/tool-port/tool-model-output.ts` replaces the zod `toolModelOutputSchema` with the same rules; `capToolResults` became `capToolResult` through `mapToolResults`, and `moveToolResultFilesToUserMessages` moved to `execution/model-port/call/request.ts`. A harness with `extends: false` gets `standaloneCatalogLayer`, with no `eve__search` or `eve__tool` (#7750); the opt-in `referenceCompaction()` writes compacted transcripts with each tool output cut at 100,000 characters (#7261). Lockfile: `@ai-sdk/mcp` 2.0.114, `ai` 7.1.4. Which field reaches the model is unchanged. Separately, the clients.json `outputSchema` row said "Never validated"; it now says calls from `workflow({ mode: "execute", tools: true })` programs are validated (`programOutput` in `execution/code-mode/program-step.ts`), as the note already recorded.
+- fx: hooks load only from the profile's `hooks.json` and the workspace's `.fx/hooks.json`; Claude Code settings files are no longer read (#6411). The ACP preview strips terminal escapes before its 200-byte cut. The result path is unchanged.
+- mastra: `MessageList` passes a stored `providerMetadata.mastra.modelOutput` through `repairStoredToolModelOutput` before replay (#33219); tagged outputs, which cover everything the MCP mapper stores, are used unchanged. Routing is unchanged.
+- opencode: the Code Mode `execute` tool erases type-only TypeScript syntax instead of rejecting it (#70955). Routing is unchanged.
+- deepagents: deepagents-code declares placeholder tools for Anthropic models when earlier messages reference tools no longer offered (#8476). Tool results are unchanged.
+- fast-agent: the `exec_sandbox` status text gains a `Media: N staged for next turn` line when a script calls the built-in `attach_media` (#1164). MCP result handling is unchanged.
+- Commit pins bumped with no behavioral changes: adk-python, agent-framework, codex, crewAI, goose, hermes-agent, kilocode, LibreChat, pi, strands, vscode, zed. cline was already at upstream HEAD.
+
+## 2026-12-13 — notes and registry
+
+- fx: since #5853 and #5942 (on main, not in v0.0.20), every MCP result is kept when the session saves, and an envelope over 16 KiB (or a lower `max_tool_result_bytes`) reaches the model as a head-and-tail preview (`previewHeadTailText` in `src/core/session/result_store.zig`), with a handle when saved and without one under `--no-save`; `resultBytes` asks for 8 MiB in every run. A long text mirror no longer hides the end of `structuredContent`. The clients.json result and `structuredContent` rows and the summary's size cell are updated. Which fields reach the model is unchanged.
+- opencode: `packages/session-ui` (with `mcpAppToolResult`) and `packages/app` were removed in 29e0256e; the core still records `metadata.mcpApp` and serves the experimental app resource and call endpoints, but no code in the tree hands a result to a view. The summary's MCP Apps cells now list opencode as dormant. Routing to the model is unchanged.
+- deepagents: deepagents-code caches each server's tool list and declares stand-in tools for a server that fails to load (#8368), whose calls raise without a server result; the `js_eval` allowlist accepts `mcp:<server>` selectors for read-only tools (#8317). Routing is unchanged.
+- LibreChat: `@librechat/agents` 4.2.29; the suffix-free `environment` error text applies only to workspace errors, and the new PreToolUse gate on programmatic calls sees inputs only. Routing is unchanged.
+- Commit pins bumped with no behavioral changes: adk-python, cline, codex, eve, fast-agent, hermes-agent, kilocode, mastra, pi, vscode, zed. agent-framework, crewAI, goose and strands were already at upstream HEAD.
+
 ## 2026-12-12 — notes and registry
 
 - agent-framework: under `structured_first` (and `structured_only`), a non-error result carrying a `url_citation` in `structuredContent.annotations` or a block's `_meta.annotations` goes through `_project_mcp_url_citations` in `python/packages/core/agent_framework/_mcp.py` (#10392): with any non-empty text item the model gets every `content` item followed by the JSON block, otherwise the JSON block alone, with the citations attached. The clients.json result, `structuredContent`, `content` and `media` rows now carry the exception.

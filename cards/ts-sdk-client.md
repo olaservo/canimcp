@@ -1,6 +1,6 @@
 # TypeScript SDK Client
 
-The Client class of the official TypeScript SDK, published as @modelcontextprotocol/client. Rows describe what new Client(clientInfo) with no options declares and does, at 2.4.0 (the version the probe pins and Mastra resolves) and at the clone HEAD, which is 8 commits past the 2.4.0 tag. A default construction runs the 2025 initialize handshake at 2025-11-25 and declares no capabilities. server/discover and 2026-07-28 are reached only with versionNegotiation set to auto or a pin.
+The Client class of the official TypeScript SDK, published as @modelcontextprotocol/client. Rows describe what new Client(clientInfo) with no options declares and does, at 2.4.0 (the version the probe pins and Mastra resolves) and at the clone HEAD, which is the 2.6.0 release commit. A default construction runs the 2025 initialize handshake at 2025-11-25 and declares no capabilities. server/discover and 2026-07-28 are reached only with versionNegotiation set to auto or a pin.
 
 ## At a glance
 
@@ -15,12 +15,12 @@ The Client class of the official TypeScript SDK, published as @modelcontextproto
 | Source | <https://github.com/modelcontextprotocol/typescript-sdk> |
 | Home | <https://github.com/modelcontextprotocol/typescript-sdk> |
 | Wire names | not recorded |
-| SDK | `@modelcontextprotocol/client` 2.4.0 · official TypeScript SDK · unpatched · pins `2025-11-25` |
+| SDK | `@modelcontextprotocol/client` 2.4.0 · declares `2.6.0` · official TypeScript SDK · unpatched · pins `2025-11-25` |
 | Prefers | `2025-11-25` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-11-18 |
-| Last read | 2026-11-20 |
+| Source last updated | 2026-12-17 |
+| Last read | 2026-12-18 |
 | Probed | `2.4.0` (see below) |
 
 ## Capabilities
@@ -56,12 +56,12 @@ The Client class of the official TypeScript SDK, published as @modelcontextproto
 | **JSON Schema** |  |  |  |
 | **Extensions** | | | |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/ui | ○ unsupported |  |  |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ○ unsupported | read | `2025-11-25`, `2026-07-28` |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ◇ opt-in | read | `2025-11-25`, `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | ◇ opt-in | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ○ unsupported | read | `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | read ⇧ | `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read ⇧ | `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2026-07-28` |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ◇ opt-in | read | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ◇ opt-in | read | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ◇ opt-in | read | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ◇ opt-in | read | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ protocolEraForcing | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ standardRequestHeaders | ◇ opt-in | read | `2026-07-28` |
@@ -88,14 +88,14 @@ When a server's newest revision is `2025-11-25`, TypeScript SDK Client negotiate
 
 ## What the table flattens
 
-- **transports.stdio** — StdioClientTransport, exported from the @modelcontextprotocol/client/stdio subpath. Spawns without a shell. The child gets a whitelist of environment variables (PATH, HOME and similar; on Windows APPDATA, PATH, SYSTEMROOT, USERPROFILE and others) plus the env the application passes. stderr is inherited unless the application sets it. In auto mode the server/discover probe runs on a second short-lived process spawned from the same parameters.
+- **transports.stdio** — StdioClientTransport, exported from the @modelcontextprotocol/client/stdio subpath. Spawns without a shell. The child gets a whitelist of environment variables (PATH, HOME and similar; on Windows APPDATA, PATH, SYSTEMROOT, USERPROFILE and others) plus the env the application passes. From 2.6.0, on Windows a variable in env replaces the inherited one whatever its casing, so env: { Path } becomes the child's whole PATH. stderr is inherited unless the application sets it. In auto mode the server/discover probe runs on a second short-lived process spawned from the same parameters.
 - **transports.sse** — SSEClientTransport is exported and marked deprecated in favour of Streamable HTTP. The SDK does not fall back from one to the other. The class comment shows the application doing the fallback itself. Redirects are followed only within the request origin unless redirectPolicy is follow.
 - **transports.streamableHttp** — StreamableHTTPClientTransport. Sends mcp-protocol-version after the handshake. Reconnects a dropped SSE stream up to 2 times with backoff from 1 s to 30 s. Same-origin redirect policy by default. On a 2026-07-28 request the protocol header and Mcp-Method and Mcp-Name are derived from the request body, so the header cannot disagree with the body era.
-- **authentication.oauth** — Off until the application passes an OAuthClientProvider as the transport authProvider. Then the auth() flow discovers protected resource metadata, then authorization server metadata through RFC 8414 and OpenID Connect paths. It uses a CIMD URL as the client_id when the provider sets clientMetadataUrl and the server advertises client_id_metadata_document_supported, and registers dynamically otherwise. PKCE is S256. The resource parameter goes on the authorize and token requests. The RFC 9207 iss parameter is checked. A 403 insufficient_scope triggers one step-up reauthorization by default. ClientCredentialsProvider and PrivateKeyJwtProvider cover client_credentials. 2.4.0 always adds prompt=consent when the scope includes offline_access; HEAD adds skipOfflineAccessConsentPrompt.
+- **authentication.oauth** — Off until the application passes an OAuthClientProvider as the transport authProvider. Then the auth() flow discovers protected resource metadata, then authorization server metadata through RFC 8414 and OpenID Connect paths. It uses a CIMD URL as the client_id when the provider sets clientMetadataUrl and the server advertises client_id_metadata_document_supported, and registers dynamically otherwise. PKCE is S256. The resource parameter goes on the authorize and token requests. The RFC 9207 iss parameter is checked. A 403 insufficient_scope triggers one step-up reauthorization by default. ClientCredentialsProvider and PrivateKeyJwtProvider cover client_credentials. 2.4.0 always adds prompt=consent when the scope includes offline_access; 2.5.0 adds skipOfflineAccessConsentPrompt. From 2.6.0 prompt=consent replaces a prompt already in the authorization endpoint's query.
 - **authentication.header** — requestInit.headers on either HTTP transport are sent on every request. Authorization, mcp-session-id and mcp-protocol-version set by the transport take precedence, so a static Authorization header is sent only while an authProvider has no token. An AuthProvider of the form { token: async () => key } sends a bearer token without OAuth.
-- **tools** — listTools() with no cursor walks every page, up to listMaxPages (64), stops on a page that repeats the one before, and caches the aggregate. Passing a cursor fetches one page. Against a server with no tools capability it returns an empty list without a request unless enforceStrictCapabilities is set. callTool() validates structuredContent against the outputSchema of a tool it has seen in a cached tools/list, and throws when a tool with an outputSchema returns no structuredContent. With a cold cache it validates nothing.
+- **tools** — listTools() with no cursor walks every page, up to listMaxPages (64), stops on a page that repeats the one before, and caches the aggregate. Passing a cursor fetches one page. Against a server with no tools capability it returns an empty list without a request unless enforceStrictCapabilities is set. callTool() validates structuredContent against the outputSchema of a tool it has seen in a cached tools/list, and throws when a tool with an outputSchema returns no structuredContent. From 2.6.0 an input_required result returned under allowInputRequired: true is not checked. With a cold cache it validates nothing.
 - **tools.listChanged** — With ClientOptions.listChanged set, connect opens a subscriptions/listen stream for the advertised list types. Without it nothing is subscribed.
-- **resources** — listResources(), listResourceTemplates() and readResource() are on the Client, with the same paging and cache rules as tools. resources/read results are cached per URI and evicted on notifications/resources/updated.
+- **resources** — listResources(), listResourceTemplates() and readResource() are on the Client, with the same paging and cache rules as tools. resources/read results are cached per URI and evicted on notifications/resources/updated. From 2.6.0 a cached read or list is also refetched once the HTTP transport's authProvider returns a different token, and a cache hit calls the provider for its token.
 - **resources.listChanged** — Same as tools: the cache entry is always evicted, and the application hears of it through ClientOptions.listChanged.resources.
 - **resources.subscribe** — listen() opens subscriptions/listen with a filter. It throws on a 2025 connection.
 - **prompts** — listPrompts() and getPrompt() are on the Client. Paging and the missing-capability rule match tools.
@@ -115,10 +115,13 @@ When a server's newest revision is `2025-11-25`, TypeScript SDK Client negotiate
 - **jsonSchema** — On Node the default validator is Ajv with formats, picked by the schema's $schema: none or 2020-12 uses Ajv2020, 2019-09 uses Ajv2019, draft-07 and draft-06 use classic Ajv. Other dialects fail to compile and callTool throws before sending. Browser and workerd builds use @cfworker/json-schema. jsonSchemaValidator replaces it.
 - **extensions.io.modelcontextprotocol/skills** — SkillsClient from @modelcontextprotocol/client/ext/skills wraps a connected Client and reads the server's skills (SEP-2640). It does not add anything to the client's declared capabilities. Present in 2.4.0.
 - **extensions.io.modelcontextprotocol/ui** — No MCP Apps code in packages/client or packages/core-internal.
-- **extensions.io.modelcontextprotocol/tasks** — No task runtime in either era. The 2025-11-25 related-task _meta key is marked as kept for interoperability only, with no SDK runtime. The 2026-07-28 wire registry has no tasks/* methods. HEAD (after 2.4.0) adds ClientOptions.extensions, through which an application could supply a tasks extension; the SDK ships none.
-- **extensions.io.modelcontextprotocol/events** — Not implemented in 2.4.0 or at HEAD. No package in the repo sends events/list, events/poll, events/stream or events/subscribe, and the only ext subpath @modelcontextprotocol/client exports is ext/skills. Capabilities are what the application passes plus any ClientExtension it supplies, so an application could write its own events extension on that interface.
+- **extensions.io.modelcontextprotocol/tasks** — Opt-in from 2.6.0; 2.4.0 and 2.5.0 ship no tasks extension. TasksClientExtension from @modelcontextprotocol/client/ext/tasks, passed in ClientOptions.extensions, declares io.modelcontextprotocol/tasks as {}, in initialize on a 2025 connection and in every request on a 2026-07-28 connection. It wraps tasks/get, tasks/update and tasks/cancel, and waitFor polls tasks/get until the task is terminal. A task handle is returned only by the extension's own callTool; Client.callTool throws UnsupportedResultType for one. The class comment says the extension needs a 2026-07-28 connection, which takes versionNegotiation auto or a pin; the client extension does not check the era itself. Marked experimental. The 2025-11-25 related-task _meta key is marked as kept for interoperability only, with no SDK runtime. The 2026-07-28 wire registry has no tasks/* methods; the extension sends them as custom requests.
+- **extensions.io.modelcontextprotocol/events** — Opt-in from 2.6.0; 2.4.0 and 2.5.0 have no events code. EventsClientExtension from @modelcontextprotocol/client/ext/events, passed in ClientOptions.extensions, declares the extension as {} and sends events/list, events/poll, events/stream, events/subscribe and events/unsubscribe. list() and subscribe() throw CapabilityNotSupported unless the connection is 2026-07-28 and the server advertises the extension, so it also takes versionNegotiation auto or a pin. A subscription prefers webhook when one is configured, then push, then poll, and drops an event whose eventId is among the last 1,000 queued. The 2.6.0 changelog lists notifications/events/list_changed and webhook grants without expiry as not included. Marked experimental.
+- **extensions.io.modelcontextprotocol/events.poll** — PollDriver sends events/poll and tracks the cursor. It is the last delivery mode in the preference order and needs no configuration beyond installing the extension.
+- **extensions.io.modelcontextprotocol/events.push** — PushDriver opens events/stream as a long-lived request. When the application did not set delivery and the event type also offers poll, a first stream that fails before its first notifications/events/active moves the subscription to poll once, unless the failure is a server refusal, an auth failure, -32601 or a closed connection. Other failures reopen the stream after a delay.
+- **extensions.io.modelcontextprotocol/events.webhook** — Selected only when EventsClientOptions.webhook is set. The client sends events/subscribe with webhook.url and a whsec_ secret per server subscription, random unless webhook.secretProvider supplies one, and sends it again at three quarters of each grant. The SDK starts no listener: the application mounts createWebhookHandler() at that URL, and the handler verifies the Standard Webhooks signature of each POST.
 - **bonusFeatures.protocolEraForcing** — versionNegotiation takes legacy (the default), auto, or { pin: '2026-07-28' }. connect({ prior }) reuses a cached era verdict with no probe. supportedProtocolVersions narrows both lists.
-- **bonusFeatures.standardRequestHeaders** — Only on a 2026-07-28 connection over HTTP: Mcp-Method and Mcp-Name on every request, and Mcp-Param-* mirrored from x-mcp-header input-schema declarations of a cached tool. Skipped in a browser.
+- **bonusFeatures.standardRequestHeaders** — Only on a 2026-07-28 connection over HTTP: Mcp-Method and Mcp-Name on every request, and Mcp-Param-* mirrored from x-mcp-header input-schema declarations of a cached tool. Skipped in a browser. From 2.6.0 Mcp-Name is also sent on events/poll, events/stream, events/subscribe and events/unsubscribe, and Mcp-Param-* is also mirrored from the input schema of an event type in the last events/list.
 
 ## Verified by the probe
 
@@ -420,19 +423,21 @@ When a server's newest revision is `2025-11-25`, TypeScript SDK Client negotiate
 
 ## Research notes
 
-- [A default TypeScript SDK Client runs the 2025 handshake and never probes server/discover](../research/ts-sdk-client-default-construction-speaks-2025-only.md) — *idiosyncrasy*. In @modelcontextprotocol/client 2.4.0 and at 5ee54ee3, versionNegotiation defaults to legacy, so new Client(info) sends initialize at 2025-11-25 and declares {}. Reaching 2026-07-28 takes mode auto or a pin, and on stdio auto spawns the server a second time for the probe.
+- [A default TypeScript SDK Client runs the 2025 handshake and never probes server/discover](../research/ts-sdk-client-default-construction-speaks-2025-only.md) — *idiosyncrasy*. In @modelcontextprotocol/client 2.4.0 to 2.6.0 (fae78de4), versionNegotiation defaults to legacy, so new Client(info) sends initialize at 2025-11-25 and declares {}. Reaching 2026-07-28 takes mode auto or a pin, and on stdio auto spawns the server a second time for the probe.
 - [The probe's ts-sdk-client auto config ran the SDK's legacy default](../research/ts-sdk-client-probe-auto-config-ran-legacy.md) — probe/hosts/ts-sdk-client labels its auto config as server/discover first, but call.ts passes no versionNegotiation for it, so the SDK's legacy default ran. Both configs captured initialize at 2025-11-25 and no record exercises auto mode.
 
 ## Provenance
 
-Read at `5ee54ee3` on 2026-11-20, from `main` of https://github.com/modelcontextprotocol/typescript-sdk.git. That commit was authored 2026-11-18.
+Read at `fae78de4` on 2026-12-18, from `main` of https://github.com/modelcontextprotocol/typescript-sdk.git. That commit was authored 2026-12-17.
 
-**SDK.** This entry is the SDK itself. declared is packages/client/package.json at HEAD, which still reads 2.4.0 although HEAD is 8 commits past the @modelcontextprotocol/client@2.4.0 tag (951fe560, 2026-10-23). resolved is the published 2.4.0, which the probe and Mastra install, read from the npm tarball. 2.4.0 depends on @modelcontextprotocol/core 2.4.0 exactly. patched does not apply to the SDK's own source. The commits after the tag add ClientOptions.extensions (experimental), an injectable logger, OpenTelemetry instrumentation attached to every Client unless openTelemetry: false (it injects trace context only when an OpenTelemetry propagator is registered), and skipOfflineAccessConsentPrompt. None changes the declared capabilities, the protocol versions or the negotiation default. The handshake accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07, a revision this registry does not track.
+**SDK.** This entry is the SDK itself. declared is packages/client/package.json at HEAD, which reads 2.6.0; HEAD is the commit the @modelcontextprotocol/client@2.6.0 tag points at (fae78de4, 2026-12-17). resolved is the published 2.4.0, which the probe and Mastra install, read from the npm tarball. 2.4.0 depends on @modelcontextprotocol/core 2.4.0 exactly. patched does not apply to the SDK's own source. 2.5.0 adds ClientOptions.extensions (experimental), an injectable logger, OpenTelemetry instrumentation that is off unless the application passes openTelemetry: true (it injects trace context only when an OpenTelemetry propagator is registered), and skipOfflineAccessConsentPrompt. 2.6.0 adds the Events and Tasks client extensions under the ext/events and ext/tasks subpaths. None changes the declared capabilities of a default Client, the protocol versions or the negotiation default. The handshake accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07, a revision this registry does not track.
 
 Paths read:
 
 - `packages/client/src/client/`
 - `packages/client/src/ext/skills/`
+- `packages/client/src/ext/events/`
+- `packages/client/src/ext/tasks/`
 - `packages/client/src/index.ts`
 - `packages/client/package.json`
 - `packages/core/src/constants.ts`

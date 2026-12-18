@@ -13,16 +13,16 @@ specVersions:
 sources:
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/remote-proxy.ts
-    commit: fa6a3452
+    commit: 9989d143
     path: sdk/packages/core/src/extensions/mcp/remote-proxy.ts:resolveMcpRemoteProxyTransport,resolveNativeMcpTransport
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/config-loader.ts, resolveNativeMcpTransport call
-    commit: fa6a3452
+    commit: 9989d143
     path: sdk/packages/core/src/extensions/mcp/config-loader.ts:toMcpServerRegistration
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 related:
   - cline-defaults-a-url-server-to-sse
   - cline-hand-rolls-stdio-in-its-cli
