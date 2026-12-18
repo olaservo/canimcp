@@ -8,8 +8,8 @@
       "goose-desktop",
       "goose-cli"
     ],
-    "url": "https://block.github.io/goose",
-    "description": "Open-source agent from Block, shipping as a desktop app and a CLI from one Rust codebase. Uses rmcp as its MCP client, resolved to 3.11.0.",
+    "url": "https://goose-docs.ai",
+    "description": "Open-source agent that is part of the Agentic AI Foundation at the Linux Foundation, shipping as a desktop app and a CLI from one Rust codebase. Uses rmcp as its MCP client, resolved to 3.11.0.",
     "category": "agent-framework",
     "kind": "host",
     "platforms": [
@@ -47,6 +47,7 @@
       },
       "streamableHttp": {
         "status": "full",
+        "notes": "When no protocol version is pinned and the first connection attempt fails with an error containing \"empty sse stream\", or with the connection closed while goose waits for the discover response, goose connects a second time with 2025-11-25.",
         "evidence": [
           {
             "tier": "read",
@@ -55,13 +56,22 @@
             "date": "2026-12-18",
             "commit": "a01ae3bf",
             "path": "crates/oi-kit-agent/src/mcp/streamable_http.rs:connect"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "aaif-goose/goose",
+            "date": "2026-12-18",
+            "commit": "a01ae3bf",
+            "path": "crates/oi-kit-agent/src/mcp/streamable_http.rs:should_retry_legacy_after_empty_discover,connect_with_legacy_retry",
+            "note": "Both functions are also in v1.64.0."
           }
         ]
       }
     },
     "tools": {
       "status": "full",
-      "notes": "Since v1.64.0, goose drops a listed tool whose name, schema keys or non-descriptive schema values contain Unicode Tag characters (U+E0000 to U+E007F), and strips those characters from the descriptions and titles of the other tools.",
+      "notes": "Since v1.64.0, goose drops a listed tool whose name, schema keys or non-descriptive schema values contain Unicode Tag characters (U+E0000 to U+E007F), and strips those characters from the descriptions and titles of the other tools. The tool catalog the model gets follows nextCursor across pages. The listTools step of the hidden goose mcp-probe command sends tools/list once with no cursor.",
       "listChanged": {
         "status": "unsupported",
         "notes": "Goose CLI 1.62.0, default settings over stdio: the server advertised listChanged. Goose listed tools once and opened no subscription. The added tool was absent from all three subsequent model turns over 62 seconds. HTTP and other surfaces were not tested in this comparison.",
@@ -122,6 +132,15 @@
           "date": "2026-12-18",
           "commit": "a01ae3bf",
           "path": "crates/oi-kit-agent/src/mcp/mod.rs:Extension.fetch_public_tools"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "aaif-goose/goose",
+          "date": "2026-12-18",
+          "commit": "a01ae3bf",
+          "path": "crates/oi-kit-agent/src/mcp/lease.rs:ExtensionLease.list_tools_from_extension",
+          "note": "Passes None as the cursor. Its one caller outside tests is handle_mcp_probe in crates/goose-cli/src/cli.rs."
         },
         {
           "tier": "read",
@@ -469,7 +488,7 @@
       "goose-reads-one-page-of-prompts-and-resources"
     ],
     "metadata": {
-      "vendor": "Block",
+      "vendor": "Agentic AI Foundation",
       "openSource": true,
       "license": "Apache-2.0",
       "sourceUrl": "https://github.com/aaif-goose/goose",
@@ -3894,7 +3913,7 @@
     },
     "tools": {
       "status": "full",
-      "notes": "One page of tools/list, no cursor, on both eras — the SDK accepts a cursor and the aggregator never passes one. Since v0.10.76 tool definitions can be cached on disk and seeded into a new session. Since v0.10.84 a list is written to disk only when tools/list returned a positive ttlMs, no nextCursor and an io.modelcontextprotocol/primitiveTag in every tool's _meta, and it is seeded only while younger than that ttlMs, capped by the SDK's MAX_TTL_MS and by seven days. Tools are flattened into <server>__<tool>, truncated to 64 characters. When a server does not declare a tools capability fast-agent calls tools/list anyway and treats a method-not-found as the answer, so an undeclared-but-present tool list is still found.",
+      "notes": "One page of tools/list, no cursor, on both eras — the SDK accepts a cursor and the aggregator never passes one. Since v0.10.76 tool definitions can be cached on disk and seeded into a new session. Since v0.10.84 a list is written to disk only when tools/list returned a positive ttlMs, no nextCursor and an io.modelcontextprotocol/primitiveTag in every tool's _meta, and it is seeded only while younger than that ttlMs, capped by the SDK's MAX_TTL_MS of 24 hours and by seven days. Tools are flattened into <server>__<tool>, truncated to 64 characters. When a server does not declare a tools capability fast-agent calls tools/list anyway and treats a method-not-found as the answer, so an undeclared-but-present tool list is still found.",
       "listChanged": {
         "status": "full",
         "notes": "Modern: requested through the subscriptions/listen filter when the server advertises it. Legacy: the ToolListChangedNotification handler refreshes that server's tools. Since v0.10.82 resources/list_changed is also handled on the handshake path, only to mark the MCP skills catalog stale for a server that declares the skills extension.",
@@ -4403,7 +4422,7 @@
     "extensions": {
       "io.modelcontextprotocol/skills": {
         "status": "full",
-        "notes": "SEP-2640, now Final, implemented against locally-declared wire models because the Python SDK (mcp 2.3.0) carries none. The models followed draft d7490ecd in August and follow the stable Skills extension now. skills/list, skills/get, and resources/directory/read when the server's extension settings say directoryRead: true. A skill's resources are a manifest of uri, digest and size, or the string dynamic; a dynamic skill is listed and cannot be installed. Skill resources are verified against their size and SHA-256 digest before install, under size and count limits fast-agent chose itself. Since v0.10.82 skills are also used at runtime: when an attached server declares the extension and resources, the model gets a catalog of its skills each turn and a read_mcp_skill tool that reads SKILL.md and companion files through resources/read. Static skill files are checked against the manifest's size and SHA-256 on fetch. A dynamic skill's files are read with no digest check unless skills.mcp.allow_dynamic is false or the server entry sets skills: static_only.",
+        "notes": "SEP-2640, now Final, implemented against locally-declared wire models because the Python SDK (mcp 2.3.0) carries none. The models followed draft d7490ecd in August and follow the stable Skills extension now. skills/list, skills/get, and resources/directory/read when the server's extension settings say directoryRead: true. A skill's resources are a manifest of uri, digest and size, or the string dynamic; a dynamic skill is listed and cannot be installed. Skill resources are verified against their size and SHA-256 digest before install, under size and count limits fast-agent chose itself. Since v0.10.82 skills are also used at runtime: when an attached server declares the extension and resources, the model gets a catalog of its skills each turn and a read_mcp_skill tool that reads SKILL.md and companion files through resources/read. Static skill files are checked against the manifest's size and SHA-256 on fetch. A dynamic skill's files are read with no digest check unless skills.mcp.allow_dynamic is false or the server entry sets skills: static_only. A skills/list or skills/get result that carries ttlMs is fetched again once that time has passed, with a floor of 5 seconds, and one with no ttlMs does not expire by age.",
         "evidence": [
           {
             "tier": "read",
@@ -4422,6 +4441,15 @@
             "commit": "9bcfd219",
             "path": "src/fast_agent/skills/mcp_runtime.py:McpSkillRuntimeManager",
             "note": "Runtime reads: the size and digest check for static files, and the dynamic policy."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-18",
+            "commit": "9bcfd219",
+            "path": "src/fast_agent/skills/mcp_runtime.py:_is_expired,MIN_TTL_REVALIDATE_SECONDS,McpSkillRuntimeManager.ensure_fresh_registries,McpSkillRuntimeManager._resolve_skill_entry",
+            "note": "The ttlMs check and its 5 second floor. In v0.10.82."
           },
           {
             "tier": "read",
@@ -4739,7 +4767,7 @@
       },
       "cacheableResult": {
         "status": "partial",
-        "notes": "Since v0.10.84 a tool list that carries a positive ttlMs is reused until that time passes, capped by the SDK's MAX_TTL_MS, and then fetched again. A list with ttlMs: 0 follows zero_ttl_policy (step, turn or connection, per server or under defaults), and the default, connection, reuses it for the life of the connection. A list with no ttlMs is also kept for the connection. A list that came with a nextCursor is fetched again on every model step.",
+        "notes": "Since v0.10.84 a tool list that carries a positive ttlMs is reused until that time passes, capped by the SDK's MAX_TTL_MS of 24 hours, and then fetched again. A list with ttlMs: 0 follows zero_ttl_policy (step, turn or connection, per server or under defaults), and the default, connection, reuses it for the life of the connection. A list with no ttlMs is also kept for the connection. A list that came with a nextCursor is fetched again on every model step. Also since v0.10.84, a tool whose _meta carries io.modelcontextprotocol/primitiveTag is called with that tag in the request _meta and, over HTTP, in an Mcp-Primitive-Tag header. The source calls this a transports-wg#81 prototype. When the server answers -32030 the call did not run: fast-agent fetches the tool list again and tells the model to inspect the new definitions. A result whose _meta carries io.modelcontextprotocol/stale is kept, and the list is fetched again.",
         "evidence": [
           {
             "tier": "read",
@@ -4766,6 +4794,42 @@
             "commit": "9bcfd219",
             "path": "src/fast_agent/mcp/server_declaration.py:DEFAULT_ZERO_TTL_POLICY",
             "note": "The default is connection."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-18",
+            "commit": "9bcfd219",
+            "path": "src/fast_agent/mcp/definition_tags.py:DEFINITION_TAG_MISMATCH,META_PRIMITIVE_TAG_KEY,META_STALE_KEY",
+            "note": "The error code and the two _meta keys."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-18",
+            "commit": "9bcfd219",
+            "path": "src/fast_agent/mcp/client_gateway.py:_PrimitiveTagWriter",
+            "note": "Copies the tag from the request _meta into the Mcp-Primitive-Tag header on the HTTP transport."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-18",
+            "commit": "9bcfd219",
+            "path": "src/fast_agent/mcp/mcp_aggregator.py:MCPAggregator.call_tool,MCPAggregator._refresh_stale_tool",
+            "note": "The -32030 and stale branches. The call is never replayed."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/python-sdk",
+            "date": "2026-12-18",
+            "commit": "2118f14f",
+            "path": "src/mcp/client/caching.py:MAX_TTL_MS",
+            "note": "Tag v2.3.0. MAX_TTL_MS is 24 * 60 * 60 * 1000."
           }
         ]
       },
@@ -4858,7 +4922,8 @@
       "fast-agent-leads-with-the-modern-discover-probe",
       "fast-agent-declares-capabilities-per-server",
       "fast-agent-subscribes-only-on-the-modern-path",
-      "fast-agent-resources-need-a-user-to-ask"
+      "fast-agent-resources-need-a-user-to-ask",
+      "fast-agent-probes-sites-for-mcp-server-cards"
     ],
     "byProtocolVersion": {
       "2025-11-25": {
@@ -6764,6 +6829,39 @@
       ]
     },
     "bonusFeatures": {
+      "healthPing": {
+        "status": "full",
+        "notes": "A server configured with a url is probed every 180 seconds by default, and keepalive_interval sets the cadence with a floor of 5 seconds. A stdio server is probed only when keepalive_interval is set. The probe is ping. A -32601 answer switches the session to tools/list as its probe when the server advertised tools. Since v1.0.1 a ping that fails another way is followed by one tools/list, unless the failure was a 401 or 403, an auth error or an expired session, and when that tools/list succeeds it stays the probe. A failed probe marks the connection suspect and starts a reconnect. The code does not check the protocol era, so ping is also sent on a 2026-07-28 session.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "NousResearch/hermes-agent",
+            "date": "2026-12-18",
+            "commit": "a4c1df0f",
+            "path": "tools/mcp/connection.py:_ping_error_rules_out_fallback,MCPServerTask._keepalive_probe,MCPServerTask._wait_for_lifecycle_event",
+            "note": "_ping_error_rules_out_fallback is in v1.0.1 and absent at v1.0.0."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "NousResearch/hermes-agent",
+            "date": "2026-12-18",
+            "commit": "a4c1df0f",
+            "path": "tools/mcp/models.py",
+            "note": "_DEFAULT_KEEPALIVE_INTERVAL is 180 and _MIN_KEEPALIVE_INTERVAL is 5."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "NousResearch/hermes-agent",
+            "date": "2026-12-18",
+            "commit": "a4c1df0f",
+            "path": "apps/docs/content/en/reference/mcp-config-reference.md",
+            "note": "The keepalive_interval row."
+          }
+        ]
+      },
       "modelInitiatedResourceRead": {
         "status": "full",
         "notes": "The model can read a resource with no user in the loop, through the per-server read_resource tool, provided the server advertised resources.",
@@ -9631,7 +9729,7 @@
     "authentication": {
       "oauth": {
         "status": "full",
-        "notes": "Discovery reads the WWW-Authenticate challenge, then RFC 9728 resource metadata, then authorization server metadata with OpenID Connect discovery as a fallback. The server must list S256. Registration tries a configured oauth.client_id, then a client ID metadata document when the server supports them and the entry sets oauth.client_metadata_url, then Dynamic Client Registration as a native public client named fx. Through v0.0.20 fx names no metadata document of its own, so a default install registers dynamically and clientIdMetadataDocument is recorded false. On main and not yet in a release (v0.0.20 lacks it), an HTTP entry that sets no oauth.client_metadata_url uses fx's document at https://fx.sh/oauth/client-metadata.json, so a default install registers dynamically only where the server does not support such documents. The redirect is a loopback listener on 127.0.0.1. A 403 insufficient_scope challenge starts a step-up sign-in. A missing iss is refused when the server advertised it. Sign-out revokes the token.",
+        "notes": "Discovery reads the WWW-Authenticate challenge, then RFC 9728 resource metadata, then authorization server metadata with OpenID Connect discovery as a fallback. The server must list S256. Registration tries a configured oauth.client_id, then a client ID metadata document when the server supports them and the entry sets oauth.client_metadata_url, then Dynamic Client Registration as a native public client named fx. For Slack's MCP server at https://mcp.slack.com, an entry with no oauth.client_id signs in as fx's own Slack app, with that app's scopes and callback port 3118 unless the entry sets its own. Through v0.0.20 fx names no metadata document of its own, so a default install registers dynamically and clientIdMetadataDocument is recorded false. On main and not yet in a release (v0.0.20 lacks it), an HTTP entry that sets no oauth.client_metadata_url uses fx's document at https://fx.sh/oauth/client-metadata.json, so a default install registers dynamically only where the server does not support such documents. The redirect is a loopback listener on 127.0.0.1. A 403 insufficient_scope challenge starts a step-up sign-in. A missing iss is refused when the server advertised it. Sign-out revokes the token.",
         "version": "2.1",
         "pkce": true,
         "dynamicRegistration": true,
@@ -9662,6 +9760,15 @@
             "commit": "7f281fdb",
             "path": "src/core/mcp_host/config.zig:fx_client_metadata_url,resolve",
             "note": "On main and not in v0.0.20: resolve gives an HTTP server fx's own document URL when its config names none."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel-labs/fx",
+            "date": "2026-12-18",
+            "commit": "7f281fdb",
+            "path": "src/core/mcp_host/slack.zig:client_id,callback_port,scopes,isSlack,appServer",
+            "note": "resolve in config.zig sets slack.client_id when the URL is Slack's and the entry names none. Also in v0.0.20."
           },
           {
             "tier": "read",
@@ -10021,7 +10128,7 @@
       "notes": "Declared per surface. The terminal app declares form and url. fx ask declares both only when the output mode is a terminal and stdin and stderr are TTYs, and nothing otherwise. An ACP session declares the modes the editor declared and forwards the questions to it. On 2026-07-28 the questions arrive as input_required rounds on tools/call, on 2025 as elicitation/create requests.",
       "form": {
         "status": "full",
-        "notes": "A flat object of string, number, integer, boolean, single-select and multi-select properties, at most 32. The answer is checked against the schema before it is sent. A form the client cannot read gets -32602 on 2025 and ends the call as malformed on 2026.",
+        "notes": "A flat object of string, number, integer, boolean, single-select and multi-select properties, at most 32. The answer is checked against the schema before it is sent. A form the client cannot read gets -32602 on 2025 and ends the call as malformed on 2026. fx refuses a server's form when a field's name or title names a secret, such as a password, token, API key or card number, and tells the user that it never takes a secret in a form.",
         "evidence": [
           {
             "tier": "read",
@@ -10030,6 +10137,24 @@
             "date": "2026-12-18",
             "commit": "7f281fdb",
             "path": "src/mcp/protocol/elicitation.zig"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel-labs/fx",
+            "date": "2026-12-18",
+            "commit": "7f281fdb",
+            "path": "src/core/mcp/elicitation.zig:isSecretField,Limits",
+            "note": "refuse_secret_fields defaults to true and only fx's own question forms turn it off. v0.0.20 has isSecretField and applies it to every form."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel-labs/fx",
+            "date": "2026-12-18",
+            "commit": "7f281fdb",
+            "path": "src/core/mcp/elicitation_interaction.zig:declinedText",
+            "note": "The text shown for error.SecretField."
           },
           {
             "tier": "read",
@@ -11517,11 +11642,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. createMcpTransport accepts sse and http and throws for anything else."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-transport.ts:createMcpTransport",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. createMcpTransport accepts sse and http and throws for anything else."
           },
           {
             "tier": "read",
@@ -11548,17 +11673,17 @@
           {
             "tier": "read",
             "at": "2025-11-25",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. SseMCPTransport does not set supportsProtocolVersionDiscovery."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-sse-transport.ts:SseMCPTransport",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. SseMCPTransport does not set supportsProtocolVersionDiscovery."
           }
         ]
       },
       "streamableHttp": {
         "status": "full",
-        "notes": "The default and first attempt. eve supplies the fetch: it adds trace context to each request body, resolves auth and headers again on every request, and turns a 401 into its sign-in flow. The SDK refuses redirects. On 2026-07-28 each request carries Mcp-Method and Mcp-Name headers and there is no session, GET stream or DELETE. The conformance run of eve 1.0.0-rc.6 on 2026-11-27 saw no reconnect after the server closed a tools/call SSE stream, and the call timed out.",
+        "notes": "The default and first attempt. eve supplies the fetch: it adds trace context to each request body, resolves auth and headers again on every request, and turns a 401 into its sign-in flow. The SDK refuses redirects. On 2026-07-28 each request carries Mcp-Method and Mcp-Name headers and there is no session, GET stream or DELETE. The conformance run of eve 1.0.0-rc.6 on 2026-11-27 saw no reconnect after the server closed a tools/call SSE stream, and the call timed out. With @ai-sdk/mcp 2.0.114, which eve resolves since eve 1.13.0, the SDK fails a request whose SSE response stream ends before the response, with error -32000.",
         "evidence": [
           {
             "tier": "read",
@@ -11571,11 +11696,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-http-transport.ts:HttpMCPTransport",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. redirect defaults to error. On 2026-07-28 a request carries Mcp-Method and Mcp-Name and no mcp-session-id, and the transport sends no GET and no DELETE."
           },
           {
             "tier": "read",
@@ -11611,11 +11736,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. The OAuth branch of the transport runs only when authProvider is set."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-http-transport.ts:HttpMCPTransport",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. The OAuth branch of the transport runs only when authProvider is set."
           },
           {
             "tier": "read",
@@ -11666,7 +11791,7 @@
       "notes": "tools/list follows nextCursor for up to 100 pages and fails on a repeated cursor or past the cap (since eve 1.7.0, #7099). Since eve 1.10.0 (#7068, #7072) clients are pooled per connection, agent, definitions revision, session and auth across turns on a warm process, and an idle client is closed after 60 seconds. The tool catalog is cached for five minutes (10 seconds under EVE_DEV=1) in memory and in session state, so a new MCP session can send tools/call with no tools/list first. Since eve 1.16.0 (#7904) clients for connections from a dynamic resolver are pooled too, unless the connection has experimental events. No MCP tool is in the model's tool list: the model finds tools with eve__search, which returns each as <connection>__<tool> with its description and a rendered signature, and calls them with eve__tool. Inputs are validated against inputSchema before the call. A connection can filter tools with allow or block, gate them with an approval policy that sees the tool's annotations, and supply arguments the model never sees. listingTimeoutMs on a connection sets how long eve waits for tools/list or events/list, 10 seconds by default and 120 at most (since eve 1.11.0, #7220).",
       "listChanged": {
         "status": "unsupported",
-        "notes": "The SDK passes any incoming notification to onUncaughtError as an unsupported message, and eve does not set that callback. On 2026-07-28 the client opens no stream that could carry one. Since eve 1.10.0 a new turn does not rebuild the client. eve sends tools/list again when a client is built and the catalog cache has no fresh entry (5 minute TTL, 10 seconds under EVE_DEV=1; never written for an anonymous connection or under a connection approval), when a tool name or its input fails the check against a cached catalog, after sign-in, and after a call on a cached catalog fails with -32601 or -32602. A client is rebuilt after 60 idle seconds, a transport failure or an expired session, and one that stays pooled keeps its list with no expiry check.",
+        "notes": "The SDK hands an incoming notification to handlers registered with onNotification and to subscriptions opened with subscribe, and eve registers neither. On 2026-07-28 the client opens no stream that could carry one. Since eve 1.10.0 a new turn does not rebuild the client. eve sends tools/list again when a client is built and the catalog cache has no fresh entry (5 minute TTL, 10 seconds under EVE_DEV=1; never written for an anonymous connection or under a connection approval), when a tool name or its input fails the check against a cached catalog, after sign-in, and after a call on a cached catalog fails with -32601 or -32602. A client is rebuilt after 60 idle seconds, a transport failure or an expired session, and one that stays pooled keeps its list with no expiry check.",
         "evidence": [
           {
             "tier": "read",
@@ -11689,11 +11814,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. A message with a method and no id goes to onError as \"Unsupported message type\"."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onNotificationMessage,DefaultMCPClient.dispatchNotification",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. A notification goes to handlers registered with onNotification, and a list_changed or resources/updated notification also goes to its subscriptions/listen subscription. With neither registered nothing reads it. In 2.0.99 it went to onError as \"Unsupported message type\"."
           },
           {
             "tier": "read",
@@ -11783,11 +11908,11 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. listTools sends one tools/list. tools() follows nextCursor, and eve does not call it."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.listTools,DefaultMCPClient.tools",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. listTools sends one tools/list. tools() follows nextCursor for up to 100 pages, and eve does not call it."
         },
         {
           "tier": "read",
@@ -11891,26 +12016,26 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. A message with a method and no id goes to onError as \"Unsupported message type\"."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onNotificationMessage,DefaultMCPClient.dispatchNotification",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. A notification goes to handlers registered with onNotification, and a list_changed or resources/updated notification also goes to its subscriptions/listen subscription. With neither registered nothing reads it. In 2.0.99 it went to onError as \"Unsupported message type\"."
           }
         ]
       },
       "subscribe": {
         "status": "unsupported",
-        "notes": "The SDK has no resources/subscribe or subscriptions/listen request.",
+        "notes": "The SDK has no resources/subscribe request. Its subscribe method sends subscriptions/listen on 2026-07-28, and eve never calls it.",
         "evidence": [
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. assertCapability lists every request method the client can send. Any other method throws \"Unsupported method\"."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.assertCapability,DefaultMCPClient.subscribe",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. assertCapability lists every request method the client can send, and resources/subscribe is not among them. subscriptions/listen is, on 2026-07-28 only, and subscribe() sends it."
           }
         ]
       },
@@ -11936,11 +12061,11 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. listResources, readResource and listResourceTemplates exist on the client."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.listResources,DefaultMCPClient.readResource,DefaultMCPClient.listResourceTemplates",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. listResources, readResource and listResourceTemplates exist on the client."
         }
       ]
     },
@@ -11954,11 +12079,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. A message with a method and no id goes to onError as \"Unsupported message type\"."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onNotificationMessage,DefaultMCPClient.dispatchNotification",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. A notification goes to handlers registered with onNotification, and a list_changed or resources/updated notification also goes to its subscriptions/listen subscription. With neither registered nothing reads it. In 2.0.99 it went to onError as \"Unsupported message type\"."
           }
         ]
       },
@@ -11984,11 +12109,11 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.listPrompts,DefaultMCPClient.getPrompt",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. listPrompts and getPrompt exist on the client."
         }
       ]
     },
@@ -12008,11 +12133,11 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.complete",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. complete() exists on the client."
         }
       ]
     },
@@ -12026,11 +12151,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onRequestMessage",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
           }
         ]
       },
@@ -12041,11 +12166,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onRequestMessage",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
           }
         ]
       },
@@ -12062,29 +12187,29 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. clientCapabilities defaults to {}."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. clientCapabilities defaults to {} in the constructor."
         },
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onRequestMessage",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
         },
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. request() fails an input_required result whose input request is not a form elicitation."
         }
       ]
     },
@@ -12107,11 +12232,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onElicitationRequest",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. onElicitationRequest registers the form handler."
           }
         ]
       },
@@ -12122,11 +12247,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. request() fails an input_required result whose input request is not a form elicitation."
           }
         ]
       },
@@ -12143,20 +12268,20 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onRequestMessage",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
         },
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. The input_required branch for 2026-07-28."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. The input_required branch for 2026-07-28, in request()."
         }
       ]
     },
@@ -12191,11 +12316,11 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onRequestMessage",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. onRequestMessage answers ping, handles elicitation/create when a handler is registered, and returns -32601 for every other server request."
         }
       ]
     },
@@ -12206,20 +12331,20 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. assertCapability lists every request method the client can send. Any other method throws \"Unsupported method\"."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.assertCapability",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. assertCapability lists every request method the client can send. Any other method throws \"Unsupported method\"."
         },
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. A message with a method and no id goes to onError as \"Unsupported message type\"."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.onNotificationMessage,DefaultMCPClient.dispatchNotification",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. A notification goes to handlers registered with onNotification, and a list_changed or resources/updated notification also goes to its subscriptions/listen subscription. With neither registered nothing reads it. In 2.0.99 it went to onError as \"Unsupported message type\"."
         }
       ]
     },
@@ -12230,11 +12355,11 @@
         {
           "tier": "read",
           "at": "2026-07-28",
-          "source": "@ai-sdk/mcp",
-          "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-          "date": "2026-11-16",
-          "path": "dist/index.js",
-          "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+          "source": "vercel/ai",
+          "date": "2026-12-18",
+          "commit": "73405df9",
+          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.applyInitializeResult,DefaultMCPClient.applyDiscoverResult",
+          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. The instructions string from initialize or server/discover is kept on the client."
         },
         {
           "tier": "read",
@@ -12322,11 +12447,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-apps.ts:mcpAppClientCapabilities",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. Exported from the package index."
           },
           {
             "tier": "read",
@@ -12342,7 +12467,7 @@
       },
       "io.modelcontextprotocol/events": {
         "status": "opt-in",
-        "notes": "Opt-in per connection with experimental.events, and only with a static Vercel Connect auth provider that has the events bridge. eve opens a second SDK client to page events/list and keeps the webhook-deliverable events. The model finds a connection's events with eve__search (query subscriptions__<connection>__), subscribes with eve__subscribe and stops with eve__subscription_stop. Vercel Connect holds the subscription and forwards deliveries, so eve sends no events/subscribe itself. Nothing is declared in client capabilities. The SDK marks its events API experimental and names no SEP. Since eve 1.19.0 (#7997) eve__subscribe and eve__subscription_stop can also be called from a workflow({ mode: \"execute\", tools: true }) program.",
+        "notes": "Opt-in per connection with experimental.events, and only with a static Vercel Connect auth provider that has the events bridge. eve opens a second SDK client to page events/list and keeps the webhook-deliverable events. The model finds a connection's events with eve__search (query subscriptions__<connection>__), subscribes with eve__subscribe and stops with eve__subscription_stop. Vercel Connect holds the subscription and forwards deliveries, so eve sends no events/subscribe itself. Nothing is declared in client capabilities. The SDK marks its events API experimental and names SEP-3415 for the extension identifier. Since eve 1.19.0 (#7997) eve__subscribe and eve__subscription_stop can also be called from a workflow({ mode: \"execute\", tools: true }) program.",
         "evidence": [
           {
             "tier": "read",
@@ -12352,6 +12477,15 @@
             "commit": "163ad37e",
             "path": "packages/eve/src/execution/catalog/program-entry.ts:programEntry",
             "note": "A program may call the two subscription tools when the root agent has them."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-event-types.ts:MCP_EVENTS_EXTENSION_NAME",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. The comment on the constant names SEP-3415. 2.0.99 had no such constant in this file."
           },
           {
             "tier": "read",
@@ -12425,11 +12559,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. assertCapability lists every request method the client can send. Any other method throws \"Unsupported method\"."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.assertCapability",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. assertCapability lists every request method the client can send. Any other method throws \"Unsupported method\"."
           }
         ]
       },
@@ -12458,11 +12592,11 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-26",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the version pnpm-lock.yaml resolved at the time of this read. assertCapability lists every request method the client can send, and no skills method is among them."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.assertCapability",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. assertCapability lists every request method the client can send, and no skills method is among them."
           },
           {
             "tier": "read",
@@ -12494,8 +12628,25 @@
       },
       "deferredToolLoading": {
         "status": "full",
-        "notes": "Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call.",
+        "notes": "Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call. Since eve 1.11.0 (#7436) a context message names each deferred tool or subagent that a dynamic resolver adds mid-session. It covers authored tools and subagents and no connection tool.",
         "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-18",
+            "commit": "163ad37e",
+            "path": "packages/eve/src/compiler/stack/catalog.ts:dynamicDeferredNames",
+            "note": "Keeps deferred entries whose source starts with tool: or subagent:. A connection resolver's id starts with connection:."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-18",
+            "commit": "163ad37e",
+            "path": "packages/eve/src/execution/catalog/dynamic-tools.ts:dynamicToolAnnouncements,renderAdded"
+          },
           {
             "tier": "read",
             "at": "2026-07-28",
@@ -12667,11 +12818,11 @@
               {
                 "tier": "read",
                 "at": "2025-11-25",
-                "source": "@ai-sdk/mcp",
-                "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-                "date": "2026-11-16",
-                "path": "dist/index.js",
-                "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches."
+                "source": "vercel/ai",
+                "date": "2026-12-18",
+                "commit": "73405df9",
+                "path": "packages/mcp/src/tool/mcp-http-transport.ts:HttpMCPTransport",
+                "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. On a handshake-era session the transport keeps mcp-session-id, opens the GET stream and sends DELETE on close."
               },
               {
                 "tier": "read",
@@ -12747,7 +12898,7 @@
         "resolved": "2.0.114",
         "patched": true,
         "pinsProtocolVersion": "2026-07-28",
-        "notes": "The AI SDK's MCP client from vercel/ai, not a reference SDK. It is a devDependency of packages/eve, declared as catalog: and set to ^2.0.114 in pnpm-workspace.yaml (since eve 1.13.0). The build bundles its main entry into the published eve package, which has no dependency on it. Three rolldown plugins replace exact snippets of the SDK's dist during that build: a -32022 answer to server/discover that lists a handshake version falls back to initialize at that version, a handshake-era session gets one GET stream, and the session DELETE gets a 5 second deadline. Since eve 1.19.0 there is no patches/ directory and no patchedDependencies entry. The SDK sets LATEST_PROTOCOL_VERSION to 2026-07-28, accepts five revisions back to 2024-11-05, and defaults protocolVersionDiscovery to true, so leading with server/discover is the SDK's choice. The lockfile also holds @modelcontextprotocol/server 2.4.0, which eve uses for its own MCP server channel, and no @modelcontextprotocol/sdk: pnpm-workspace.yaml overrides @modelcontextprotocol/sdk@<1.32.0 to 1.32.2, and it is only an optional peer of @vercel/connect, which is not on the client path. The SDK was read at 2.0.99 and not again at 2.0.114. The probe ran eve 1.0.0-rc.6, which bundles 2.0.73 with the same three patches.",
+        "notes": "The AI SDK's MCP client from vercel/ai, not a reference SDK. It is a devDependency of packages/eve, declared as catalog: and set to ^2.0.114 in pnpm-workspace.yaml (since eve 1.13.0). The build bundles its main entry into the published eve package, which has no dependency on it. Three rolldown plugins replace exact snippets of the SDK's dist during that build: a -32022 answer to server/discover that lists a handshake version falls back to initialize at that version, a handshake-era session gets one GET stream, and the session DELETE gets a 5 second deadline. Since eve 1.19.0 there is no patches/ directory and no patchedDependencies entry. The SDK sets LATEST_PROTOCOL_VERSION to 2026-07-28, accepts five revisions back to 2024-11-05, and defaults protocolVersionDiscovery to true, so leading with server/discover is the SDK's choice. The lockfile also holds @modelcontextprotocol/server 2.4.0, which eve uses for its own MCP server channel, and no @modelcontextprotocol/sdk: pnpm-workspace.yaml overrides @modelcontextprotocol/sdk@<1.32.0 to 1.32.2, and it is only an optional peer of @vercel/connect, which is not on the client path. The SDK statements in this entry were read at the @ai-sdk/mcp@2.0.114 tag of vercel/ai, as source and not as the bundled dist. The probe ran eve 1.0.0-rc.6, which bundles 2.0.73 with the same three patches.",
         "evidence": [
           {
             "tier": "read",
@@ -12793,11 +12944,20 @@
           {
             "tier": "read",
             "at": "2026-07-28",
-            "source": "@ai-sdk/mcp",
-            "url": "https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99",
-            "date": "2026-11-16",
-            "path": "dist/index.js",
-            "note": "@ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. Protocol constants, CLIENT_VERSION, and the constructor defaults for clientName and protocolVersionDiscovery."
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/types.ts:LATEST_PROTOCOL_VERSION,SUPPORTED_PROTOCOL_VERSIONS",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. LATEST_PROTOCOL_VERSION is 2026-07-28 and the list holds five revisions back to 2024-11-05."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/ai",
+            "date": "2026-12-18",
+            "commit": "73405df9",
+            "path": "packages/mcp/src/tool/mcp-client.ts:CLIENT_VERSION,DefaultMCPClient",
+            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. CLIENT_VERSION, and the constructor defaults for clientName and protocolVersionDiscovery. The protocol constants are in packages/mcp/src/tool/types.ts."
           }
         ],
         "research": [
@@ -16074,6 +16234,15 @@
           {
             "tier": "read",
             "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-18",
+            "commit": "9368f4b4",
+            "path": "docs/edge/en/mcp/dsl-integration.mdx",
+            "note": "Upstream's documentation says each tool call opens its own connection, that MCPServerStdio starts a new server process per call, and that MCPServerAdapter holds one connection for its with block. Added in 34aac81d8 (#10742), on main and not in 1.15.52."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
             "source": "modelcontextprotocol/python-sdk",
             "url": "https://pypi.org/project/mcp/1.30.0/",
             "date": "2026-11-16",
@@ -17034,6 +17203,15 @@
             "source": "crewAIInc/crewAI",
             "date": "2026-12-18",
             "commit": "9368f4b4",
+            "path": "docs/edge/en/mcp/dsl-integration.mdx",
+            "note": "Upstream's documentation says each tool call opens its own connection, that MCPServerStdio starts a new server process per call, and that MCPServerAdapter holds one connection for its with block. Added in 34aac81d8 (#10742), on main and not in 1.15.52."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-18",
+            "commit": "9368f4b4",
             "path": "lib/crewai/src/crewai/mcp/tool_resolver.py:MCPToolResolver._resolve_native,MCPToolResolver._client_factory"
           }
         ],
@@ -17153,6 +17331,7 @@
           "lib/crewai/src/crewai/mcp/",
           "lib/crewai/src/crewai/tools/mcp_native_tool.py",
           "lib/crewai/src/crewai/tools/mcp_tool_wrapper.py",
+          "docs/edge/en/mcp/dsl-integration.mdx",
           "lib/crewai/src/crewai/agents/agent_builder/base_agent.py",
           "lib/crewai/src/crewai/project/crew_base.py",
           "lib/crewai/src/crewai/events/types/mcp_events.py",
@@ -17577,11 +17756,21 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "olaservo/canimcp",
-            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/deepagents-tool-result-handling.md",
-            "date": "2026-11-16",
-            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "url": "https://github.com/olaservo/canimcp/blob/f0861cf4242edb57c9be270c6bb476614bf46ef1/research/tool-results/deepagents-tool-result-handling.md",
+            "date": "2026-12-16",
+            "commit": "f0861cf4242edb57c9be270c6bb476614bf46ef1",
             "path": "research/tool-results/deepagents-tool-result-handling.md",
-            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the deepagents source at a93aed4 with langchain 1.5.0, fastmcp 4.1.2 and mcp 2.3.0."
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the deepagents source at 8f0497d with langchain 1.6.0, fastmcp 4.1.2 and mcp 2.3.0."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/langchain",
+            "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/mcp/tools.py",
+            "date": "2026-12-18",
+            "commit": "10e49245",
+            "path": "libs/langchain_v1/langchain/mcp/tools.py:_call_failure_message,_MCPToolError,_handle_mcp_tool_error,_TRANSPORT_FAILURES",
+            "note": "The langchain==1.7.0 tag, the version libs/code/uv.lock resolves. The file is identical at the langchain==1.6.0 tag."
           }
         ],
         "content": {
@@ -17602,7 +17791,7 @@
         },
         "isError": {
           "status": "full",
-          "notes": "The content blocks become a ToolMessage with status error. structuredContent is dropped. With no content blocks the text is \"The MCP tool reported an error with empty content.\""
+          "notes": "The content blocks become a ToolMessage with status error. structuredContent is dropped. With no content blocks the text is \"The MCP tool reported an error with empty content.\" A call that fails without a result is reported the same way: a timeout, a lost connection, an HTTP 401 or 403, or a JSON-RPC error other than URL_ELICITATION_REQUIRED becomes a ToolMessage with status error whose text names only the failure type or the error code."
         },
         "media": {
           "status": "partial",
@@ -18331,7 +18520,7 @@
       },
       "deferredToolLoading": {
         "status": "partial",
-        "notes": "models.provider_tool_search defaults to on. On a listed OpenAI Responses or Anthropic model, reached directly or through the LangSmith gateway, MCP tool schemas are left to the provider's native tool search. Every other route loads all schemas up front. Since deepagents-code 0.2.20 the option models.mcp_tool_search_dispatch, off by default and marked experimental, replaces native search on the main agent with LangChain's client-side ToolSearchMiddleware in dispatch mode, on any provider. MCP tools are hidden until a search_tools call finds them, and the model runs a found tool through call_tool. Subagents keep the native route. deepagents-talon 0.1.3 defers MCP tool schemas by default on any provider and loads them on demand by exact name or keyword search. DEEPAGENTS_TALON_DEFER_MCP_TOOLS=0 restores eager binding. On main and not yet in a release (0.1.3 lacks it), Talon's model reaches deferred tools through list_mcp_tools, describe_mcp_tools and call_mcp_tool, and call arguments are checked locally against the input schema.",
+        "notes": "models.provider_tool_search defaults to on. On a listed OpenAI Responses or Anthropic model, reached directly or through the LangSmith gateway, MCP tool schemas are left to the provider's native tool search. Every other route loads all schemas up front. Since deepagents-code 0.2.20 the option models.mcp_tool_search_dispatch, off by default and marked experimental, replaces native search on the main agent with LangChain's client-side ToolSearchMiddleware in dispatch mode, on any provider. MCP tools are hidden until a search_tools call finds them, and the model runs a found tool through call_tool. Subagents keep the native route. deepagents-talon 0.1.3 defers MCP tool schemas by default on any provider when a session has more than 10 MCP tools, and loads them on demand by exact name or keyword search. DEEPAGENTS_TALON_DEFER_MCP_TOOLS=0 restores eager binding and DEEPAGENTS_TALON_MCP_EAGER_TOOL_LIMIT changes the 10. On main and not yet in a release (0.1.3 lacks it), Talon's model reaches deferred tools through list_mcp_tools, describe_mcp_tools and call_mcp_tool, call arguments are checked locally against the input schema, and the limit is 0, so any MCP tool is deferred.",
         "evidence": [
           {
             "tier": "read",
@@ -18393,6 +18582,24 @@
             "commit": "e81a51f7",
             "path": "libs/talon/deepagents_talon/mcp_middleware.py:DeferredMCPMiddleware,_argument_error",
             "note": "On main after the deepagents-talon 0.1.3 tag: list_mcp_tools, describe_mcp_tools and call_mcp_tool, with jsonschema validation of the arguments. The 0.1.3 tag has list_mcp_tools, search_mcp_tools and select_mcp_tools."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/talon/deepagents_talon/runtime.py:DEFAULT_EAGER_MCP_TOOL_LIMIT",
+            "note": "0 on main. 10 at the deepagents-talon==0.1.3 tag, the newest Talon tag."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/talon/deepagents_talon/mcp_middleware.py:deferred_mcp_middleware",
+            "note": "Deferral is installed only when the MCP tool count is above the limit."
           }
         ]
       },
@@ -18407,6 +18614,63 @@
             "date": "2026-12-18",
             "commit": "e81a51f7",
             "path": "libs/code/deepagents_code/mcp_proxy.py:MCPBackendMiddleware"
+          }
+        ]
+      },
+      "gracefulToolErrors": {
+        "status": "partial",
+        "notes": "langchain.mcp, at the langchain 1.7.0 that deepagents-code resolves, catches a tools/call that times out, loses its connection, is refused with HTTP 401 or 403, or gets a JSON-RPC error, and returns a ToolMessage with status error. The text names the failure type or the error code and leaves out the error's own message, which the source says can carry URLs or credentials. Other exceptions propagate and the call ends without a ToolMessage: a URL_ELICITATION_REQUIRED error, an audio block, a result that fails the SDK's outputSchema check, and an OSError such as a stdio command that does not exist.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/langchain",
+            "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/mcp/tools.py",
+            "date": "2026-12-18",
+            "commit": "10e49245",
+            "path": "libs/langchain_v1/langchain/mcp/tools.py:_call_failure_message,_MCPToolError,_handle_mcp_tool_error,_TRANSPORT_FAILURES",
+            "note": "The langchain==1.7.0 tag. as_langchain_tool wraps the call in a try and raises _MCPToolError for the failures _call_failure_message describes."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/code/uv.lock",
+            "note": "langchain resolves to 1.7.0."
+          }
+        ]
+      },
+      "toolAnnotationPolicies": {
+        "status": "full",
+        "notes": "An MCP tool is called without approval only when its annotations carry a literal readOnlyHint: true, no destructiveHint: true, and no hint that is not a boolean. Every other MCP tool is added to the approval list, and Auto mode sends it to review. Since deepagents-code 0.2.24 the interpreter.ptc setting takes mcp:<server> and mcp:<server>/<tool-glob> selectors, and a selector admits only the tools that pass the same check, so a js_eval script can call them. No hint changes retries.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/code/deepagents_code/auto_mode.py:mcp_tool_is_coherently_read_only,gated_mcp_tool_names,_deterministic_allow"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/code/deepagents_code/agent.py:_add_interrupt_on",
+            "note": "Skips the approval entry for a tool that passes the check."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/code/deepagents_code/_ptc_selectors.py:expand_mcp_selectors,parse_mcp_selector",
+            "note": "In the deepagents-code==0.2.24 tag and absent at 0.2.23."
           }
         ]
       },
@@ -18468,7 +18732,8 @@
     },
     "research": [
       "deepagents-code-declares-capabilities-it-cannot-serve",
-      "deepagents-code-inherits-the-handshake-era-from-fastmcps-proxy-client"
+      "deepagents-code-inherits-the-handshake-era-from-fastmcps-proxy-client",
+      "deepagents-talon-bounds-mcp-http-timeouts"
     ],
     "metadata": {
       "vendor": "LangChain",
@@ -18490,6 +18755,8 @@
           "libs/code/deepagents_code/mcp_config.py",
           "libs/code/deepagents_code/mcp_providers",
           "libs/code/deepagents_code/provider_tool_search.py",
+          "libs/code/deepagents_code/auto_mode.py",
+          "libs/code/deepagents_code/_ptc_selectors.py",
           "libs/code/deepagents_code/server_graph.py",
           "libs/code/pyproject.toml",
           "libs/code/uv.lock",
@@ -19046,7 +19313,7 @@
           "url": "https://pypi.org/project/mcp/2.3.0/",
           "date": "2026-11-16",
           "path": "mcp/client/session.py",
-          "note": "mcp 2.3.0. list_tools sends one request and takes the cursor only through params."
+          "note": "mcp 2.3.0. Each list_tools call sends one tools/list request and takes the cursor only through params, so the paging is done by ADK's _list_all_tools."
         }
       ]
     },
@@ -22386,7 +22653,7 @@
     },
     "tools": {
       "status": "full",
-      "notes": "Tools are listed on a separate client that connects, calls tools/list with no cursor and closes. The SDK walks every page of that call, up to 64. Each server's listing is cached for 60 seconds, keyed on URL, OAuth connection and headers. Since d516c654 on main, which is not in a release (the latest tag, v0.10.0, predates it), a listing that fails is tried once more under a shared 30-second deadline, and a server whose listing still fails is cached with no tools for 30 seconds. Names are rewritten to ^[a-zA-Z0-9_-]{1,64}$ with a server-name suffix on a collision, and input schemas are sanitized for strict providers before they reach the model. Calls go over a pooled client. Tool annotations are kept in the mapping and not sent to the model. No tool-result note for Chat UI exists in olaservo/structured-content-research at f32f225, so tools.result is not recorded here.",
+      "notes": "Tools are listed on a separate client that connects, calls tools/list with no cursor and closes. The SDK walks every page of that call, up to 64. Each server's listing is cached for 60 seconds, keyed on URL, OAuth connection and headers. Since d516c654 on main, which is not in a release (the latest tag, v0.10.0, predates it), a listing that fails is tried once more under a shared 30-second deadline, and a server whose listing still fails is cached with no tools for 30 seconds. The failure is logged and the user is shown nothing about it. Only an ML Intern turn with a Hugging Face MCP server adds a line to the turn context that tells the model the Hub tools did not load. Names are rewritten to ^[a-zA-Z0-9_-]{1,64}$ with a server-name suffix on a collision, and input schemas are sanitized for strict providers before they reach the model. Calls go over a pooled client. Tool annotations are kept in the mapping and not sent to the model. No tool-result note for Chat UI exists in olaservo/structured-content-research at f32f225, so tools.result is not recorded here.",
       "listChanged": {
         "status": "unsupported",
         "notes": "The client is built without the SDK's listChanged option and registers no handler, and the listing client is closed right after tools/list. A changed list is picked up when the 60-second cache entry expires.",
@@ -22425,6 +22692,15 @@
           "date": "2026-12-18",
           "commit": "cb524e11",
           "path": "src/lib/server/mcp/httpClient.ts:callMcpTool"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "huggingface/chat-ui",
+          "date": "2026-12-18",
+          "commit": "cb524e11",
+          "path": "src/lib/server/textGeneration/mcp/runMcpFlow.ts:runMcpFlow",
+          "note": "The only reader of the failed list from getOpenAiToolsForMcp. It sets hubToolsUnavailable for an ML Intern turn whose failed server is a Hugging Face MCP server, and appends ML_ASSISTANT_HUB_TOOLS_UNAVAILABLE from src/lib/server/mlAssistantPrompt.ts to the turn context."
         },
         {
           "tier": "read",

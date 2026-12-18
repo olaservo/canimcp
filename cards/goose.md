@@ -1,20 +1,20 @@
 # goose
 
-Open-source agent from Block, shipping as a desktop app and a CLI from one Rust codebase. Uses rmcp as its MCP client, resolved to 3.11.0.
+Open-source agent that is part of the Agentic AI Foundation at the Linux Foundation, shipping as a desktop app and a CLI from one Rust codebase. Uses rmcp as its MCP client, resolved to 3.11.0.
 
 ## At a glance
 
 | | |
 |---|---|
 | Registry id | `goose` |
-| Vendor | Block |
+| Vendor | Agentic AI Foundation |
 | Curated declarations | [Apify’s client capability index at 4406120](https://github.com/apify/mcp-client-capabilities/blob/4406120/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | agent-framework |
 | Platforms | windows, macos, linux |
 | Licence | Apache-2.0 |
 | Source | <https://github.com/aaif-goose/goose> |
-| Home | <https://block.github.io/goose> |
+| Home | <https://goose-docs.ai> |
 | Wire names | `goose-app`, `goose-desktop`, `goose-cli` |
 | SDK | `rmcp` 3.11.0 · declares `3.9.0` · official Rust SDK · unpatched |
 | Prefers | `2026-07-28` |
@@ -85,7 +85,8 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 ## What the table flattens
 
 - **transports.stdio** — Since v1.64.0, when no protocol version is pinned and the server closes the connection during the discover or initialize exchange, goose starts the server process a second time and initializes with 2025-11-25.
-- **tools** — Since v1.64.0, goose drops a listed tool whose name, schema keys or non-descriptive schema values contain Unicode Tag characters (U+E0000 to U+E007F), and strips those characters from the descriptions and titles of the other tools.
+- **transports.streamableHttp** — When no protocol version is pinned and the first connection attempt fails with an error containing "empty sse stream", or with the connection closed while goose waits for the discover response, goose connects a second time with 2025-11-25.
+- **tools** — Since v1.64.0, goose drops a listed tool whose name, schema keys or non-descriptive schema values contain Unicode Tag characters (U+E0000 to U+E007F), and strips those characters from the descriptions and titles of the other tools. The tool catalog the model gets follows nextCursor across pages. The listTools step of the hidden goose mcp-probe command sends tools/list once with no cursor.
 - **tools.listChanged** — Goose CLI 1.62.0, default settings over stdio: the server advertised listChanged. Goose listed tools once and opened no subscription. The added tool was absent from all three subsequent model turns over 62 seconds. HTTP and other surfaces were not tested in this comparison.
 - **tools.result** — content only. Code mode also reads content text only.
 - **tools.result.content** — Every content block reaches the model, filtered by audience annotation. When nothing non-empty is left the placeholder text (empty result) is sent instead.

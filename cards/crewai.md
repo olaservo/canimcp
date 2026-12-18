@@ -255,6 +255,7 @@ Paths read:
 - `lib/crewai/src/crewai/mcp/`
 - `lib/crewai/src/crewai/tools/mcp_native_tool.py`
 - `lib/crewai/src/crewai/tools/mcp_tool_wrapper.py`
+- `docs/edge/en/mcp/dsl-integration.mdx`
 - `lib/crewai/src/crewai/agents/agent_builder/base_agent.py`
 - `lib/crewai/src/crewai/project/crew_base.py`
 - `lib/crewai/src/crewai/events/types/mcp_events.py`
