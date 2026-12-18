@@ -38,6 +38,16 @@ sources:
     commit: 316afb62
     path: libraries/python/mcp_use/client/connectors/websocket.py:WebSocketConnector
     date: 2026-12-18
+  - url: https://github.com/mcp-use/mcp-use
+    title: The workflow that closes new Python pull requests
+    commit: 316afb62
+    path: .github/workflows/close-python-prs.yml
+    date: 2026-12-18
+  - url: https://github.com/mcp-use/mcp-use
+    title: The close-python-issue job that closes new Python issues
+    commit: 316afb62
+    path: .github/workflows/auto-label.yml
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, LATEST_PROTOCOL_VERSION and the supported list
     path: mcp/types.py
@@ -55,9 +65,9 @@ The `mcp-use` package on PyPI is at 1.7.1, the same version as `libraries/python
 
 ## Where the bindings differ
 
-| | TypeScript (`@mcp-use/client` 2.4.6) | Python (`mcp-use` 1.7.1) |
+| | TypeScript (`@mcp-use/client` 2.5.2) | Python (`mcp-use` 1.7.1) |
 |---|---|---|
-| SDK | `@modelcontextprotocol/client` 2.3.1, pinned | `mcp` 1.x, a range |
+| SDK | `@modelcontextprotocol/client` 2.5.0, pinned | `mcp` 1.x, a range |
 | Revisions | `2024-11-05` to `2026-07-28` | `2024-11-05` to `2025-11-25` |
 | `clientInfo` | `mcp-use`, package version, title, description, icon, `websiteUrl` | `mcp-use`, package version, `websiteUrl` |
 | HTTP | streamable HTTP only | streamable HTTP, then SSE on any failure |
@@ -79,6 +89,10 @@ The connector factory passes `auth=server_config.get("auth", {})`. `HttpConnecto
 ## The WebSocket connector
 
 A `ws_url` entry builds `WebSocketConnector`, which does not use the SDK's `ClientSession`. It sends each request as `{"id", "method", "params"}` with no `"jsonrpc": "2.0"` member. `initialize` goes out with empty params: no `protocolVersion`, no `capabilities`, no `clientInfo`. No `notifications/initialized` follows, and only `tools/list` is called afterwards. A spec-conformant server can reject that request. WebSocket is not an MCP transport in any revision.
+
+## New Python issues and pull requests are closed
+
+Two workflows close Python contributions when they are opened. `close-python-prs.yml` (#2601, 2026-09-21) closes a pull request that touches Python paths and no TypeScript paths. The `close-python-issue` job in `auto-label.yml` (#3263, 2026-12-09) closes an issue labelled Python and not TypeScript as not planned, unless its author is a repository admin or maintainer. Both comments say the focus is the TypeScript SDK and that a maintainer can reopen on a reply with a reproduction.
 
 ## Not checked
 

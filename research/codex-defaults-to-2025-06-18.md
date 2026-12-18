@@ -2,7 +2,7 @@
 id: codex-defaults-to-2025-06-18
 title: Codex proposes 2025-06-18 and accepts whatever version the server returns
 kind: idiosyncrasy
-summary: Codex's initialize names 2025-06-18 and the reply's version is not checked, so a server that answers 2025-11-25 still gets a session. From 0.173.0-alpha.1 a default install first sends server/discover at 2026-07-28 to a local stdio server. Over HTTP that needs a flag.
+summary: Codex's initialize names 2025-06-18 and the reply's version is not checked, so a server that answers 2025-11-25 still gets a session. From stable 0.175.0 a default install first sends server/discover at 2026-07-28 to a local stdio server. Over HTTP that needs a flag.
 capabilities: []
 clients:
   - openai-codex
