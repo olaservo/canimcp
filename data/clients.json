@@ -8033,7 +8033,7 @@
       },
       "streamableHttp": {
         "status": "full",
-        "notes": "Used when the entry has a url. The connect phase times out after 3000 ms unless connectTimeout is set. A custom fetch receives the request context as a third argument. allowedHosts restricts every request and redirect hop to listed hosts. After a transport failure during a tool call the client reconnects once, and resends the call only when the request was never sent or the tool is annotated readOnlyHint or idempotentHint. Since @mastra/mcp 2.13.2 (#33728) a tool call answered with HTTP 400, 401, 403 or 404 on a connection that is still current is followed by a tools/list probe before any reconnect. If the probe fails with a reconnectable error the client reconnects and resends the call once. If the probe succeeds, times out, is rate limited or is cancelled, or the caller already aborted, only that call fails and the transport is kept.",
+        "notes": "Used when the entry has a url. The connect phase times out after 3000 ms unless connectTimeout is set. A custom fetch receives the request context as a third argument. allowedHosts restricts every request and redirect hop to listed hosts. After a transport failure during a tool call the client reconnects once, and resends the call only when the request was never sent or the tool is annotated readOnlyHint or idempotentHint. Since @mastra/mcp 2.13.2 (#33728) a tool call answered with HTTP 400, 401, 403 or 404 on a connection that is still current is followed by a tools/list probe before any reconnect. The probe is skipped when that connection was already replaced or a reconnect is in flight, and the call is then resent on the new connection. If the probe fails with a reconnectable error the client reconnects and resends the call once. If the probe succeeds, times out, is rate limited or is cancelled, or the caller already aborted, only that call fails and the transport is kept.",
         "evidence": [
           {
             "tier": "read",
@@ -8971,7 +8971,7 @@
       },
       "io.modelcontextprotocol/tasks": {
         "status": "opt-in",
-        "notes": "Off by default. tasks: true on a server entry declares the io.modelcontextprotocol/tasks extension (SEP-2663). A tools/call answered with resultType task is polled with tasks/get until it ends, and the final CallToolResult becomes the tool result. An input_required task is answered through inputRequests with tasks/update, or suspends the tool call when there is no handler. With tasks: { suspendOnInput: false }, in @mastra/mcp since 2.13.0 (#32470), that call fails with MCP_CLIENT_TOOL_TASK_INPUT_UNHANDLED and does not suspend. Aborting the call or reaching maxWaitMs sends tasks/cancel. mcp.tasks exposes get, update and cancel. The SDK rejects a task result, so Mastra rewrites it on the transport before the SDK parses it. The extension is declared with an empty settings object.",
+        "notes": "Off by default. tasks: true on a server entry declares the io.modelcontextprotocol/tasks extension (SEP-2663). A tools/call answered with resultType task is polled with tasks/get until it ends, and the final CallToolResult becomes the tool result. An input_required task is answered through inputRequests with tasks/update, or suspends the tool call when there is no handler. With tasks: { suspendOnInput: false }, in @mastra/mcp since 2.13.0 (#32470), that call fails with MCP_CLIENT_TOOL_TASK_INPUT_UNHANDLED and does not suspend. Aborting the call or reaching maxWaitMs sends tasks/cancel. mcp.tasks exposes get, update and cancel. The SDK rejects a task result, so Mastra rewrites it on the transport before the SDK parses it. The extension is declared with an empty settings object. Mastra Code has a per-server tasks option since mastracode 0.52.0 (#32470). It always passes suspendOnInput: false, so a task that needs input fails the tool call.",
         "list": {
           "status": "unsupported",
           "notes": "tasks/list is not sent. The methods used are tasks/get, tasks/update and tasks/cancel.",
@@ -9068,6 +9068,23 @@
             "date": "2026-12-18",
             "commit": "1060ee0a",
             "path": "packages/mcp/src/client/client.ts:InternalMastraMCPClient"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mastra-ai/mastra",
+            "date": "2026-12-18",
+            "commit": "1060ee0a",
+            "path": "mastracode/sdk/src/mcp/manager.ts:taskDefs",
+            "note": "Mastra Code turns its per-server tasks option into tasks with suspendOnInput: false. In tag mastracode@0.52.0."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mastra-ai/mastra",
+            "date": "2026-12-18",
+            "commit": "1060ee0a",
+            "path": "mastracode/sdk/src/mcp/types.ts:McpServerTasksConfig"
           }
         ]
       },
