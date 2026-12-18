@@ -29172,6 +29172,83 @@
           }
         ]
       },
+      "result": {
+        "status": "full",
+        "notes": "Warp's client sends each result to Warp's server, which builds the model request and is not in the repository, so these rows say what the client sends. It sends text, image and embedded resource blocks from content in order, then structuredContent as one more text item of compact JSON. outputSchema, annotations and _meta are not read. rmcp treats a missing content key as an empty list.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/d48745e445b4afa03225eaacf29859a60d299af6/research/tool-results/warp-tool-result-handling.md",
+            "date": "2026-12-18",
+            "commit": "d48745e445b4afa03225eaacf29859a60d299af6",
+            "path": "research/tool-results/warp-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Warp source at 6d363ca2."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "warpdotdev/warp",
+            "date": "2026-12-18",
+            "commit": "6d363ca2",
+            "path": "crates/ai/src/agent/action_result/convert.rs:convert_mcp_tool_call_result,convert_mcp_resource_content"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "warpdotdev/warp",
+            "date": "2026-12-18",
+            "commit": "6d363ca2",
+            "path": "app/src/ai/blocklist/action_model/execute/call_mcp_tool.rs:handle_call_tool_result"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "warpdotdev/warp",
+            "date": "2026-12-18",
+            "commit": "6d363ca2",
+            "path": "app/src/ai/agent/api/convert_to.rs:convert_mcp_tool"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/rust-sdk",
+            "url": "https://github.com/modelcontextprotocol/rust-sdk/blob/rmcp-v3.9.0/crates/rmcp/src/model.rs",
+            "date": "2026-12-18",
+            "path": "crates/rmcp/src/model.rs:CallToolResult",
+            "note": "rmcp 3.9.0, the version Cargo.lock resolves."
+          }
+        ],
+        "content": {
+          "status": "full",
+          "notes": "Text blocks are sent as text items in order. An empty content array with no structuredContent sends an empty list, and the client substitutes no placeholder."
+        },
+        "structuredContent": {
+          "status": "full",
+          "notes": "Sent after the content items as one text item of compact JSON, since c9545fcc4 (2026-12-15, on main). Text that repeats it is not removed. An explicit null is sent as the text null. The release that first carries this was not identified."
+        },
+        "outputSchema": {
+          "status": "unsupported",
+          "notes": "Not read. The client does not validate against it and sends only name, description and inputSchema for each tool."
+        },
+        "audience": {
+          "status": "unsupported",
+          "notes": "No code on the MCP path reads annotations, so a block addressed to the user is sent like any other."
+        },
+        "isError": {
+          "status": "partial",
+          "notes": "The call is sent as an error with one message. The message is structuredContent as compact JSON when the result has one, so the text blocks are dropped. Without structuredContent it is the text blocks joined with newlines, or 'MCP tool call returned an error.' when there is no text."
+        },
+        "media": {
+          "status": "partial",
+          "notes": "Image blocks are sent with their data and MIME type, and embedded resources with their URI, MIME type and text or blob. Audio and resource_link blocks are logged and dropped."
+        },
+        "_meta": {
+          "status": "unsupported",
+          "notes": "Kept on the parsed result and not read on the model path."
+        }
+      },
       "evidence": [
         {
           "tier": "read",
