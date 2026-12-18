@@ -6829,6 +6829,39 @@
       ]
     },
     "bonusFeatures": {
+      "healthPing": {
+        "status": "full",
+        "notes": "A server configured with a url is probed every 180 seconds by default, and keepalive_interval sets the cadence with a floor of 5 seconds. A stdio server is probed only when keepalive_interval is set. The probe is ping. A -32601 answer switches the session to tools/list as its probe when the server advertised tools. Since v1.0.1 a ping that fails another way is followed by one tools/list, unless the failure was a 401 or 403, an auth error or an expired session, and when that tools/list succeeds it stays the probe. A failed probe marks the connection suspect and starts a reconnect. The code does not check the protocol era, so ping is also sent on a 2026-07-28 session.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "NousResearch/hermes-agent",
+            "date": "2026-12-18",
+            "commit": "a4c1df0f",
+            "path": "tools/mcp/connection.py:_ping_error_rules_out_fallback,MCPServerTask._keepalive_probe,MCPServerTask._wait_for_lifecycle_event",
+            "note": "_ping_error_rules_out_fallback is in v1.0.1 and absent at v1.0.0."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "NousResearch/hermes-agent",
+            "date": "2026-12-18",
+            "commit": "a4c1df0f",
+            "path": "tools/mcp/models.py",
+            "note": "_DEFAULT_KEEPALIVE_INTERVAL is 180 and _MIN_KEEPALIVE_INTERVAL is 5."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "NousResearch/hermes-agent",
+            "date": "2026-12-18",
+            "commit": "a4c1df0f",
+            "path": "apps/docs/content/en/reference/mcp-config-reference.md",
+            "note": "The keepalive_interval row."
+          }
+        ]
+      },
       "modelInitiatedResourceRead": {
         "status": "full",
         "notes": "The model can read a resource with no user in the loop, through the per-server read_resource tool, provided the server advertised resources.",
