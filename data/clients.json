@@ -31282,5 +31282,1330 @@
         ]
       }
     }
+  },
+  "kiro": {
+    "title": "Kiro",
+    "url": "https://kiro.dev",
+    "description": "AWS's coding agent: the Kiro IDE, the Kiro CLI, Kiro Web and Kiro Mobile on one agent. Closed source, so nothing here is a read. Every row is what Kiro's own documentation and the MCP docs extension matrix say, read on 2026-12-18. Kiro's docs name no protocol revision that Kiro negotiates. They link the 2025-06-18 specification, which is the only revision listed here, and the IDE 1.0.395 changelog of 2026-08-27 says it added the latest MCP protocol revision without naming it. Neither Apify's list nor the Hugging Face telemetry has a record for Kiro, so no wire name is known.",
+    "category": "ide",
+    "kind": "host",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux",
+      "web",
+      "ios"
+    ],
+    "protocolVersions": [
+      "2025-06-18"
+    ],
+    "transports": {
+      "stdio": {
+        "status": "full",
+        "notes": "Local servers are a command, args and env in mcp.json, on the IDE, CLI, Web and Mobile.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/",
+            "date": "2026-12-18",
+            "note": "The capability table lists Local (stdio) MCP servers for IDE, CLI, Web and Mobile."
+          }
+        ]
+      },
+      "streamableHttp": {
+        "status": "full",
+        "notes": "Kiro's pages call remote servers HTTP/SSE and configure them with a url and optional headers. The enterprise registry format names the remote type, which must be streamable-http or sse. The overview and the Web sandbox page say Kiro Web supports remote servers, and the Tools page says Web supports only local stdio servers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/",
+            "date": "2026-12-18",
+            "note": "The capability table lists Remote (HTTP/SSE) MCP servers for IDE, CLI, Web and Mobile."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/enterprise/governance/mcp/",
+            "date": "2026-12-18",
+            "note": "A registry remote has type streamable-http or sse."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "Says remote HTTP/SSE MCP servers are not supported in Web."
+          }
+        ]
+      },
+      "sse": {
+        "status": "full",
+        "notes": "Listed beside HTTP for remote servers, and sse is one of the two remote types in the enterprise registry format. The docs do not say how Kiro chooses between the two for a url in mcp.json.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/",
+            "date": "2026-12-18",
+            "note": "The capability table lists Remote (HTTP/SSE) MCP servers."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/enterprise/governance/mcp/",
+            "date": "2026-12-18",
+            "note": "A registry remote has type streamable-http or sse."
+          }
+        ]
+      }
+    },
+    "authentication": {
+      "oauth": {
+        "status": "full",
+        "notes": "Browser sign-in for remote servers in the IDE and CLI. Kiro tries Dynamic Client Registration first. A pre-registered oauth.clientId skips it, with a client secret entered in the IDE or in /mcp for confidential clients. Since CLI 3.2.0 and IDE 1.4.178 Kiro signs in with its own hosted Client ID Metadata Document when the authorization server supports CIMD and has no registration endpoint, and oauth.clientMetadataUrl points at a user-hosted one. Kiro compares the authorization server URL in the protected-resource metadata with the issuer in the RFC 8414 metadata, character for character. A server can ask for another scope mid-request in a V3 session. The client credentials grant is CLI 3.10.1 or later, in local V3 sessions. Kiro Web and Mobile ignore the oauth settings and offer OAuth only through Powers. The docs do not mention PKCE or resource indicators.",
+        "dynamicRegistration": true,
+        "clientIdMetadataDocument": true,
+        "protectedResourceMetadata": true,
+        "grantTypes": [
+          "authorization_code",
+          "refresh_token",
+          "client_credentials"
+        ],
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "OAuth authentication section: DCR, clientId, clientSecret, issuer, clientMetadataUrl, scopes, mid-session token refresh, and Sign in as a service client."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/",
+            "date": "2026-12-18",
+            "note": "The capability table lists OAuth sign-in for remote MCP servers for IDE and CLI, and Powers only for Web and Mobile."
+          }
+        ]
+      },
+      "header": {
+        "status": "full",
+        "notes": "A remote server entry takes a headers object. Kiro Web and Mobile use headers, such as an Authorization header built from a secret, where the IDE and CLI would use OAuth.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "Remote server properties: headers, \"Headers to pass to the MCP server during connection\"."
+          }
+        ]
+      }
+    },
+    "tools": {
+      "status": "full",
+      "notes": "The agent picks MCP tools itself and asks for approval before each call, unless the tool is in autoApprove. disabledTools hides tools from the agent. A tool is dropped when its name with the server prefix passes 64 characters, does not match ^[a-zA-Z][a-zA-Z0-9_]*$, or has an empty description. Since IDE 1.7.43 and CLI 3.12.0 a call has a total limit of 24 hours and an idle limit of 5 minutes for remote and 30 minutes for local servers, both changed by requestTimeout, and Kiro asks the server to cancel a call that passes either.",
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/usage/",
+          "date": "2026-12-18",
+          "note": "Interacting with MCP tools, Managing MCP tools and Tool approval process."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/",
+          "date": "2026-12-18",
+          "note": "Tool validation errors."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/configuration/",
+          "date": "2026-12-18",
+          "note": "Tool call limits."
+        }
+      ]
+    },
+    "resources": {
+      "status": "full",
+      "notes": "The overview lists server-provided resources for IDE, CLI and Web. The Tools page describes resource templates only: they appear in the # mention list, a form collects the parameters, and Kiro resolves the URI and adds the content to the conversation. A person picks them. Kiro Mobile has no # menu. The docs do not mention subscriptions or list changes.",
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/",
+          "date": "2026-12-18",
+          "note": "The capability table lists Server-provided prompts and resources for IDE, CLI and Web, and not Mobile."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/usage/",
+          "date": "2026-12-18",
+          "note": "MCP resource templates."
+        }
+      ]
+    },
+    "prompts": {
+      "status": "full",
+      "notes": "Prompts from connected servers appear in the # mention list in chat. A prompt with arguments opens an inline form, and the resolved content is inserted into the chat context. A person always selects them. Not on Kiro Mobile, which has no # menu.",
+      "listChanged": {
+        "status": "full",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "\"The list of available prompts updates automatically when servers add or remove them.\""
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/usage/",
+          "date": "2026-12-18",
+          "note": "MCP prompts. The section links the 2025-06-18 prompts specification."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/",
+          "date": "2026-12-18",
+          "note": "The capability table lists Server-provided prompts and resources for IDE, CLI and Web, and not Mobile."
+        }
+      ]
+    },
+    "sampling": {
+      "status": "untested",
+      "notes": "Kiro's MCP documentation does not mention sampling. No source to read, and no probe or telemetry covers Kiro."
+    },
+    "elicitation": {
+      "status": "full",
+      "notes": "The IDE shows elicitation requests in chat. Kiro CLI supports them in local V3 sessions from 2.34, and from 3.12.0 also for a Power's MCP server. A person can submit, decline or dismiss. The docs do not say what the client declares on the wire.",
+      "form": {
+        "status": "full",
+        "notes": "An inline form in the execution timeline: text, number, checkbox and select fields, with required fields marked and defaults pre-filled.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "Form-based elicitation. The section links the 2025-06-18 elicitation specification."
+          }
+        ]
+      },
+      "url": {
+        "status": "full",
+        "notes": "Kiro shows the URL with an Open button, and the tool continues after the person finishes the external step.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "URL-based elicitation."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/usage/",
+          "date": "2026-12-18",
+          "note": "MCP elicitation."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/changelog/cli/2-34/",
+          "date": "2026-12-18",
+          "note": "Kiro CLI 2.34, 2026-10-23: in local V3 sessions MCP tools can pause and show a form or link."
+        }
+      ]
+    },
+    "roots": {
+      "status": "untested",
+      "notes": "Kiro's MCP documentation for the IDE and CLI does not mention roots. No source to read, and no probe or telemetry covers Kiro."
+    },
+    "extensions": {
+      "io.modelcontextprotocol/ui": {
+        "status": "partial",
+        "notes": "Kiro CLI 3.11.1 or later opens an MCP App view in the browser, from a page it serves on 127.0.0.1, in interactive V3 sessions. V2 sessions, Lite mode and --no-interactive runs show the tool result without a view. Kiro's docs do not describe MCP Apps in the IDE. The MCP docs extension matrix marks Kiro Partial and links Kiro Crew's MCP Apps page.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "Open MCP App views."
+          },
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix marks Kiro Partial under MCP Apps, linking Kiro Crew's MCP Apps doc. The row was added in PR #3642, merged 2026-12-10."
+          }
+        ]
+      },
+      "io.modelcontextprotocol/oauth-client-credentials": {
+        "status": "opt-in",
+        "notes": "Set per server with oauth.mode client-credentials, a client ID and an issuer, and a client secret entered in /mcp. Kiro's docs give it to local V3 sessions of Kiro CLI 3.10.1 or later, and say Kiro does not support private_key_jwt. The matrix PR also names Kiro IDE 1.7.2, which Kiro's configuration page does not.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "Sign in as a service client."
+          },
+          {
+            "tier": "declared",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Kiro under Client Credentials. The PR body gives Kiro CLI 3.10.1 and Kiro IDE 1.7.2. The row was added in PR #3642, merged 2026-12-10."
+          }
+        ]
+      },
+      "io.modelcontextprotocol/enterprise-managed-authorization": {
+        "status": "opt-in",
+        "notes": "Kiro's docs call it organization sign-in: an identityProvider block with the issuer and client ID, and oauth.mode enterprise or auto on each server, in Kiro IDE 1.4.236 or later and Kiro CLI 3.5.0 or later V3 sessions. An organization's MCP registry can set it for a server. The docs do not name the extension. The matrix PR gives the same versions.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "Organization sign-in."
+          },
+          {
+            "tier": "declared",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Kiro under Enterprise Auth. The PR body gives Kiro CLI 3.5.0 and Kiro IDE 1.4.236. The row was added in PR #3642, merged 2026-12-10."
+          }
+        ]
+      },
+      "io.modelcontextprotocol/tasks": {
+        "status": "full",
+        "notes": "Rests on the MCP docs extension matrix. Kiro's own docs mention MCP Tasks once: a call to a server that supports MCP Tasks has no idle limit. They do not say what Kiro declares or which task requests it sends.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Kiro under Tasks. The PR body gives Kiro CLI 3.6.0 and Kiro IDE 1.6.2. The row was added in PR #3642, merged 2026-12-10."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "Tool call limits: \"Calls to a server that supports MCP Tasks have no idle limit; only the total applies.\""
+          }
+        ]
+      },
+      "io.modelcontextprotocol/skills": {
+        "status": "full",
+        "since": "Kiro CLI 3.7.0, Kiro IDE 1.7.2",
+        "notes": "When a configured server declares the io.modelcontextprotocol/skills extension, Kiro CLI 3.7 or later adds its skills to the catalog beside local skills. A skill loads by a namespaced handle such as mcp/docs::pdf-forms, Kiro asks before loading it, a local skill with the same handle wins, and supporting files are read from the server while the skill is loaded. The IDE lists MCP-served skills under Agent Steering & Skills from 1.7.2.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/skills/",
+            "date": "2026-12-18",
+            "note": "Skills from MCP servers."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/changelog/cli/3-7/",
+            "date": "2026-12-18",
+            "note": "Kiro CLI 3.7.0, 2026-11-27: Use skills from your MCP servers."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/changelog/ide/1-7-2/",
+            "date": "2026-12-18",
+            "note": "Kiro IDE 1.7.2: shows skills that MCP servers serve."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Kiro under Skills. The PR body gives Kiro CLI 3.7.0 and Kiro IDE 1.7.2. The row was added in PR #3642, merged 2026-12-10."
+          }
+        ]
+      },
+      "io.modelcontextprotocol/events": {
+        "status": "untested",
+        "notes": "The MCP docs extension matrix leaves Events blank for Kiro, and Kiro's docs do not mention MCP Events. No source to read."
+      }
+    },
+    "bonusFeatures": {
+      "deferredToolLoading": {
+        "status": "full",
+        "notes": "Tool Search. The model gets a compact list of MCP tools, and Kiro loads a tool's description and input schema when it is needed. Automatic in Kiro IDE 1.3 and later and in local V3 sessions of Kiro CLI 2.31 and later, opt-in in V2 sessions, and not on Web or Mobile.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/tool-search/",
+            "date": "2026-12-18"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "vendor": "Amazon Web Services",
+      "openSource": false,
+      "lastVerified": "2026-12-18"
+    }
+  },
+  "mcpx": {
+    "title": "mcpx",
+    "clientInfoNames": [
+      "mcpx"
+    ],
+    "url": "https://github.com/lydakis/mcpx",
+    "description": "A command-line MCP client that turns each configured server into a command: mcpx lists servers, mcpx <server> lists tools, and mcpx <server> <tool> calls one and prints the result to stdout. It has no model of its own. A person or an agent runs it from a shell and pipes the output. A local daemon holds the connections. Built on the official Go SDK: tools only, stdio and Streamable HTTP, server/discover first with an initialize fallback, and an empty capability object.",
+    "category": "cli",
+    "kind": "host",
+    "platforms": [
+      "macos",
+      "linux"
+    ],
+    "protocolVersions": [
+      "2024-11-05",
+      "2025-03-26",
+      "2025-06-18",
+      "2025-11-25",
+      "2026-07-28"
+    ],
+    "preferredProtocolVersion": "2026-07-28",
+    "transports": {
+      "stdio": {
+        "status": "full",
+        "notes": "A server with a command runs as a child process over the SDK CommandTransport, with the configured args, env and cwd on top of the parent environment.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/stdio.go:connectStdio"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/config/types.go:ServerConfig,IsStdio"
+          }
+        ]
+      },
+      "streamableHttp": {
+        "status": "full",
+        "notes": "A server with a url uses the SDK StreamableClientTransport. Redirects are followed only within the same origin, up to 10. The HTTP transport ignores environment proxies and checks each dialled address, so a server-chosen hostname cannot reach a loopback or private address the configured URL did not name. A URL given on the command line runs as an ephemeral server for the life of the daemon.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth,newOriginBoundHTTPClient,newStaticHeaderTransport"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/safehttp/client.go:NewPolicy,Transport"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "README.md:Ephemeral Sources"
+          }
+        ]
+      },
+      "sse": {
+        "status": "unsupported",
+        "notes": "The only HTTP transport constructed is StreamableClientTransport. A manifest that names transport sse, or a URL ending in /sse, becomes an ordinary url server and is spoken to with Streamable HTTP. The roadmap lists legacy HTTP+SSE as a non-goal.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/bootstrap/resolve.go:decodeServerConfig"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "docs/roadmap.md:Explicit Non-Goals"
+          }
+        ]
+      }
+    },
+    "authentication": {
+      "oauth": {
+        "status": "opt-in",
+        "notes": "Off until a server has oauth = true (mcpx add --oauth) and a person runs mcpx auth login, which prints the authorization URL for the person to open and waits on a 127.0.0.1 loopback callback at a random port. mcpx never opens a browser. A call with no saved session fails and says to run the login. The flow is the SDK authorization-code handler: PKCE S256, a resource parameter, protected-resource metadata, and the iss check when the authorization server advertises it. Registration is Dynamic Client Registration as a public client named mcpx, or a Client ID Metadata Document when oauth_client_metadata_url is set. Tokens, the client registration and the issuer are kept in the OS credential store, refreshed tokens are saved back, and a saved session without an issuer binding is refused. An explicit Authorization header on the server wins over OAuth.",
+        "pkce": true,
+        "dynamicRegistration": true,
+        "clientIdMetadataDocument": true,
+        "resourceIndicators": true,
+        "protectedResourceMetadata": true,
+        "issuerIdentification": true,
+        "grantTypes": [
+          "authorization_code",
+          "refresh_token"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTP"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/oauthclient/handler.go:NewHandler,authorizationIssuer"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/oauthclient/loopback.go:NewLoopbackReceiver,Fetch"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/oauthclient/store.go:NewKeyringStore"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/cli/auth.go:runAuthLogin"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/go-sdk",
+            "url": "https://github.com/modelcontextprotocol/go-sdk/blob/v1.7.0/auth/authorization_code.go",
+            "date": "2026-12-18",
+            "commit": "bc72835f",
+            "path": "auth/authorization_code.go",
+            "note": "go-sdk v1.7.0. S256 challenge, resource parameter and the RFC 9207 iss validation."
+          }
+        ]
+      },
+      "header": {
+        "status": "full",
+        "notes": "A url server takes a headers table, written by hand or with mcpx add --header KEY=VALUE. The headers are added only to requests to the configured origin.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:newStaticHeaderTransport,RoundTrip"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/config/types.go:ServerConfig"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "README.md:Adding Servers"
+          }
+        ]
+      },
+      "none": {
+        "status": "full",
+        "notes": "A server with no Authorization header and no oauth setting is called without credentials.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+          }
+        ]
+      }
+    },
+    "tools": {
+      "status": "full",
+      "notes": "tools/list follows nextCursor to the end, up to 256 pages and 10,000 tools, and fails on a repeated cursor. Tool names are used exactly as the server gives them. The catalog is cached per connection: on 2026-07-28 until the earliest ttlMs of any page and not at all when a page has no positive ttlMs, on older revisions for one minute. Arguments come from flags generated from inputSchema, or as positional or stdin JSON when the schema does not map to flags, and are coerced to the schema types before tools/call. --help prints the input schema, output schema, title and annotations. The result goes to stdout: structuredContent as JSON when present, and then content is not printed; otherwise text blocks joined by newlines, an image or embedded resource written to a temp file with its path printed, and any other block as JSON. isError keeps the same output and sets exit code 1. An optional response cache (--cache, default_cache_ttl) stores exit-0 output.",
+      "listChanged": {
+        "status": "unsupported",
+        "notes": "No ToolListChangedHandler is set, so the SDK does not open subscriptions/listen on 2026-07-28 and has no handler for the notification on older revisions. A changed tool list is seen when the catalog cache expires.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/pool.go:setToolCacheDeadline"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/go-sdk",
+            "url": "https://github.com/modelcontextprotocol/go-sdk/blob/v1.7.0/mcp/client.go",
+            "date": "2026-12-18",
+            "commit": "bc72835f",
+            "path": "mcp/client.go:Connect",
+            "note": "go-sdk v1.7.0. subscriptions/listen is opened only when a list-changed handler is set."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/pool.go:listAllToolPagesWithClock,setToolCacheDeadline,buildToolInfos,CallToolWithInfoAndInput"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/args_schema.go:compileToolArgsAgainstSchema"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/daemon/daemon.go:callToolRoundTripWithInputModeWithDeps,toolSchemaWithDeps"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/response/unwrap.go:Unwrap,renderContent",
+          "note": "structuredContent first, then content blocks; isError maps to exit code 1."
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "docs/design.md:MCP Response Mapping"
+        },
+        {
+          "tier": "declared",
+          "at": "2026-07-28",
+          "source": "apify/mcp-client-capabilities",
+          "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
+          "date": "2026-12-18",
+          "commit": "2b28e97",
+          "note": "The mcpx record, added 2026-09-02 in #40, has protocolVersion 2026-07-28, a tools key and nothing else, and points at github.com/lydakis/mcpx."
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "notes": "A connection lists tools and calls tools and nothing else. No resources/* request is sent, and the roadmap lists a general resources client as a non-goal. An embedded resource inside a tool result is written to a temp file.",
+      "listChanged": {
+        "status": "unsupported",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/pool.go:connection"
+          }
+        ]
+      },
+      "subscribe": {
+        "status": "unsupported",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/pool.go:connection"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/pool.go:connection",
+          "note": "The connection type holds listTools, callTool and callToolWithInput."
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "docs/roadmap.md:Explicit Non-Goals"
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "notes": "No prompts/* request is sent, and the roadmap lists a general prompts client as a non-goal.",
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/pool.go:connection"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "docs/roadmap.md:Explicit Non-Goals"
+        }
+      ]
+    },
+    "completions": {
+      "status": "unsupported",
+      "notes": "No completion/complete request is sent.",
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/pool.go:connection"
+        }
+      ]
+    },
+    "sampling": {
+      "status": "unsupported",
+      "notes": "Not declared: the capability object is empty and no CreateMessageHandler is set. A sampling input request inside a 2026-07-28 input_required result is printed for the caller to answer with --input-responses, and mcpx has no model to answer it with.",
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/cli/mrtr.go:promptForInput"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "docs/usage.md:Multi-Round-Trip Calls"
+        }
+      ]
+    },
+    "elicitation": {
+      "status": "partial",
+      "notes": "Never declared: both transports send an empty capability object. mcpx turns off the SDK multi-round-trip middleware and handles a 2026-07-28 input_required result itself. By default it prints the result as JSON with exit code 1, and the caller retries with --request-state and --input-responses. With --interactive on a terminal it prompts for each elicitation request, for up to 10 rounds. On revisions before 2026-07-28 no ElicitationHandler is set and the SDK refuses elicitation/create.",
+      "form": {
+        "status": "partial",
+        "notes": "With --interactive, the message and the requested schema are printed as JSON on stderr and the person types a JSON object, accept, decline or cancel. No form is rendered and the answer is not checked against the schema.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/cli/mrtr.go:promptForInput"
+          }
+        ]
+      },
+      "url": {
+        "status": "partial",
+        "notes": "With --interactive, the URL is printed after the message and mcpx waits for the same typed answer. It does not open the URL.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/cli/mrtr.go:promptForInput"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/http.go:connectHTTPWithOAuth",
+          "note": "Capabilities is an empty ClientCapabilities and MultiRoundTrip is disabled."
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/daemon/daemon.go:callToolRoundTripWithInputModeWithDeps",
+          "note": "A result that needs input is returned as JSON with the input_required error code."
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/cli/root.go:callTool",
+          "note": "The --interactive loop."
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/cli/flags.go:parseToolCallArgs"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/go-sdk",
+          "url": "https://github.com/modelcontextprotocol/go-sdk/blob/v1.7.0/mcp/client.go",
+          "date": "2026-12-18",
+          "commit": "bc72835f",
+          "path": "mcp/client.go:elicit",
+          "note": "go-sdk v1.7.0. Without an ElicitationHandler the client answers elicitation/create with an invalid-params error."
+        }
+      ]
+    },
+    "roots": {
+      "status": "unsupported",
+      "notes": "Passing an empty ClientCapabilities removes the SDK default of roots with listChanged, and no root is ever added.",
+      "listChanged": {
+        "status": "unsupported",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/stdio.go:connectStdio"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/go-sdk",
+          "url": "https://github.com/modelcontextprotocol/go-sdk/blob/v1.7.0/mcp/client.go",
+          "date": "2026-12-18",
+          "commit": "bc72835f",
+          "path": "mcp/client.go:capabilities",
+          "note": "go-sdk v1.7.0. A non-nil Capabilities replaces the default {\"roots\":{\"listChanged\":true}}."
+        }
+      ]
+    },
+    "logging": {
+      "status": "unsupported",
+      "notes": "No LoggingMessageHandler and no logging/setLevel request. The roadmap lists logging for new protocol versions as a non-goal.",
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "docs/roadmap.md:Explicit Non-Goals"
+        }
+      ]
+    },
+    "instructions": {
+      "status": "unsupported",
+      "notes": "The discover or initialize result is read only for its protocol version, which mcpx doctor reports.",
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/pool.go:sessionDiagnostics"
+        }
+      ]
+    },
+    "icons": {
+      "status": "unsupported",
+      "notes": "Only a tool name, title, description, input schema, output schema and annotations are kept.",
+      "evidence": [
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "lydakis/mcpx",
+          "date": "2026-12-18",
+          "commit": "da8e1205",
+          "path": "internal/mcppool/pool.go:ToolInfo,buildToolInfos"
+        }
+      ]
+    },
+    "byProtocolVersion": {
+      "2025-11-25": {
+        "elicitation": {
+          "status": "unsupported",
+          "notes": "After the initialize fallback nothing is declared and no ElicitationHandler is set, so the SDK refuses elicitation/create. The --interactive and --input-responses paths apply only to 2026-07-28 input_required results.",
+          "form": {
+            "status": "unsupported"
+          },
+          "url": {
+            "status": "unsupported"
+          },
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2025-11-25",
+              "source": "lydakis/mcpx",
+              "date": "2026-12-18",
+              "commit": "da8e1205",
+              "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+            },
+            {
+              "tier": "read",
+              "at": "2025-11-25",
+              "source": "modelcontextprotocol/go-sdk",
+              "url": "https://github.com/modelcontextprotocol/go-sdk/blob/v1.7.0/mcp/client.go",
+              "date": "2026-12-18",
+              "commit": "bc72835f",
+              "path": "mcp/client.go:elicit",
+              "note": "go-sdk v1.7.0. Without an ElicitationHandler the client answers elicitation/create with an invalid-params error."
+            }
+          ]
+        }
+      }
+    },
+    "extensions": {
+      "io.modelcontextprotocol/ui": {
+        "status": "unsupported",
+        "notes": "Not declared and not rendered. Tool _meta is not kept, and the roadmap lists an Apps client as a non-goal.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "docs/roadmap.md:Explicit Non-Goals"
+          }
+        ]
+      },
+      "io.modelcontextprotocol/tasks": {
+        "status": "unsupported",
+        "notes": "No tasks capability and no tasks/* request. The roadmap says the Tasks extension waits for support in the official Go SDK.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "docs/roadmap.md"
+          }
+        ]
+      },
+      "io.modelcontextprotocol/skills": {
+        "status": "unsupported",
+        "notes": "No skills/* request and no skills extension declared. mcpx skill install is unrelated: it writes a local SKILL.md that teaches an agent to use mcpx, or one generated from a server's tool list.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/cli/skill_server.go:installServerSkill"
+          }
+        ]
+      },
+      "io.modelcontextprotocol/events": {
+        "status": "unsupported",
+        "notes": "Not declared and not implemented. No events/* request is sent.",
+        "poll": {
+          "status": "unsupported",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "lydakis/mcpx",
+              "date": "2026-12-18",
+              "commit": "da8e1205",
+              "path": "internal/mcppool/pool.go:connection"
+            }
+          ]
+        },
+        "push": {
+          "status": "unsupported",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "lydakis/mcpx",
+              "date": "2026-12-18",
+              "commit": "da8e1205",
+              "path": "internal/mcppool/pool.go:connection"
+            }
+          ]
+        },
+        "webhook": {
+          "status": "unsupported",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "lydakis/mcpx",
+              "date": "2026-12-18",
+              "commit": "da8e1205",
+              "path": "internal/mcppool/pool.go:connection"
+            }
+          ]
+        },
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth",
+            "note": "An empty ClientCapabilities with no extensions."
+          }
+        ]
+      }
+    },
+    "bonusFeatures": {
+      "cacheableResult": {
+        "status": "full",
+        "notes": "A 2026-07-28 tool list is reused until the earliest ttlMs of its pages and mcpx does not cache it when any page has no positive ttlMs. Older revisions get a fixed one-minute cache.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/pool.go:listAllToolPagesWithClock,setToolCacheDeadline,toolCacheValidLocked"
+          }
+        ]
+      },
+      "pooledSessions": {
+        "status": "full",
+        "notes": "A background daemon, reached over a Unix socket, keeps one connection per server and serves every mcpx invocation from it. Requests on a connection run one at a time. A connection idle for 60 seconds is closed, and a failed list or call drops it.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/pool.go:getOrCreate,runCallToolWithInput,invalidate"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/daemon/keepalive.go:NewKeepalive,expire"
+          }
+        ]
+      },
+      "importsOtherClientConfigs": {
+        "status": "full",
+        "notes": "With no managed servers, mcpx reads Claude, Cline, Codex, Cursor and Kiro MCP configs as a fallback. mcpx import previews a source with secrets redacted and copies selected servers into its own config. Connected Codex Apps appear as servers when Codex is signed in locally.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/config/fallback.go:MergeFallbackServersForCWD,classifyFallbackOrigin"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcpimport/source.go:Sources"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "README.md:Importing From MCP Clients"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "vendor": "George Lydakis",
+      "openSource": true,
+      "license": "MIT",
+      "sourceUrl": "https://github.com/lydakis/mcpx",
+      "lastVerified": "2026-12-18",
+      "source": {
+        "repo": "https://github.com/lydakis/mcpx.git",
+        "ref": "main",
+        "checkedCommit": "da8e1205b861c8593e44c8b898a65934d25ddccf",
+        "commitDate": "2026-11-14T18:04:30-05:00",
+        "checkedAt": "2026-12-18",
+        "paths": [
+          "internal/mcppool",
+          "internal/oauthclient",
+          "internal/response",
+          "internal/daemon",
+          "internal/cli/mrtr.go",
+          "internal/cli/root.go",
+          "internal/cli/flags.go",
+          "internal/cli/auth.go",
+          "internal/config",
+          "internal/safehttp",
+          "internal/bootstrap/resolve.go",
+          "docs/roadmap.md",
+          "go.mod",
+          "go.sum"
+        ]
+      },
+      "sdk": {
+        "name": "github.com/modelcontextprotocol/go-sdk",
+        "language": "go",
+        "official": true,
+        "declared": "v1.7.0",
+        "resolved": "v1.7.0",
+        "patched": false,
+        "pinsProtocolVersion": "2026-07-28",
+        "notes": "go.mod requires v1.7.0 and go.sum carries its hashes. No replace directive and no vendor directory. The read is one commit after the v1.2.1 tag, a dependency bump. mcpx names no protocol revision, so the SDK decides: server/discover at 2026-07-28 first, then initialize offering 2025-11-25, accepting any revision back to 2024-11-05 in the reply. The client name is mcpx on both paths and the version is the release tag, or dev for an unversioned build. mcpx passes an empty ClientCapabilities, which removes the SDK default roots capability, and disables the SDK multi-round-trip middleware.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "go.mod"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "go.sum"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/http.go:connectHTTPWithOAuth",
+            "note": "mcp.NewClient with Implementation{Name: \"mcpx\"}, an empty ClientCapabilities and MultiRoundTrip disabled."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/mcppool/stdio.go:connectStdio"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "lydakis/mcpx",
+            "date": "2026-12-18",
+            "commit": "da8e1205",
+            "path": "internal/buildinfo/version.go:Version"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/go-sdk",
+            "url": "https://github.com/modelcontextprotocol/go-sdk/blob/v1.7.0/mcp/client.go",
+            "date": "2026-12-18",
+            "commit": "bc72835f",
+            "path": "mcp/client.go:Connect,discover",
+            "note": "go-sdk v1.7.0. server/discover first; any non-modern error falls back to initialize at 2025-11-25."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/go-sdk",
+            "url": "https://github.com/modelcontextprotocol/go-sdk/blob/v1.7.0/mcp/shared.go",
+            "date": "2026-12-18",
+            "commit": "bc72835f",
+            "path": "mcp/shared.go",
+            "note": "go-sdk v1.7.0. latestProtocolVersion is 2026-07-28 and supportedProtocolVersions spans 2024-11-05 to 2026-07-28."
+          }
+        ]
+      }
+    }
   }
 }
