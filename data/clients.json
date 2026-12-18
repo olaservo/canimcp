@@ -1867,9 +1867,18 @@
             "date": "2026-12-18",
             "commit": "5f9e262c",
             "path": "packages/core/src/mcp/resilience.ts:nextRetry,nextColdStartRetry"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-18",
+            "commit": "5f9e262c",
+            "path": "packages/core/src/mcp/pool.ts:layer",
+            "note": "A key whose server refused the shared handshake is marked unpoolable and the directory opens its own connection."
           }
         ],
-        "notes": "opencode does not use the SDK's StdioClientTransport. It has its own stdio transport that spawns the server through the location's execution environment and hands it to the SDK Client. Frames are newline-delimited JSON with a 16 MiB cap on a single line. By default the SDK sends server/discover at 2026-07-28 on the same pipe, with a probe timeout of the lesser of 5 s and the startup timeout. A JSON-RPC error such as -32601, or a timeout, falls back to initialize at 2025-11-25 in place. A server that exits on the probe is respawned for a plain initialize. Since v2.4.5 a dropped connection keeps its last tools, instructions and skills (stored for 30 days) and reconnects when a request needs it, retrying from 1 s up to 10 s. A configured server that fails its first start is retried when a request arrives or a step starts, after 2 s × 4^n, up to six times. A server that is missing (no such command, or a 404 or 410 from a remote server that has not connected yet) is not retried and its saved tools are deleted.",
+        "notes": "opencode does not use the SDK's StdioClientTransport. It has its own stdio transport that spawns the server through the location's execution environment and hands it to the SDK Client. Frames are newline-delimited JSON with a 16 MiB cap on a single line. By default the SDK sends server/discover at 2026-07-28 on the same pipe, with a probe timeout of the lesser of 5 s and the startup timeout. A JSON-RPC error such as -32601, or a timeout, falls back to initialize at 2025-11-25 in place. A server that exits on the probe is respawned for a plain initialize. On a connection shared through pool: true that respawn does not happen, and the pool falls back to a per-directory connection for a server that refused the shared handshake. Since v2.4.5 a dropped connection keeps its last tools, instructions and skills (stored for 30 days) and reconnects when a request needs it, retrying from 1 s up to 10 s. A configured server that fails its first start is retried when a request arrives or a step starts, after 2 s × 4^n, up to six times. A server that is missing (no such command, or a 404 or 410 from a remote server that has not connected yet) is not retried and its saved tools are deleted.",
         "research": [
           "opencode-wraps-the-sdks-discover-fallback"
         ]
@@ -2439,7 +2448,7 @@
     "bonusFeatures": {
       "modelInitiatedResourceRead": {
         "status": "full",
-        "notes": "Two tools, list_mcp_resources and read_mcp_resource, registered in the opencode namespace, so the effective names are opencode_list_mcp_resources and opencode_read_mcp_resource. The list tool returns resources and templates together, for one server or all. Each call is permission-gated. Image and PDF blobs are passed to the model as files. The list tool leaves out resources and templates whose URI starts with ui:// (#69443, in the v2.5.0 release commit; the changelog lists it under v2.5.1). Since v2.6.0 read_mcp_resource returns text parts alongside image and PDF parts (#69561) and refuses a skill://<id>/<file> address of an MCP-served skill, pointing the model at the read tool (#69577).",
+        "notes": "Two tools, list_mcp_resources and read_mcp_resource, registered in the opencode namespace, so the effective names are opencode_list_mcp_resources and opencode_read_mcp_resource. The list tool returns resources and templates together, for one server or all. Each call is permission-gated. Image and PDF blobs are passed to the model as files. The list tool leaves out resources and templates whose URI starts with ui:// (#69443, in the v2.5.0 release commit; the changelog lists it under v2.5.1). Since v2.6.0 read_mcp_resource returns text parts alongside image and PDF parts (#69561) and refuses a skill://<id>/<file> address of an MCP-served skill, pointing the model at the read tool (#69577). read_mcp_resource removes _meta from each content part of its output.",
         "evidence": [
           {
             "tier": "read",
@@ -13949,7 +13958,7 @@
     },
     "instructions": {
       "status": "partial",
-      "notes": "One line reaches the prompt. For a server with codemode or deferred tools, the first line of its instructions that is not blank and does not end in a colon is the server's summary in the system prompt, cut to 250 characters, and only when the entry has no description of its own. Since 1.9.0 the summary is in the codemode section while the codemode tool is active, and in the mcp_servers section otherwise. Since 1.10.0 a server that is still connecting is listed without it. The full text is not placed in the prompt: codemode scripts read it with describeNamespace(), and tool_search ranks tools by it. Since 1.9.0 api() also prints instructions of 400 characters or fewer above the server's tools. A server whose tools are all direct is not listed in either section.",
+      "notes": "One line reaches the prompt. For a server with codemode or deferred tools, the first line of its instructions that is not blank and does not end in a colon is the server's summary in the system prompt, cut to 250 characters, and only when the entry has no description of its own. Since 1.9.0 the summary is in the codemode section while the codemode tool is active, and in the mcp_servers section otherwise. In the codemode section the namespace lines share 4096 characters, and the summaries are shortened evenly to fit. Since 1.10.0 a server that is still connecting is listed without it. The full text is not placed in the prompt: codemode scripts read it with describeNamespace(), and tool_search ranks tools by it. Since 1.9.0 api() also prints instructions of 400 characters or fewer above the server's tools. A server whose tools are all direct is not listed in either section.",
       "evidence": [
         {
           "tier": "read",
@@ -14008,6 +14017,15 @@
           "date": "2026-12-18",
           "commit": "9f191f94",
           "path": "packages/codemode/src/discovery.ts:searchCatalog"
+        },
+        {
+          "tier": "read",
+          "at": "2025-11-25",
+          "source": "earendil-works/pi",
+          "date": "2026-12-18",
+          "commit": "9f191f94",
+          "path": "packages/codemode/src/discovery.ts:codemodeSection,NAMESPACE_LINES_CHARS",
+          "note": "The namespace lines share NAMESPACE_LINES_CHARS and each description is cut to an equal share."
         }
       ],
       "research": [
@@ -14269,7 +14287,7 @@
       },
       "codeModeToolExposure": {
         "status": "full",
-        "notes": "The default exposure. An MCP tool is callable as tools.mcp__<server>__<tool>() from JavaScript the model writes for the codemode tool. Scripts find tools with searchTools(), describeTool(), describeNamespace() and ALL_TOOLS, and since 1.9.0 with api(). The codemode tool is activated when an enabled server has codemode tools, unless autoEnableCodemode is false. Other exposures are deferred, direct and hidden, set per server or per tool. Since 1.9.0 a direct tool whose input schema has a parameter name providers reject is not declared to the model and is callable from scripts only. Since 1.10.0 a script may call a tool of a server that is still connecting, and the call waits up to 60 s for it. On main and not yet in a release (1.10.0 lacks it), the model's direct call of a tool that only scripts reach fails with a message that says to call it from a codemode script.",
+        "notes": "The default exposure. An MCP tool is callable as tools.mcp__<server>__<tool>() from JavaScript the model writes for the codemode tool. Scripts find tools with searchTools(), describeTool(), describeNamespace() and ALL_TOOLS, and since 1.9.0 with api(). Since 1.9.0 a script that writes a tool name in another case or punctuation calls the one tool the name matches. The codemode tool is activated when an enabled server has codemode tools, unless autoEnableCodemode is false. Other exposures are deferred, direct and hidden, set per server or per tool. Since 1.9.0 a direct tool whose input schema has a parameter name providers reject is not declared to the model and is callable from scripts only. Since 1.10.0 a script may call a tool of a server that is still connecting, and the call waits up to 60 s for it. On main and not yet in a release (1.10.0 lacks it), the model's direct call of a tool that only scripts reach fails with a message that says to call it from a codemode script.",
         "evidence": [
           {
             "tier": "read",
@@ -14329,6 +14347,15 @@
             "date": "2026-12-18",
             "commit": "9f191f94",
             "path": "packages/codemode/src/discovery.ts:discover"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "earendil-works/pi",
+            "date": "2026-12-18",
+            "commit": "9f191f94",
+            "path": "packages/codemode/src/names.ts:comparableName,findToolNamed",
+            "note": "Names compare in lower case with punctuation removed. packages/coding-agent/CHANGELOG.md lists this under 1.9.0."
           }
         ],
         "research": [
@@ -14788,7 +14815,7 @@
     "transports": {
       "stdio": {
         "status": "full",
-        "notes": "The application passes a transport factory, usually the SDK's stdio_client. MCPClient.load_servers builds one from a command entry, with ${VAR} interpolation and ~ expansion on command and cwd. TypeScript: StdioClientTransport, passed in or built by loadServers, in Node only. Under the auto negotiation that binding sets, the SDK probes server/discover on a second, disposable process started from the same command before it starts the session process. From typescript/v1.29.0 that probe is given a timeout of a quarter of startupTimeout, which defaults to 30 seconds.",
+        "notes": "The application passes a transport factory, usually the SDK's stdio_client. MCPClient.load_servers builds one from a command entry, with ${VAR} interpolation and ~ expansion on command and cwd. TypeScript: StdioClientTransport, passed in or built by loadServers, in Node only. Under the auto negotiation that binding sets, the SDK probes server/discover on a second, disposable process started from the same command before it starts the session process. From typescript/v1.29.0 that probe is given a timeout of a quarter of startupTimeout, which defaults to 30 seconds. The same release bounds the whole TypeScript connect, on any transport, by startupTimeout and fails it with McpStartupTimeoutError, and loadServers reads startupTimeout per server.",
         "evidence": [
           {
             "tier": "read",
@@ -14832,6 +14859,24 @@
             "date": "2026-11-16",
             "path": "dist/index.mjs",
             "note": "negotiateStdioViaSibling: the discover probe runs on a sibling process built from the same parameters, and the session transport starts once the era is known."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-ts/src/mcp/client.ts:McpClient._connectWithinStartupBudget,McpStartupTimeoutError",
+            "note": "TypeScript binding: the whole connect runs inside the startupTimeout budget."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-ts/src/mcp/config.node.ts:baseOptions",
+            "note": "TypeScript binding: startupTimeout and autoReconnect are per-server loadServers keys. autoReconnect is absent from typescript/v1.29.0."
           }
         ],
         "research": [
@@ -15095,11 +15140,20 @@
             "commit": "e6c827a0",
             "path": "strands-ts/src/tools/mcp-tool.ts:McpTool,McpTool._mapMcpContent",
             "note": "Not covered by that note. At this commit the TypeScript McpTool also maps content blocks only and does not read structuredContent. A block type it does not know becomes a JSON block, and empty content becomes a fixed sentence."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-py/src/strands/tools/mcp/mcp_client.py:_media_type,MCPClient.map_mcp_content_to_tool_result_content",
+            "note": "MIME types are classified on the bare, lower-cased media type. In python/v1.70.0 (ee7ef676c)."
           }
         ],
         "content": {
           "status": "full",
-          "notes": "Text blocks, embedded text resources and images reach the model. Audio and resource-link blocks are dropped. Empty content reaches the model as an empty result. A result with no content key fails SDK validation and the model sees the validation error."
+          "notes": "Text blocks, embedded text resources and images reach the model. An embedded blob with a text, JSON, XML, YAML or JavaScript media type is decoded as text, and from python/v1.70.0 the type is matched in lower case with parameters removed, so application/json; charset=utf-8 decodes as text. Audio and resource-link blocks are dropped. Empty content reaches the model as an empty result. A result with no content key fails SDK validation and the model sees the validation error."
         },
         "structuredContent": {
           "status": "unsupported",
@@ -15119,7 +15173,7 @@
         },
         "media": {
           "status": "partial",
-          "notes": "JPEG, PNG, GIF and WebP images become image blocks. Any other image MIME type fails the whole call with a tool error. Audio and resource links are dropped."
+          "notes": "JPEG, PNG, GIF and WebP images become image blocks. Any other image MIME type fails the whole call with a tool error. From python/v1.70.0 the MIME type is matched in lower case with parameters removed, so image/png; charset=utf-8 and IMAGE/PNG map to an image. Audio and resource links are dropped."
         },
         "_meta": {
           "status": "unsupported",
@@ -15386,7 +15440,7 @@
       },
       "url": {
         "status": "opt-in",
-        "notes": "The SDK declares url together with form whenever a callback is present, so the application's callback has to handle both. A -32042 error on a tool call becomes a tool error whose text carries the elicitation data, so the model receives the URL. TypeScript does the same.",
+        "notes": "The SDK declares url together with form whenever a callback is present, so the application's callback has to handle both. A -32042 error on a tool call becomes a tool error whose text carries the elicitation data, so the model receives the URL. From python/v1.70.0 the text holds the elicitations list from the error data as the server sent it, and an error whose data has no non-empty elicitations list becomes the generic tool failure text. TypeScript does the same.",
         "evidence": [
           {
             "tier": "read",
@@ -16014,6 +16068,30 @@
             "commit": "e6c827a0",
             "path": "strands-ts/src/vended-tools/mcp-router/mcp-router.ts:mcpRouterInputSchema",
             "note": "TypeScript binding."
+          }
+        ]
+      },
+      "deferredToolLoading": {
+        "status": "partial",
+        "notes": "TypeScript binding only, and opt-in there. The context manager's deferredToolLoading preset, in typescript/v1.28.0 and v1.29.0, defers tools' input schemas once a model call has 20 tools, until the model loads them. Most models get each deferred tool as its name and description. The SDK's own tools and tools without parameters are sent in full. The count covers every tool in the call, so MCP tools are deferred with the rest. On main and not yet in a release (beb8fd7ac), the preset searches with the provider's tool search where the model has one and with a search_tools tool elsewhere. No equivalent was found in the Python binding.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-ts/src/context-manager/presets.ts:STRATEGY_PRESET_NAMES,resolvePreset",
+            "note": "TypeScript binding. The preset resolves to Offload.defer over tool specs from 20 tools."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-ts/src/context-manager/strategies/deferred-tool-loading.ts",
+            "note": "TypeScript binding. The toolCount condition counts every tool in the call."
           }
         ]
       }
@@ -27575,7 +27653,7 @@
       },
       "streamableHttp": {
         "status": "partial",
-        "notes": "POSTs each message with Accept for JSON and event-stream and reads either kind of response. Keeps Mcp-Session-Id and sends DELETE on drop. Sends MCP-Protocol-Version only after negotiating 2025-06-18 or 2025-11-25. Never opens the GET stream, so server messages arrive only on the SSE response to a POST. A 404 for an expired session is reported as an error with no re-initialize.",
+        "notes": "POSTs each message with Accept for JSON and event-stream and reads either kind of response. Keeps Mcp-Session-Id and sends DELETE on drop. Sends MCP-Protocol-Version only after negotiating 2025-06-18 or 2025-11-25. Never opens the GET stream, so server messages arrive only on the SSE response to a POST. A 404 for an expired session is reported as an error with no re-initialize. On main and not yet in a release (1.33.0 and the 1.34.0 preview lack it), a guest in a shared collab project gets no url servers from the host's project settings, as with stdio servers (#68319).",
         "evidence": [
           {
             "tier": "read",
@@ -27608,6 +27686,15 @@
             "date": "2026-12-18",
             "commit": "11f973cc",
             "path": "crates/context_server/src/types.rs:requires_protocol_version_header"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "zed-industries/zed",
+            "date": "2026-12-18",
+            "commit": "11f973cc",
+            "path": "crates/project/src/context_server_store.rs:ContextServerStore.resolve_all_context_server_settings,ContextServerStore.resolve_root_path",
+            "note": "When the worktree store is via collab, only user settings are read and no root path is resolved. On main after 729ff577, in no tag."
           }
         ]
       }
@@ -28843,7 +28930,7 @@
     },
     "logging": {
       "status": "opt-in",
-      "notes": "No notifications/message handler is registered by default, and the Protocol layer drops a notification with no handler. The application registers one with setNotificationHandler and may call setLoggingLevel(), which is marked deprecated as of 2026-07-28. The logger option added after 2.4.0 is for the SDK's own diagnostics.",
+      "notes": "No notifications/message handler is registered by default, and the Protocol layer drops a notification with no handler. The application registers one with setNotificationHandler and may call setLoggingLevel(), which is marked deprecated as of 2026-07-28. The logger option added in 2.5.0 (#2370) is for the SDK's own diagnostics.",
       "evidence": [
         {
           "tier": "read",
@@ -28860,6 +28947,15 @@
           "date": "2026-12-18",
           "commit": "fae78de4",
           "path": "packages/core-internal/src/shared/protocol.ts:Protocol._onnotification"
+        },
+        {
+          "tier": "read",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/typescript-sdk",
+          "date": "2026-12-18",
+          "commit": "fae78de4",
+          "path": "packages/client/CHANGELOG.md",
+          "note": "The logger option is listed under 2.5.0 (#2370)."
         }
       ]
     },
@@ -29313,7 +29409,7 @@
         "resolved": "2.4.0",
         "patched": false,
         "pinsProtocolVersion": "2025-11-25",
-        "notes": "This entry is the SDK itself. declared is packages/client/package.json at HEAD, which reads 2.6.0; HEAD is the commit the @modelcontextprotocol/client@2.6.0 tag points at (fae78de4, 2026-12-17). resolved is the published 2.4.0, which the probe and Mastra install, read from the npm tarball. 2.4.0 depends on @modelcontextprotocol/core 2.4.0 exactly. patched does not apply to the SDK's own source. 2.5.0 adds ClientOptions.extensions (experimental), an injectable logger, OpenTelemetry instrumentation that is off unless the application passes openTelemetry: true (it injects trace context only when an OpenTelemetry propagator is registered), and skipOfflineAccessConsentPrompt. 2.6.0 adds the Events and Tasks client extensions under the ext/events and ext/tasks subpaths. None changes the declared capabilities of a default Client, the protocol versions or the negotiation default. The handshake accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07, a revision this registry does not track.",
+        "notes": "This entry is the SDK itself. declared is packages/client/package.json at HEAD, which reads 2.6.0; HEAD is the commit the @modelcontextprotocol/client@2.6.0 tag points at (fae78de4, 2026-12-17). resolved is the published 2.4.0, which the probe and Mastra install, read from the npm tarball. npm listed 2.6.0 as latest on 2026-12-18, and Mastra still pins 2.4.0 exactly at 1060ee0a. 2.4.0 depends on @modelcontextprotocol/core 2.4.0 exactly. patched does not apply to the SDK's own source. 2.5.0 adds ClientOptions.extensions (experimental), an injectable logger, OpenTelemetry instrumentation that is off unless the application passes openTelemetry: true (it injects trace context only when an OpenTelemetry propagator is registered), and skipOfflineAccessConsentPrompt. 2.6.0 adds the Events and Tasks client extensions under the ext/events and ext/tasks subpaths. None changes the declared capabilities of a default Client, the protocol versions or the negotiation default. The handshake accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07, a revision this registry does not track.",
         "evidence": [
           {
             "tier": "read",
@@ -29401,6 +29497,23 @@
             "commit": "fae78de4",
             "path": "packages/client/src/client/client.ts:Client",
             "note": "From 2.5.0: the constructor installs OpenTelemetry instrumentation only when openTelemetry is true, and calls installClientExtensions."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "@modelcontextprotocol/client",
+            "url": "https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.6.0",
+            "date": "2026-12-18",
+            "note": "npm view reports version 2.6.0 under the latest dist-tag."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "mastra-ai/mastra",
+            "date": "2026-12-18",
+            "commit": "1060ee0a",
+            "path": "packages/mcp/package.json",
+            "note": "@modelcontextprotocol/client and core are pinned at 2.4.0."
           }
         ],
         "research": [
@@ -29645,6 +29758,83 @@
             "path": "src/handler/client.rs"
           }
         ]
+      },
+      "result": {
+        "status": "full",
+        "notes": "Warp's client sends each result to Warp's server, which builds the model request and is not in the repository, so these rows say what the client sends. It sends text, image and embedded resource blocks from content in order, then structuredContent as one more text item of compact JSON. outputSchema, annotations and _meta are not read. rmcp treats a missing content key as an empty list.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "olaservo/canimcp",
+            "url": "https://github.com/olaservo/canimcp/blob/d48745e445b4afa03225eaacf29859a60d299af6/research/tool-results/warp-tool-result-handling.md",
+            "date": "2026-12-18",
+            "commit": "d48745e445b4afa03225eaacf29859a60d299af6",
+            "path": "research/tool-results/warp-tool-result-handling.md",
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Warp source at 6d363ca2."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "warpdotdev/warp",
+            "date": "2026-12-18",
+            "commit": "6d363ca2",
+            "path": "crates/ai/src/agent/action_result/convert.rs:convert_mcp_tool_call_result,convert_mcp_resource_content"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "warpdotdev/warp",
+            "date": "2026-12-18",
+            "commit": "6d363ca2",
+            "path": "app/src/ai/blocklist/action_model/execute/call_mcp_tool.rs:handle_call_tool_result"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "warpdotdev/warp",
+            "date": "2026-12-18",
+            "commit": "6d363ca2",
+            "path": "app/src/ai/agent/api/convert_to.rs:convert_mcp_tool"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/rust-sdk",
+            "url": "https://github.com/modelcontextprotocol/rust-sdk/blob/rmcp-v3.9.0/crates/rmcp/src/model.rs",
+            "date": "2026-12-18",
+            "path": "crates/rmcp/src/model.rs:CallToolResult",
+            "note": "rmcp 3.9.0, the version Cargo.lock resolves."
+          }
+        ],
+        "content": {
+          "status": "full",
+          "notes": "Text blocks are sent as text items in order. An empty content array with no structuredContent sends an empty list, and the client substitutes no placeholder."
+        },
+        "structuredContent": {
+          "status": "full",
+          "notes": "Sent after the content items as one text item of compact JSON, since c9545fcc4 (2026-12-15, on main). Text that repeats it is not removed. An explicit null is sent as the text null. The release that first carries this was not identified."
+        },
+        "outputSchema": {
+          "status": "unsupported",
+          "notes": "Not read. The client does not validate against it and sends only name, description and inputSchema for each tool."
+        },
+        "audience": {
+          "status": "unsupported",
+          "notes": "No code on the MCP path reads annotations, so a block addressed to the user is sent like any other."
+        },
+        "isError": {
+          "status": "partial",
+          "notes": "The call is sent as an error with one message. The message is structuredContent as compact JSON when the result has one, so the text blocks are dropped. Without structuredContent it is the text blocks joined with newlines, or 'MCP tool call returned an error.' when there is no text."
+        },
+        "media": {
+          "status": "partial",
+          "notes": "Image blocks are sent with their data and MIME type, and embedded resources with their URI, MIME type and text or blob. Audio and resource_link blocks are logged and dropped."
+        },
+        "_meta": {
+          "status": "unsupported",
+          "notes": "Kept on the parsed result and not read on the model path."
+        }
       },
       "evidence": [
         {
@@ -30961,14 +31151,6 @@
             "date": "2026-12-18",
             "commit": "2679150e",
             "path": "src/reachy_mini_conversation_app/tool_spaces.py:PREINSTALLED_TOOL_SPACE_SPECS,read_installed_tool_spaces"
-          },
-          {
-            "tier": "read",
-            "at": "2026-07-28",
-            "source": "pollen-robotics/reachy_mini_conversation_app",
-            "date": "2026-12-18",
-            "commit": "2679150e",
-            "path": "profiles/default/profile.md:3-23"
           },
           {
             "tier": "read",
