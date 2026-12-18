@@ -16155,6 +16155,15 @@
           {
             "tier": "read",
             "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-18",
+            "commit": "9368f4b4",
+            "path": "docs/edge/en/mcp/dsl-integration.mdx",
+            "note": "Upstream's documentation says each tool call opens its own connection, that MCPServerStdio starts a new server process per call, and that MCPServerAdapter holds one connection for its with block. Added in 34aac81d8 (#10742), on main and not in 1.15.52."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
             "source": "modelcontextprotocol/python-sdk",
             "url": "https://pypi.org/project/mcp/1.30.0/",
             "date": "2026-11-16",
@@ -17115,6 +17124,15 @@
             "source": "crewAIInc/crewAI",
             "date": "2026-12-18",
             "commit": "9368f4b4",
+            "path": "docs/edge/en/mcp/dsl-integration.mdx",
+            "note": "Upstream's documentation says each tool call opens its own connection, that MCPServerStdio starts a new server process per call, and that MCPServerAdapter holds one connection for its with block. Added in 34aac81d8 (#10742), on main and not in 1.15.52."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-18",
+            "commit": "9368f4b4",
             "path": "lib/crewai/src/crewai/mcp/tool_resolver.py:MCPToolResolver._resolve_native,MCPToolResolver._client_factory"
           }
         ],
@@ -17234,6 +17252,7 @@
           "lib/crewai/src/crewai/mcp/",
           "lib/crewai/src/crewai/tools/mcp_native_tool.py",
           "lib/crewai/src/crewai/tools/mcp_tool_wrapper.py",
+          "docs/edge/en/mcp/dsl-integration.mdx",
           "lib/crewai/src/crewai/agents/agent_builder/base_agent.py",
           "lib/crewai/src/crewai/project/crew_base.py",
           "lib/crewai/src/crewai/events/types/mcp_events.py",
