@@ -1,6 +1,6 @@
 # How goose handles MCP tool results
 
-Notes from reading the goose source (`clones/goose`, checked out at commit aef2817 (aef2817a3b4c8262d8eac9ccd93948bebc571a88), read on 2026-12-16). File references are relative to `crates/` in the clone root. goose is version 1.64.0 per the workspace `Cargo.toml`.
+Notes from reading the goose source (`clones/goose`, checked out at commit d7dcf76 (d7dcf763dfddd8e2fe123320fcee593c555406e6), read on 2026-12-18). File references are relative to `crates/` in the clone root. goose is version 1.64.0 per the workspace `Cargo.toml`.
 
 ## Entry: results enter through rmcp 3.11.0 and keep `structuredContent`
 

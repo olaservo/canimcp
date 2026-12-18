@@ -1,6 +1,6 @@
 # How agent-framework handles MCP tool results
 
-Notes from reading the Microsoft Agent Framework monorepo (`clones/agent-framework`, checked out at commit 5f422857b36431eb6aef4ee5202c7331b34454cf (5f42285), read on 2026-12-16). Python file references are relative to `python/packages/`, except `uv.lock` and SDK files. .NET file references are relative to `dotnet/src/`, except `Directory.Packages.props` and SDK files.
+Notes from reading the Microsoft Agent Framework monorepo (`clones/agent-framework`, checked out at commit a87b7417a8ddede583482ff7bf1c02ed6e7e6b3c (a87b741), read on 2026-12-18). Python file references are relative to `python/packages/`, except `uv.lock` and SDK files. .NET file references are relative to `dotnet/src/`, except `Directory.Packages.props` and SDK files.
 
 ## Python
 
