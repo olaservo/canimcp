@@ -67,6 +67,7 @@ Open-source coding agent shipping as a VS Code extension and a CLI from one mono
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ mcpRemoteProxyRewrite | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ sharedSettingsFile | ● full | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ projectConfigTrustGate | ◐ partial | read | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -101,6 +102,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **icons** — No icon handling in either MCP implementation.
 - **bonusFeatures.mcpRemoteProxyRewrite** — The CLI recognizes a stdio config of exactly `npx [-y] mcp-remote <url>` with no env and no extra arguments, and rewrites it to a native Streamable HTTP transport. Cline's own OAuth then handles the server, instead of a child process opening a browser as a side effect of enabling the server. The extension does not do this rewrite, so the same settings file means different things to the two surfaces.
 - **bonusFeatures.sharedSettingsFile** — The extension, the CLI and the JetBrains plugin read and write one settings file at ~/.cline/data/settings/cline_mcp_settings.json, under a cross-process lock with atomic replace. The extension watches it and fingerprints the connection-relevant content, so OAuth churn from another process does not trigger a reconnect loop but a token written elsewhere does.
+- **bonusFeatures.projectConfigTrustGate** — Since CLI 3.0.77 the CLI starts no session, and so connects to no MCP server, in a folder that is not listed in ~/.cline/data/settings/trusted-workspaces.json. A full TTY asks once per folder, a non-interactive run exits 1, and CLINE_TRUST_WORKSPACE=1 skips the check. cline mcp, cline mcp install, cline mcp uninstall and ACP mode are not gated. Since v4.1.29 the extension refuses to start or restore a task in an untrusted folder, so Agent Plugin MCP servers, which are registered when a session is built, do not start there. McpHub has no trust check, so servers from cline_mcp_settings.json still connect before the folder is trusted.
 - **extensions.io.modelcontextprotocol/ui** — Declared by @cline/core with a mimeTypes list of text/html;profile=mcp-app only when the session config sets mcpApps: true, which defaults to false. No app in the repo sets it, so the CLI and the extension declare no extensions. The extension's own client never declares it.
 - **extensions.io.modelcontextprotocol/tasks** — Not declared and not implemented, though SDK 1.30.0 carries an experimental tasks client.
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented. No MCP client in the repo sends skills/list, skills/get or resources/directory/read, and @modelcontextprotocol/sdk 1.30.0 has no skills client. Cline's own skills are not loaded from MCP servers.

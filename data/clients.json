@@ -3498,6 +3498,72 @@
             "path": "apps/vscode/src/services/mcp/McpHub.ts:McpHub"
           }
         ]
+      },
+      "projectConfigTrustGate": {
+        "status": "partial",
+        "notes": "Since CLI 3.0.77 the CLI starts no session, and so connects to no MCP server, in a folder that is not listed in ~/.cline/data/settings/trusted-workspaces.json. A full TTY asks once per folder, a non-interactive run exits 1, and CLINE_TRUST_WORKSPACE=1 skips the check. cline mcp, cline mcp install, cline mcp uninstall and ACP mode are not gated. Since v4.1.29 the extension refuses to start or restore a task in an untrusted folder, so Agent Plugin MCP servers, which are registered when a session is built, do not start there. McpHub has no trust check, so servers from cline_mcp_settings.json still connect before the folder is trusted.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "cline/cline",
+            "date": "2026-12-18",
+            "commit": "9989d143",
+            "path": "apps/cli/src/utils/workspace-trust.ts:ensureWorkspaceTrusted"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "cline/cline",
+            "date": "2026-12-18",
+            "commit": "9989d143",
+            "path": "apps/cli/src/main.ts:runCli",
+            "note": "The check runs after the ACP branch returns and is not in the mcp subcommands. In cli-v3.0.77, not in cli-v3.0.76."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "cline/cline",
+            "date": "2026-12-18",
+            "commit": "9989d143",
+            "path": "sdk/packages/shared/src/storage/workspace-trust.ts:isWorkspaceTrusted,resolveTrustedWorkspacesPath"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "cline/cline",
+            "date": "2026-12-18",
+            "commit": "9989d143",
+            "path": "apps/vscode/src/sdk/vscode-session-host.ts:VscodeSessionHost.create",
+            "note": "prepareStartSessionInput throws on an untrusted cwd. In v4.1.29, not in v4.1.28."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "cline/cline",
+            "date": "2026-12-18",
+            "commit": "9989d143",
+            "path": "apps/vscode/src/sdk/SdkController.ts:Controller.initTask,Controller.getUntrustedWorkspacePath"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "cline/cline",
+            "date": "2026-12-18",
+            "commit": "9989d143",
+            "path": "sdk/packages/core/src/runtime/orchestration/runtime-builder.ts:loadConfiguredMcpTools",
+            "note": "Settings-file servers and Agent Plugin servers are registered when a session is built."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "cline/cline",
+            "date": "2026-12-18",
+            "commit": "9989d143",
+            "path": "apps/vscode/src/services/mcp/",
+            "note": "No file under this directory mentions trust."
+          }
+        ]
       }
     },
     "research": [
