@@ -22565,7 +22565,7 @@
     },
     "tools": {
       "status": "full",
-      "notes": "Tools are listed on a separate client that connects, calls tools/list with no cursor and closes. The SDK walks every page of that call, up to 64. Each server's listing is cached for 60 seconds, keyed on URL, OAuth connection and headers. Since d516c654 on main, which is not in a release (the latest tag, v0.10.0, predates it), a listing that fails is tried once more under a shared 30-second deadline, and a server whose listing still fails is cached with no tools for 30 seconds. Names are rewritten to ^[a-zA-Z0-9_-]{1,64}$ with a server-name suffix on a collision, and input schemas are sanitized for strict providers before they reach the model. Calls go over a pooled client. Tool annotations are kept in the mapping and not sent to the model. No tool-result note for Chat UI exists in olaservo/structured-content-research at f32f225, so tools.result is not recorded here.",
+      "notes": "Tools are listed on a separate client that connects, calls tools/list with no cursor and closes. The SDK walks every page of that call, up to 64. Each server's listing is cached for 60 seconds, keyed on URL, OAuth connection and headers. Since d516c654 on main, which is not in a release (the latest tag, v0.10.0, predates it), a listing that fails is tried once more under a shared 30-second deadline, and a server whose listing still fails is cached with no tools for 30 seconds. The failure is logged and the user is shown nothing about it. Only an ML Intern turn with a Hugging Face MCP server adds a line to the turn context that tells the model the Hub tools did not load. Names are rewritten to ^[a-zA-Z0-9_-]{1,64}$ with a server-name suffix on a collision, and input schemas are sanitized for strict providers before they reach the model. Calls go over a pooled client. Tool annotations are kept in the mapping and not sent to the model. No tool-result note for Chat UI exists in olaservo/structured-content-research at f32f225, so tools.result is not recorded here.",
       "listChanged": {
         "status": "unsupported",
         "notes": "The client is built without the SDK's listChanged option and registers no handler, and the listing client is closed right after tools/list. A changed list is picked up when the 60-second cache entry expires.",
@@ -22604,6 +22604,15 @@
           "date": "2026-12-18",
           "commit": "cb524e11",
           "path": "src/lib/server/mcp/httpClient.ts:callMcpTool"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "huggingface/chat-ui",
+          "date": "2026-12-18",
+          "commit": "cb524e11",
+          "path": "src/lib/server/textGeneration/mcp/runMcpFlow.ts:runMcpFlow",
+          "note": "The only reader of the failed list from getOpenAiToolsForMcp. It sets hubToolsUnavailable for an ML Intern turn whose failed server is a Hugging Face MCP server, and appends ML_ASSISTANT_HUB_TOOLS_UNAVAILABLE from src/lib/server/mlAssistantPrompt.ts to the turn context."
         },
         {
           "tier": "read",
