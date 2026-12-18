@@ -5214,7 +5214,7 @@
       },
       "streamableHttp": {
         "status": "full",
-        "notes": "Built only when the config names it explicitly through transport: streamable-http or a type alias of http or streamable-http. The SDK transport is wrapped, not subclassed; the wrapper forwards the negotiated protocol version and sends it on its own session DELETE. The agent bundle sends server/discover at 2026-07-28 first, with a probe timeout of the lesser of 5 s and half the connection timeout, and falls back to initialize when the probe fails. A URL server with no transport or type resolves to SSE, so only a server configured as streamable-http negotiates 2026-07-28. On a handshake-era session it recovers from an expired session on a 404 without replaying the failed call. Since v2026.12.9 it also treats a 400 as an expired session when the response text matches invalid session, no valid session id provided or server not initialized. A -32020 header mismatch on a tool parameter refreshes the tool definition without replaying the call. The probe is on main since 9499fdd81ba, first in v2026.12.6-beta.1, and in every stable release from v2026.12.6. On main and in v2026.12.15-beta.3 and later betas, a 429 answer to initialize is retried up to twice, after the Retry-After delay or after 1 s and then 2 s; v2026.12.14 does not have this.",
+        "notes": "Built only when the config names it explicitly through transport: streamable-http or a type alias of http or streamable-http. The SDK transport is wrapped, not subclassed; the wrapper forwards the negotiated protocol version and sends it on its own session DELETE. The agent bundle sends server/discover at 2026-07-28 first, with a probe timeout of the lesser of 5 s and half the connection timeout, and falls back to initialize when the probe fails. A URL server with no transport or type resolves to SSE, so only a server configured as streamable-http negotiates 2026-07-28. On a handshake-era session it recovers from an expired session on a 404 without replaying the failed call. Since v2026.12.9 it also treats a 400 as an expired session when the response text matches invalid session, no valid session id provided or server not initialized. A -32020 header mismatch on a tool parameter refreshes the tool definition without replaying the call. The probe is on main since 9499fdd81ba, first in v2026.12.6-beta.1, and in every stable release from v2026.12.6. Since v2026.12.15 a 429 answer to initialize is retried up to twice, after the Retry-After delay or after 1 s and then 2 s.",
         "evidence": [
           {
             "tier": "read",
@@ -5279,7 +5279,7 @@
             "date": "2026-12-18",
             "commit": "c40d6968",
             "path": "src/agents/mcp-http-transport.ts:OpenClawStreamableHTTPClientTransport",
-            "note": "A 429 answer to an initialize POST is retried up to twice. On main and in v2026.12.15-beta.3 and later betas, not in v2026.12.14."
+            "note": "A 429 answer to an initialize POST is retried up to twice. In v2026.12.15, not in v2026.12.14."
           }
         ],
         "research": [
@@ -6018,7 +6018,7 @@
       "2025-11-25": {
         "elicitation": {
           "status": "partial",
-          "notes": "A default install declares elicitation: { url: {} } on the agent bundle and routes every elicitation/create to a Gateway question for the one active tool call; a request with no single active tool call is rejected. Since v2026.12.9 a resources_read or prompts_get call counts as the active call, so a server can elicit during a resource read or a prompt get. On main and in v2026.12.15-beta.1 and later betas, the question is also sent as a reply on the channel that started the run, when that channel is deliverable; v2026.12.14 does not have this. With mcp.apps.enabled, which defaults to false, the bundle declares form and url, adds the openai/elicitation extension, and the node host declares elicitation and forwards it to the Gateway. Without the flag the node host declares nothing.",
+          "notes": "A default install declares elicitation: { url: {} } on the agent bundle and routes every elicitation/create to a Gateway question for the one active tool call; a request with no single active tool call is rejected. Since v2026.12.9 a resources_read or prompts_get call counts as the active call, so a server can elicit during a resource read or a prompt get. Since v2026.12.15 the question is also sent as a reply on the channel that started the run, when that channel is deliverable. With mcp.apps.enabled, which defaults to false, the bundle declares form and url, adds the openai/elicitation extension, and the node host declares elicitation and forwards it to the Gateway. Without the flag the node host declares nothing.",
           "evidence": [
             {
               "tier": "read",
@@ -6077,6 +6077,15 @@
               "date": "2026-12-18",
               "commit": "c40d6968",
               "path": "src/node-host/mcp-elicitation.ts:forwardQuestion"
+            },
+            {
+              "tier": "read",
+              "at": "2025-11-25",
+              "source": "openclaw/openclaw",
+              "date": "2026-12-18",
+              "commit": "c40d6968",
+              "path": "src/agents/mcp-client-elicitation.ts:createMcpClientElicitationHandler",
+              "note": "Passes the run's delivery target to the Gateway question. In v2026.12.15, not in v2026.12.14."
             }
           ],
           "research": [
