@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "validate": "node scripts/validate.js",
+    "test": "node --test \"worker/**/*.test.js\" \"scripts/**/*.test.js\"",
     "build:cards": "node scripts/build-cards.js",
     "check:cards": "node scripts/build-cards.js --check",
     "migrate": "node scripts/migrate.js",
