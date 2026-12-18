@@ -13661,7 +13661,7 @@
     },
     "instructions": {
       "status": "partial",
-      "notes": "One line reaches the prompt. For a server with codemode or deferred tools, the first line of its instructions that is not blank and does not end in a colon is the server's summary in the system prompt, cut to 250 characters, and only when the entry has no description of its own. Since 1.9.0 the summary is in the codemode section while the codemode tool is active, and in the mcp_servers section otherwise. Since 1.10.0 a server that is still connecting is listed without it. The full text is not placed in the prompt: codemode scripts read it with describeNamespace(), and tool_search ranks tools by it. Since 1.9.0 api() also prints instructions of 400 characters or fewer above the server's tools. A server whose tools are all direct is not listed in either section.",
+      "notes": "One line reaches the prompt. For a server with codemode or deferred tools, the first line of its instructions that is not blank and does not end in a colon is the server's summary in the system prompt, cut to 250 characters, and only when the entry has no description of its own. Since 1.9.0 the summary is in the codemode section while the codemode tool is active, and in the mcp_servers section otherwise. In the codemode section the namespace lines share 4096 characters, and the summaries are shortened evenly to fit. Since 1.10.0 a server that is still connecting is listed without it. The full text is not placed in the prompt: codemode scripts read it with describeNamespace(), and tool_search ranks tools by it. Since 1.9.0 api() also prints instructions of 400 characters or fewer above the server's tools. A server whose tools are all direct is not listed in either section.",
       "evidence": [
         {
           "tier": "read",
@@ -13720,6 +13720,15 @@
           "date": "2026-12-18",
           "commit": "9f191f94",
           "path": "packages/codemode/src/discovery.ts:searchCatalog"
+        },
+        {
+          "tier": "read",
+          "at": "2025-11-25",
+          "source": "earendil-works/pi",
+          "date": "2026-12-18",
+          "commit": "9f191f94",
+          "path": "packages/codemode/src/discovery.ts:codemodeSection,NAMESPACE_LINES_CHARS",
+          "note": "The namespace lines share NAMESPACE_LINES_CHARS and each description is cut to an equal share."
         }
       ],
       "research": [
@@ -13981,7 +13990,7 @@
       },
       "codeModeToolExposure": {
         "status": "full",
-        "notes": "The default exposure. An MCP tool is callable as tools.mcp__<server>__<tool>() from JavaScript the model writes for the codemode tool. Scripts find tools with searchTools(), describeTool(), describeNamespace() and ALL_TOOLS, and since 1.9.0 with api(). The codemode tool is activated when an enabled server has codemode tools, unless autoEnableCodemode is false. Other exposures are deferred, direct and hidden, set per server or per tool. Since 1.9.0 a direct tool whose input schema has a parameter name providers reject is not declared to the model and is callable from scripts only. Since 1.10.0 a script may call a tool of a server that is still connecting, and the call waits up to 60 s for it. On main and not yet in a release (1.10.0 lacks it), the model's direct call of a tool that only scripts reach fails with a message that says to call it from a codemode script.",
+        "notes": "The default exposure. An MCP tool is callable as tools.mcp__<server>__<tool>() from JavaScript the model writes for the codemode tool. Scripts find tools with searchTools(), describeTool(), describeNamespace() and ALL_TOOLS, and since 1.9.0 with api(). Since 1.9.0 a script that writes a tool name in another case or punctuation calls the one tool the name matches. The codemode tool is activated when an enabled server has codemode tools, unless autoEnableCodemode is false. Other exposures are deferred, direct and hidden, set per server or per tool. Since 1.9.0 a direct tool whose input schema has a parameter name providers reject is not declared to the model and is callable from scripts only. Since 1.10.0 a script may call a tool of a server that is still connecting, and the call waits up to 60 s for it. On main and not yet in a release (1.10.0 lacks it), the model's direct call of a tool that only scripts reach fails with a message that says to call it from a codemode script.",
         "evidence": [
           {
             "tier": "read",
@@ -14041,6 +14050,15 @@
             "date": "2026-12-18",
             "commit": "9f191f94",
             "path": "packages/codemode/src/discovery.ts:discover"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "earendil-works/pi",
+            "date": "2026-12-18",
+            "commit": "9f191f94",
+            "path": "packages/codemode/src/names.ts:comparableName,findToolNamed",
+            "note": "Names compare in lower case with punctuation removed. packages/coding-agent/CHANGELOG.md lists this under 1.9.0."
           }
         ],
         "research": [
