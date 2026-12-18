@@ -26,6 +26,16 @@ sources:
     title: "@ai-sdk/mcp 2.0.99, CLIENT_VERSION, the clientName default and the per-request clientInfo"
     path: dist/index.js
     date: 2026-11-16
+  - url: https://github.com/vercel/ai
+    title: "packages/mcp/src/tool/mcp-client.ts at tag @ai-sdk/mcp@2.0.114, CLIENT_VERSION and the constructor defaults"
+    commit: 73405df9
+    path: packages/mcp/src/tool/mcp-client.ts:CLIENT_VERSION,DefaultMCPClient
+    date: 2026-12-18
+  - url: https://github.com/vercel/ai
+    title: "packages/mcp/src/tool/mcp-http-transport.ts at tag @ai-sdk/mcp@2.0.114, the User-Agent suffix"
+    commit: 73405df9
+    path: packages/mcp/src/tool/mcp-http-transport.ts:HttpMCPTransport.commonHeaders
+    date: 2026-12-18
   - url: https://github.com/vercel/eve
     title: packages/eve/src/public/definitions/connections/mcp.ts, McpClientConnectionDefinition
     commit: 163ad37e
@@ -59,9 +69,9 @@ related:
 
 # eve sends the AI SDK's default client name, and says eve only in a dev reachability probe
 
-`McpConnectionClient` creates its client with `createMCPClient({ protocolVersionDiscovery, transport })` and passes no `name`, `clientName` or `version`. `@ai-sdk/mcp` 2.0.99 defaults those to `ai-sdk-mcp-client` and the constant `CLIENT_VERSION = "1.0.0"`. On `2026-07-28` the pair travels in `_meta["io.modelcontextprotocol/clientInfo"]` on every request. On the handshake path it is the `clientInfo` of `initialize`. The second client that eve opens for `experimental.events` is built the same way.
+`McpConnectionClient` creates its client with `createMCPClient({ protocolVersionDiscovery, transport })` and passes no `name`, `clientName` or `version`. `@ai-sdk/mcp`, read at 2.0.99 and 2.0.114, defaults those to `ai-sdk-mcp-client` and the constant `CLIENT_VERSION = "1.0.0"`. On `2026-07-28` the pair travels in `_meta["io.modelcontextprotocol/clientInfo"]` on every request. On the handshake path it is the `clientInfo` of `initialize`. The second client that eve opens for `experimental.events` is built the same way.
 
-The version string is the SDK's constant and changes with neither eve's releases nor the SDK's. eve's `package.json` is at `1.0.0` at this commit, and the probe captured the same `1.0.0` from eve `1.0.0-rc.6`. The SDK version reaches the server in the HTTP `User-Agent`, as `ai-sdk/2.0.99` followed by the runtime. A feed that joins on `clientInfo.name` counts eve together with every other application that calls `createMCPClient` with its defaults.
+The version string is the SDK's constant and changes with neither eve's releases nor the SDK's. eve's `package.json` is at `1.0.0` at this commit, and the probe captured the same `1.0.0` from eve `1.0.0-rc.6`. The SDK version reaches the server in the HTTP `User-Agent`, as `ai-sdk/` and the SDK version, `ai-sdk/2.0.114` since eve 1.13.0, followed by the runtime. A feed that joins on `clientInfo.name` counts eve together with every other application that calls `createMCPClient` with its defaults.
 
 An application cannot change the name. `McpClientConnectionDefinition` has no field for a client name or for capabilities.
 
