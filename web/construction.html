@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>canimcp.io: pardon our dust</title>
-<meta name="description" content="Pardon our dust! Come back soon! canimcp.io is a personal project, not an official Model Context Protocol site.">
+<title>canimcp.io: which MCP clients support what</title>
+<meta name="description" content="Which MCP clients support what, and how each claim is known. Start from a question, the compatibility matrix, the client list or the research notes. A personal project, not an official Model Context Protocol site.">
 <link rel="canonical" href="https://canimcp.io/">
+<link rel="alternate" type="text/markdown" href="/index.md">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <style>
 body {
@@ -26,15 +27,16 @@ body {
 .page { max-width: 720px; margin: 0 auto; }
 .mascot { margin: 0; }
 .mascot img { display: inline-block; max-width: 100%; height: auto; image-rendering: pixelated; }
-.dust { font-size: 22px; }
-.soon { font-size: 28px; font-weight: bold; color: #00ff66; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { visibility: hidden; } }
+a { color: #ffffff; }
+h1 { margin: 8px 0; font-size: 28px; color: #00ff66; }
+h2 { margin: 28px 0 8px; font-size: 20px; color: #00ff66; }
+.what { font-size: 22px; }
+.start { margin: 0; padding: 0; list-style: none; font-size: 18px; }
+.start li { margin: 10px 0; }
+.agents, .alpha { font-size: 15px; color: #ffffff; }
 .banners { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 24px 0 8px; }
 .banners img { display: block; image-rendering: pixelated; }
 .disclaimer { max-width: 480px; margin: 12px auto; padding: 8px 12px; font-size: 15px; color: #ffffff; }
-@media (prefers-reduced-motion: reduce) {
-  .soon { animation: none; }
-}
 </style>
 </head>
 <body>
@@ -42,9 +44,19 @@ body {
 <figure class="mascot">
 <img src="/mascot.gif" width="399" height="348" alt="The unofficial MCP mascot in pixel art, a looping black line with three eyes, wearing a yellow hard hat and holding a shovel.">
 </figure>
-<p class="dust">Pardon our dust! This site is being built by one person with a hard hat and a shovel.</p>
-<p class="soon">Come back soon!</p>
-<p><a style="color:#fff" href="/capabilities/">Open the full compatibility matrix →</a> · <a style="color:#fff" href="/standings">Client standings</a></p>
+<h1>canimcp.io</h1>
+<p class="what">canimcp.io records which MCP clients support what, and how each claim is known.</p>
+<h2>Start with a question</h2>
+<ul class="start">
+<li><a href="/capabilities/?q=sampling">Which clients support sampling?</a></li>
+<li><a href="/capabilities/?q=elicitation&amp;compare=goose&amp;compare=vscode">How do goose and Visual Studio Code compare on elicitation?</a></li>
+<li><a href="/capabilities/?client=agent-framework&amp;capability=tools.result.structuredContent">Does Microsoft Agent Framework pass structuredContent to the model?</a></li>
+<li><a href="/tool-results">What reached the model when each client called a tool?</a></li>
+</ul>
+<p>Or browse the <a href="/capabilities/">full compatibility matrix</a>, the <a href="/clients/">clients</a>, the <a href="/standings">client standings</a> and the <a href="/research/">research notes</a>.</p>
+<h2>For agents</h2>
+<p class="agents"><a href="/llms.txt">/llms.txt</a> lists every page and data file. The <a href="/api#mcp-server">MCP server</a> is at https://canimcp.io/mcp. The <a href="/.well-known/agent-skills/check-mcp-client-support/SKILL.md">check-mcp-client-support skill</a> says how to answer a client support question from this site.</p>
+<p class="alpha">The site is an alpha, built by one person with a hard hat and a shovel. Check the cited source before relying on a claim.</p>
 <nav class="banners" aria-label="Links">
 <a href="https://olahungerford.com/"><img src="/webring-ola.gif" width="176" height="62" alt="olahungerford.com, Ola's homepage"></a>
 <a href="https://modelcontextprotocol.io/"><img src="/webring-mcp.gif" width="176" height="62" alt="modelcontextprotocol.io, the official MCP site"></a>

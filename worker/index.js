@@ -1,7 +1,9 @@
 // Serves the static site in site/. Adds what static hosting cannot do alone:
 // Markdown for `Accept: text/markdown`, a Markdown 404, JSON errors for the
-// data paths, the www redirect, and the MCP server at /mcp.
+// data paths, the www redirect, a redirect from a capability id to its page,
+// and the MCP server at /mcp.
 
+import { capabilityPagePath } from './lookups.js';
 import { handleMcp } from './mcp.js';
 import { SERVER } from './mcp-tools.js';
 
@@ -63,6 +65,24 @@ function problem(request, status, title, code, detail, extraHeaders = {}) {
 
 const markdownPath = (pathname) => (pathname.endsWith('/') ? `${pathname}index.md` : `${pathname}.md`);
 
+/** A 301 to the capability page when a missing path under /capabilities/ names a capability by its id. */
+async function capabilityRedirect(env, url) {
+  if (!url.pathname.startsWith('/capabilities/')) return null;
+  const index = await env.ASSETS.fetch(new Request(new URL('/data/capabilities/index.json', url)));
+  if (index.status !== 200) return null;
+  const path = capabilityPagePath(url.pathname, (await index.json()).capabilities);
+  return path ? Response.redirect(new URL(`${path}${url.search}`, url).toString(), 301) : null;
+}
+
+/** The 404 page as Markdown. */
+async function markdownNotFound(request, env, url) {
+  const page = await env.ASSETS.fetch(new Request(new URL('/404.md', url), request));
+  const headers = new Headers(page.headers);
+  headers.set('Content-Type', 'text/markdown; charset=utf-8');
+  headers.set('Vary', 'Accept');
+  return new Response(page.body, { status: 404, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -107,18 +127,22 @@ export default {
 
     if (isPage && readable && prefersMarkdown(request.headers.get('accept'))) {
       const twin = await env.ASSETS.fetch(new Request(new URL(markdownPath(url.pathname), url), request));
-      const found = twin.status === 200;
-      const source = found ? twin : await env.ASSETS.fetch(new Request(new URL('/404.md', url), request));
-      const headers = new Headers(source.headers);
+      if (twin.status !== 200) return (await capabilityRedirect(env, url)) ?? markdownNotFound(request, env, url);
+      const headers = new Headers(twin.headers);
       headers.set('Content-Type', 'text/markdown; charset=utf-8');
       headers.set('Vary', 'Accept');
-      return new Response(source.body, { status: found ? 200 : 404, headers });
+      return new Response(twin.body, { status: 200, headers });
     }
 
     const response = await env.ASSETS.fetch(request);
-    if (response.status === 404 && wantsJson(url.pathname, request.headers.get('accept'))) {
-      return problem(request, 404, 'Not Found', 'not_found',
-        `No file at ${url.pathname}. https://${CANONICAL_HOST}/openapi.json lists the paths that exist.`);
+    if (response.status === 404) {
+      const moved = await capabilityRedirect(env, url);
+      if (moved) return moved;
+      if (wantsJson(url.pathname, request.headers.get('accept'))) {
+        return problem(request, 404, 'Not Found', 'not_found',
+          `No file at ${url.pathname}. https://${CANONICAL_HOST}/openapi.json lists the paths that exist.`);
+      }
+      if (url.pathname.endsWith('.md') || prefersMarkdown(request.headers.get('accept'))) return markdownNotFound(request, env, url);
     }
     if (!isPage) return response;
 

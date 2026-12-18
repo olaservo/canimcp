@@ -7,17 +7,19 @@
   const rows = [...table.tBodies[0].rows];
   const heads = [...table.tHead.rows[0].cells];
   const idOf = (row) => row.cells[0].textContent.trim();
-  const statuses = { '●': 'Full', '◐': 'Partial', '◇': 'Opt-in', '○': 'Unsupported', '·': 'Untested' };
+  const statuses = { '●': 'Full', '◐': 'Partial', '◇': 'Opt-in', '○': 'Unsupported', '·': 'Untested', '□': 'Evidence, no status' };
+  const statusClass = { '●': 'full', '◐': 'partial', '◇': 'opt-in', '○': 'unsupported', '·': 'untested', '□': 'none' };
   const tierNames = { R: 'source read', V: 'verified', O: 'observed', D: 'declared' };
   const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-  const statusOf = (value) => statuses[value[0]] ?? (value ? 'Evidence only' : 'Not recorded');
+  const statusOf = (value) => statuses[value[0]] ?? (value ? 'Evidence, no status' : 'Not recorded');
+  const tiersOf = (value) => [...value].filter((c) => c in tierNames);
   const query = new URL(location.href).searchParams;
   let selected = new Set(query.getAll('compare').filter((id) => clients.some((c) => c.id === id)));
   let request;
   let activeButton;
 
   tools.innerHTML = `<div class="matrix-filters"><label>Find a capability<input type="search" id="matrix-search" placeholder="e.g. sampling or structured content"></label>
-    <label>Compare clients<select id="matrix-clients"></select></label></div>
+    <label>Compare clients<select id="matrix-clients"></select></label><button id="matrix-groups" type="button"></button></div>
     <div id="matrix-chips"></div><p id="matrix-count" role="status"></p>
     <section id="pocket" hidden aria-labelledby="pocket-name"><div class="pocket-top"><h2 id="pocket-name" tabindex="-1">Pocket tester</h2><button id="back-matrix" type="button">Back to matrix</button></div>
     <div id="pocket-content" aria-live="polite"></div></section>`;
@@ -73,17 +75,53 @@
     e.preventDefault();
     if (next) (vertical ? next.cells[td.cellIndex] : next).firstElementChild.focus();
   });
+  // One tbody per top-level capability, in the table's order, under a heading that collapses it.
+  const collapsed = new Set();
+  const groups = new Map();
+  const toggleAll = tools.querySelector('#matrix-groups');
+  for (const row of rows) {
+    const key = idOf(row).split('.')[0];
+    if (!groups.has(key)) {
+      const body = add(table, 'tbody');
+      const head = add(body, 'tr'); head.className = 'group-row';
+      const th = add(head, 'th'); th.scope = 'rowgroup';
+      const button = add(th, 'button', key[0].toUpperCase() + key.slice(1).replace(/[A-Z]/g, (c) => ' ' + c.toLowerCase()) + ' ');
+      button.type = 'button';
+      button.onclick = () => { if (!collapsed.delete(key)) collapsed.add(key); filter(); };
+      groups.set(key, { key, head, th, button, count: add(button, 'span'), rows: [] });
+    }
+    groups.get(key).rows.push(row);
+    groups.get(key).head.parentElement.append(row);
+    row.dataset.group = key;
+  }
+  table.tBodies[0].remove();
+  toggleAll.onclick = () => {
+    if (collapsed.size === groups.size) collapsed.clear(); else for (const key of groups.keys()) collapsed.add(key);
+    filter();
+  };
   function filter() {
     const q = normalize(search.value);
     grid.classList.toggle('shortlist', selected.size > 0 && selected.size <= 4);
     const visible = clients.map((c) => !selected.size || selected.has(c.id));
     visible.forEach((show, i) => { heads[i + 2].hidden = !show; });
     let count = 0;
+    // A search shows every matching row, whatever its group's state.
     for (const row of rows) {
-      row.hidden = !row.dataset.search.includes(q);
-      if (!row.hidden) count++;
+      const match = row.dataset.search.includes(q);
+      row.hidden = !match || (!q && collapsed.has(row.dataset.group));
+      if (match) count++;
       visible.forEach((show, i) => { row.cells[i + 2].hidden = !show; });
     }
+    for (const g of groups.values()) {
+      const matches = g.rows.filter((row) => row.dataset.search.includes(q)).length;
+      g.head.hidden = !matches;
+      g.th.colSpan = 2 + visible.filter(Boolean).length;
+      g.count.textContent = matches;
+      g.button.setAttribute('aria-expanded', String(Boolean(q) || !collapsed.has(g.key)));
+      g.button.disabled = Boolean(q);
+    }
+    toggleAll.textContent = collapsed.size === groups.size ? 'Expand all groups' : 'Collapse all groups';
+    toggleAll.hidden = Boolean(q);
     tabStop();
     if (activeButton && (activeButton.closest('tr').hidden || activeButton.closest('td').hidden)) closePanel();
     tools.querySelector('#matrix-count').textContent = count
@@ -180,7 +218,7 @@
     tools.querySelector('#pocket-name').focus();
     add(content,'h3',client.title + ' · ' + capability);
     add(content,'p',definitions[capability]);
-    const tierList = [...raw].filter((c) => c in tierNames).map((c) => tierNames[c]);
+    const tierList = tiersOf(raw).map((c) => tierNames[c]);
     add(content,'p',[statusOf(raw),'MCP '+client.revision,...tierList].join(' · '));
     const details = add(content,'div');
     const refs = add(content,'p'); refs.className='pocket-refs';
@@ -219,9 +257,17 @@
     row.cells[0].querySelector('a').title = definitions[id];
     for (const [i,client] of clients.entries()) {
       const td=row.cells[i+2]; const mark=td.textContent.trim(); td.replaceChildren();
-      const b=add(td,'button',mark || '—'); b.type='button'; b.tabIndex=-1; b.dataset.mark=mark;
+      const tiers=tiersOf(mark), kind=mark ? statusClass[mark[0]] ?? 'none' : 'empty';
+      td.className='s-' + kind;
+      const b=add(td,'button'); b.type='button'; b.tabIndex=-1; b.dataset.mark=mark;
+      // The status is the main mark. The tier letters and the revision dagger follow it, smaller.
+      add(b,'span',mark ? mark[0] : '—').className = 'mark';
       add(b,'span',' ' + statusOf(mark)).className = 'status-word';
-      b.setAttribute('aria-label',client.title+', '+idOf(row)+': '+statusOf(mark));
+      if (tiers.length) add(b,'span',tiers.join('')).className = 'tiers';
+      if (mark.includes('†')) add(b,'span','†').className = 'tiers';
+      b.setAttribute('aria-label',client.title+', '+idOf(row)+': '+statusOf(mark)
+        +(tiers.length ? '. Known from: '+tiers.map((c) => tierNames[c]).join(', ') : '')
+        +(mark.includes('†') ? ". From the client's record for this revision" : '')+'.');
       b.title=b.getAttribute('aria-label');
       b.onclick=() => inspect(row,i,b);
     }

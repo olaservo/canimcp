@@ -132,12 +132,34 @@ const skills = skillCatalog.entries.map((s) => {
   };
 });
 
+/**
+ * A client card in the order a reader wants it: the description, a list of
+ * the sections, the capability tables, the research notes, the rest of the
+ * evidence, then the metadata the card opens with.
+ */
+function clientPageOrder(md) {
+  const [intro, ...sections] = md.split(/\n(?=## )/);
+  const title = (s) => s.match(/^## (.+)$/m)[1].trim();
+  const rank = (s) => {
+    const t = title(s);
+    if (t === 'Capabilities' || /^On \d{4}-\d{2}-\d{2}$/.test(t)) return 0;
+    if (t === 'Research notes') return 1;
+    return t === 'At a glance' || t === 'Provenance' ? 3 : 2;
+  };
+  const ordered = sections
+    .map((s) => (title(s) === 'At a glance' ? s.replace('## At a glance', '## Details').replace(/\(see below\)/g, '(see above)').replace(/" below \|/, '" above |') : s))
+    .map((s, i) => [rank(sections[i]), i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , s]) => s.trimEnd());
+  const contents = ordered.map((s) => `[${title(s)}](#${title(s).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-')})`).join(' · ');
+  return `${intro.trimEnd()}\n\n${contents}\n\n${ordered.join('\n\n')}\n`;
+}
+
 // Client cards, and the two generated cross-client cards.
 const cardFiles = readdirSync(join(root, 'cards')).filter((f) => f.endsWith('.md')).sort();
 for (const f of cardFiles) {
   const id = f.slice(0, -3);
   if (id === 'tool-results') continue;
-  const md = siteLinks(read('cards', f), 'cards', `cards/${f}`);
+  const card = siteLinks(read('cards', f), 'cards', `cards/${f}`);
+  const md = card.includes('\n## At a glance\n') ? clientPageOrder(card) : card;
   page({ url: cardUrl(id), title: h1(md), description: firstParagraph(md), md, lastmod: lastmod(`cards/${f}`) });
 }
 
@@ -431,7 +453,7 @@ const RESEARCH_SECTIONS = [
     url: '/research/',
     title: 'Research notes',
     description: 'Distinctive MCP client behavior and the conditions that qualify feature support.',
-    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a><a id="assumptions-we-revisited"></a><a id="misconceptions"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\n${sections}\n`,
+    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a><a id="assumptions-we-revisited"></a><a id="misconceptions"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\nAcross clients: [Tool result handling, verified](/tool-results) · [Tool result handling, read from source](${SOURCE_READS}) · [Skill catalogs, read from source](${SKILL_CATALOGS}) · [Capabilities observed in traffic](/observed)\n\n${sections}\n`,
     lastmod: newest(pages.filter((p) => p.url.startsWith('/research/')).map((p) => p.lastmod)),
   });
 }
@@ -450,9 +472,9 @@ page({
   lastmod: lastmod('scripts/lib/api-files.js', 'data', 'schema'),
 });
 
-// The home page is a placeholder until launch. The registry overview is at /registry.
+// The home page is hand-written HTML with the same content as web/index.md. The registry overview is at /registry.
 page({
-  url: '/', title: 'canimcp.io', description: 'Pardon our dust! Come back soon! canimcp.io is a personal project, not an official Model Context Protocol site.',
+  url: '/', title: 'canimcp.io', description: 'Which MCP clients support what, and how each claim is known. Start from a question, the compatibility matrix, the client list or the research notes. A personal project, not an official Model Context Protocol site.',
   md: read('web', 'index.md'), html: read('web', 'construction.html'), lastmod: lastmod('web/index.md', 'web/construction.html'),
 });
 
@@ -494,7 +516,8 @@ marked.use({
 
 const themeJs = read('web', 'theme.js').replace(/^\/\/.*\n/, '');
 
-// Shown on every page, in its Markdown copy and in llms.txt while the site is in development.
+// While the site is in development: one collapsed line on every HTML page, open on About,
+// and in full in each Markdown copy and in llms.txt.
 const PROVISIONAL = 'Alpha: work in progress. canimcp is an alpha, built by one person and changing often. Statuses, notes and probe results may be incomplete or inaccurate, and pages, data and the API can change without notice. Check the cited source before relying on a claim, and send corrections through the contact page.';
 const PROVISIONAL_MD = `> **${PROVISIONAL.replace('contact page', `[contact page](${ORIGIN}/contact)`)}**\n`;
 
@@ -552,13 +575,14 @@ ${p.url === '/research/assessments' ? '<script src="/assessments.js" defer></scr
 <script>${themeJs}</script>
 ${jsonLd}</head>
 <body>
-${p.matrix ? '<details class="matrix-alpha"><summary>Alpha · About this data</summary>' : '<aside class="provisional" role="note">'} <strong class="provisional-title">Alpha: work in progress</strong> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}${p.matrix ? '</details>' : '</aside>'}
+<details class="provisional"${p.url === '/about' ? ' open' : ''}><summary>Alpha · About this data</summary> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}</details>
 <nav aria-label="Site">
-<a href="/registry">canimcp</a><a href="/capabilities/">Full matrix</a><a href="/standings">Standings</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
+<a href="/registry">canimcp</a><a href="/capabilities/">Matrix</a><a href="/clients/">Clients</a><a href="/research/">Research</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
 </nav>
 <main>
 ${body}</main>
 <footer>
+<p><a href="/standings">Standings</a> · <a href="/tool-results">Tool results</a> · <a href="${SKILL_CATALOGS}">Skill catalogs</a> · <a href="/observed">Observed in traffic</a> · <a href="/api">API</a></p>
 <p>Updated ${p.lastmod}.${robots ? '' : ` <a href="${mdPath(p.url)}">This page as Markdown</a>.`} <a href="/llms.txt">llms.txt</a>. <a href="${REPO}">Source on GitHub</a>. Data and writing under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/contact">Contact</a>. <a href="/privacy">Privacy</a>.</p>
 </footer>
 </body>
@@ -710,12 +734,20 @@ canimcp is a registry of Model Context Protocol clients. A capability carries ev
 - To find out what a client does with a tool result: which of \`content\` and \`structuredContent\` reaches the model.
 - To see where a client's declared capabilities, its source and its observed traffic disagree.
 
-For one client, fetch \`${ORIGIN}/data/clients/<id>.json\` or its page below. Every page is Markdown at the URL with \`.md\` appended, and at the page URL with \`Accept: text/markdown\`. Nothing here needs authentication.
+## Fastest routes
+
+- MCP server: \`${api.mcpUrl}\`, Streamable HTTP, read-only, no authentication, ${MCP_TOOLS.length} tools; [server card](${abs(MCP_SERVER.cardPath)})
+- Agent Skills: ${skills.map((s) => `[${s.name}](${s.url})`).join(', ')}, listed in the [Agent Skills index](${abs('/.well-known/agent-skills/index.json')}); the MCP server serves the same skills at \`skill://\` URIs
+- One client as JSON: \`${ORIGIN}/data/clients/<id>.json\`; the ids are in the [client index](${abs('/data/clients/index.json')})
+- One capability as JSON: \`${ORIGIN}/data/capabilities/<slug>.json\`; the slug is the capability id with dots and slashes as hyphens, listed in the [capability index](${abs('/data/capabilities/index.json')})
+- One capability as a page: \`${ORIGIN}/capabilities/<slug>.md\`; \`/capabilities/<id>.md\` redirects there
+
+Every page is Markdown at the URL with \`.md\` appended, and at the page URL with \`Accept: text/markdown\`. Nothing here needs authentication.
 
 ## Clients
 
-${clientPages.map((p) => mdLink(p.title, p.url, p.description)).join('\n')}
-- [All clients](${abs('/clients/llms.txt')}): the section index
+${clientPages.map((p) => mdLink(p.title, p.url)).join('\n')}
+- [All clients](${abs('/clients/llms.txt')}): the section index, with a description of each client
 
 ## Across clients
 
@@ -745,8 +777,6 @@ ${mdLink('Research notes', '/research/', 'client idiosyncrasies and nuances of f
 ## API
 
 ${mdLink('Data API', '/api', 'the JSON above as an API: endpoints, examples, errors and versioning')}
-- MCP server: \`${api.mcpUrl}\`, Streamable HTTP, read-only, no authentication, ${MCP_TOOLS.length} tools; [server card](${abs(MCP_SERVER.cardPath)})
-- [Agent Skills index](${abs('/.well-known/agent-skills/index.json')}): ${skills.map((s) => `[${s.name}](${s.url})`).join(', ')}; the MCP server serves the same skills at \`skill://\` URIs
 - [OpenAPI description](${abs('/openapi.json')}): OpenAPI 3.1, ${api.operations.length} operations, no authentication
 - [API catalog](${abs('/.well-known/api-catalog')}): RFC 9727 linkset
 - [ARD catalog](${abs('/.well-known/ard.json')}): Agentic Resource Discovery entries

@@ -9,6 +9,12 @@ import { DEFINITION_KINDS } from './capability-index.js';
 
 const STATUS_MARK = { full: '●', partial: '◐', 'opt-in': '◇', unsupported: '○', untested: '·' };
 const TIER_LETTER = { read: 'R', verified: 'V', observed: 'O', declared: 'D' };
+// A matrix cell with evidence and no status in the registry.
+const NO_STATUS_MARK = '□';
+const MATRIX_KEY = [
+  ...[['full', 'Full'], ['partial', 'Partial'], ['opt-in', 'Opt-in'], ['unsupported', 'Unsupported'], ['untested', 'Untested']].map(([status, label]) => [status, STATUS_MARK[status], label]),
+  ['none', NO_STATUS_MARK, 'Evidence, no status'], ['empty', '—', 'Not recorded'],
+];
 const MODEL_API = { anthropic: 'Anthropic Messages', chat: 'Chat Completions', responses: 'Responses', gemini: 'Gemini' };
 const IMAGE_OUTCOME = { 'image-part': 'image part', 'base64-text': 'base64 pasted into text', absent: 'dropped' };
 const cellText = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
@@ -230,7 +236,7 @@ export function matrixPage(index, { origin, views = [index.revision], omitted = 
   const L = [];
   L.push(interactive ? '# Full compatibility matrix' : baseline ? '# Capabilities' : `# Capabilities on ${index.revision}`, '');
   L.push(`Which MCP clients support what${baseline ? '' : ` when the server's newest revision is ${code(index.revision)}`}. ${index.capabilities.length} capabilities down, the ${columns.length} clients with a registry entry across. Each capability links to a page with the evidence behind every cell.`, '');
-  L.push('[Client standings](/standings) ranks clients by how many current protocol and extension rows have full support recorded.', '');
+  L.push('[Client standings](/standings) ranks clients by how many current protocol and extension rows have full support recorded. [Tool result handling, verified](/tool-results) has what reached the model when each client called a tool. [Capabilities observed in traffic](/observed) has what clients declare in real traffic.', '');
   if (views.length > 1) L.push(revisionSwitch(index.revision, views), '');
   const marks = [
     `A client negotiates the newest revision it speaks at or below the server's. A column marked * negotiates an older one than ${code(index.revision)} and shows that revision: ${older.length ? older.map((s) => `${cellText(s.title)} (${code(s.revision)})`).join(', ') : 'none'}.`,
@@ -242,17 +248,20 @@ export function matrixPage(index, { origin, views = [index.revision], omitted = 
   if (interactive) L.push('<details class="matrix-guide"><summary>How to read the matrix</summary>', '');
   L.push(marks, '');
   if (interactive) L.push('</details>', '');
-  L.push('A cell is the status the registry records, then the tiers it is known from: **R** read, **V** verified, **O** observed, **D** declared. ● full, ◐ partial, ◇ opt-in, ○ unsupported, · untested. An empty cell means nothing is recorded, which is not the same as unsupported.', '');
   if (interactive) {
+    L.push(`<ul class="matrix-key">${MATRIX_KEY.map(([status, mark, label]) => `<li><span class="mark s-${status}">${mark}</span> ${label}</li>`).join('')}</ul>`, '');
+    L.push('The small letters after a mark are the tiers the cell is known from: **R** read, **V** verified, **O** observed, **D** declared. Not recorded is not the same as unsupported.', '');
     L.push('<div id="matrix-tools"></div>', '');
+  } else {
+    L.push(`A cell is the status the registry records, then the tiers it is known from: **R** read, **V** verified, **O** observed, **D** declared. ● full, ◐ partial, ◇ opt-in, ○ unsupported, · untested. ${NO_STATUS_MARK} means there is evidence and the registry records no status. An empty cell means nothing is recorded, which is not the same as unsupported.`, '');
   }
   L.push(`| Capability | Since | ${columns.map((s) => `[${cellText(s.title)}](${local(s.page, origin)})${s.revision < index.revision ? ' *' : ''}`).join(' | ')} |`);
   L.push(`|---|---|${columns.map(() => '---').join('|')}|`);
   for (const cap of index.capabilities) {
     const row = columns.map((s) => {
       const c = cap.subjects[s.id];
-      if (!c) return '';
-      return `${STATUS_MARK[c.status] ?? ''} ${c.tiers.map((t) => TIER_LETTER[t]).join('')}${c.revisionRecord ? ' †' : ''}`.trim();
+      if (!c || (c.status === undefined && !c.tiers.length)) return '';
+      return `${STATUS_MARK[c.status] ?? NO_STATUS_MARK} ${c.tiers.map((t) => TIER_LETTER[t]).join('')}${c.revisionRecord ? ' †' : ''}`.trim();
     });
     L.push(`| ${link(cap)} | ${cap.lifecycle?.introducedIn ? code(cap.lifecycle.introducedIn) : ''} | ${row.join(' | ')} |`);
   }
