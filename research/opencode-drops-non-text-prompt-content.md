@@ -12,14 +12,14 @@ specVersions:
 sources:
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/plugin/command.ts, MCP prompts registered as commands
-    commit: e243abbf
+    commit: 5f9e262c
     path: packages/core/src/plugin/command.ts:Plugin,promptMessageText
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, prompts listing
-    commit: e243abbf
+    commit: 5f9e262c
     path: packages/core/src/mcp/client.ts:connect
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 ---
@@ -46,6 +46,6 @@ Arguments are filled by index rather than by name. Each declared argument gets t
 
 This is fine for a one-argument prompt and gets worse as arguments accumulate, particularly where several are optional — there is no way to supply the third without supplying the first two.
 
-## Why it is a nuance and not a gap
+## Why it is a nuance
 
 Nothing here is a spec violation. A client may render a prompt however it likes, and reducing prompts to a text template is a defensible fit for a terminal agent. But a matrix cell reading "prompts: yes" carries the implication that a server's prompts arrive intact, and for any prompt that is not pure text they do not.

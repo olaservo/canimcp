@@ -15,35 +15,35 @@ specVersions:
 sources:
   - url: https://github.com/mcp-use/mcp-use
     title: libraries/python/pyproject.toml, the mcp requirement
-    commit: 76cf4c23
+    commit: 316afb62
     path: libraries/python/pyproject.toml
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mcp-use/mcp-use
     title: Python BaseConnector, clientInfo, roots and the list methods
-    commit: 76cf4c23
+    commit: 316afb62
     path: libraries/python/mcp_use/client/connectors/base.py:BaseConnector
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mcp-use/mcp-use
     title: Python HttpConnector, default OAuth and the SSE fallback
-    commit: 76cf4c23
+    commit: 316afb62
     path: libraries/python/mcp_use/client/connectors/http.py:HttpConnector,HttpConnector.connect
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mcp-use/mcp-use
     title: Python connector factory, auth defaults to an empty dict
-    commit: 76cf4c23
+    commit: 316afb62
     path: libraries/python/mcp_use/client/config.py:create_connector_from_config
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mcp-use/mcp-use
     title: Python WebSocketConnector, the hand-written request path
-    commit: 76cf4c23
+    commit: 316afb62
     path: libraries/python/mcp_use/client/connectors/websocket.py:WebSocketConnector
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, LATEST_PROTOCOL_VERSION and the supported list
     path: mcp/types.py
     date: 2026-11-20
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 related:
   - mcp-use-picks-the-protocol-era-by-transport
   - strands-python-speaks-two-sdk-majors

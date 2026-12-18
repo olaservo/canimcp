@@ -1,6 +1,6 @@
 # ChatGPT
 
-OpenAI's chat product. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. Its tool calls in the feed are split: 53.8% at 2025-11-25, 46.2% at 2026-07-28. Apify's record is under the wire name ChatGPT. The traffic is under openai-mcp, which the feed labels OpenAI ChatGPT, and that label is what joins the two.
+OpenAI's chat product. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. Its tool calls in the feed are split: 83.9% at 2026-07-28, 16.1% at 2025-11-25. Apify's record is under the wire name ChatGPT. The traffic is under openai-mcp, which the feed labels OpenAI ChatGPT, and that label is what joins the two.
 
 ## At a glance
 
@@ -8,6 +8,7 @@ OpenAI's chat product. Closed source, so nothing here is a read. The entry joins
 |---|---|
 | Registry id | `chatgpt` |
 | Vendor | OpenAI |
+| Curated declarations | [Apify’s client capability index at 2b28e97](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) |
 | Kind | host. A shipped application. A capability row is what it declares and implements. |
 | Category | chat |
 | Licence | closed source |
@@ -15,7 +16,7 @@ OpenAI's chat product. Closed source, so nothing here is a read. The entry joins
 | Wire names | `openai-mcp`, `ChatGPT` |
 | Speaks | `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
-| In traffic | evalstate/mcp-clients, window ending 2026-11-26 (see below) |
+| In traffic | evalstate/mcp-clients, window ending 2026-12-09 (see below) |
 
 ## Capabilities
 
@@ -56,7 +57,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Observed in traffic
 
-From `evalstate/mcp-clients` at [`f492b6dd`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/f492b6ddd3fc37c4026db822ecf9f0c70b3edd4c/reports/dashboard-v1.json), report generated 2026-11-27, window 2026-09-28 to 2026-11-26. Grouped as `openai` from wire names `openai-mcp`. Tool calls by revision over the 30 days to 2026-11-26: `2026-07-28` 66.1%, `2025-11-25` 33.9%, `2025-03-26` <0.1%.
+From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`6a13a612`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/6a13a612cc942d55a1cfff8b0e5e9e8d87f2755a/reports/dashboard-v1.json), report generated 2026-12-10, window 2026-10-11 to 2026-12-09. Grouped as `openai` from wire names `openai-mcp`. Tool calls by revision over the 30 days to 2026-12-09: `2026-07-28` 83.9%, `2025-11-25` 16.1%, `2025-03-26` <0.1%.
 
 | Capability | Observed | At | Registry | Note |
 |---|---|---|---|---|

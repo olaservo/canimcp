@@ -14,26 +14,26 @@ specVersions:
 sources:
   - url: https://github.com/zed-industries/zed
     title: crates/agent_servers/src/acp/v2.rs, building SessionContext.mcp_servers
-    commit: 344bcda0
+    commit: 11f973cc
     path: crates/agent_servers/src/acp/v2.rs:AcpV2Connection.session_context
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/zed-industries/zed
-    title: crates/agent_servers/src/acp/v1.rs, mcp_servers_for_project
-    commit: 344bcda0
-    path: crates/agent_servers/src/acp/v1.rs:mcp_servers_for_project
-    date: 2026-12-06
+    title: crates/agent_servers/src/acp/v1.rs, mcp_server and mcp_servers_for_project
+    commit: 11f973cc
+    path: crates/agent_servers/src/acp/v1.rs:mcp_server,AcpConnection.mcp_servers_for_project
+    date: 2026-12-18
   - url: https://github.com/zed-industries/zed
     title: crates/agent_servers/src/acp.rs, mcp_configurations_for_project
-    commit: 344bcda0
+    commit: 11f973cc
     path: crates/agent_servers/src/acp.rs:mcp_configurations_for_project
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/zed-industries/zed
     title: crates/project/src/context_server_store.rs, OAuth session in the keychain
-    commit: 344bcda0
+    commit: 11f973cc
     path: crates/project/src/context_server_store.rs:ContextServerStore.create_context_server
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 related:
   - zed-hand-writes-its-mcp-client-and-answers-no-server-requests
 ---
@@ -42,7 +42,7 @@ related:
 
 Zed has two kinds of agent. The built-in Zed agent uses Zed's own MCP client in `crates/context_server`, and the `zed` entry's rows describe that client. External agents run as separate processes that speak ACP, and Zed does not proxy MCP for them.
 
-For an ACP session, Zed converts each configured context server into an ACP `McpServer` entry and sends the list in the new-session or load-session request. A stdio or extension server becomes `McpServer::Stdio` with its command path, args and env. A url server becomes `McpServer::Http` with its URL and the static `headers` map. The v2 connection includes each kind only when the agent advertises the matching `mcp.stdio` or `mcp.http` capability, and it requires an absolute command path. The v1 path sends both kinds unconditionally.
+For an ACP session, Zed converts each configured context server into an ACP `McpServer` entry and sends the list in the new-session or load-session request. A stdio or extension server becomes `McpServer::Stdio` with its command path, args and env. A url server becomes `McpServer::Http` with its URL and the static `headers` map. The v2 connection includes each kind only when the agent advertises the matching `mcp.stdio` or `mcp.http` capability, and it requires an absolute command path. The v1 path always sends stdio servers, and since Zed 1.33.0 it sends HTTP servers only when the agent advertises `mcpCapabilities.http`.
 
 The external agent then connects to those servers with its own MCP client. Its wire name, declared capabilities, protocol revision and tool result handling are that agent's, and Zed sees only the ACP tool call updates the agent reports.
 

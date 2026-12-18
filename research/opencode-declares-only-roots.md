@@ -25,13 +25,11 @@ sources:
     date: 2026-08-24
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, the capabilities passed to Client
-    commit: e243abbf
+    commit: 5f9e262c
     path: packages/core/src/mcp/client.ts:initialize
-    date: 2026-12-06
+    date: 2026-12-18
 status: stale
 lastVerified: 2026-11-26
-related:
-  - utilized-capability-declarations
 ---
 
 # opencode declares roots and nothing else, with sampling, elicitation and tasks commented out

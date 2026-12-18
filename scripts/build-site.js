@@ -24,6 +24,7 @@ import {
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { API_CATALOG_TYPE, OPENAPI_TYPE, buildApiFiles, checkApiFiles } from './lib/api-files.js';
+import { buildStandings, standingsPage } from './lib/standings.js';
 import { buildCapabilityIndex } from './lib/capability-index.js';
 import { capabilityJson, capabilityPage, indexJson, matrixPage, matrixUrl } from './lib/capability-pages.js';
 import { revisionViews } from './lib/capabilities.js';
@@ -84,6 +85,8 @@ const h1 = (md) => (md.match(/^# (.+)$/m) || [, ''])[1].trim();
 // --- links ------------------------------------------------------------------
 
 const cardUrl = (id) => (id === 'observed' || id === 'tool-results' ? `/${id}` : `/clients/${id}`);
+const SOURCE_READS = '/tool-results/source-reads';
+const SKILL_CATALOGS = '/skill-catalogs';
 
 /** Rewrites a source file's relative links to site paths. `from` is `cards` or `research`. */
 function siteLinks(md, from, label) {
@@ -129,12 +132,34 @@ const skills = skillCatalog.entries.map((s) => {
   };
 });
 
+/**
+ * A client card in the order a reader wants it: the description, a list of
+ * the sections, the capability tables, the research notes, the rest of the
+ * evidence, then the metadata the card opens with.
+ */
+function clientPageOrder(md) {
+  const [intro, ...sections] = md.split(/\n(?=## )/);
+  const title = (s) => s.match(/^## (.+)$/m)[1].trim();
+  const rank = (s) => {
+    const t = title(s);
+    if (t === 'Capabilities' || /^On \d{4}-\d{2}-\d{2}$/.test(t)) return 0;
+    if (t === 'Research notes') return 1;
+    return t === 'At a glance' || t === 'Provenance' ? 3 : 2;
+  };
+  const ordered = sections
+    .map((s) => (title(s) === 'At a glance' ? s.replace('## At a glance', '## Details').replace(/\(see below\)/g, '(see above)').replace(/" below \|/, '" above |') : s))
+    .map((s, i) => [rank(sections[i]), i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , s]) => s.trimEnd());
+  const contents = ordered.map((s) => `[${title(s)}](#${title(s).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-')})`).join(' · ');
+  return `${intro.trimEnd()}\n\n${contents}\n\n${ordered.join('\n\n')}\n`;
+}
+
 // Client cards, and the two generated cross-client cards.
 const cardFiles = readdirSync(join(root, 'cards')).filter((f) => f.endsWith('.md')).sort();
 for (const f of cardFiles) {
   const id = f.slice(0, -3);
   if (id === 'tool-results') continue;
-  const md = siteLinks(read('cards', f), 'cards', `cards/${f}`);
+  const card = siteLinks(read('cards', f), 'cards', `cards/${f}`);
+  const md = card.includes('\n## At a glance\n') ? clientPageOrder(card) : card;
   page({ url: cardUrl(id), title: h1(md), description: firstParagraph(md), md, lastmod: lastmod(`cards/${f}`) });
 }
 
@@ -164,11 +189,95 @@ const toolResultPages = [];
     });
   }
   const list = toolResultPages.map((p) => `- [${p.title}](/tool-results/${p.slug}): ${p.summary}`).join('\n');
-  const md = `${head}\n\n## Every record\n\nThe full verdict line per run, with a link to the record and its captures, one page per client.\n\n${list}\n`;
+  const md = `${head}\n\n## Read from source\n\n[Tool result handling, read from source](${SOURCE_READS}) shows what each client's code does with the same fields, with one note per client.\n\n## Every record\n\nThe full verdict line per run, with a link to the record and its captures, one page per client.\n\n${list}\n`;
   page({ url: '/tool-results', title: h1(md), description: firstParagraph(md), md, lastmod: mod });
 }
 
+// Source reads: research/tool-results/summary.md, and one page per note
+// listed in sources.json, with the checklist and the Claude issue reports.
+{
+  const dir = ['research', 'tool-results'];
+  const sources = Object.entries(readJson(...dir, 'sources.json'));
+  const extra = { 'CHECKLIST.md': 'checklist', 'claude-tool-result-issues.md': 'claude-issues' };
+  const noteUrl = Object.fromEntries([
+    ...sources.map(([name, s]) => [s.note, `${SOURCE_READS}/${name}`]),
+    ...Object.entries(extra).map(([file, slug]) => [file, `${SOURCE_READS}/${slug}`]),
+  ]);
+  const links = (md, label) => md.replace(/\]\((?!https?:|mailto:|#|\/)([^)\s]+)\)/g, (_, target) => {
+    const [path, frag = ''] = target.split('#');
+    const hash = frag ? `#${frag}` : '';
+    if (noteUrl[path]) return `](${noteUrl[path]}${hash})`;
+    if (path === 'summary.md') return `](${SOURCE_READS}${hash})`;
+    if (path === '../../cards/tool-results.md') return `](/tool-results${hash})`;
+    if (path.startsWith('../../probe/')) return `](${REPO}/blob/main/${path.slice(6)}${hash})`;
+    if (/^[\w.-]+$/.test(path)) return `](${REPO}/blob/main/${dir.join('/')}/${path}${hash})`;
+    throw new Error(`${label}: no site path for relative link "${target}"`);
+  });
+  const notePage = (file, lead) => {
+    // A root-relative link in a note is quoted upstream text, so only its label is kept.
+    const text = read(...dir, file).replace(/\[([^\[\]]+)\]\(\/[^)\s]*\)/g, '$1');
+    const md = links(text, `${dir.join('/')}/${file}`).replace(/^(# .+)$/m, `$1\n\n${lead}`);
+    page({ url: noteUrl[file], title: h1(md), description: firstParagraph(md.replace(lead, '')), md, lastmod: lastmod(`${dir.join('/')}/${file}`) });
+    return h1(md);
+  };
+  const back = `[All clients](${SOURCE_READS}) · [Probe results](/tool-results)`;
+  const rows = sources.map(([name, s]) => {
+    const pin = `[\`${s.commit}\`](${s.repo}/commit/${s.commit})`;
+    notePage(s.note, `Source read at ${pin}. ${back}`);
+    return `- [${name}](${noteUrl[s.note]}): read at ${pin}`;
+  });
+  for (const file of Object.keys(extra)) rows.push(`- [${notePage(file, back)}](${noteUrl[file]})`);
+  rows.push(`- [Refresh history](${REPO}/blob/main/${dir.join('/')}/refresh-history.md)`);
+  const md = `${links(read(...dir, 'summary.md'), `${dir.join('/')}/summary.md`).trimEnd()}\n\n## Source notes\n\n${rows.join('\n')}\n`;
+  page({ url: SOURCE_READS, title: h1(md), description: firstParagraph(md), md, lastmod: lastmod(dir.join('/')) });
+}
+
+// Skill catalogs: research/skill-catalogs/ holds one note per client and two
+// hand-written HTML pages, published as they are apart from their links.
+{
+  const dir = 'research/skill-catalogs';
+  const sources = Object.entries(readJson(dir, 'sources.json'));
+  const htmlPages = {
+    'skills_catalog_regimes.html': ['regimes', 'How eight agent projects limit the size of the skills list they give the model, with figures.'],
+    'skills_catalog_constructed.html': ['constructed', 'The skills catalog text each client writes into context, with examples from source.'],
+  };
+  const siteUrl = Object.fromEntries([
+    ...Object.entries(htmlPages).map(([file, [slug]]) => [file, `${SKILL_CATALOGS}/${slug}`]),
+    ...sources.map(([name, s]) => [s.note, `${SKILL_CATALOGS}/${name}`]),
+  ]);
+  const links = (md, label) => md.replace(/\]\((?!https?:|mailto:|#|\/)([^)\s]+)\)/g, (_, target) => {
+    const [path, frag = ''] = target.split('#');
+    const hash = frag ? `#${frag}` : '';
+    if (siteUrl[path]) return `](${siteUrl[path]}${hash})`;
+    if (existsSync(join(root, dir, path))) return `](${REPO}/blob/main/${dir}/${path}${hash})`;
+    throw new Error(`${label}: no site path for relative link "${target}"`);
+  });
+  const rows = sources.map(([name, s]) => {
+    const pin = `[\`${s.commit}\`](${s.repo}/commit/${s.commit})`;
+    const lead = `Source read at ${pin}. [All skill catalog notes](${SKILL_CATALOGS})`;
+    const md = links(read(dir, s.note), `${dir}/${s.note}`).replace(/^(# .+)$/m, `$1\n\n${lead}`);
+    page({ url: siteUrl[s.note], title: h1(md), description: firstParagraph(md.replace(lead, '')), md, lastmod: lastmod(`${dir}/${s.note}`) });
+    return `- [${h1(md)}](${siteUrl[s.note]}): read at ${pin}`;
+  });
+  for (const [file, [slug, description]] of Object.entries(htmlPages)) {
+    const html = read(dir, file).replace(/href="(skills_catalog_[a-z]+\.html)"/g, (_, f) => `href="${siteUrl[f]}"`);
+    const title = html.match(/<title>([^<]+)<\/title>/)[1];
+    const md = `# ${title}\n\n${description}\n\nThis page is HTML, with figures: ${ORIGIN}${siteUrl[file]}. The same findings are in the notes it draws on.\n\n${rows.join('\n')}\n`;
+    page({ url: `${SKILL_CATALOGS}/${slug}`, title, description, md, html, lastmod: lastmod(`${dir}/${file}`) });
+  }
+  const md = `${links(read(dir, 'README.md'), `${dir}/README.md`).trimEnd()}\n\n## Source notes\n\n${rows.join('\n')}\n`;
+  page({ url: SKILL_CATALOGS, title: h1(md), description: firstParagraph(md), md, lastmod: lastmod(dir) });
+}
+
 // Research notes.
+const assessmentOutcome = { met: 'Met', 'not-met': 'Not met' };
+function assessmentLinks(assessment) {
+  const clauses = assessment.clauses.map((url) => {
+    const revision = new URL(url).pathname.match(/\d{4}-\d{2}-\d{2}/)?.[0];
+    return `[Spec${revision ? ' ' + revision : ' clause'}](${url})`;
+  });
+  return [...clauses, `[Evidence](${assessment.evidence})`].join(' · ');
+}
 const notes = [];
 const noteFiles = readdirSync(join(root, 'research')).filter((f) => f.endsWith('.md')).sort();
 for (const f of noteFiles) {
@@ -189,6 +298,12 @@ for (const f of noteFiles) {
     fm.specVersions?.length && `Revisions: ${fm.specVersions.map((v) => `\`${v}\``).join(', ')}`,
   ].filter(Boolean).join(' · ');
   body = body.replace(/^(# .+)$/m, `$1\n\n${meta}`);
+
+  if (fm.specAssessments?.length) {
+    const findings = fm.specAssessments.map((a) =>
+      `- **${assessmentOutcome[a.outcome]} · ${a.level}** — ${a.finding} ${assessmentLinks(a)}`);
+    body += `\n\n## Spec assessments\n\n${findings.join('\n')}`;
+  }
 
   if (fm.sources?.length && !/^## Sources$/m.test(body)) {
     const items = fm.sources.map((s) => {
@@ -215,15 +330,18 @@ const observedOverlays = readdirSync(join(root, 'data', 'observed')).filter((f) 
 // One index per protocol revision with records: the baseline, then each older
 // revision some entry has byProtocolVersion records for.
 const spec = readJson('data', 'spec-versions.json');
+const glossary = readJson('data', 'capability-definitions.json');
 const views = revisionViews(clients, spec);
 const indexAt = (revision, seed) => buildCapabilityIndex({
-  clients, spec, verified, observed: observedOverlays,
+  clients, spec, glossary, verified, observed: observedOverlays,
   probeClients: readJson('probe', 'registry', 'clients.json').clients, probeSdks: readJson('probe', 'registry', 'sdks.json').sdks,
   notes, origin: ORIGIN, revision, seed,
 });
 const olderIndexes = Object.fromEntries(views.slice(1).map((v) => [v, indexAt(v)]));
 // A capability recorded only on an older revision still gets a page.
 const capIndex = indexAt(views[0], Object.values(olderIndexes).flatMap((i) => i.capabilities.map((c) => c.id)));
+const standings = buildStandings(capIndex);
+page({ url: '/standings', title: 'Client standings', description: standings.coverage, md: standingsPage(standings), lastmod: lastmod('data') });
 {
   const slugs = new Set(capIndex.capabilities.map((c) => c.slug));
   if (slugs.size !== capIndex.capabilities.length) throw new Error('two capability ids share a page slug');
@@ -233,11 +351,22 @@ const capIndex = indexAt(views[0], Object.values(olderIndexes).flatMap((i) => i.
     const md = capabilityPage(cap, capIndex, { origin: ORIGIN, noteTitles, views, at: olderIndexes });
     page({ url: `/capabilities/${cap.slug}`, title: `${cap.id} support in MCP clients`, description: firstParagraph(md), md: `${md}\n`, lastmod: mod });
   }
+  const observedSources = observedOverlays.map((overlay) => ({
+    source: overlay.source, url: overlay.url,
+    capabilitiesByClient: Object.fromEntries(overlay.clients.filter((c) => c.registryId).map((c) => [c.registryId, Object.keys(c.capabilities)])),
+  }));
   for (const [revision, index] of [[views[0], capIndex], ...Object.entries(olderIndexes)]) {
     const omitted = capIndex.subjects.filter((s) => s.registry && !index.subjects.some((o) => o.id === s.id));
-    const md = matrixPage(index, { origin: ORIGIN, views, omitted });
-    const title = revision === views[0] ? 'Capabilities' : `Capabilities on ${revision}`;
-    page({ url: matrixUrl(revision, views), title, description: firstParagraph(md), md: `${md}\n`, lastmod: mod });
+    const report = observedOverlays.find((o) => o.source === 'evalstate/mcp-clients');
+    const credit = [`Curated declarations from [Apify](https://github.com/apify/mcp-client-capabilities).`,
+      report && `Observed client data from [evalstate](https://huggingface.co/datasets/evalstate/mcp-clients) on Hugging Face ([pinned report](${report.url})).`,
+      '[Sources and other matrices](/about#other-ways-to-compare-clients).'].filter(Boolean).join(' ');
+    const md = matrixPage(index, { origin: ORIGIN, views, omitted, credit });
+    const title = revision === views[0] ? 'Full compatibility matrix' : `Compatibility matrix on ${revision}`;
+    const definitions = Object.fromEntries(index.capabilities.map((c) => [c.id, c.definition]));
+    const matrix = { revision, definitions, observedSources, clients: index.subjects.filter((s) => s.registry).map(({ id, title, revision }) => ({ id, title, revision })) };
+    page({ url: matrixUrl(revision, views), title, description: firstParagraph(md), md: `${md}\n`, lastmod: mod,
+      humanMd: matrixPage(index, { origin: ORIGIN, views, omitted, credit, interactive: true }), matrix });
   }
 }
 
@@ -283,35 +412,48 @@ page({
   lastmod: newest(pages.filter((p) => p.url.startsWith('/clients/')).map((p) => p.lastmod)),
 });
 
-// The research index: one table per kind of finding, then the same notes by client.
-const NOTE_KINDS = [
-  ['idiosyncrasy', 'Idiosyncrasies', 'One client behaves unlike the others.'],
-  ['nuance', 'Nuances', 'The status is right, and the behaviour has conditions that matter.'],
-  ['gap', 'Gaps', 'Something the spec or the ecosystem does not cover, or covers badly.'],
-  ['misconception', 'Misconceptions', 'A widely held belief about MCP that is wrong.'],
-  ['in-flight', 'In flight', 'Work under way in the spec repositories, a SEP or a working group.'],
+// The research index has one section per note kind.
+const RESEARCH_SECTIONS = [
+  ['idiosyncrasy', 'Idiosyncrasies', 'What does this client do its own way? These notes describe distinctive implementation choices.'],
+  ['nuance', 'Nuances', 'When can you rely on a supported feature? These notes describe the conditions and limits.'],
 ];
 {
   const capPage = Object.fromEntries(capIndex.capabilities.map((c) => [c.id, `/capabilities/${c.slug}`]));
   const titles = Object.fromEntries(clients.map(([id, c]) => [id, c.title]));
   const clientLink = (c) => (cardFiles.includes(`${c}.md`) ? `[${titles[c] ?? c}](${cardUrl(c)})` : titles[c] ?? c);
   const capLink = (c) => (capPage[c] ? `[\`${c}\`](${capPage[c]})` : `\`${c}\``);
-  const anchor = (label) => label.toLowerCase().replace(/\s+/g, '-');
-  const unknown = notes.filter((n) => !NOTE_KINDS.some(([k]) => k === n.fm.kind));
-  if (unknown.length) throw new Error(`research/${unknown[0].id}.md: kind "${unknown[0].fm.kind}" has no section on the research index`);
-  const groups = NOTE_KINDS.map(([kind, label, meaning]) => ({ label, meaning, list: notes.filter((n) => n.fm.kind === kind) })).filter((g) => g.list.length);
+  const noteFields = readJson('schema', 'research-note.schema.json').properties;
+  const unknown = notes.find((n) => !noteFields.kind.enum.includes(n.fm.kind));
+  if (unknown) throw new Error(`research/${unknown.id}.md: unknown kind "${unknown.fm.kind}"`);
+  const groups = RESEARCH_SECTIONS.map(([kind, label, meaning]) => ({
+    label, meaning, list: notes.filter((n) => n.fm.kind === kind),
+  })).filter((g) => g.list.length);
   const row = (n) => `| [${n.fm.title}](${n.url})${n.fm.status === 'current' ? '' : ` (${n.fm.status})`} | ${(n.fm.clients ?? []).map(clientLink).join(', ')} | ${(n.fm.capabilities ?? []).map(capLink).join(', ')} | ${n.fm.lastVerified ?? ''} |`;
   const sections = groups.map((g) => `## ${g.label}\n\n${g.meaning}\n\n| Note | Clients | Capabilities | Verified |\n|---|---|---|---|\n${g.list.map(row).join('\n')}`).join('\n\n');
-  const noteClients = [...new Set(notes.flatMap((n) => n.fm.clients ?? []))].sort();
-  const byClient = noteClients.map((c) => {
-    const list = notes.filter((n) => (n.fm.clients ?? []).includes(c));
-    return `| ${clientLink(c)} | ${list.length} | ${list.map((n) => `[${n.fm.title}](${n.url})`).join('<br>')} |`;
-  }).join('\n');
+  const assessmentRows = notes.flatMap(({ fm, url }) => (fm.specAssessments ?? []).map((a) =>
+    `| ${a.level} | ${assessmentOutcome[a.outcome]} | ${a.finding.replace(/\|/g, '\\|')} | [${fm.title.replace(/\|/g, '\\|')}](${url}#spec-assessments)${fm.status === 'current' ? '' : ' (' + fm.status + ')'} | ${assessmentLinks(a)} |`));
+  const assessmentIntro = '# Spec assessments\n\nThese research findings compare a specific client behavior with a dated MCP requirement. Each outcome applies to the cited implementation and clause. [Research notes](/research/).\n\n';
+  const assessmentTable = assessmentRows.length
+    ? ['| Level | Outcome | Finding | Note | Sources |', '|---|---|---|---|---|', ...assessmentRows].join('\n')
+    : 'No findings have a spec assessment yet.';
+  const levels = noteFields.specAssessments.items.properties.level.enum;
+  const assessmentFilters = `<form id="assessment-filters" hidden>
+<label>Requirement level <select name="level"><option value="">All levels</option>${levels.map((level) => `<option>${level}</option>`).join('')}</select></label>
+<label>Outcome <select name="assessment"><option value="">All outcomes</option>${Object.entries(assessmentOutcome).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}</select></label>
+<span role="status"></span>
+</form>`;
+  page({
+    url: '/research/assessments', title: 'Spec assessments', description: 'Research findings filtered by MCP requirement level and assessed outcome.',
+    md: assessmentIntro + assessmentTable + '\n',
+    humanMd: assessmentIntro + assessmentFilters + '\n\n' + assessmentTable + '\n',
+    lastmod: lastmod('research'),
+  });
+  const jumpLinks = groups.map((g) => `[${g.label}](#${g.label.toLowerCase()})`).join(' · ');
   page({
     url: '/research/',
     title: 'Research notes',
-    description: `${notes.length} notes on MCP client behaviour that a support matrix cannot express, each citing the source it was read from.`,
-    md: `# Research notes\n\n${notes.length} notes on client behaviour that a support matrix cannot express. Each cites the repository, commit and path it was read from.\n\n| Kind | Notes | What it is |\n|---|---|---|\n${groups.map((g) => `| [${g.label}](#${anchor(g.label)}) | ${g.list.length} | ${g.meaning} |`).join('\n')}\n\nThe same notes are listed [by client](#by-client) below. A note marked stale describes behaviour that has since changed.\n\n${sections}\n\n## By client\n\n| Client | Notes | Titles |\n|---|---|---|\n${byClient}\n`,
+    description: 'Distinctive MCP client behavior and the conditions that qualify feature support.',
+    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\nAcross clients: [Tool result handling, verified](/tool-results) · [Tool result handling, read from source](${SOURCE_READS}) · [Skill catalogs, read from source](${SKILL_CATALOGS}) · [Capabilities observed in traffic](/observed)\n\n${sections}\n`,
     lastmod: newest(pages.filter((p) => p.url.startsWith('/research/')).map((p) => p.lastmod)),
   });
 }
@@ -330,9 +472,9 @@ page({
   lastmod: lastmod('scripts/lib/api-files.js', 'data', 'schema'),
 });
 
-// The home page is a placeholder until launch. The registry overview is at /registry.
+// The home page is hand-written HTML with the same content as web/index.md. The registry overview is at /registry.
 page({
-  url: '/', title: 'canimcp.io', description: 'Pardon our dust! Come back soon! canimcp.io is a personal project, not an official Model Context Protocol site.',
+  url: '/', title: 'canimcp.io', description: 'Which MCP clients support what, and how each claim is known. Start from a question, the compatibility matrix, the client list or the research notes. A personal project, not an official Model Context Protocol site.',
   md: read('web', 'index.md'), html: read('web', 'construction.html'), lastmod: lastmod('web/index.md', 'web/construction.html'),
 });
 
@@ -341,7 +483,7 @@ const registry = page({
   title: SITE_NAME,
   description: TAGLINE,
   type: 'website',
-  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/): ${notes.length} notes on behaviour a matrix cannot express.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
+  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Client standings](/standings) ranks clients by recorded full feature support.\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Skill catalogs, read from source](${SKILL_CATALOGS}): how clients list installed skills for the model, and what they do as the list grows.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/) covers client idiosyncrasies and nuances of feature support.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
   lastmod: lastmod('web/registry.md'),
 });
 // The registry overview lists every other page, so it is as new as the newest of them.
@@ -374,14 +516,15 @@ marked.use({
 
 const themeJs = read('web', 'theme.js').replace(/^\/\/.*\n/, '');
 
-// Shown on every page, in its Markdown copy and in llms.txt while the site is in development.
+// While the site is in development: one collapsed line on every HTML page, open on About,
+// and in full in each Markdown copy and in llms.txt.
 const PROVISIONAL = 'Alpha: work in progress. canimcp is an alpha, built by one person and changing often. Statuses, notes and probe results may be incomplete or inaccurate, and pages, data and the API can change without notice. Check the cited source before relying on a claim, and send corrections through the contact page.';
 const PROVISIONAL_MD = `> **${PROVISIONAL.replace('contact page', `[contact page](${ORIGIN}/contact)`)}**\n`;
 
 function renderHtml(p, { robots } = {}) {
   if (p.html) return p.html;
   slugs = new Map();
-  const body = marked.parse(p.md).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
+  const body = marked.parse(p.humanMd ?? p.md).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
   const canonical = `${ORIGIN}${p.url}`;
   const title = p.url === '/registry' ? `${SITE_NAME}: MCP client support, with evidence` : `${p.title} · ${SITE_NAME}`;
   const jsonLd = p.url !== '/registry' ? '' : `<script type="application/ld+json">${JSON.stringify({
@@ -427,16 +570,19 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : `<link rel="canonical"
 <meta name="twitter:card" content="summary_large_image">
 `}<link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="stylesheet" href="/style.css">
+${p.matrix ? `<link rel="stylesheet" href="/matrix.css"><script type="application/json" id="matrix-data">${JSON.stringify(p.matrix).replace(/</g, '\\u003c')}</script><script src="/matrix.js" defer></script>` : ''}
+${p.url === '/research/assessments' ? '<script src="/assessments.js" defer></script>' : ''}
 <script>${themeJs}</script>
 ${jsonLd}</head>
 <body>
-<aside class="provisional" role="note"><strong class="provisional-title">Alpha: work in progress</strong> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}</aside>
+<details class="provisional"${p.url === '/about' ? ' open' : ''}><summary>Alpha · About this data</summary> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}</details>
+<nav aria-label="Site">
+<a href="/registry">canimcp</a><a href="/capabilities/">Matrix</a><a href="/clients/">Clients</a><a href="/research/">Research</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
+</nav>
 <main>
 ${body}</main>
-<nav aria-label="Site">
-<a href="/registry">canimcp</a><a href="/capabilities/">Capabilities</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
-</nav>
 <footer>
+<p><a href="/standings">Standings</a> · <a href="/tool-results">Tool results</a> · <a href="${SKILL_CATALOGS}">Skill catalogs</a> · <a href="/observed">Observed in traffic</a> · <a href="/api">API</a></p>
 <p>Updated ${p.lastmod}.${robots ? '' : ` <a href="${mdPath(p.url)}">This page as Markdown</a>.`} <a href="/llms.txt">llms.txt</a>. <a href="${REPO}">Source on GitHub</a>. Data and writing under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/contact">Contact</a>. <a href="/privacy">Privacy</a>.</p>
 </footer>
 </body>
@@ -459,7 +605,10 @@ for (const p of pages) {
   write('404.html', renderHtml({ url: '/404', title: h1(md), description: 'There is no page at this URL.', md, lastmod: lastmod('web/404.md') }, { robots: 'noindex' }));
   write('404.md', markdownLinks(md));
 }
-for (const f of ['style.css', 'icon.svg', 'og.png', 'mascot.gif', 'webring-ola.gif', 'webring-mcp.gif']) copyFileSync(join(root, 'web', f), join(out, f));
+for (const f of ['style.css', 'matrix.css', 'matrix.js', 'assessments.js', 'icon.svg', 'og.png', 'mascot.gif', 'webring-ola.gif', 'webring-mcp.gif']) copyFileSync(join(root, 'web', f), join(out, f));
+
+mkdirSync(join(out, 'skill-catalogs'), { recursive: true });
+copyFileSync(join(root, 'research', 'skill-catalogs', 'skills_catalog_creature.svg'), join(out, 'skill-catalogs', 'skills_catalog_creature.svg'));
 
 // --- data and schemas -------------------------------------------------------
 
@@ -485,11 +634,29 @@ function publishJson(rel, data) {
 publishJson('data/clients.json', readJson('data', 'clients.json'));
 publishJson('data/spec-versions.json', readJson('data', 'spec-versions.json'));
 const dataFiles = ['/data/clients.json', '/data/spec-versions.json', '/data/clients/index.json', '/data/verified/index.json', '/data/research/index.json'];
+// Only advertise immutable evidence links when the working data matches its commit.
+const evidencePaths = ['data/clients.json', 'data/verified', 'research', 'probe/runs', 'probe/conformance'];
+let lookupSnapshot = null;
+try {
+  const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  if (!git(['status', '--porcelain', '--untracked-files=normal', '--', ...evidencePaths])) {
+    const lastChange = git(['log', '-1', '--format=%H', '--', ...evidencePaths]);
+    // A merge can combine evidence from two parents. Verify the selected tree.
+    if (/^[a-f0-9]{40}$/.test(lastChange)) {
+      lookupSnapshot = git(['diff', '--name-only', lastChange, 'HEAD', '--', ...evidencePaths])
+        ? git(['rev-parse', 'HEAD']) : lastChange;
+    }
+  }
+} catch { /* Source archives can still serve unpinned pages. */ }
+write('data/lookup-snapshot.json', JSON.stringify(lookupSnapshot) + '\n');
 publishJson('data/research/index.json', notes.map(({ id, fm, url }) => ({
   id, title: fm.title, kind: fm.kind, status: fm.status, summary: fm.summary,
   clients: fm.clients ?? [], capabilities: fm.capabilities ?? [], specVersions: fm.specVersions ?? [],
+  ...(fm.specAssessments && { specAssessments: fm.specAssessments }),
   lastVerified: fm.lastVerified ?? null, page: `${ORIGIN}${url}`, markdown: `${ORIGIN}${url}.md`,
 })));
+publishJson('data/standings.json', standings);
+dataFiles.push('/data/standings.json');
 publishJson('data/capabilities/index.json', indexJson(capIndex, { origin: ORIGIN, views, at: olderIndexes }));
 dataFiles.push('/data/capabilities/index.json');
 for (const cap of capIndex.capabilities) {
@@ -527,7 +694,7 @@ write('.well-known/ai-catalog.json', json(api.ard));
 // --- MCP Registry -----------------------------------------------------------
 
 // The proof record for the Registry's HTTP authentication. It holds a public
-// key and is absent until one is generated; see "MCP Registry" in the README.
+// key and is absent until one is generated; see ops/mcp-registry.md.
 const registryAuth = existsSync(join(root, 'web', 'mcp-registry-auth')) ? read('web', 'mcp-registry-auth').trim() : null;
 if (registryAuth !== null) {
   if (!/^v=MCPv1; k=(ed25519|ecdsap384); p=[A-Za-z0-9+/=]+$/.test(registryAuth)) throw new Error('web/mcp-registry-auth: not an MCPv1 proof record');
@@ -567,23 +734,34 @@ canimcp is a registry of Model Context Protocol clients. A capability carries ev
 - To find out what a client does with a tool result: which of \`content\` and \`structuredContent\` reaches the model.
 - To see where a client's declared capabilities, its source and its observed traffic disagree.
 
-For one client, fetch \`${ORIGIN}/data/clients/<id>.json\` or its page below. Every page is Markdown at the URL with \`.md\` appended, and at the page URL with \`Accept: text/markdown\`. Nothing here needs authentication.
+## Fastest routes
+
+- MCP server: \`${api.mcpUrl}\`, Streamable HTTP, read-only, no authentication, ${MCP_TOOLS.length} tools; [server card](${abs(MCP_SERVER.cardPath)})
+- Agent Skills: ${skills.map((s) => `[${s.name}](${s.url})`).join(', ')}, listed in the [Agent Skills index](${abs('/.well-known/agent-skills/index.json')}); the MCP server serves the same skills at \`skill://\` URIs
+- One client as JSON: \`${ORIGIN}/data/clients/<id>.json\`; the ids are in the [client index](${abs('/data/clients/index.json')})
+- One capability as JSON: \`${ORIGIN}/data/capabilities/<slug>.json\`; the slug is the capability id with dots and slashes as hyphens, listed in the [capability index](${abs('/data/capabilities/index.json')})
+- One capability as a page: \`${ORIGIN}/capabilities/<slug>.md\`; \`/capabilities/<id>.md\` redirects there
+
+Every page is Markdown at the URL with \`.md\` appended, and at the page URL with \`Accept: text/markdown\`. Nothing here needs authentication.
 
 ## Clients
 
-${clientPages.map((p) => mdLink(p.title, p.url, p.description)).join('\n')}
-- [All clients](${abs('/clients/llms.txt')}): the section index
+${clientPages.map((p) => mdLink(p.title, p.url)).join('\n')}
+- [All clients](${abs('/clients/llms.txt')}): the section index, with a description of each client
 
 ## Across clients
 
+${mdLink('Client standings', '/standings', 'feature counts, ties and the rows behind each score; machine-readable at /data/standings.json')}
 ${mdLink('Capabilities', '/capabilities/', `the matrix of ${capIndex.capabilities.length} capabilities by client; each capability has its own page with the evidence`)}
 - [Capability pages](${abs('/capabilities/llms.txt')}): the section index
 ${mdLink('Tool result handling, verified', '/tool-results', 'what reached the model when each client called a fixture tool; links to one record page per client')}
+${mdLink('Tool result handling, read from source', SOURCE_READS, 'what each client’s code does with content and structuredContent; links to one source note per client')}
+${mdLink('Skill catalogs, read from source', SKILL_CATALOGS, 'how clients list installed skills for the model and limit the size of that list; links to one source note per client')}
 ${mdLink('Capabilities observed in traffic', '/observed', 'capabilities clients declare in real traffic, by protocol revision')}
 
 ## Research notes
 
-${mdLink('Research notes', '/research/', `${notes.length} notes, each with a one-paragraph summary`)}
+${mdLink('Research notes', '/research/', 'client idiosyncrasies and nuances of feature support')}
 - [Research notes index](${abs('/research/llms.txt')}): the section index
 
 ## Data
@@ -592,14 +770,13 @@ ${mdLink('Research notes', '/research/', `${notes.length} notes, each with a one
 - [Client index](${abs('/data/clients/index.json')}): ids, titles and the per-client JSON URLs
 - [Capability index](${abs('/data/capabilities/index.json')}): the matrix as JSON; one capability with its evidence is at \`${ORIGIN}/data/capabilities/<slug>.json\`
 - [Capability lifecycle](${abs('/data/spec-versions.json')}): each capability across protocol revisions
-- [Observed telemetry](${abs('/data/observed/hf-mcp-clients.json')}): the feed behind the observed tier
+- [Apify’s MCP client capability index](https://github.com/apify/mcp-client-capabilities): the curated list that seeded the registry and supplies cited declarations
+- [Observed telemetry](${abs('/data/observed/hf-mcp-clients.json')}): what clients declared in traffic to the Hugging Face MCP server, from [evalstate’s dataset](https://huggingface.co/datasets/evalstate/mcp-clients)
 - [Probe record index](${abs('/data/verified/index.json')}): the clients the probe has run; records are at \`${ORIGIN}/data/verified/<client>.json\`
 
 ## API
 
 ${mdLink('Data API', '/api', 'the JSON above as an API: endpoints, examples, errors and versioning')}
-- MCP server: \`${api.mcpUrl}\`, Streamable HTTP, read-only, no authentication, ${MCP_TOOLS.length} tools; [server card](${abs(MCP_SERVER.cardPath)})
-- [Agent Skills index](${abs('/.well-known/agent-skills/index.json')}): ${skills.map((s) => `[${s.name}](${s.url})`).join(', ')}; the MCP server serves the same skills at \`skill://\` URIs
 - [OpenAPI description](${abs('/openapi.json')}): OpenAPI 3.1, ${api.operations.length} operations, no authentication
 - [API catalog](${abs('/.well-known/api-catalog')}): RFC 9727 linkset
 - [ARD catalog](${abs('/.well-known/ard.json')}): Agentic Resource Discovery entries
@@ -652,6 +829,8 @@ ${capIndex.capabilities.map((c) => mdLink(c.id, `/capabilities/${c.slug}`, `${Ob
 write('research/llms.txt', `# ${SITE_NAME}: research notes
 
 > Notes on MCP client behaviour that a support matrix cannot express, each citing the source it was read from.
+
+${mdLink('Spec assessments', '/research/assessments', 'findings with a cited requirement, an outcome and implementation evidence')}
 
 ## Notes
 

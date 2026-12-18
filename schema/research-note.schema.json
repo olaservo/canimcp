@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://canimcp.io/schemas/research-note.json",
   "title": "canimcp Research Note",
-  "description": "Frontmatter schema for a research note in research/. Notes are Markdown files with YAML frontmatter matching this schema. A matrix cell answers whether a client supports something; a note answers what is actually going on — a nuance the boolean hides, a gap nobody has filled, a feature routinely misunderstood, an idiosyncrasy in one client, or work still moving in the spec repos and working groups. Notes are referenced by id from client entries and capabilities in data/clients.json.",
+  "description": "Frontmatter schema for a research note in research/. Notes are Markdown files with YAML frontmatter matching this schema. A matrix cell answers whether a client supports something; a note answers what is actually going on — a nuance the boolean hides or an idiosyncrasy in one client. Notes are referenced by id from client entries and capabilities in data/clients.json.",
   "type": "object",
   "required": ["id", "title", "kind", "summary", "status", "lastVerified"],
   "properties": {
@@ -17,8 +17,8 @@
     },
     "kind": {
       "type": "string",
-      "enum": ["nuance", "gap", "misconception", "idiosyncrasy", "in-flight"],
-      "description": "nuance: the boolean is true but the behaviour has conditions worth knowing. gap: something the spec or ecosystem does not cover, or covers badly. misconception: a widely-held belief about MCP that is wrong. idiosyncrasy: one client behaves unlike the others. in-flight: actively being worked on in the spec repos, SEPs, or a working group — the note tracks the work rather than a settled fact."
+      "enum": ["nuance", "idiosyncrasy"],
+      "description": "nuance: the boolean is true but the behaviour has conditions worth knowing. idiosyncrasy: one client behaves unlike the others."
     },
     "summary": {
       "type": "string",
@@ -43,9 +43,30 @@
       "uniqueItems": true,
       "description": "Protocol revisions the note applies to. A note about stateless lifecycle behaviour is not portable back to the initialize handshake, and saying so is the point."
     },
+    "specAssessments": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per assessed finding. Omit for unassessed findings. Each outcome applies only to the cited clause and reviewed implementation.",
+      "items": {
+        "type": "object",
+        "required": ["finding", "level", "outcome", "clauses", "evidence"],
+        "properties": {
+          "finding": { "type": "string", "minLength": 1, "description": "The specific client behavior assessed." },
+          "level": { "enum": ["MUST", "MUST NOT", "SHOULD", "SHOULD NOT"] },
+          "outcome": { "enum": ["met", "not-met"] },
+          "clauses": {
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "items": { "type": "string", "format": "uri", "pattern": "^https://" },
+            "description": "Links to the same requirement in each assessed edition of the specification."
+          },
+          "evidence": { "type": "string", "format": "uri", "pattern": "^https://", "description": "Pinned source or run record supporting this finding." }
+        },
+        "additionalProperties": false
+      }
+    },
     "tracking": {
       "type": "object",
-      "description": "For kind: in-flight — where the work lives and how far along it is. Also useful on gap notes that have a proposal attached.",
+      "description": "For a note that depends on work still moving in the spec repos, SEPs or a working group: where the work lives and how far along it is.",
       "properties": {
         "state": {
           "type": "string",
@@ -79,7 +100,7 @@
         "lastActivity": {
           "type": "string",
           "format": "date",
-          "description": "Most recent movement seen on the tracked items. Drives the staleness sweep — a note claiming in-flight with no activity in months should be re-read."
+          "description": "Most recent movement seen on the tracked items. Drives the staleness sweep — a note tracking work with no activity in months should be re-read."
         }
       },
       "additionalProperties": false
@@ -126,10 +147,6 @@
     {
       "if": { "properties": { "status": { "const": "superseded" } }, "required": ["status"] },
       "then": { "required": ["supersededBy"] }
-    },
-    {
-      "if": { "properties": { "kind": { "const": "in-flight" } }, "required": ["kind"] },
-      "then": { "required": ["tracking"] }
     }
   ],
   "additionalProperties": false

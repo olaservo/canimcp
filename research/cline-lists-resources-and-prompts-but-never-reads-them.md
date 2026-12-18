@@ -13,39 +13,36 @@ specVersions:
 sources:
   - url: https://github.com/cline/cline
     title: apps/vscode/src/services/mcp/McpHub.ts, fetchResourcesList and fetchPromptsList
-    commit: fa6a3452
+    commit: 9989d143
     path: apps/vscode/src/services/mcp/McpHub.ts:McpHub
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/cline/cline
     title: apps/vscode/src/shared/tools.ts, ClineDefaultTool
-    commit: fa6a3452
+    commit: 9989d143
     path: apps/vscode/src/shared/tools.ts:ClineDefaultTool
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/cline/cline
     title: ServerRow.tsx, Resources and Prompts panel tabs
-    commit: fa6a3452
+    commit: 9989d143
     path: apps/vscode/webview-ui/src/components/mcp/configuration/tabs/installed/server-row/ServerRow.tsx:ServerRow
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/tools.ts, createMcpTools
-    commit: fa6a3452
+    commit: 9989d143
     path: sdk/packages/core/src/extensions/mcp/tools.ts:createMcpTools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/cline/cline
     title: apps/vscode/src/services/mcp/McpHub.ts, readResource
-    commit: fa6a3452
+    commit: 9989d143
     path: apps/vscode/src/services/mcp/McpHub.ts:McpHub.readResource
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/session-apps.ts, MCP Apps readResource
-    commit: fa6a3452
+    commit: 9989d143
     path: sdk/packages/core/src/extensions/mcp/session-apps.ts:readResource
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
-lastVerified: 2026-12-06
-related:
-  - model-initiated-resource-read
-  - utilized-capability-declarations
+lastVerified: 2026-12-18
 ---
 
 # Cline lists resources and prompts into a UI tab and gives the model no way to fetch either
@@ -79,6 +76,6 @@ Commit `731f4846` added `readResource` to `McpHub` and to both `@cline/core` cli
 
 A boolean matrix would give Cline `resources: yes`, and the apify entry does exactly that. So would reading the wire: Cline calls `resources/list`, so it looks like a client that consumes resources. A server author choosing between exposing data as a resource and exposing it as a `read_*` tool would make the wrong call on either signal.
 
-This is also the sharpest case yet of the gap [[utilized-capability-declarations]] describes. Cline consumes nothing it lists, and there is no field in the handshake that could say so — the client capability object it sends is empty, and `resources` was never a client capability to declare in the first place.
+Cline consumes nothing it lists, and there is no field in the handshake that could say so — the client capability object it sends is empty, and `resources` was never a client capability to declare in the first place.
 
-Codex and opencode both solved the same problem by exposing built-in tools, three in Codex and two in opencode, that read resources on the model's behalf, described in [[model-initiated-resource-read]]. Cline lists the same data and stops.
+Codex and opencode both solved the same problem by exposing built-in tools, three in Codex and two in opencode, that read resources on the model's behalf. Cline lists the same data and stops.

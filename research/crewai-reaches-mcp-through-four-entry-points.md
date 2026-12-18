@@ -17,44 +17,44 @@ specVersions:
 sources:
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/tool_resolver.py, MCPToolResolver.resolve and the three resolvers
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/mcp/tool_resolver.py
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/client.py, MCPClient.connect
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/mcp/client.py:MCPClient.connect
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/tools/mcp_tool_wrapper.py, MCPToolWrapper
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/tools/mcp_tool_wrapper.py:MCPToolWrapper.__init__,MCPToolWrapper._run,MCPToolWrapper._execute_tool
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/utilities/string_utils.py, sanitize_tool_name
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/utilities/string_utils.py:sanitize_tool_name
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/agents/agent_builder/base_agent.py, validate_mcps
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/agents/agent_builder/base_agent.py:BaseAgent
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/project/crew_base.py, get_mcp_tools on a CrewBase class
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/project/crew_base.py:_set_mcp_params,get_mcp_tools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai-tools/src/crewai_tools/adapters/mcp_adapter.py, CrewAIToolAdapter and MCPServerAdapter
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai-tools/src/crewai_tools/adapters/mcp_adapter.py:MCPServerAdapter
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: merge_agent_handler_tool.py, hand-written tools/list and tools/call
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai-tools/src/crewai_tools/tools/merge_agent_handler_tool/merge_agent_handler_tool.py:MergeAgentHandlerTool,MergeAgentHandlerTool.from_tool_name
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcpadapt/0.1.20/
     title: mcpadapt 0.1.20, mcpadapt/core.py, mcptools and MCPAdapt
     path: mcpadapt/core.py
@@ -67,8 +67,6 @@ status: current
 lastVerified: 2026-11-27
 related:
   - crewai-opens-a-new-mcp-session-for-every-tool-call
-  - crewai-caps-the-sdk-below-mcp-2
-  - hermes-goes-on-the-wire-as-mcp
 ---
 
 # crewAI reaches MCP servers through four entry points on three client code paths
@@ -106,7 +104,7 @@ crewAI's own package reaches this route too. A `@CrewBase` class with an `mcp_se
 
 ## One name on the wire
 
-Every route constructs the SDK's `ClientSession` with no `client_info`: `MCPClient.connect`, `_discover_mcp_tools`, `MCPToolWrapper._execute_tool` and mcpadapt's `mcptools`. mcp 1.30.0 falls back to `Implementation(name="mcp", version="0.1.0")`. The probe recorded that name on both configurations of 1.15.37, with `capabilities: {}`. A server cannot tell crewAI from any other caller that leaves the SDK default in place. [[hermes-goes-on-the-wire-as-mcp]] records the same for older Hermes builds.
+Every route constructs the SDK's `ClientSession` with no `client_info`: `MCPClient.connect`, `_discover_mcp_tools`, `MCPToolWrapper._execute_tool` and mcpadapt's `mcptools`. mcp 1.30.0 falls back to `Implementation(name="mcp", version="0.1.0")`. The probe recorded that name on both configurations of 1.15.37, with `capabilities: {}`. A server cannot tell crewAI from any other caller that leaves the SDK default in place.
 
 ## A fifth caller that is not an MCP client
 

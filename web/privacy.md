@@ -14,7 +14,7 @@ The site runs on Cloudflare. Cloudflare receives every request, including the IP
 
 ## What the data is about
 
-The registry describes software. The telemetry under `/data/observed` holds counts by client name and protocol revision, derived from a public Hugging Face dataset at the revision recorded in the file. It has no data about individual people.
+The registry describes software. The telemetry under `/data/observed` holds counts by client name and protocol revision, derived from [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at the revision recorded in the file. It has no data about individual people.
 
 ## Changes and questions
 

@@ -13,37 +13,35 @@ specVersions:
 sources:
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/agents/extension_manager/mod.rs, client_context
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/agents/extension_manager/mod.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/agents/services.rs, GoosePlatform and its Display impl
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/agents/services.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/acp/server.rs, the ACP client's clientInfo becomes GooseMcpHostInfo
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/acp/server.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: ui/desktop/src/acp/acpConnection.ts, the desktop app's ACP initialize
-    commit: fa09753f
+    commit: a01ae3bf
     path: ui/desktop/src/acp/acpConnection.ts
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/oi-kit-agent/src/mcp/client.rs, resolved_extensions and resolved_client_info
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/oi-kit-agent/src/mcp/client.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/apify/mcp-client-capabilities
     title: mcp-clients.json, goose record
     commit: "4406120"
     date: 2026-08-23
 status: current
 lastVerified: 2026-11-26
-related:
-  - utilized-capability-declarations
 ---
 
 # goose never sends the client name every registry lists it under
@@ -61,7 +59,7 @@ let name = host_info
 
 At `d1438fde` the desktop app is an ACP client of `goose serve --platform desktop`. Its ACP `initialize` carries `clientInfo.name` from its `package.json`, which is `goose-app`, and goose copies that into `client_name` for the sessions the app attaches to. `goose-desktop` is the fallback for a session on that server with no ACP client attached.
 
-A server keying on `clientInfo.name == "goose"` matches nothing. Since name sniffing is the only mechanism available for adapting to a client — see [[utilized-capability-declarations]] — a registry record under an unsendable key is inert.
+A server keying on `clientInfo.name == "goose"` matches nothing. Since name sniffing is the only mechanism available for adapting to a client, a registry record under an unsendable key is inert.
 
 ## It is not one client
 

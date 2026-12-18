@@ -3,10 +3,18 @@
  * matrix across clients. Paths are site paths, so build-site.js can check them.
  */
 
+import { evidenceUrl } from './data-sources.js';
 import { KIND_MEANING } from './kinds.js';
+import { DEFINITION_KINDS } from './capability-index.js';
 
 const STATUS_MARK = { full: '●', partial: '◐', 'opt-in': '◇', unsupported: '○', untested: '·' };
 const TIER_LETTER = { read: 'R', verified: 'V', observed: 'O', declared: 'D' };
+// A matrix cell with evidence and no status in the registry.
+const NO_STATUS_MARK = '□';
+const MATRIX_KEY = [
+  ...[['full', 'Full'], ['partial', 'Partial'], ['opt-in', 'Opt-in'], ['unsupported', 'Unsupported'], ['untested', 'Untested']].map(([status, label]) => [status, STATUS_MARK[status], label]),
+  ['none', NO_STATUS_MARK, 'Evidence, no status'], ['empty', '—', 'Not recorded'],
+];
 const MODEL_API = { anthropic: 'Anthropic Messages', chat: 'Chat Completions', responses: 'Responses', gemini: 'Gemini' };
 const IMAGE_OUTCOME = { 'image-part': 'image part', 'base64-text': 'base64 pasted into text', absent: 'dropped' };
 const cellText = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
@@ -15,7 +23,8 @@ const local = (url, origin) => (url.startsWith(origin) ? url.slice(origin.length
 
 /** One evidence item as a sentence fragment with its source. */
 function citation(e) {
-  const where = [e.source && (e.url ? `[${e.source}](${e.url})` : e.source), e.commit && `at ${code(e.commit)}`, e.path && code(e.path)].filter(Boolean).join(' ');
+  const url = evidenceUrl(e);
+  const where = [e.source && (url ? `[${e.source}](${url})` : e.source), e.commit && `at ${code(e.commit)}`, e.path && code(e.path)].filter(Boolean).join(' ');
   const head = [`*${e.tier}*`, e.at && `at ${code(e.at)}`, e.status && `says ${e.status}`].filter(Boolean).join(' ');
   return `${head}: ${where}${e.date ? `, ${e.date}` : ''}${e.note ? `. ${e.note}` : ''}`;
 }
@@ -55,13 +64,16 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
   const L = [];
 
   L.push(`# ${code(cap.id)} support in MCP clients`, '');
+  L.push(cap.definition, '');
+  const references = cap.definitionSources.map((s) => `[${s.title}](${s.url})`).join(' · ');
+  const label = DEFINITION_KINDS[cap.definitionKind];
+  L.push(`**${label}** · ${cap.definitionKind === 'client-behavior' ? 'Related documentation · ' : ''}${references}`, '');
   const intro = [
-    `Which MCP clients support ${code(cap.id)}, and how each claim is known.`,
-    life?.introducedIn ? `The protocol introduced it in ${code(life.introducedIn)}.` : 'It is not a protocol feature with its own lifecycle, so the registry tracks it on its own terms.',
+    life?.introducedIn && `The protocol introduced it in ${code(life.introducedIn)}.`,
     life?.deprecatedIn && `It was deprecated in ${code(life.deprecatedIn)}.`,
     life?.removedIn && `It was removed in ${code(life.removedIn)}.`,
   ].filter(Boolean).join(' ');
-  L.push(intro, '');
+  if (intro) L.push(intro, '');
   if (cap.parent || cap.children.length) {
     const rel = [cap.parent && `Part of ${link(byId[cap.parent])}.`, cap.children.length && `Has ${cap.children.map((c) => link(byId[c])).join(', ')}.`].filter(Boolean).join(' ');
     L.push(rel, '');
@@ -174,7 +186,8 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
     for (const s of seen) {
       for (const e of s.observed) L.push(`| ${subjectLink(s.subject)} | ${e.status ?? ''} | ${e.at ? code(e.at) : 'not recorded'} | ${cellText(e.note)} |`);
     }
-    L.push('', 'From the telemetry feed on [Capabilities observed in traffic](/observed).', '');
+    const sources = new Map(seen.flatMap((s) => s.observed.filter((e) => e.url).map((e) => [e.url, e.source])));
+    L.push('', ...[...sources].map(([url, source]) => `Observed data from [${source}](${url}).`), '[Observation window and counting rules](/observed).', '');
   }
 
   const cited = recorded.filter((s) => s.evidence?.length);
@@ -214,15 +227,16 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
 }
 
 /** The matrix: capabilities down, registry entries across. */
-export function matrixPage(index, { origin, views = [index.revision], omitted = [] }) {
+export function matrixPage(index, { origin, views = [index.revision], omitted = [], credit, interactive = false }) {
   const columns = index.subjects.filter((s) => s.registry);
   const others = index.subjects.filter((s) => !s.registry);
   const baseline = index.revision === views[0];
   const older = columns.filter((s) => s.revision < index.revision);
   const unsplit = columns.filter((s) => !s.recordedPerRevision);
   const L = [];
-  L.push(baseline ? '# Capabilities' : `# Capabilities on ${index.revision}`, '');
+  L.push(interactive ? '# Full compatibility matrix' : baseline ? '# Capabilities' : `# Capabilities on ${index.revision}`, '');
   L.push(`Which MCP clients support what${baseline ? '' : ` when the server's newest revision is ${code(index.revision)}`}. ${index.capabilities.length} capabilities down, the ${columns.length} clients with a registry entry across. Each capability links to a page with the evidence behind every cell.`, '');
+  L.push('[Client standings](/standings) ranks clients by how many current protocol and extension rows have full support recorded. [Tool result handling, verified](/tool-results) has what reached the model when each client called a tool. [Capabilities observed in traffic](/observed) has what clients declare in real traffic.', '');
   if (views.length > 1) L.push(revisionSwitch(index.revision, views), '');
   const marks = [
     `A client negotiates the newest revision it speaks at or below the server's. A column marked * negotiates an older one than ${code(index.revision)} and shows that revision: ${older.length ? older.map((s) => `${cellText(s.title)} (${code(s.revision)})`).join(', ') : 'none'}.`,
@@ -230,15 +244,24 @@ export function matrixPage(index, { origin, views = [index.revision], omitted = 
     unsplit.length && `${unsplit.map((s) => cellText(s.title)).join(', ')} ${unsplit.length === 1 ? 'has' : 'have'} one set of rows for every revision, not yet split.`,
     omitted.length && `${omitted.map((s) => cellText(s.title)).join(', ')} ${omitted.length === 1 ? 'speaks' : 'speak'} no revision at or below ${code(index.revision)} and ${omitted.length === 1 ? 'is' : 'are'} left out.`,
   ].filter(Boolean).join(' ');
+  if (credit) L.push(credit, '');
+  if (interactive) L.push('<details class="matrix-guide"><summary>How to read the matrix</summary>', '');
   L.push(marks, '');
-  L.push('A cell is the status the registry records, then the tiers it is known from: **R** read, **V** verified, **O** observed, **D** declared. ● full, ◐ partial, ◇ opt-in, ○ unsupported, · untested. An empty cell means nothing is recorded, which is not the same as unsupported.', '');
+  if (interactive) L.push('</details>', '');
+  if (interactive) {
+    L.push(`<ul class="matrix-key">${MATRIX_KEY.map(([status, mark, label]) => `<li><span class="mark s-${status}">${mark}</span> ${label}</li>`).join('')}</ul>`, '');
+    L.push('The small letters after a mark are the tiers the cell is known from: **R** read, **V** verified, **O** observed, **D** declared. Not recorded is not the same as unsupported.', '');
+    L.push('<div id="matrix-tools"></div>', '');
+  } else {
+    L.push(`A cell is the status the registry records, then the tiers it is known from: **R** read, **V** verified, **O** observed, **D** declared. ● full, ◐ partial, ◇ opt-in, ○ unsupported, · untested. ${NO_STATUS_MARK} means there is evidence and the registry records no status. An empty cell means nothing is recorded, which is not the same as unsupported.`, '');
+  }
   L.push(`| Capability | Since | ${columns.map((s) => `[${cellText(s.title)}](${local(s.page, origin)})${s.revision < index.revision ? ' *' : ''}`).join(' | ')} |`);
   L.push(`|---|---|${columns.map(() => '---').join('|')}|`);
   for (const cap of index.capabilities) {
     const row = columns.map((s) => {
       const c = cap.subjects[s.id];
-      if (!c) return '';
-      return `${STATUS_MARK[c.status] ?? ''} ${c.tiers.map((t) => TIER_LETTER[t]).join('')}${c.revisionRecord ? ' †' : ''}`.trim();
+      if (!c || (c.status === undefined && !c.tiers.length)) return '';
+      return `${STATUS_MARK[c.status] ?? NO_STATUS_MARK} ${c.tiers.map((t) => TIER_LETTER[t]).join('')}${c.revisionRecord ? ' †' : ''}`.trim();
     });
     L.push(`| ${link(cap)} | ${cap.lifecycle?.introducedIn ? code(cap.lifecycle.introducedIn) : ''} | ${row.join(' | ')} |`);
   }
@@ -266,6 +289,8 @@ export function indexJson(index, { origin, views = [index.revision], at = {} }) 
     capabilities: index.capabilities.map((cap) => ({
       id: cap.id,
       slug: cap.slug,
+      definition: cap.definition,
+      definitionKind: cap.definitionKind,
       introducedIn: cap.lifecycle?.introducedIn ?? null,
       page: `${origin}${pageOf(cap)}`,
       data: `${origin}/data/capabilities/${cap.slug}.json`,
@@ -291,6 +316,9 @@ export function capabilityJson(cap, index, { origin, at = {} }) {
   return {
     capability: cap.id,
     slug: cap.slug,
+    definition: cap.definition,
+    definitionKind: cap.definitionKind,
+    definitionSources: cap.definitionSources,
     page: `${origin}${pageOf(cap)}`,
     lifecycle: cap.lifecycle,
     parent: cap.parent,

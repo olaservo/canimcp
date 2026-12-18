@@ -13,18 +13,17 @@ specVersions:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-materialize.ts, utility tool materialization
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/agent-bundle-mcp-materialize.ts:buildBundleMcpToolsFromCatalog
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-materialize.ts, utility tool execute functions
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/agent-bundle-mcp-materialize.ts:materializeBundleMcpToolsForRun
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:
-  - model-initiated-resource-read
   - cline-lists-resources-and-prompts-but-never-reads-them
   - fast-agent-resources-need-a-user-to-ask
 ---

@@ -1,0 +1,42 @@
+{
+  "codex": {
+    "commit": "a7bb008",
+    "note": "codex-skill-and-tool-context-handling.md",
+    "repo": "https://github.com/openai/codex"
+  },
+  "fast-agent": {
+    "commit": "cb757cc",
+    "note": "fast-agent-skill-and-tool-context-handling.md",
+    "repo": "https://github.com/evalstate/fast-agent"
+  },
+  "goose": {
+    "commit": "b87aff2",
+    "note": "goose-skill-and-tool-context-handling.md",
+    "repo": "https://github.com/aaif-goose/goose"
+  },
+  "hermes-agent": {
+    "commit": "c2269ee7",
+    "note": "hermes-agent-skill-and-tool-context-handling.md",
+    "repo": "https://github.com/NousResearch/hermes-agent"
+  },
+  "nemoclaw": {
+    "commit": "314b5e2",
+    "note": "nemoclaw-skill-and-tool-context-handling.md",
+    "repo": "https://github.com/NVIDIA/NemoClaw"
+  },
+  "openclaw": {
+    "commit": "8244f3991",
+    "note": "openclaw-skill-and-tool-context-handling.md",
+    "repo": "https://github.com/openclaw/openclaw"
+  },
+  "opencode": {
+    "commit": "4fae53fc",
+    "note": "opencode-skill-and-tool-context-handling.md",
+    "repo": "https://github.com/anomalyco/opencode"
+  },
+  "pi-mono": {
+    "commit": "455dd48",
+    "note": "pi-mono-skill-and-tool-context-handling.md",
+    "repo": "https://github.com/earendil-works/pi"
+  }
+}

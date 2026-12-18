@@ -13,37 +13,35 @@ specVersions:
 sources:
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, the Streamable HTTP attempt loop and the 2 s initialize cap
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/base/mcp/util.py:MCPSessionManager.session_task
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, attempt count, retry delay, and the transient and SSE-fallback tests
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/base/mcp/util.py:_convert_mcp_result
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, the SSE path and the per-server transport preference
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/base/mcp/util.py:MCPSessionManager.get_session,MCPSessionManager.session_task
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/services/settings/groups/mcp.py, mcp_server_timeout and its note on the 2 s cap
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/services/settings/groups/mcp.py:McpSettings
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, the advisory DELETE sent on disconnect
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/base/mcp/util.py:MCPStreamableHttpClient._terminate_remote_session
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, streamablehttp_client and terminate_on_close
     path: mcp/client/streamable_http.py
     date: 2026-11-20
 status: current
 lastVerified: 2026-12-06
-related:
-  - langflow-speaks-mcp-through-its-own-sdk-wrapper
 ---
 
 # Langflow gives a Streamable HTTP server two seconds to answer initialize, and a timeout never falls back to SSE

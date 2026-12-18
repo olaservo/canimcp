@@ -15,24 +15,24 @@ specVersions:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-transport-config.ts, resolveMcpTransportConfig fallthrough
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/mcp-transport-config.ts:resolveMcpTransportConfig
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-transport.ts, transport factory
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/mcp-transport.ts:resolveMcpTransport
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/config/mcp-config-normalize.ts, transport field and type aliases
-    commit: aa899639
+    commit: c40d6968
     path: src/config/mcp-config-normalize.ts:CLI_MCP_TYPE_TO_OPENCLAW_TRANSPORT,resolveConfiguredMcpTransport,canonicalizeConfiguredMcpServer
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: docs/cli/mcp/transports.md, "when omitted, OpenClaw uses sse"
-    commit: aa899639
+    commit: c40d6968
     path: docs/cli/mcp/transports.md:Streamable HTTP transport
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:
@@ -47,4 +47,4 @@ This is the second client entry with an SSE default for a bare URL, and the two 
 
 The practical consequence is the same either way. An operator who pastes a URL into config and assumes the current transport gets the one deprecated in `2025-03-26`, and nothing in either client says so at connect time.
 
-Recorded as an idiosyncrasy on both clients rather than a gap. The spec does not tell a client how to guess a transport from a bare URL, which is arguably the thing worth fixing.
+Recorded as an idiosyncrasy on both clients. The spec does not tell a client how to guess a transport from a bare URL, which is arguably the thing worth fixing.

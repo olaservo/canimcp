@@ -1,6 +1,6 @@
 # eve
 
-Vercel's TypeScript framework for durable backend agents, authored as files under agent/. An MCP server is one connection file with a URL. The MCP client is @ai-sdk/mcp, compiled into the eve package with three build-time patches. It declares no capabilities and uses tools only, which the model reaches through eve__search and eve__tool.
+Vercel's TypeScript framework for durable backend agents, authored as files under agent/. An MCP server is one connection file with a URL. The MCP client is @ai-sdk/mcp, compiled into the eve package with three build-time patches. It declares no capabilities and uses tools only, which the model reaches through eve__search and eve__tool. Since eve 1.11.0 the only client name sent is ai-sdk-mcp-client. Through eve 1.10.0 the dev TUI also sent eve in a reachability probe.
 
 ## At a glance
 
@@ -16,12 +16,12 @@ Vercel's TypeScript framework for durable backend agents, authored as files unde
 | Source | <https://github.com/vercel/eve> |
 | Home | <https://eve.dev/> |
 | Wire names | `ai-sdk-mcp-client`, `eve` |
-| SDK | `@ai-sdk/mcp` 2.0.99 · declares `^2.0.99` · TypeScript SDK · **patched** · pins `2026-07-28` |
+| SDK | `@ai-sdk/mcp` 2.0.114 · declares `^2.0.114` · TypeScript SDK · **patched** · pins `2026-07-28` |
 | Prefers | `2026-07-28` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-12-06 |
-| Last read | 2026-12-06 |
+| Source last updated | 2026-12-18 |
+| Last read | 2026-12-18 |
 | Probed | `1.0.0-rc.6` (see below) |
 
 ## Capabilities
@@ -77,7 +77,7 @@ Vercel's TypeScript framework for durable backend agents, authored as files unde
 | &nbsp;&nbsp;↳ protocolEraForcing | ◐ partial | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ traceContextInRequestMeta | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ toolResultAuthChallenge | ● full | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ devReachabilityProbe | ● full | read | `2025-03-26` |
+| &nbsp;&nbsp;↳ devReachabilityProbe | ○ unsupported | read | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -92,7 +92,7 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 | **Transports** |  |  |  |
 | &nbsp;&nbsp;↳ streamableHttp | ● full | read | `2025-11-25` |
 
-- **transports.streamableHttp** — Reached when server/discover is answered with a JSON-RPC error other than -32020 and -32021 or with an HTTP error status other than 401, or when the connection sets protocolVersionDiscovery: false. A -32022 qualifies only when it lists a handshake version the client supports. initialize proposes 2025-11-25, or the newest handshake version a -32022 error listed, and any of the five supported revisions is accepted in the reply. The session id is kept, one GET stream is opened, and close sends a DELETE with a 5 second deadline. Clients are pooled per connection, session, turn and auth, so the steps of one turn share an MCP session. A new turn, 60 idle seconds, a transport failure or an expired session (a 404 on a request with a session id) starts a new one.
+- **transports.streamableHttp** — Reached when server/discover is answered with a JSON-RPC error other than -32020 and -32021 or with an HTTP error status other than 401, or when the connection sets protocolVersionDiscovery: false. A -32022 qualifies only when it lists a handshake version the client supports. initialize proposes 2025-11-25, or the newest handshake version a -32022 error listed, and any of the five supported revisions is accepted in the reply. The session id is kept, one GET stream is opened, and close sends a DELETE with a 5 second deadline. Since eve 1.10.0 (#7072) clients are pooled per connection, agent, definitions revision, session and auth, with no turn in the key, so on a warm process the turns of one session share an MCP session. 60 idle seconds, a transport failure or an expired session (a 404 on a request with a session id) starts a new one.
 
 ## What the table flattens
 
@@ -102,12 +102,12 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 - **transports.streamableHttp** — The default and first attempt. eve supplies the fetch: it adds trace context to each request body, resolves auth and headers again on every request, and turns a 401 into its sign-in flow. The SDK refuses redirects. On 2026-07-28 each request carries Mcp-Method and Mcp-Name headers and there is no session, GET stream or DELETE. The conformance run of eve 1.0.0-rc.6 on 2026-11-27 saw no reconnect after the server closed a tools/call SSE stream, and the call timed out.
 - **authentication.oauth** — eve runs none of the MCP authorization flow itself. It passes no authProvider to the SDK, so the SDK's metadata discovery, registration and PKCE code is never reached, and eve does not read WWW-Authenticate. A connection's auth is a token provider whose token is sent as a bearer. A provider with startAuthorization and completeAuthorization adds interactive sign-in, and the documented one is connect() from @vercel/connect/eve, which gets tokens from Vercel Connect. When the provider has no token yet, eve connects anonymously and asks for sign-in on an HTTP 401 or on an error result carrying _meta["mcp/www_authenticate"]. The three flags below describe eve's own code. What Vercel Connect does towards the authorization server was not read.
 - **authentication.header** — A headers map of static values, promises or callbacks that receive the session context, resolved again for every request. An Authorization key in headers is rejected when auth is also set. forwardPrincipal adds an eve-forwarded-principal header naming the turn's user and makes requests fail on a redirect.
-- **tools** — tools/list follows nextCursor for up to 100 pages and fails on a repeated cursor or past the cap (since eve 1.7.0, #7099). Clients are pooled per connection, session, turn and auth: the steps of one turn share a client and its cached tool list, and an idle client is closed after 60 seconds. On main after 1.9.0 (#7068, #7072, unreleased) clients are pooled per session and auth on a warm process across turns, and the tool catalog is cached for five minutes, so a new MCP session can send tools/call with no tools/list first. No MCP tool is in the model's tool list: the model finds tools with eve__search, which returns each as <connection>__<tool> with its description and a rendered signature, and calls them with eve__tool. Inputs are validated against inputSchema before the call. A connection can filter tools with allow or block, gate them with an approval policy that sees the tool's annotations, and supply arguments the model never sees.
-- **tools.listChanged** — The SDK passes any incoming notification to onUncaughtError as an unsupported message, and eve does not set that callback. On 2026-07-28 the client opens no stream that could carry one. A changed list is seen when the pooled client is rebuilt: on a new turn, after 60 idle seconds, or after a transport failure or an expired session.
+- **tools** — tools/list follows nextCursor for up to 100 pages and fails on a repeated cursor or past the cap (since eve 1.7.0, #7099). Since eve 1.10.0 (#7068, #7072) clients are pooled per connection, agent, definitions revision, session and auth across turns on a warm process, and an idle client is closed after 60 seconds. The tool catalog is cached for five minutes (10 seconds under EVE_DEV=1) in memory and in session state, so a new MCP session can send tools/call with no tools/list first. Since eve 1.16.0 (#7904) clients for connections from a dynamic resolver are pooled too, unless the connection has experimental events. No MCP tool is in the model's tool list: the model finds tools with eve__search, which returns each as <connection>__<tool> with its description and a rendered signature, and calls them with eve__tool. Inputs are validated against inputSchema before the call. A connection can filter tools with allow or block, gate them with an approval policy that sees the tool's annotations, and supply arguments the model never sees. listingTimeoutMs on a connection sets how long eve waits for tools/list or events/list, 10 seconds by default and 120 at most (since eve 1.11.0, #7220).
+- **tools.listChanged** — The SDK passes any incoming notification to onUncaughtError as an unsupported message, and eve does not set that callback. On 2026-07-28 the client opens no stream that could carry one. Since eve 1.10.0 a new turn does not rebuild the client. eve sends tools/list again when a client is built and the catalog cache has no fresh entry (5 minute TTL, 10 seconds under EVE_DEV=1; never written for an anonymous connection or under a connection approval), when a tool name or its input fails the check against a cached catalog, after sign-in, and after a call on a cached catalog fails with -32601 or -32602. A client is rebuilt after 60 idle seconds, a transport failure or an expired session, and one that stays pooled keeps its list with no expiry check.
 - **tools.result** — structuredContent replaces the text blocks whenever it is present. Any image, audio, resource or resource_link block makes the block list the value and drops structuredContent. An isError result is thrown and reaches the model as error text.
 - **tools.result.content** — Text blocks reach the model when structuredContent is absent, or when the result holds a non-text block. Text with no structuredContent is parsed as JSON when the tool declares no outputSchema and the text starts with { or [. An empty content array gives an empty string with no placeholder.
 - **tools.result.structuredContent** — Reaches the model as the JSON value whenever it is present, {} and null included, unless the result holds a non-text content block. A result with no content key is accepted.
-- **tools.result.outputSchema** — Never validated, because eve does not pass schemas to the SDK's toolsFromDefinitions. The schema is rendered into the signature eve__search returns, and its presence turns off JSON parsing of text-only results.
+- **tools.result.outputSchema** — Not validated on the model path, because eve does not pass schemas to the SDK's toolsFromDefinitions. Calls from workflow({ mode: "execute", tools: true }) programs are validated unless the result is an MCP block list with a non-text block, and a mismatch throws an error whose message starts InvalidToolOutput. The schema is rendered into the signature eve__search returns, and its presence turns off JSON parsing of text-only results.
 - **tools.result.audience** — No code on the result path reads block annotations. A block marked audience: ["user"] reaches the model when the block list is the value.
 - **tools.result.isError** — The error is the joined text, else JSON.stringify of structuredContent, else "The tool reported an error.". The model reads it as error text. An error result carrying _meta["mcp/www_authenticate"] starts sign-in and the model does not receive it.
 - **tools.result.media** — image and audio blocks and blob resources become file parts, and text resources and resource links become text. File parts are written to the sandbox and replaced by a reference. Images and PDFs within size limits are inlined for the model, and audio stays a label.
@@ -132,18 +132,18 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 - **jsonSchema** — Tool inputs are validated before the call with @cfworker/json-schema in 2020-12 mode, whatever $schema the tool declares. Omitted properties receive their default values. outputSchema is never validated.
 - **jsonSchema.features** — format is removed before validation. Boolean exclusiveMinimum and exclusiveMaximum are rewritten to the numeric form. A schema with an unknown type, an invalid pattern or an unresolvable $ref is advertised and its values pass through unvalidated.
 - **extensions.io.modelcontextprotocol/ui** — Not declared: eve passes no capabilities, and the SDK exports the declaration as mcpAppClientCapabilities for hosts that want it. No code under packages/eve/src reads ui:// resources. A tool whose _meta.ui.visibility leaves out the model is still found by eve__search.
-- **extensions.io.modelcontextprotocol/events** — Opt-in per connection with experimental.events, and only with a static Vercel Connect auth provider that has the events bridge. eve opens a second SDK client to page events/list and keeps the webhook-deliverable events. The model finds a connection's events with eve__search (query subscriptions__<connection>__), subscribes with eve__subscribe and stops with eve__subscription_stop. Vercel Connect holds the subscription and forwards deliveries, so eve sends no events/subscribe itself. Nothing is declared in client capabilities. The SDK marks its events API experimental and names no SEP.
+- **extensions.io.modelcontextprotocol/events** — Opt-in per connection with experimental.events, and only with a static Vercel Connect auth provider that has the events bridge. eve opens a second SDK client to page events/list and keeps the webhook-deliverable events. The model finds a connection's events with eve__search (query subscriptions__<connection>__), subscribes with eve__subscribe and stops with eve__subscription_stop. Vercel Connect holds the subscription and forwards deliveries, so eve sends no events/subscribe itself. Nothing is declared in client capabilities. The SDK marks its events API experimental and names no SEP. Since eve 1.19.0 (#7997) eve__subscribe and eve__subscription_stop can also be called from a workflow({ mode: "execute", tools: true }) program.
 - **extensions.io.modelcontextprotocol/events.webhook** — Vercel Connect holds the subscription and forwards deliveries. eve sends no events/subscribe itself.
 - **extensions.io.modelcontextprotocol/events.poll** — Only webhook-deliverable events are offered.
 - **extensions.io.modelcontextprotocol/events.push** — Only webhook-deliverable events are offered.
 - **extensions.io.modelcontextprotocol/tasks** — Not declared, and the SDK has no tasks request.
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented in the client. eve passes no capabilities to createMCPClient, and the SDK's assertCapability throws "Unsupported method" for skills/list, skills/get and resources/directory/read. The skills code in the repo is server side: the MCP channel serves the agent's own skills under the extension when its skills option is set.
 - **bonusFeatures.modelInitiatedResourceRead** — eve has no resource path of any kind.
-- **bonusFeatures.deferredToolLoading** — Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does.
+- **bonusFeatures.deferredToolLoading** — Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call.
 - **bonusFeatures.protocolEraForcing** — protocolVersionDiscovery: false on a connection skips server/discover and starts with initialize at 2025-11-25. Nothing restricts a connection to 2026-07-28.
 - **bonusFeatures.traceContextInRequestMeta** — eve's fetch wrapper rewrites each JSON-RPC request body to add the active OpenTelemetry trace context to params._meta. The probe's capture of eve 1.0.0-rc.6 shows a traceparent key on server/discover, initialize, notifications/initialized, tools/list and tools/call.
 - **bonusFeatures.toolResultAuthChallenge** — An error result with a non-empty _meta["mcp/www_authenticate"] starts sign-in for the connection. The source comment names the key as the OpenAI Apps SDK convention.
-- **bonusFeatures.devReachabilityProbe** — The dev TUI, on a local target, posts a bare initialize at 2025-03-26 with clientInfo eve / connection-probe to every scaffoldable catalog entry that has an MCP URL, at start and every 60 seconds. It sends no notifications/initialized and no DELETE.
+- **bonusFeatures.devReachabilityProbe** — Removed in eve 1.11.0 (#7613). Through eve 1.10.0 the dev TUI, on a local target, posted a bare initialize at 2025-03-26 with clientInfo eve / connection-probe to every scaffoldable catalog entry that has an MCP URL, at start and every 60 seconds. It sent no notifications/initialized and no DELETE.
 
 ## Verified by the probe
 
@@ -222,7 +222,6 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 - [eve bundles @ai-sdk/mcp into its package and rewrites three parts of it during the build](../research/eve-patches-ai-sdk-mcp-at-build-time.md) — *idiosyncrasy*. @ai-sdk/mcp is a devDependency that eve compiles into its own package. Three rolldown plugins replace exact snippets of the SDK's dist. They add a fallback to initialize on -32022, keep one GET stream per session, and put a 5 second limit on the session DELETE.
 - [eve sends a bearer from a token provider and runs none of the MCP authorization flow itself](../research/eve-leaves-oauth-to-a-token-provider.md) — *nuance*. A connection's auth is a token provider. eve passes no authProvider to @ai-sdk/mcp, so metadata discovery, registration and PKCE never run in eve. It connects anonymously and asks for sign-in on a 401 or on an error result with _meta mcp/www_authenticate.
 - [eve offers MCP tools only through eve__search and eve__tool, and reads one page of tools/list](../research/eve-defers-every-mcp-tool-and-reads-one-page.md) — *idiosyncrasy*. No MCP tool is in the model's tool list. The model searches a catalog with eve__search and calls a result with eve__tool. eve calls tools/list with no cursor, so a tool past the server's first page cannot be found or called.
-- [Nothing in the spec says the model can read a resource](../research/model-initiated-resource-read.md) — *in-flight*. Resources are specified as application-driven, with no guidance on whether the model itself can pull one by URI. The PR adding a SHOULD has been open and conflicted since April.
 - [eve sends the AI SDK's default client name, and says eve only in a dev reachability probe](../research/eve-goes-on-the-wire-as-ai-sdk-mcp-client.md) — *idiosyncrasy*. At 0940c042 eve passes no client name to @ai-sdk/mcp, so every connection identifies as ai-sdk-mcp-client 1.0.0. The name eve appears only in a bare initialize that the dev TUI posts to catalog servers every 60 seconds.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *transports.stdio*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. createMcpTransport accepts sse and http and throws for anything else.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *transports.sse*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. SseMCPTransport does not set supportsProtocolVersionDiscovery.
@@ -230,7 +229,7 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *authentication.oauth*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. The OAuth branch of the transport runs only when authProvider is set.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *tools*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. listTools sends one tools/list. tools() follows nextCursor, and eve does not call it.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *tools.listChanged*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. A message with a method and no id goes to onError as "Unsupported message type".
-- [notes/eve-tool-result-handling.md](https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/eve-tool-result-handling.md) — *tools.result*, read 2026-11-16 at `711f1f6` in olaservo/structured-content-research. The read tier for tool result handling lives in that repo (AGENTS.md); this entry summarises its note, which read the eve source at be1adda.
+- [research/tool-results/eve-tool-result-handling.md](https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/eve-tool-result-handling.md) — *tools.result*, read 2026-11-16 at `7b846008eedbeb5e2a22883e16e31069b0acc8ae` in olaservo/canimcp. The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the eve source at be1adda.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *resources*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. listResources, readResource and listResourceTemplates exist on the client.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *resources.listChanged*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. A message with a method and no id goes to onError as "Unsupported message type".
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *resources.subscribe*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. assertCapability lists every request method the client can send. Any other method throws "Unsupported method".
@@ -251,34 +250,40 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *logging*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. A message with a method and no id goes to onError as "Unsupported message type".
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *instructions*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *extensions.io.modelcontextprotocol/ui*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches.
-- [notes/eve-tool-result-handling.md](https://github.com/olaservo/structured-content-research/blob/711f1f6/notes/eve-tool-result-handling.md) — *extensions.io.modelcontextprotocol/ui*, read 2026-11-16 at `711f1f6` in olaservo/structured-content-research. The MCP Apps and visibility findings are in that note, which read the eve source at be1adda.
+- [research/tool-results/eve-tool-result-handling.md](https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/eve-tool-result-handling.md) — *extensions.io.modelcontextprotocol/ui*, read 2026-11-16 at `7b846008eedbeb5e2a22883e16e31069b0acc8ae` in olaservo/canimcp. The MCP Apps and visibility findings are in that note, which read the eve source at be1adda.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *extensions.io.modelcontextprotocol/tasks*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches. assertCapability lists every request method the client can send. Any other method throws "Unsupported method".
-- [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *extensions.io.modelcontextprotocol/skills*, read 2026-11-26 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the version pnpm-lock.yaml resolves. assertCapability lists every request method the client can send, and no skills method is among them.
+- [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *extensions.io.modelcontextprotocol/skills*, read 2026-11-26 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the version pnpm-lock.yaml resolved at the time of this read. assertCapability lists every request method the client can send, and no skills method is among them.
 - [dist/index.js](https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99) — *byProtocolVersion.2025-11-25.transports.streamableHttp*, read 2026-11-16 at `?` in @ai-sdk/mcp. @ai-sdk/mcp 2.0.99, the npm artifact before eve applies its build patches.
 
 ## Provenance
 
-Read at `1bcf1efb` on 2026-12-06, from `main` of https://github.com/vercel/eve.git. That commit was authored 2026-12-06.
+Read at `163ad37e` on 2026-12-18, from `main` of https://github.com/vercel/eve.git. That commit was authored 2026-12-18.
 
-**SDK.** The AI SDK's MCP client from vercel/ai, not a reference SDK. It is a devDependency of packages/eve, declared as catalog: and set to ^2.0.99 in pnpm-workspace.yaml. The build bundles its main entry into the published eve package, which has no dependency on it. Three rolldown plugins replace exact snippets of the SDK's dist during that build: a -32022 answer to server/discover that lists a handshake version falls back to initialize at that version, a handshake-era session gets one GET stream, and the session DELETE gets a 5 second deadline. patches/ and patchedDependencies hold one unrelated patch, for @vercel/geistdocs. The SDK sets LATEST_PROTOCOL_VERSION to 2026-07-28, accepts five revisions back to 2024-11-05, and defaults protocolVersionDiscovery to true, so leading with server/discover is the SDK's choice. The lockfile also holds @modelcontextprotocol/server 2.4.0, which eve uses for its own MCP server channel, and no @modelcontextprotocol/sdk: pnpm-workspace.yaml overrides @modelcontextprotocol/sdk@<1.32.0 to 1.32.2, and it is only an optional peer of @google/genai and @vercel/connect. Neither is on the client path. The probe ran eve 1.0.0-rc.6, which bundles 2.0.73 with the same three patches.
+**SDK.** The AI SDK's MCP client from vercel/ai, not a reference SDK. It is a devDependency of packages/eve, declared as catalog: and set to ^2.0.114 in pnpm-workspace.yaml (since eve 1.13.0). The build bundles its main entry into the published eve package, which has no dependency on it. Three rolldown plugins replace exact snippets of the SDK's dist during that build: a -32022 answer to server/discover that lists a handshake version falls back to initialize at that version, a handshake-era session gets one GET stream, and the session DELETE gets a 5 second deadline. Since eve 1.19.0 there is no patches/ directory and no patchedDependencies entry. The SDK sets LATEST_PROTOCOL_VERSION to 2026-07-28, accepts five revisions back to 2024-11-05, and defaults protocolVersionDiscovery to true, so leading with server/discover is the SDK's choice. The lockfile also holds @modelcontextprotocol/server 2.4.0, which eve uses for its own MCP server channel, and no @modelcontextprotocol/sdk: pnpm-workspace.yaml overrides @modelcontextprotocol/sdk@<1.32.0 to 1.32.2, and it is only an optional peer of @vercel/connect, which is not on the client path. The SDK was read at 2.0.99 and not again at 2.0.114. The probe ran eve 1.0.0-rc.6, which bundles 2.0.73 with the same three patches.
 
 Paths read:
 
-- `packages/eve/src/runtime/connections/mcp-client.ts`
-- `packages/eve/src/runtime/connections/mcp-tracing.ts`
-- `packages/eve/src/runtime/connections/registry.ts`
-- `packages/eve/src/runtime/connections/tool-result.ts`
-- `packages/eve/src/runtime/connections/events/actions.ts`
-- `packages/eve/src/runtime/connections/events/lifecycle-step.ts`
-- `packages/eve/src/runtime/resolve-connection.ts`
-- `packages/eve/src/public/definitions/connections/mcp.ts`
+- `packages/eve/src/connections/runtime/mcp-client.ts`
+- `packages/eve/src/connections/runtime/mcp-client-pool.ts`
+- `packages/eve/src/connections/runtime/mcp-tool-catalog-cache.ts`
+- `packages/eve/src/connections/runtime/mcp-tracing.ts`
+- `packages/eve/src/connections/runtime/registry.ts`
+- `packages/eve/src/connections/runtime/tool-result.ts`
+- `packages/eve/src/runtime/subscriptions/actions.ts`
+- `packages/eve/src/runtime/subscriptions/sources/connection.ts`
+- `packages/eve/src/runtime/resolve/values.ts`
+- `packages/eve/src/definitions/authoring/connections/mcp.ts`
+- `packages/eve/src/internal/authored-definition/connection.ts`
 - `packages/eve/src/shared/connection-types.ts`
 - `packages/eve/src/execution/catalog/`
-- `packages/eve/src/context/providers/connection.ts`
+- `packages/eve/src/execution/session/step-scope/providers/connection.ts`
+- `packages/eve/src/execution/model-port/call/tools.ts`
 - `packages/eve/src/protocol/catalog-tools.ts`
-- `packages/eve/src/tracing/eve/mcp.ts`
+- `packages/eve/src/instrumentation/tracing/eve/mcp.ts`
 - `packages/eve/src/tools/schema.ts`
-- `packages/eve/src/cli/dev/tui/mcp-connection-status.ts`
+- `packages/eve/src/tools/json-schema-validator.ts`
+- `packages/eve/src/channels/mcp/skills.ts`
+- `packages/eve/src/cli/dev/tui/runner.ts`
 - `packages/eve/src/acp/adapter.ts`
 - `packages/eve/scripts/vendor-compiled/@ai-sdk/mcp.mjs`
 - `packages/eve/package.json`

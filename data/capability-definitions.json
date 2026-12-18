@@ -1,0 +1,1133 @@
+{
+  "sources": {
+    "annotations": {
+      "title": "Tool annotations (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations"
+    },
+    "appAuth": {
+      "title": "OpenAI Apps SDK error results",
+      "url": "https://developers.openai.com/plugins/reference"
+    },
+    "appSpec": {
+      "title": "MCP Apps specification (2026-01-26)",
+      "url": "https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx"
+    },
+    "apps": {
+      "title": "MCP Apps",
+      "url": "https://modelcontextprotocol.io/extensions/apps/overview"
+    },
+    "architecture": {
+      "title": "Architecture (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture"
+    },
+    "asDiscovery": {
+      "title": "Authorization server discovery (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery"
+    },
+    "auth": {
+      "title": "Authorization (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+    },
+    "authentication.oauth.issuerIdentification-ref": {
+      "title": "Authorization response validation (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#authorization-response-validation"
+    },
+    "authentication.oauth.resourceIndicators-ref": {
+      "title": "Resource indicators (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization#resource-parameter-implementation"
+    },
+    "bonusFeatures.deferredToolLoading-ref": {
+      "title": "Progressive tool discovery (MCP client guide)",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices#progressive-tool-discovery"
+    },
+    "cache": {
+      "title": "Caching (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching"
+    },
+    "cancel": {
+      "title": "Cancellation (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation"
+    },
+    "codexElicit": {
+      "title": "OpenAI Codex elicitation service (57a86aa4)",
+      "url": "https://github.com/openai/codex/blob/57a86aa4/codex-rs/rmcp-client/src/elicitation_client_service.rs"
+    },
+    "codexForms": {
+      "title": "OpenAI Codex form capabilities (57a86aa4)",
+      "url": "https://github.com/openai/codex/blob/57a86aa4/codex-rs/protocol/src/mcp.rs"
+    },
+    "completions": {
+      "title": "Completion (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/completion"
+    },
+    "conformance": {
+      "title": "Official MCP conformance suite",
+      "url": "https://github.com/modelcontextprotocol/conformance"
+    },
+    "deprecated": {
+      "title": "Deprecated features (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated"
+    },
+    "discover": {
+      "title": "Server discovery (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/discover"
+    },
+    "elicitation": {
+      "title": "Elicitation (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation"
+    },
+    "enterprise": {
+      "title": "Enterprise-Managed Authorization",
+      "url": "https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization"
+    },
+    "events": {
+      "title": "Events",
+      "url": "https://modelcontextprotocol.io/extensions/events/overview"
+    },
+    "ext": {
+      "title": "MCP extensions",
+      "url": "https://modelcontextprotocol.io/extensions/overview"
+    },
+    "handshake": {
+      "title": "Initialization and shutdown (2025-11-25)",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle"
+    },
+    "hostGuide": {
+      "title": "Client best practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/clients/client-best-practices"
+    },
+    "http": {
+      "title": "Streamable HTTP (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http"
+    },
+    "icons-ref": {
+      "title": "Icons (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema#icon"
+    },
+    "localConfig": {
+      "title": "Connecting to local servers",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers"
+    },
+    "localSecurity": {
+      "title": "Local server security",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security"
+    },
+    "logging": {
+      "title": "Logging (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/logging"
+    },
+    "meta": {
+      "title": "Base protocol (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic"
+    },
+    "mrtr": {
+      "title": "Multi round-trip requests (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr"
+    },
+    "oauthCC": {
+      "title": "OAuth Client Credentials",
+      "url": "https://modelcontextprotocol.io/extensions/auth/oauth-client-credentials"
+    },
+    "oldHttp": {
+      "title": "Transports and sessions (2025-11-25)",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports"
+    },
+    "oldRoots": {
+      "title": "Roots (2025-11-25)",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/roots"
+    },
+    "oldSampling": {
+      "title": "Sampling context (2025-11-25)",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/client/sampling"
+    },
+    "oldTasks": {
+      "title": "Experimental tasks (2025-11-25)",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks"
+    },
+    "ping": {
+      "title": "Ping (2025-11-25)",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/ping"
+    },
+    "progress": {
+      "title": "Progress (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/progress"
+    },
+    "prompts": {
+      "title": "Prompts (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/prompts"
+    },
+    "protocol.protocolVersionHeader-ref": {
+      "title": "Protocol version header (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#protocol-version-header"
+    },
+    "protocol.sseResumability-ref": {
+      "title": "Resuming an event stream (2025-11-25)",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/transports#resumability-and-redelivery"
+    },
+    "protocol.standardRequestHeaders-ref": {
+      "title": "Standard request headers (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#standard-request-headers"
+    },
+    "registration": {
+      "title": "Client registration (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration"
+    },
+    "remoteConfig": {
+      "title": "Connecting to remote servers",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-remote-servers"
+    },
+    "resources": {
+      "title": "Resources (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/resources"
+    },
+    "roots": {
+      "title": "Roots (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/roots"
+    },
+    "sampling": {
+      "title": "Sampling (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/client/sampling"
+    },
+    "skills": {
+      "title": "Skills",
+      "url": "https://modelcontextprotocol.io/extensions/skills/overview"
+    },
+    "sse": {
+      "title": "HTTP with SSE (2024-11-05)",
+      "url": "https://modelcontextprotocol.io/specification/2024-11-05/basic/transports"
+    },
+    "stdio": {
+      "title": "Standard input/output transport (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/stdio"
+    },
+    "subscriptions": {
+      "title": "Subscriptions (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/subscriptions"
+    },
+    "tasks": {
+      "title": "Tasks",
+      "url": "https://modelcontextprotocol.io/extensions/tasks/overview"
+    },
+    "tasks.list-ref": {
+      "title": "Listing tasks (2025-11-25)",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks#listing-tasks"
+    },
+    "tools": {
+      "title": "Tools (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+    },
+    "tools.result.audience-ref": {
+      "title": "Content annotations (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/schema#annotations"
+    },
+    "tools.result.content-ref": {
+      "title": "Tool results (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools#tool-result"
+    },
+    "tools.result.isError-ref": {
+      "title": "Tool errors (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling"
+    },
+    "tools.result.outputSchema-ref": {
+      "title": "Output schemas (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools#output-schema"
+    },
+    "tools.result.structuredContent-ref": {
+      "title": "Structured content (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools#structured-content"
+    },
+    "trace": {
+      "title": "SEP-414 on trace context propagation",
+      "url": "https://modelcontextprotocol.io/seps/414-request-meta"
+    },
+    "transports": {
+      "title": "Transports (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports"
+    },
+    "trust": {
+      "title": "Security best practices",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices"
+    },
+    "version": {
+      "title": "Versioning and compatibility (2026-07-28)",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning"
+    }
+  },
+  "definitions": {
+    "tools": {
+      "definition": "Can the client discover actions offered by an MCP server and call them with arguments?",
+      "kind": "protocol",
+      "sources": [
+        "tools"
+      ]
+    },
+    "tools.listChanged": {
+      "definition": "When the server changes its list of tools, can the client learn about the change and refresh the tools it offers?",
+      "kind": "protocol",
+      "sources": [
+        "tools",
+        "subscriptions"
+      ]
+    },
+    "resources": {
+      "definition": "Can the client find and read information that an MCP server exposes at a resource URI?",
+      "kind": "protocol",
+      "sources": [
+        "resources"
+      ]
+    },
+    "resources.listChanged": {
+      "definition": "Can the client refresh its resource list when the server reports that resources have been added, removed, or renamed?",
+      "kind": "protocol",
+      "sources": [
+        "resources",
+        "subscriptions"
+      ]
+    },
+    "resources.subscribe": {
+      "definition": "Can the client ask for updates to a particular resource so it knows when to read its contents again?",
+      "kind": "protocol",
+      "sources": [
+        "resources",
+        "subscriptions"
+      ]
+    },
+    "prompts": {
+      "definition": "Can the client list prompt templates from a server and fetch the messages for a chosen template with the user’s arguments?",
+      "kind": "protocol",
+      "sources": [
+        "prompts"
+      ]
+    },
+    "prompts.listChanged": {
+      "definition": "Can the client refresh its list of prompt templates when the server says that list has changed?",
+      "kind": "protocol",
+      "sources": [
+        "prompts",
+        "subscriptions"
+      ]
+    },
+    "completions": {
+      "definition": "While someone fills in a prompt argument or resource URI template, can the client ask the server to suggest matching values?",
+      "kind": "protocol",
+      "sources": [
+        "completions"
+      ]
+    },
+    "logging": {
+      "definition": "Can the client receive diagnostic messages from a server, including how serious each message is?",
+      "kind": "protocol",
+      "sources": [
+        "logging",
+        "deprecated"
+      ]
+    },
+    "instructions": {
+      "definition": "Can the client use the server’s written guidance about how its tools and other features should be used?",
+      "kind": "protocol",
+      "sources": [
+        "discover",
+        "handshake"
+      ]
+    },
+    "icons": {
+      "definition": "Can the client use images supplied by a server to identify the server, its tools, prompts, or resources?",
+      "kind": "protocol",
+      "sources": [
+        "icons-ref"
+      ]
+    },
+    "sampling": {
+      "definition": "Can a server ask the client to run a model on supplied messages and return the model’s answer?",
+      "kind": "protocol",
+      "sources": [
+        "sampling",
+        "deprecated"
+      ]
+    },
+    "sampling.context": {
+      "definition": "When fulfilling a sampling request, can the client include context from this server or from other connected servers if requested?",
+      "kind": "protocol",
+      "sources": [
+        "oldSampling",
+        "sampling"
+      ]
+    },
+    "sampling.tools": {
+      "definition": "Can a server supply tools in a sampling request and receive the model’s requested tool call so the server can execute it?",
+      "kind": "protocol",
+      "sources": [
+        "sampling"
+      ]
+    },
+    "elicitation": {
+      "definition": "Can a server ask the client to collect input from a person while handling a request?",
+      "kind": "protocol",
+      "sources": [
+        "elicitation"
+      ]
+    },
+    "elicitation.form": {
+      "definition": "Can the client show the fields a server asks for and return the person’s answers, or their decision to decline or cancel?",
+      "kind": "protocol",
+      "sources": [
+        "elicitation"
+      ]
+    },
+    "elicitation.url": {
+      "definition": "Can the client direct a person to a server-provided web page to complete an interaction, such as signing in, outside the conversation?",
+      "kind": "protocol",
+      "sources": [
+        "elicitation"
+      ]
+    },
+    "roots": {
+      "definition": "Can the client tell a server which filesystem locations the user has made available as starting points?",
+      "kind": "protocol",
+      "sources": [
+        "roots",
+        "deprecated"
+      ]
+    },
+    "transports.stdio": {
+      "definition": "Can the client exchange MCP messages with a local server process through standard input and standard output?",
+      "kind": "protocol",
+      "sources": [
+        "stdio"
+      ]
+    },
+    "transports.streamableHttp": {
+      "definition": "Can the client send MCP requests to an HTTP endpoint and handle replies, including replies delivered as a stream of events?",
+      "kind": "protocol",
+      "sources": [
+        "http"
+      ]
+    },
+    "authentication.oauth": {
+      "definition": "Can the client use OAuth to obtain an access token and present it when connecting to a protected MCP server?",
+      "kind": "protocol",
+      "sources": [
+        "auth"
+      ]
+    },
+    "authentication.oauth.clientIdMetadataDocument": {
+      "definition": "Can the client use the HTTPS address of its registration document as its OAuth client ID, so the authorization server can look up its details?",
+      "kind": "protocol",
+      "sources": [
+        "registration"
+      ]
+    },
+    "authentication.oauth.dynamicRegistration": {
+      "definition": "Can the client register itself with an authorization server at runtime to obtain its own OAuth client ID?",
+      "kind": "protocol",
+      "sources": [
+        "registration"
+      ]
+    },
+    "authentication.oauth.issuerIdentification": {
+      "definition": "Can the client check the issuer returned in an OAuth authorization response against the authorization server it expected?",
+      "kind": "protocol",
+      "sources": [
+        "authentication.oauth.issuerIdentification-ref"
+      ]
+    },
+    "authentication.oauth.openIdConnectDiscovery": {
+      "definition": "Can the client use an OpenID Connect discovery document to find the endpoints it needs for OAuth?",
+      "kind": "protocol",
+      "sources": [
+        "asDiscovery"
+      ]
+    },
+    "authentication.oauth.protectedResourceMetadata": {
+      "definition": "Can the client read a protected MCP server’s metadata to find which authorization server can issue an access token for it?",
+      "kind": "protocol",
+      "sources": [
+        "asDiscovery"
+      ]
+    },
+    "authentication.oauth.resourceIndicators": {
+      "definition": "Can the client identify the intended MCP server when requesting authorization and tokens, so a token is issued for that resource?",
+      "kind": "protocol",
+      "sources": [
+        "authentication.oauth.resourceIndicators-ref"
+      ]
+    },
+    "protocol.mrtr": {
+      "definition": "When a server needs more input before it can finish, can the client collect the requested information and resubmit the original request with the answers?",
+      "kind": "protocol",
+      "sources": [
+        "mrtr"
+      ]
+    },
+    "protocol.protocolVersionHeader": {
+      "definition": "Does the client send the MCP protocol revision in the HTTP request header required for the exchange?",
+      "kind": "protocol",
+      "sources": [
+        "protocol.protocolVersionHeader-ref",
+        "oldHttp"
+      ]
+    },
+    "protocol.resultType": {
+      "definition": "Can the client tell from a reply whether the request is complete, needs more input, or returned a result type defined by an agreed extension?",
+      "kind": "protocol",
+      "sources": [
+        "meta",
+        "mrtr"
+      ]
+    },
+    "protocol.serverDiscover": {
+      "definition": "Can the client ask a server which protocol versions, capabilities, and implementation details it offers before choosing how to communicate?",
+      "kind": "protocol",
+      "sources": [
+        "discover",
+        "version"
+      ]
+    },
+    "protocol.standardRequestHeaders": {
+      "definition": "Does the client put the MCP method in its HTTP headers and, for calls that require it, also identify the tool, resource, or prompt?",
+      "kind": "protocol",
+      "sources": [
+        "protocol.standardRequestHeaders-ref"
+      ]
+    },
+    "tools.result": {
+      "definition": "When a tool returns a result, which parts does the client actually pass on to the model?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools",
+        "hostGuide"
+      ]
+    },
+    "tools.result._meta": {
+      "definition": "Does extra metadata attached to a tool result reach the model or change which parts of the result the client sends it?",
+      "kind": "client-behavior",
+      "sources": [
+        "meta",
+        "tools"
+      ]
+    },
+    "tools.result.audience": {
+      "definition": "Does the client use a content block’s intended audience to keep material meant only for the user out of the model’s input?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools.result.audience-ref",
+        "tools"
+      ]
+    },
+    "tools.result.content": {
+      "definition": "Which blocks from a tool’s content list reach the model, and what does the client do when the list is empty or very large?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools.result.content-ref"
+      ]
+    },
+    "tools.result.isError": {
+      "definition": "When a tool reports that it failed, does the model receive the explanation and an indication that the call was an error?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools.result.isError-ref"
+      ]
+    },
+    "tools.result.media": {
+      "definition": "When a tool returns an image or audio, does the model receive usable media, an encoded string, or nothing from that block?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools"
+      ]
+    },
+    "tools.result.outputSchema": {
+      "definition": "Does the client check a tool’s structured result against the output format the tool promised, and what reaches the model if they disagree?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools.result.outputSchema-ref"
+      ]
+    },
+    "tools.result.structuredContent": {
+      "definition": "Does the model receive the data object a tool returns, and does it also receive the accompanying text when both are present?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools.result.structuredContent-ref"
+      ]
+    },
+    "transports.websocket": {
+      "definition": "Can the client connect to an MCP server using a custom WebSocket transport?",
+      "kind": "client-behavior",
+      "sources": [
+        "transports"
+      ]
+    },
+    "authentication.header": {
+      "definition": "Can a user configure an HTTP header, such as an API key or bearer token, for the client to send to a remote MCP server?",
+      "kind": "client-behavior",
+      "sources": [
+        "http",
+        "remoteConfig"
+      ]
+    },
+    "authentication.headers": {
+      "definition": "Can the client send configured HTTP headers with requests to a server? Some registry entries record this same behavior under authentication.header.",
+      "kind": "client-behavior",
+      "sources": [
+        "http",
+        "remoteConfig"
+      ]
+    },
+    "authentication.none": {
+      "definition": "Can the client connect to a server that requires no credentials?",
+      "kind": "client-behavior",
+      "sources": [
+        "auth"
+      ]
+    },
+    "roots.listChanged": {
+      "definition": "On protocol revisions with root-change notifications, can the client tell the server when the user’s list of shared locations changes?",
+      "kind": "historical",
+      "sources": [
+        "oldRoots",
+        "roots"
+      ]
+    },
+    "transports.sse": {
+      "definition": "Can the client use the older HTTP transport that opens a server-sent event stream and sends messages to a separate endpoint supplied on that stream?",
+      "kind": "historical",
+      "sources": [
+        "sse",
+        "oldHttp"
+      ]
+    },
+    "tasks.list": {
+      "definition": "Can the client ask for a list of existing tasks using the experimental 2025 tasks protocol? This is separate from checking one task by its ID.",
+      "kind": "historical",
+      "sources": [
+        "tasks.list-ref",
+        "tasks"
+      ]
+    },
+    "protocol.initializeHandshake": {
+      "definition": "On handshake-based revisions, can the client exchange version and capability information during initialization and then signal that it is ready?",
+      "kind": "historical",
+      "sources": [
+        "handshake",
+        "version"
+      ]
+    },
+    "protocol.sseResumability": {
+      "definition": "On older Streamable HTTP connections, can the client resume a dropped event stream by sending the ID of the last event it received?",
+      "kind": "historical",
+      "sources": [
+        "protocol.sseResumability-ref",
+        "http"
+      ]
+    },
+    "tasks": {
+      "definition": "Can the client follow work that outlasts the original request, using a task ID to check progress and retrieve the eventual outcome?",
+      "kind": "extension",
+      "sources": [
+        "tasks",
+        "oldTasks"
+      ]
+    },
+    "tasks.cancel": {
+      "definition": "Can the client ask the server to stop a particular background task by its task ID?",
+      "kind": "extension",
+      "sources": [
+        "tasks",
+        "oldTasks"
+      ]
+    },
+    "apps": {
+      "definition": "Can the host display and run an interactive interface supplied by an MCP server as part of a tool interaction?",
+      "kind": "extension",
+      "sources": [
+        "apps",
+        "appSpec"
+      ]
+    },
+    "apps.visibility": {
+      "definition": "Does the host respect whether a tool is available to the model, to the app, or to both, including keeping app-only tools out of the model’s tool list?",
+      "kind": "extension",
+      "sources": [
+        "appSpec"
+      ]
+    },
+    "events": {
+      "definition": "Can the client discover events a server offers and receive occurrences, such as a change in an external service?",
+      "kind": "extension",
+      "sources": [
+        "events"
+      ]
+    },
+    "events.poll": {
+      "definition": "Can the client periodically ask the server for new events and continue from where it last left off?",
+      "kind": "extension",
+      "sources": [
+        "events"
+      ]
+    },
+    "events.push": {
+      "definition": "Can the client keep a request open so the server can deliver new events as they happen?",
+      "kind": "extension",
+      "sources": [
+        "events"
+      ]
+    },
+    "events.webhook": {
+      "definition": "Can the client register an HTTPS callback and receive signed event deliveries there, even while it has no open connection to the server?",
+      "kind": "extension",
+      "sources": [
+        "events"
+      ]
+    },
+    "extensions.io.modelcontextprotocol/enterprise-managed-authorization": {
+      "definition": "Can the client use the organization’s identity provider to obtain access to an MCP server under centrally managed authorization?",
+      "kind": "extension",
+      "sources": [
+        "enterprise"
+      ]
+    },
+    "extensions.io.modelcontextprotocol/oauth-client-credentials": {
+      "definition": "Can the client authenticate as an application and obtain an access token using its own credentials, without a person signing in?",
+      "kind": "extension",
+      "sources": [
+        "oauthCC"
+      ]
+    },
+    "skills": {
+      "definition": "Can the client discover skills offered by a server and retrieve their instructions and supporting files for use on a task?",
+      "kind": "extension",
+      "sources": [
+        "skills"
+      ]
+    },
+    "extensions.openai/elicitation": {
+      "definition": "Can the client handle OpenAI’s own requests to collect a form response or ask a person to verify an action?",
+      "kind": "vendor",
+      "sources": [
+        "ext",
+        "codexElicit"
+      ]
+    },
+    "extensions.openai/form": {
+      "definition": "Can the client turn an OpenAI form request, with a message and a description of its fields, into a prompt for the user?",
+      "kind": "vendor",
+      "sources": [
+        "elicitation",
+        "codexElicit"
+      ]
+    },
+    "extensions.openai/standard-form-input": {
+      "definition": "Does the host recognize OpenAI’s client-side marker for standard form input? In the cited Codex implementation this marker stays inside the client.",
+      "kind": "vendor",
+      "sources": [
+        "ext",
+        "codexForms"
+      ]
+    },
+    "bonusFeatures.bundledServers": {
+      "definition": "Does the host come with MCP servers already configured so a user can use their tools without adding each server?",
+      "kind": "client-behavior",
+      "sources": [
+        "localConfig",
+        "remoteConfig"
+      ]
+    },
+    "bonusFeatures.cacheableResult": {
+      "definition": "Does the client reuse a cached result only while the server’s freshness information permits it?",
+      "kind": "client-behavior",
+      "sources": [
+        "cache"
+      ]
+    },
+    "bonusFeatures.cachedToolDefinitions": {
+      "definition": "Can the client save tool descriptions and schemas, then rebuild callable tools from that saved catalog before connecting?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools",
+        "hostGuide"
+      ]
+    },
+    "bonusFeatures.callCancellation": {
+      "definition": "When an agent run is cancelled, does the client pass that cancellation on to an MCP call already in progress?",
+      "kind": "client-behavior",
+      "sources": [
+        "cancel",
+        "tasks"
+      ]
+    },
+    "bonusFeatures.codeModeToolExposure": {
+      "definition": "Can the model call MCP tools from a program it writes, using tool names or functions provided by the host?",
+      "kind": "client-behavior",
+      "sources": [
+        "hostGuide"
+      ]
+    },
+    "bonusFeatures.conformanceSuiteInCi": {
+      "definition": "Does the client project run the official MCP conformance checks automatically as part of its development builds?",
+      "kind": "client-behavior",
+      "sources": [
+        "conformance"
+      ]
+    },
+    "bonusFeatures.declaredToolCosts": {
+      "definition": "Can someone configure prices or spending limits for individual tools so the host can show or enforce them before a call?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools"
+      ]
+    },
+    "bonusFeatures.deferredToolLoading": {
+      "definition": "Can the host let the model discover tools as needed instead of loading every tool description into the model’s context upfront?",
+      "kind": "client-behavior",
+      "sources": [
+        "bonusFeatures.deferredToolLoading-ref"
+      ]
+    },
+    "bonusFeatures.devReachabilityProbe": {
+      "definition": "Does the development environment check whether a configured server can be reached before a user tries to use it?",
+      "kind": "client-behavior",
+      "sources": [
+        "discover",
+        "handshake"
+      ]
+    },
+    "bonusFeatures.gracefulToolErrors": {
+      "definition": "If a tool call raises an exception, can the client turn it into an error the model can read and respond to?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools"
+      ]
+    },
+    "bonusFeatures.healthPing": {
+      "definition": "On protocol revisions that support ping, does the client check that an existing MCP connection is still responsive?",
+      "kind": "client-behavior",
+      "sources": [
+        "ping"
+      ]
+    },
+    "bonusFeatures.hostAllowlist": {
+      "definition": "Can the operator restrict which remote hostnames the client may contact when connecting to a server or following redirects?",
+      "kind": "client-behavior",
+      "sources": [
+        "trust",
+        "http"
+      ]
+    },
+    "bonusFeatures.importsOtherClientConfigs": {
+      "definition": "Can the client read server settings already saved by another MCP client?",
+      "kind": "client-behavior",
+      "sources": [
+        "localConfig"
+      ]
+    },
+    "bonusFeatures.lazyServerStart": {
+      "definition": "Can the client delay starting a server or opening its connection until one of its tools is needed?",
+      "kind": "client-behavior",
+      "sources": [
+        "hostGuide",
+        "stdio"
+      ]
+    },
+    "bonusFeatures.lifecycleEvents": {
+      "definition": "Can an application using the client receive local events when connections or tool calls start, finish, or fail?",
+      "kind": "client-behavior",
+      "sources": [
+        "architecture"
+      ]
+    },
+    "bonusFeatures.mcpRemoteProxyRewrite": {
+      "definition": "Can the client recognize a configuration that launches the mcp-remote proxy and connect to the remote server directly?",
+      "kind": "client-behavior",
+      "sources": [
+        "transports"
+      ]
+    },
+    "bonusFeatures.mcpRouterTool": {
+      "definition": "Can the model use a host-provided tool to connect to allowed MCP servers and then discover or call their tools?",
+      "kind": "client-behavior",
+      "sources": [
+        "hostGuide"
+      ]
+    },
+    "bonusFeatures.modelInitiatedResourceRead": {
+      "definition": "Can the model ask the host to read a resource by its address without waiting for the user to attach it?",
+      "kind": "client-behavior",
+      "sources": [
+        "resources"
+      ]
+    },
+    "bonusFeatures.nonMcpEndpointDetection": {
+      "definition": "Can the client recognize that a configured URL serves something other than MCP and explain why the connection failed?",
+      "kind": "client-behavior",
+      "sources": [
+        "http",
+        "discover"
+      ]
+    },
+    "bonusFeatures.openTelemetryTraceContext": {
+      "definition": "Can the client copy its active OpenTelemetry trace context into MCP messages so a tool call can be followed across systems?",
+      "kind": "client-behavior",
+      "sources": [
+        "trace",
+        "meta"
+      ]
+    },
+    "bonusFeatures.patchedSdkSessionRecovery": {
+      "definition": "Does the client carry its own change to the MCP SDK to recover when a server no longer recognizes an HTTP session?",
+      "kind": "client-behavior",
+      "sources": [
+        "oldHttp"
+      ]
+    },
+    "bonusFeatures.pinnedToolContracts": {
+      "definition": "Can the client check that a server still offers the tool names and input or output formats the operator approved?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools"
+      ]
+    },
+    "bonusFeatures.platformManagedServers": {
+      "definition": "Can the client use MCP servers selected or configured through a hosted platform or team account?",
+      "kind": "client-behavior",
+      "sources": [
+        "remoteConfig"
+      ]
+    },
+    "bonusFeatures.pooledSessions": {
+      "definition": "Can separate tool calls reuse a pool of existing client connections instead of opening a fresh one for each call?",
+      "kind": "client-behavior",
+      "sources": [
+        "oldHttp",
+        "architecture"
+      ]
+    },
+    "bonusFeatures.progressNotifications": {
+      "definition": "Can the client receive progress updates for a running request and make them available to the host or user?",
+      "kind": "client-behavior",
+      "sources": [
+        "progress"
+      ]
+    },
+    "bonusFeatures.projectConfigTrustGate": {
+      "definition": "Does the client check that a project is trusted before applying the MCP settings stored in that project?",
+      "kind": "client-behavior",
+      "sources": [
+        "localSecurity",
+        "localConfig"
+      ]
+    },
+    "bonusFeatures.projectServerApproval": {
+      "definition": "Can the user approve which servers defined by a project may start or connect?",
+      "kind": "client-behavior",
+      "sources": [
+        "localSecurity"
+      ]
+    },
+    "bonusFeatures.protocolEraForcing": {
+      "definition": "Can the operator explicitly choose a modern or legacy protocol mode for a connection instead of letting the client select one automatically?",
+      "kind": "client-behavior",
+      "sources": [
+        "version"
+      ]
+    },
+    "bonusFeatures.providerManagedMcp": {
+      "definition": "Can the host give a model provider the server connection details so the provider makes the MCP calls on its behalf?",
+      "kind": "client-behavior",
+      "sources": [
+        "architecture",
+        "remoteConfig"
+      ]
+    },
+    "bonusFeatures.remoteFileUriSanitization": {
+      "definition": "Does the client block or rewrite local file references supplied by a remote server before passing them into the conversation?",
+      "kind": "client-behavior",
+      "sources": [
+        "resources",
+        "localSecurity"
+      ]
+    },
+    "bonusFeatures.replaceableBuiltInClient": {
+      "definition": "Can a user disable the host’s built-in MCP client or replace it with a different implementation?",
+      "kind": "client-behavior",
+      "sources": [
+        "architecture"
+      ]
+    },
+    "bonusFeatures.requestCorrelationMeta": {
+      "definition": "Can the client attach an identifier to outgoing requests so an application can match a call to its own logs or workflow?",
+      "kind": "client-behavior",
+      "sources": [
+        "meta",
+        "trace"
+      ]
+    },
+    "bonusFeatures.resultSpillover": {
+      "definition": "If a tool returns more data than fits in the conversation, can the host store it elsewhere and tell the model how to retrieve it?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools",
+        "hostGuide"
+      ]
+    },
+    "bonusFeatures.serverInstallLink": {
+      "definition": "Can a link open the host’s add-server flow with the server details already filled in?",
+      "kind": "client-behavior",
+      "sources": [
+        "remoteConfig"
+      ]
+    },
+    "bonusFeatures.sessionPerToolCall": {
+      "definition": "Does the client open a fresh MCP connection for each tool call and close it when that call ends?",
+      "kind": "client-behavior",
+      "sources": [
+        "oldHttp",
+        "architecture"
+      ]
+    },
+    "bonusFeatures.sessionRecovery": {
+      "definition": "If a server no longer recognizes a session, can the client establish a new one and handle the interrupted request?",
+      "kind": "client-behavior",
+      "sources": [
+        "oldHttp"
+      ]
+    },
+    "bonusFeatures.sessionReusePerExecution": {
+      "definition": "Can several tool calls within the same workflow run share one connection for the duration of that run?",
+      "kind": "client-behavior",
+      "sources": [
+        "architecture",
+        "oldHttp"
+      ]
+    },
+    "bonusFeatures.sharedSettingsFile": {
+      "definition": "Do different interfaces to the same client, such as its editor extension and command line, use the same MCP settings file?",
+      "kind": "client-behavior",
+      "sources": [
+        "localConfig"
+      ]
+    },
+    "bonusFeatures.shellToolCalls": {
+      "definition": "Can shell commands invoke tools through the host’s existing MCP connection?",
+      "kind": "client-behavior",
+      "sources": [
+        "hostGuide",
+        "tools"
+      ]
+    },
+    "bonusFeatures.standardRequestHeaders": {
+      "definition": "Does the client put the MCP method and target in HTTP headers, and copy tool arguments marked for use as headers into those requests?",
+      "kind": "client-behavior",
+      "sources": [
+        "http"
+      ]
+    },
+    "bonusFeatures.stdioEnvFilterHook": {
+      "definition": "Can the application filter or change the environment variables a local server receives before its process starts?",
+      "kind": "client-behavior",
+      "sources": [
+        "stdio",
+        "localSecurity"
+      ]
+    },
+    "bonusFeatures.toolAnnotationPolicies": {
+      "definition": "Does the client use a tool’s hints when deciding whether to ask for approval or retry a call? A tool can say it only reads data, or that repeating the same call has no further effect.",
+      "kind": "client-behavior",
+      "sources": [
+        "annotations",
+        "tools"
+      ]
+    },
+    "bonusFeatures.toolCallCancellation": {
+      "definition": "If a tool call is stopped or times out, does the client try to cancel the outstanding request at the server?",
+      "kind": "client-behavior",
+      "sources": [
+        "cancel"
+      ]
+    },
+    "bonusFeatures.toolCallRetry": {
+      "definition": "Does the client try a tool call again after a failure, and under which conditions?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools",
+        "annotations"
+      ]
+    },
+    "bonusFeatures.toolCallTracing": {
+      "definition": "Does the host record a trace span for each tool call so an operator can follow its timing and outcome?",
+      "kind": "client-behavior",
+      "sources": [
+        "trace"
+      ]
+    },
+    "bonusFeatures.toolDescriptionFencing": {
+      "definition": "Does the host mark the boundaries of text supplied in tool descriptions so the model can distinguish that text from the host’s instructions?",
+      "kind": "client-behavior",
+      "sources": [
+        "localSecurity",
+        "tools"
+      ]
+    },
+    "bonusFeatures.toolDescriptionScrubbing": {
+      "definition": "Does the client inspect or clean server-provided tool descriptions, for example by removing hidden control characters before the text reaches the model?",
+      "kind": "client-behavior",
+      "sources": [
+        "localSecurity",
+        "tools"
+      ]
+    },
+    "bonusFeatures.toolFiltering": {
+      "definition": "Can the host limit which of a server’s discovered tools are available for use?",
+      "kind": "client-behavior",
+      "sources": [
+        "tools",
+        "hostGuide"
+      ]
+    },
+    "bonusFeatures.toolResultAuthChallenge": {
+      "definition": "Can the client recognize a sign-in challenge inside a tool error result and start authorization for that connection?",
+      "kind": "client-behavior",
+      "sources": [
+        "auth",
+        "appAuth"
+      ]
+    },
+    "bonusFeatures.traceContextInMeta": {
+      "definition": "Does the client include trace identifiers in a tool call’s metadata so the server can associate the call with a wider operation?",
+      "kind": "client-behavior",
+      "sources": [
+        "trace",
+        "meta"
+      ]
+    },
+    "bonusFeatures.traceContextInRequestMeta": {
+      "definition": "Does the client insert the active trace context into outgoing MCP request metadata, including requests other than tool calls?",
+      "kind": "client-behavior",
+      "sources": [
+        "trace",
+        "meta"
+      ]
+    },
+    "bonusFeatures.traceContextPropagation": {
+      "definition": "Can a trace started by the caller continue across the MCP connection so client and server activity can be followed together?",
+      "kind": "client-behavior",
+      "sources": [
+        "trace",
+        "meta"
+      ]
+    },
+    "bonusFeatures.transportDiagnostics": {
+      "definition": "Can an operator inspect how MCP messages traveled and where a connection or exchange failed?",
+      "kind": "client-behavior",
+      "sources": [
+        "transports"
+      ]
+    },
+    "bonusFeatures.trustTiers": {
+      "definition": "Can the host assign different levels of trust to servers and use those levels when deciding which tool calls require approval?",
+      "kind": "client-behavior",
+      "sources": [
+        "annotations",
+        "localSecurity"
+      ]
+    }
+  }
+}

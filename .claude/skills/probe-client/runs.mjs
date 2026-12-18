@@ -3,7 +3,7 @@
 //   node .claude/skills/probe-client/runs.mjs plan <client>
 //     prints one runner argument line per config, era and transport the client's earlier runs cover,
 //     with the union of their scenarios across every earlier version.
-//   node .claude/skills/probe-client/runs.mjs compare <client> <old-version> <new-version>
+//   node .claude/skills/probe-client/runs.mjs compare <client> <old-capture-key> <new-capture-key>
 //     compares the record notes of two versions, run by run.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +11,7 @@ import { join } from 'node:path';
 const [cmd, client, oldV, newV] = process.argv.slice(2);
 const runsDir = join('probe', 'runs');
 if (!client || !['plan', 'compare'].includes(cmd)) {
-  console.error('usage: runs.mjs plan <client> | runs.mjs compare <client> <old-version> <new-version>');
+  console.error('usage: runs.mjs plan <client> | runs.mjs compare <client> <old-capture-key> <new-capture-key>');
   process.exit(2);
 }
 
@@ -50,7 +50,7 @@ if (cmd === 'plan') {
     console.log(`--client ${client} --config ${config} --era ${era} --transport ${transport} --scenarios ${[...scenarios].sort().join(',')}`);
   }
 } else {
-  if (!oldV || !newV) throw new Error('compare needs <old-version> and <new-version>');
+  if (!oldV || !newV) throw new Error('compare needs the old and new capture keys (including any build suffix)');
   const before = records(oldV);
   const after = records(newV);
   console.log(`${oldV} ran on ${platforms(oldV)}. ${newV} ran on ${platforms(newV)}.`);

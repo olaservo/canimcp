@@ -1,0 +1,15 @@
+{
+  "build": {
+    "version": "1.62.0",
+    "detail": "goose 1.62.0 at 12226d47d49606fae384e3e212c68f08ef862454",
+    "build": {
+      "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+      "channel": "release"
+    }
+  },
+  "transport": "stdio",
+  "config": "default",
+  "durationMs": 62553,
+  "exitCode": 0,
+  "timedOut": false
+}

@@ -1,7 +1,7 @@
-// goose through `goose run --no-session`, built from source at the research pin.
+// goose through `goose run --no-session`, using the installed probe binary.
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { runCommand, ensureDir, slash, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -19,7 +19,16 @@ const adapter: HostAdapter = {
   async version() {
     if (!existsSync(bin)) return { missing: `${bin} not found; build goose-cli at the pin and copy the binary to probe/hosts/goose/bin` };
     const r = await runCommand(bin, ['--version'], { timeoutMs: 30000 });
-    return { version: r.stdout.trim() || r.stderr.trim(), detail: 'built from source at 4facf56, one commit below the research pin 5bad61a; that commit touches only the live-voice provider' };
+    if (r.exitCode !== 0 || r.timedOut) throw new Error('Could not identify the installed Goose version');
+    const version = r.stdout.trim() || r.stderr.trim();
+    const metadata = resolve(dirname(bin), 'build.json');
+    if (!existsSync(metadata)) return { version, captureVersion: `${version}+unidentified`, detail: `goose ${version}` };
+    const build = JSON.parse(readFileSync(metadata, 'utf8'));
+    if (typeof build?.commit !== 'string' || !/^[0-9a-f]{7,40}$/.test(build.commit) || !['source', 'release'].includes(build.channel)) {
+      throw new Error('Goose build.json must identify a release or source build by its Git commit');
+    }
+    return { version, detail: `goose ${version} at ${build.commit}`, build,
+      ...(build.channel === 'source' ? { captureVersion: `${version}+source.${build.commit}` } : {}) };
   },
   async run(ctx: RunContext): Promise<RunResult> {
     const root = ensureDir(resolve(ctx.tmpDir, 'goose-root'));

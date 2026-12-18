@@ -32,9 +32,9 @@ sources:
     date: 2026-11-26
   - url: https://github.com/pollen-robotics/reachy_mini_conversation_app
     title: profiles/default/profile.md, default_tools
-    commit: 622a3a67
+    commit: 2679150e
     path: profiles/default/profile.md:3-23
-    date: 2026-11-26
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/2.2.0/
     title: mcp 2.2.0, DEFAULT_CLIENT_INFO and the client_info fallback
     path: mcp/client/session.py:67,424
@@ -43,7 +43,6 @@ status: stale
 lastVerified: 2026-11-26
 related:
   - reachy-mini-conversation-app-connects-once-per-tool-call
-  - hermes-goes-on-the-wire-as-mcp
 ---
 
 # The Reachy Mini conversation app connects only to Hugging Face Gradio Spaces
@@ -66,4 +65,4 @@ The only header the app sets is `Authorization: Bearer <token>`, with `HF_TOKEN`
 
 ## Wire name
 
-`Client(transport)` passes no `client_info`, so mcp 2.2.0 sends its placeholder `mcp` 0.1.0, in the `initialize` request and in the per-request `_meta` on `2026-07-28`. The capability object is empty. A server cannot tell this app from any other caller that leaves the SDK default. Hermes sent the same name until it set `client_info` ([[hermes-goes-on-the-wire-as-mcp]]).
+`Client(transport)` passes no `client_info`, so mcp 2.2.0 sends its placeholder `mcp` 0.1.0, in the `initialize` request and in the per-request `_meta` on `2026-07-28`. The capability object is empty. A server cannot tell this app from any other caller that leaves the SDK default. Hermes sent the same name until it set `client_info`.

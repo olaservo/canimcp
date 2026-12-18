@@ -17,44 +17,43 @@ specVersions:
 sources:
   - url: https://github.com/vercel-labs/fx
     title: CHANGELOG.md, 0.0.15 breaking changes
-    commit: 0057403e
+    commit: 7f281fdb
     path: CHANGELOG.md:Breaking Changes
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: CHANGELOG.md, 0.0.8 entries on resources and prompts
-    commit: 0057403e
+    commit: 7f281fdb
     path: CHANGELOG.md:New Features,Security
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, the What union and onMessage
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/mcp/server.zig:What,onMessage
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, answerServerRequest
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/mcp/server.zig:Server
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/config.zig, the Held reasons and heldFor
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/core/mcp_host/config.zig:Held,heldFor
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/runtime.zig, the message for a held SSE server
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/core/mcp_host/runtime.zig:heldReason
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/mcp.zig, the module root
-    commit: 0057403e
+    commit: 7f281fdb
     path: src/mcp/mcp.zig
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:
   - cline-lists-resources-and-prompts-but-never-reads-them
-  - model-initiated-resource-read
 ---
 
 # fx removed resources, prompts and HTTP+SSE in 0.0.15

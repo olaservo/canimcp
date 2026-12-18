@@ -15,24 +15,24 @@ specVersions:
 sources:
   - url: https://github.com/warpdotdev/warp
     title: crates/mcp/src/runtime.rs, determine_transport
-    commit: 46ce2b20
+    commit: 6d363ca2
     path: crates/mcp/src/runtime.rs:determine_transport,unexpected_error
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/warpdotdev/warp
     title: crates/mcp/src/runtime.rs, negotiate_protocol and send_preflight_request
-    commit: 46ce2b20
+    commit: 6d363ca2
     path: crates/mcp/src/runtime.rs:negotiate_protocol,send_preflight_request
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/warpdotdev/warp
     title: crates/mcp/src/runtime.rs, the connections opened after the preflight
-    commit: 46ce2b20
+    commit: 6d363ca2
     path: crates/mcp/src/runtime.rs:spawn_server,serve_streamable_http
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/warpdotdev/warp
     title: crates/mcp/src/sse_transport/mod.rs, the copied SSE client
-    commit: 46ce2b20
+    commit: 6d363ca2
     path: crates/mcp/src/sse_transport/mod.rs
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-12-06
 related:

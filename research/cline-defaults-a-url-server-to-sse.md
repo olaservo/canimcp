@@ -14,16 +14,16 @@ specVersions:
 sources:
   - url: https://github.com/cline/cline
     title: apps/vscode/src/services/mcp/schemas.ts, createServerTypeSchema
-    commit: fa6a3452
+    commit: 9989d143
     path: apps/vscode/src/services/mcp/schemas.ts:createServerTypeSchema
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/cline/cline
     title: sdk/packages/core/src/extensions/mcp/config-loader.ts, URL server transform
-    commit: fa6a3452
+    commit: 9989d143
     path: sdk/packages/core/src/extensions/mcp/config-loader.ts:legacyUrlRegistrationSchema
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 related:
   - cline-rewrites-mcp-remote-proxy-configs
 ---

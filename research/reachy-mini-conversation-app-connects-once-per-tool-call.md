@@ -16,14 +16,14 @@ specVersions:
 sources:
   - url: https://github.com/pollen-robotics/reachy_mini_conversation_app
     title: src/reachy_mini_conversation_app/mcp_client.py, RemoteMcpToolClient and _connected_client
-    commit: 46482a3a
+    commit: 2679150e
     path: src/reachy_mini_conversation_app/mcp_client.py:292-381
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/pollen-robotics/reachy_mini_conversation_app
     title: src/reachy_mini_conversation_app/tools/core_tools.py, RemoteMcpTool.__call__ retry
-    commit: 46482a3a
+    commit: 2679150e
     path: src/reachy_mini_conversation_app/tools/core_tools.py:96,125-140
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/2.2.0/
     title: mcp 2.2.0, mcp/client/_probe.py, negotiate_auto
     path: mcp/client/_probe.py:52-113
@@ -37,7 +37,7 @@ sources:
     path: mcp/client/streamable_http.py:681-686,755
     date: 2026-11-26
 status: current
-lastVerified: 2026-11-26
+lastVerified: 2026-12-18
 related:
   - crewai-opens-a-new-mcp-session-for-every-tool-call
   - reachy-mini-conversation-app-reaches-only-gradio-spaces

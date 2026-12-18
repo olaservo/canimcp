@@ -15,45 +15,44 @@ specVersions:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-metadata.ts, buildMcpClientCapabilities
-    commit: 3e7c305f
+    commit: c40d6968
     path: src/agents/mcp-metadata.ts:MCP_APPS_CLIENT_EXTENSION,MCP_APP_RESOURCE_MIME_TYPE,buildMcpClientCapabilities
-    date: 2026-11-20
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-runtime.ts, mcpAppsEnabled
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-runtime.ts, bundle client construction
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/mcp.ts, node host client construction
-    commit: aa899639
+    commit: c40d6968
     path: src/node-host/mcp.ts:connectionAdmission
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/runtime.ts, elicitationClient passed only when mcp.apps.enabled
-    commit: aa899639
+    commit: c40d6968
     path: src/node-host/runtime.ts:start
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-client-elicitation.runtime.ts, bindMcpClientElicitation
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/mcp-client-elicitation.runtime.ts:bindMcpClientElicitation
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/native-mcp-runtime-client.ts, roots, elicitation and sampling handlers for a borrowed capability context
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/native-mcp-runtime-client.ts:createNativeMcpClientBridge
-    date: 2026-12-06
+    date: 2026-12-18
 status: stale
 lastVerified: 2026-11-26
 related:
   - cline-declares-no-client-capabilities
   - opencode-declares-only-roots
-  - utilized-capability-declarations
 ---
 
 Stale at c44c610d (2026-11-26): a default install now declares elicitation: { url: {} } and the agent bundle handles elicitation/create for every non-native session. Form elicitation and both extensions are still behind mcp.apps.enabled. The registry's elicitation and MCP Apps rows describe the current behaviour.
@@ -61,23 +60,34 @@ Stale at c44c610d (2026-11-26): a default install now declares elicitation: { ur
 
 # A default OpenClaw install declares no client capabilities at all
 
-The whole capability object is one ternary:
+At `c40d6968` the capability object comes from `src/agents/mcp-metadata.ts:buildMcpClientCapabilities`, which takes the flag and an era:
 
 ```ts
-export function buildMcpClientCapabilities(mcpAppsEnabled: boolean): ClientCapabilities {
-  return mcpAppsEnabled
+export function buildMcpClientCapabilities(
+  mcpAppsEnabled: boolean,
+  era: "legacy" | "modern" = "legacy",
+): ClientCapabilities {
+  const appExtensions = mcpAppsEnabled
+    ? { [MCP_APPS_CLIENT_EXTENSION]: { mimeTypes: [MCP_APP_RESOURCE_MIME_TYPE] } }
+    : undefined;
+  if (era === "modern") {
+    return appExtensions ? { extensions: appExtensions } : {};
+  }
+  return appExtensions
     ? {
         elicitation: { form: {}, url: {} },
         extensions: {
           "openai/elicitation": { form: {} },
-          [MCP_APPS_CLIENT_EXTENSION]: { mimeTypes: [MCP_APP_RESOURCE_MIME_TYPE] },
+          ...appExtensions,
         },
       }
-    : {};
+    : { elicitation: { url: {} } };
 }
 ```
 
-`MCP_APPS_CLIENT_EXTENSION` is `io.modelcontextprotocol/ui` and the mime type is `text/html;profile=mcp-app` (`mcp-metadata.ts:8-9`). The flag behind it is `mcp.apps.enabled === true`, read once per runtime at `agent-bundle-mcp-runtime.ts:90`, so a server sees the extension only when an operator has turned MCP Apps on in config. Since the August read the same flag also turns on elicitation: form and URL modes, plus an `openai/elicitation` extension.
+With the flag off, era `legacy` gives `elicitation: { url: {} }` and era `modern` gives `{}`. `src/agents/mcp-metadata.ts:buildMcpClientProtocol` builds the client options with the default era, and `src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime` passes the `modern` object to the transport as `modernClientCapabilities` when there is no native context.
+
+`MCP_APPS_CLIENT_EXTENSION` is `io.modelcontextprotocol/ui` and the mime type is `text/html;profile=mcp-app` (`src/agents/mcp-metadata.ts:MCP_APPS_CLIENT_EXTENSION,MCP_APP_RESOURCE_MIME_TYPE`). The flag behind it is `mcp.apps.enabled === true`, read once per runtime in `src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime`, so a server sees the extension only when an operator has turned MCP Apps on in config. Since the August read the same flag also turns on elicitation: form and URL modes, plus an `openai/elicitation` extension.
 
 The node host is a second MCP client surface and does not use this function. Its `new Client(...)` passes `jsonSchemaValidator` and a `listChanged` hook, and a `capabilities` key only when `mcp.apps.enabled` is true. With the flag on it declares `elicitation: { form: {}, url: {} }` and forwards each request to the Gateway. With the flag off it declares nothing.
 

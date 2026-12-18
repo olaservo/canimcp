@@ -16,19 +16,18 @@ specVersions:
 sources:
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_schema.py, utility tool schemas and mcp_prefixed_tool_name
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/mcp/schema.py:sanitize_mcp_name_component,MCP_TOOL_NAME_PREFIX,mcp_prefixed_tool_name,matches_name_filter
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_registration.py, utility selection and the capability gate
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/mcp/handlers.py:_select_utility_schemas
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-18
 related:
   - openclaw-names-its-resource-tools-a-fourth-way
-  - model-initiated-resource-read
   - cline-lists-resources-and-prompts-but-never-reads-them
 ---
 
