@@ -206,6 +206,6 @@ Those two commands cover the first table. `probe/README.md` lists the commands f
 
 ## Why this matters for a matrix
 
-`preferredProtocolVersion` is `2025-06-18` because that is what a server met from a default install at `03cb3294`. From `ac784eb1` that holds for Streamable HTTP, and a local stdio server meets `server/discover` at `2026-07-28` first. `2026-07-28` is in `protocolVersions` because configuration turns it on and the probe has recorded it on the wire. `2025-11-25` is left out: Codex never proposes it and does nothing specific to it.
+`preferredProtocolVersion` is `2026-07-28` because from `ac784eb1`, in stable from `rust-v0.175.0`, a default install sends `server/discover` at that version first to an eligible local stdio server. A Streamable HTTP server still meets `initialize` at `2025-06-18`, which is what every server met from a default install at `03cb3294`. `2026-07-28` is in `protocolVersions` because configuration turns it on and the probe has recorded it on the wire. `2025-11-25` is left out: Codex never proposes it and does nothing specific to it.
 
 For a server author, answering `2025-06-18` to Codex's `initialize` is the conforming reply when the server supports that version. A server that answers with another handshake-era version still gets a Codex session.

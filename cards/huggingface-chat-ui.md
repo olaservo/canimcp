@@ -1,6 +1,6 @@
 # Hugging Face Chat UI
 
-Hugging Face's open-source chat interface, the app behind HuggingChat. Its SvelteKit server is the MCP client and reaches remote servers only, over Streamable HTTP with an SSE fallback. It is built on @modelcontextprotocol/client 2.0.0 with versionNegotiation set to auto, so it sends server/discover at 2026-07-28 first and falls back to initialize at 2025-11-25. From servers it uses tools and form and URL elicitation, and nothing else. Servers come from the MCP_SERVERS setting or are added by users in the UI, and authenticate with OAuth (CIMD, DCR or a manually entered client) or with headers. It sends four client names, one per connection purpose.
+Hugging Face's open-source chat interface, the app behind HuggingChat. Its SvelteKit server is the MCP client and reaches remote servers only, over Streamable HTTP with an SSE fallback. It is built on @modelcontextprotocol/client 2.0.0 with versionNegotiation set to auto, so it sends server/discover at 2026-07-28 first and falls back to initialize at 2025-11-25. From servers it uses tools and form and URL elicitation, and nothing else. Servers come from the MCP_SERVERS setting or are added by users in the UI, and authenticate with OAuth (CIMD, DCR or a manually entered client) or with headers. It sends four client names, one per connection purpose. The entry describes main: the newest tag, v0.10.0 (2026-05-11), declares @modelcontextprotocol/sdk ^1.26.0.
 
 ## At a glance
 
