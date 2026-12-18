@@ -8,8 +8,8 @@
       "goose-desktop",
       "goose-cli"
     ],
-    "url": "https://block.github.io/goose",
-    "description": "Open-source agent from Block, shipping as a desktop app and a CLI from one Rust codebase. Uses rmcp as its MCP client, resolved to 3.11.0.",
+    "url": "https://goose-docs.ai",
+    "description": "Open-source agent that is part of the Agentic AI Foundation at the Linux Foundation, shipping as a desktop app and a CLI from one Rust codebase. Uses rmcp as its MCP client, resolved to 3.11.0.",
     "category": "agent-framework",
     "kind": "host",
     "platforms": [
@@ -47,6 +47,7 @@
       },
       "streamableHttp": {
         "status": "full",
+        "notes": "When no protocol version is pinned and the first connection attempt fails with an error containing \"empty sse stream\", or with the connection closed while goose waits for the discover response, goose connects a second time with 2025-11-25.",
         "evidence": [
           {
             "tier": "read",
@@ -55,13 +56,22 @@
             "date": "2026-12-18",
             "commit": "a01ae3bf",
             "path": "crates/oi-kit-agent/src/mcp/streamable_http.rs:connect"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "aaif-goose/goose",
+            "date": "2026-12-18",
+            "commit": "a01ae3bf",
+            "path": "crates/oi-kit-agent/src/mcp/streamable_http.rs:should_retry_legacy_after_empty_discover,connect_with_legacy_retry",
+            "note": "Both functions are also in v1.64.0."
           }
         ]
       }
     },
     "tools": {
       "status": "full",
-      "notes": "Since v1.64.0, goose drops a listed tool whose name, schema keys or non-descriptive schema values contain Unicode Tag characters (U+E0000 to U+E007F), and strips those characters from the descriptions and titles of the other tools.",
+      "notes": "Since v1.64.0, goose drops a listed tool whose name, schema keys or non-descriptive schema values contain Unicode Tag characters (U+E0000 to U+E007F), and strips those characters from the descriptions and titles of the other tools. The tool catalog the model gets follows nextCursor across pages. The listTools step of the hidden goose mcp-probe command sends tools/list once with no cursor.",
       "listChanged": {
         "status": "unsupported",
         "notes": "Goose CLI 1.62.0, default settings over stdio: the server advertised listChanged. Goose listed tools once and opened no subscription. The added tool was absent from all three subsequent model turns over 62 seconds. HTTP and other surfaces were not tested in this comparison.",
@@ -122,6 +132,15 @@
           "date": "2026-12-18",
           "commit": "a01ae3bf",
           "path": "crates/oi-kit-agent/src/mcp/mod.rs:Extension.fetch_public_tools"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "aaif-goose/goose",
+          "date": "2026-12-18",
+          "commit": "a01ae3bf",
+          "path": "crates/oi-kit-agent/src/mcp/lease.rs:ExtensionLease.list_tools_from_extension",
+          "note": "Passes None as the cursor. Its one caller outside tests is handle_mcp_probe in crates/goose-cli/src/cli.rs."
         },
         {
           "tier": "read",
@@ -469,7 +488,7 @@
       "goose-reads-one-page-of-prompts-and-resources"
     ],
     "metadata": {
-      "vendor": "Block",
+      "vendor": "Agentic AI Foundation",
       "openSource": true,
       "license": "Apache-2.0",
       "sourceUrl": "https://github.com/aaif-goose/goose",
