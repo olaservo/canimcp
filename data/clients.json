@@ -27179,7 +27179,7 @@
       },
       "streamableHttp": {
         "status": "partial",
-        "notes": "POSTs each message with Accept for JSON and event-stream and reads either kind of response. Keeps Mcp-Session-Id and sends DELETE on drop. Sends MCP-Protocol-Version only after negotiating 2025-06-18 or 2025-11-25. Never opens the GET stream, so server messages arrive only on the SSE response to a POST. A 404 for an expired session is reported as an error with no re-initialize.",
+        "notes": "POSTs each message with Accept for JSON and event-stream and reads either kind of response. Keeps Mcp-Session-Id and sends DELETE on drop. Sends MCP-Protocol-Version only after negotiating 2025-06-18 or 2025-11-25. Never opens the GET stream, so server messages arrive only on the SSE response to a POST. A 404 for an expired session is reported as an error with no re-initialize. On main and not yet in a release (1.33.0 and the 1.34.0 preview lack it), a guest in a shared collab project gets no url servers from the host's project settings, as with stdio servers (#68319).",
         "evidence": [
           {
             "tier": "read",
@@ -27212,6 +27212,15 @@
             "date": "2026-12-18",
             "commit": "11f973cc",
             "path": "crates/context_server/src/types.rs:requires_protocol_version_header"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "zed-industries/zed",
+            "date": "2026-12-18",
+            "commit": "11f973cc",
+            "path": "crates/project/src/context_server_store.rs:ContextServerStore.resolve_all_context_server_settings,ContextServerStore.resolve_root_path",
+            "note": "When the worktree store is via collab, only user settings are read and no root path is resolved. On main after 729ff577, in no tag."
           }
         ]
       }
