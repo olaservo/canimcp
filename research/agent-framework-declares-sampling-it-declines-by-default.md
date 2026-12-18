@@ -35,9 +35,7 @@ sources:
 status: current
 lastVerified: 2026-11-16
 related:
-  - hermes-declares-url-elicitation-it-declines
   - fast-agent-declares-capabilities-per-server
-  - utilized-capability-declarations
   - agent-framework-python-and-dotnet-are-two-mcp-clients
 ---
 

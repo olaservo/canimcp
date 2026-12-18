@@ -75,7 +75,6 @@ related:
   - agent-framework-declares-sampling-it-declines-by-default
   - agent-framework-bindings-read-skills-over-mcp-two-ways
   - agent-framework-offers-mcp-prompts-to-the-model-as-tools
-  - fast-agent-never-sends-roots-list-changed
   - openclaw-recovers-expired-http-sessions-without-patching-the-sdk
 ---
 

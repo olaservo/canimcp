@@ -39,7 +39,6 @@ status: current
 lastVerified: 2026-12-18
 related:
   - opencode-declares-only-roots
-  - utilized-capability-declarations
 ---
 
 # Cline declares an empty capability object on both surfaces

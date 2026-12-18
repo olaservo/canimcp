@@ -42,9 +42,6 @@
           "window": "2026-06-24/2026-08-22",
           "note": "capability_support_60d.elicitation true, read from clientCapabilities.elicitation against the report's own 0.5 proportion threshold."
         }
-      ],
-      "research": [
-        "utilized-capability-declarations"
       ]
     },
     "tools": {

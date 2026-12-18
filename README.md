@@ -36,7 +36,7 @@ Evidence also records the protocol revision it applies to, when the source gives
 
 ## Research notes
 
-A matrix cell says whether something works. A note in `research/` says what is actually going on. Most are one of two kinds:
+A matrix cell says whether something works. A note in `research/` says what is actually going on. Each is one of two kinds:
 
 - `nuance`: the feature works, with conditions
 - `idiosyncrasy`: one client behaves unlike the others

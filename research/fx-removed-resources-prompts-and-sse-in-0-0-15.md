@@ -54,7 +54,6 @@ status: current
 lastVerified: 2026-11-27
 related:
   - cline-lists-resources-and-prompts-but-never-reads-them
-  - model-initiated-resource-read
 ---
 
 # fx removed resources, prompts and HTTP+SSE in 0.0.15

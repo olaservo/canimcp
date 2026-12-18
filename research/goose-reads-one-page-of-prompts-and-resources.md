@@ -65,7 +65,6 @@ lastVerified: 2026-12-18
 related:
   - codex-reads-one-page-of-tools
   - eve-defers-every-mcp-tool-and-reads-one-page
-  - model-initiated-resource-read
 ---
 
 # goose follows the tools/list cursor but reads one page of prompts and of resources

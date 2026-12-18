@@ -14,7 +14,4 @@ export const KIND_MEANING = {
   sdk: 'An MCP SDK. A capability row is the default every client on it inherits unless it overrides.',
 };
 
-// Older findings keep their stored kind and appear in the research index by client.
-export const showNoteKind = (kind) => kind !== 'misconception';
-
 export const kindOf = (entry) => entry.kind ?? 'host';

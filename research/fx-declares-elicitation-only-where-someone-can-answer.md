@@ -47,7 +47,6 @@ status: current
 lastVerified: 2026-11-27
 related:
   - fast-agent-declares-capabilities-per-server
-  - utilized-capability-declarations
 ---
 
 # fx declares elicitation per surface, and declares nothing when no one can answer

@@ -43,9 +43,6 @@ sources:
     date: 2026-12-18
 status: current
 lastVerified: 2026-12-18
-related:
-  - model-initiated-resource-read
-  - utilized-capability-declarations
 ---
 
 # Cline lists resources and prompts into a UI tab and gives the model no way to fetch either
@@ -79,6 +76,6 @@ Commit `731f4846` added `readResource` to `McpHub` and to both `@cline/core` cli
 
 A boolean matrix would give Cline `resources: yes`, and the apify entry does exactly that. So would reading the wire: Cline calls `resources/list`, so it looks like a client that consumes resources. A server author choosing between exposing data as a resource and exposing it as a `read_*` tool would make the wrong call on either signal.
 
-This is also the sharpest case yet of the gap [[utilized-capability-declarations]] describes. Cline consumes nothing it lists, and there is no field in the handshake that could say so — the client capability object it sends is empty, and `resources` was never a client capability to declare in the first place.
+Cline consumes nothing it lists, and there is no field in the handshake that could say so — the client capability object it sends is empty, and `resources` was never a client capability to declare in the first place.
 
-Codex and opencode both solved the same problem by exposing built-in tools, three in Codex and two in opencode, that read resources on the model's behalf, described in [[model-initiated-resource-read]]. Cline lists the same data and stops.
+Codex and opencode both solved the same problem by exposing built-in tools, three in Codex and two in opencode, that read resources on the model's behalf. Cline lists the same data and stops.

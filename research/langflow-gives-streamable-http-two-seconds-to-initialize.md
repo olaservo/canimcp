@@ -42,8 +42,6 @@ sources:
     date: 2026-11-20
 status: current
 lastVerified: 2026-12-06
-related:
-  - langflow-speaks-mcp-through-its-own-sdk-wrapper
 ---
 
 # Langflow gives a Streamable HTTP server two seconds to answer initialize, and a timeout never falls back to SSE

@@ -28,7 +28,7 @@ import { buildStandings, standingsPage } from './lib/standings.js';
 import { buildCapabilityIndex } from './lib/capability-index.js';
 import { capabilityJson, capabilityPage, indexJson, matrixPage, matrixUrl } from './lib/capability-pages.js';
 import { revisionViews } from './lib/capabilities.js';
-import { KIND_LABEL, KIND_MEANING, KINDS, kindOf, showNoteKind } from './lib/kinds.js';
+import { KIND_LABEL, KIND_MEANING, KINDS, kindOf } from './lib/kinds.js';
 import { parseFrontmatter } from './lib/frontmatter.js';
 import { SERVER as MCP_SERVER, TOOLS as MCP_TOOLS } from '../worker/mcp-tools.js';
 
@@ -291,7 +291,7 @@ for (const f of noteFiles) {
   let body = siteLinks(text.slice(block[0].length).trim(), 'research', `research/${f}`);
 
   const meta = [
-    showNoteKind(fm.kind) && `Kind: ${fm.kind}`,
+    `Kind: ${fm.kind}`,
     `Status: ${fm.status}`,
     fm.lastVerified && `Last verified: ${fm.lastVerified}`,
     fm.clients?.length && `Clients: ${fm.clients.map((c) => (cardFiles.includes(`${c}.md`) ? `[${c}](${cardUrl(c)})` : c)).join(', ')}`,
@@ -412,7 +412,7 @@ page({
   lastmod: newest(pages.filter((p) => p.url.startsWith('/clients/')).map((p) => p.lastmod)),
 });
 
-// The research index highlights two kinds of client behavior. The JSON index includes every kind.
+// The research index has one section per note kind.
 const RESEARCH_SECTIONS = [
   ['idiosyncrasy', 'Idiosyncrasies', 'What does this client do its own way? These notes describe distinctive implementation choices.'],
   ['nuance', 'Nuances', 'When can you rely on a supported feature? These notes describe the conditions and limits.'],
@@ -453,7 +453,7 @@ const RESEARCH_SECTIONS = [
     url: '/research/',
     title: 'Research notes',
     description: 'Distinctive MCP client behavior and the conditions that qualify feature support.',
-    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a><a id="assumptions-we-revisited"></a><a id="misconceptions"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\nAcross clients: [Tool result handling, verified](/tool-results) · [Tool result handling, read from source](${SOURCE_READS}) · [Skill catalogs, read from source](${SKILL_CATALOGS}) · [Capabilities observed in traffic](/observed)\n\n${sections}\n`,
+    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\nAcross clients: [Tool result handling, verified](/tool-results) · [Tool result handling, read from source](${SOURCE_READS}) · [Skill catalogs, read from source](${SKILL_CATALOGS}) · [Capabilities observed in traffic](/observed)\n\n${sections}\n`,
     lastmod: newest(pages.filter((p) => p.url.startsWith('/research/')).map((p) => p.lastmod)),
   });
 }

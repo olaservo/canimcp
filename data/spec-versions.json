@@ -560,7 +560,6 @@
       "prState": "open, conflicted (mergeable_state dirty)",
       "lastActivity": "2026-04-29",
       "targetVersion": "draft",
-      "research": "model-initiated-resource-read",
       "notes": "SHOULD-level guidance that the client give the model a mechanism (e.g. a host-level tool) to read resources by URI via resources/read, rather than relying solely on application-driven context inclusion. Mechanism-agnostic. Model-initiated reads SHOULD receive the same confirmation, visibility, validation, and audit treatment as tool invocations."
     },
     "deterministicToolOrder": {

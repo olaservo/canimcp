@@ -24,7 +24,6 @@ sources:
 status: current
 lastVerified: 2026-11-27
 related:
-  - model-initiated-resource-read
   - cline-lists-resources-and-prompts-but-never-reads-them
   - fast-agent-resources-need-a-user-to-ask
 ---

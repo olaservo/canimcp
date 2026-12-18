@@ -64,7 +64,6 @@ sources:
 status: current
 lastVerified: 2026-11-27
 related:
-  - deepagents-core-library-has-no-mcp-client
   - deepagents-code-declares-capabilities-it-cannot-serve
   - hermes-leads-with-the-legacy-handshake
   - fast-agent-leads-with-the-modern-discover-probe

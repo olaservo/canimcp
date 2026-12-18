@@ -1649,9 +1649,6 @@
             "path": "codex-rs/core/src/tools/handlers/mcp_resource.rs:ListResourcesPayload,ListResourcesPayload.from_single_server",
             "note": "Pagination cursors."
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "sessionRecovery": {
@@ -2156,9 +2153,6 @@
           "path": "packages/core/src/mcp/client.ts:connect",
           "note": "readResource goes through read, which retries a transient failure twice, 250 ms and 1 s later."
         }
-      ],
-      "research": [
-        "model-initiated-resource-read"
       ]
     },
     "prompts": {
@@ -2400,9 +2394,6 @@
             "path": "packages/core/src/tool/runtime.ts:normalizedName,effectiveName",
             "note": "The opencode_ prefix on the effective tool names."
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "sessionRecovery": {
@@ -4314,9 +4305,6 @@
             "path": "mcp/client/session.py",
             "note": "mcp 2.3.0. The upstream TODO beside it asks the same question."
           }
-        ],
-        "research": [
-          "fast-agent-never-sends-roots-list-changed"
         ]
       },
       "evidence": [
@@ -4339,7 +4327,6 @@
         }
       ],
       "research": [
-        "fast-agent-never-sends-roots-list-changed",
         "fast-agent-declares-capabilities-per-server"
       ]
     },
@@ -4460,9 +4447,6 @@
             "commit": "9bcfd219",
             "path": "src/fast_agent/mcp/client_connection.py:MCPClientConnection"
           }
-        ],
-        "research": [
-          "fast-agent-ships-skills-over-mcp-ahead-of-the-sdk"
         ]
       },
       "io.modelcontextprotocol/tasks": {
@@ -4873,9 +4857,7 @@
     "research": [
       "fast-agent-leads-with-the-modern-discover-probe",
       "fast-agent-declares-capabilities-per-server",
-      "fast-agent-never-sends-roots-list-changed",
       "fast-agent-subscribes-only-on-the-modern-path",
-      "fast-agent-ships-skills-over-mcp-ahead-of-the-sdk",
       "fast-agent-resources-need-a-user-to-ask"
     ],
     "byProtocolVersion": {
@@ -6651,9 +6633,6 @@
             "artifact": "probe/runs/hermes-agent@0.23.0+689.ga9ff979/default/both-http/tools.result.mirror",
             "note": "initialize.capabilities on the wire was {\"sampling\":{},\"elicitation\":{\"form\":{},\"url\":{}}} (wire.jsonl)."
           }
-        ],
-        "research": [
-          "hermes-declares-url-elicitation-it-declines"
         ]
       },
       "evidence": [
@@ -6738,9 +6717,6 @@
           "artifact": "probe/runs/hermes-agent@0.23.0+689.ga9ff979/default/both-http/tools.result.mirror",
           "note": "initialize.capabilities on the wire was {\"sampling\":{},\"elicitation\":{\"form\":{},\"url\":{}}} (wire.jsonl). No roots key."
         }
-      ],
-      "research": [
-        "fast-agent-never-sends-roots-list-changed"
       ]
     },
     "logging": {
@@ -6802,8 +6778,7 @@
           }
         ],
         "research": [
-          "hermes-names-its-resource-tools-a-fifth-way",
-          "model-initiated-resource-read"
+          "hermes-names-its-resource-tools-a-fifth-way"
         ]
       },
       "toolDescriptionScrubbing": {
@@ -7039,12 +7014,10 @@
     },
     "research": [
       "hermes-leads-with-the-legacy-handshake",
-      "hermes-declares-url-elicitation-it-declines",
       "hermes-names-its-resource-tools-a-fifth-way",
       "hermes-seeds-the-protocol-header-from-the-handshake-version",
       "hermes-defaults-a-url-server-to-streamable-http",
-      "hermes-runs-one-mcp-client-for-every-surface",
-      "hermes-goes-on-the-wire-as-mcp"
+      "hermes-runs-one-mcp-client-for-every-surface"
     ],
     "metadata": {
       "vendor": "Nous Research",
@@ -7551,9 +7524,6 @@
           "commit": "b7cd003b",
           "path": "packages/opencode/src/mcp/catalog.ts:resources,resourceTemplates"
         }
-      ],
-      "research": [
-        "model-initiated-resource-read"
       ]
     },
     "prompts": {
@@ -7860,9 +7830,6 @@
             "commit": "b7cd003b",
             "path": "packages/opencode/src/permission/index.ts:disabled"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "patchedSdkSessionRecovery": {
@@ -7884,7 +7851,6 @@
       }
     },
     "research": [
-      "kilocode-runs-opencodes-mcp-client-behind-every-surface",
       "kilocode-adds-cimd-and-pre-connect-token-refresh"
     ],
     "metadata": {
@@ -7947,9 +7913,6 @@
             "date": "2026-11-10",
             "path": "dist/esm/types.js"
           }
-        ],
-        "research": [
-          "kilocode-runs-opencodes-mcp-client-behind-every-surface"
         ]
       }
     }
@@ -9181,9 +9144,6 @@
             "commit": "1060ee0a",
             "path": "packages/mcp/src/integrations/events-tools.ts:createMCPEventsTools"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "protocolEraForcing": {
@@ -10430,9 +10390,6 @@
             "commit": "7f281fdb",
             "path": "src/mcp/server.zig:What"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "deferredToolLoading": {
@@ -11357,9 +11314,6 @@
             "commit": "7f281fdb",
             "path": "sdk/mcp.js:createMcpAdapter"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "toolCallCancellation": {
@@ -11392,9 +11346,6 @@
             "path": "dist/public-CvV4ZHkX.mjs",
             "note": "callTool(params, options)."
           }
-        ],
-        "research": [
-          "libfx-passes-the-abort-signal-in-the-sdk-v1-position"
         ]
       },
       "requestCorrelationMeta": {
@@ -11421,8 +11372,7 @@
       }
     },
     "research": [
-      "libfx-has-no-mcp-client-of-its-own",
-      "libfx-passes-the-abort-signal-in-the-sdk-v1-position"
+      "libfx-has-no-mcp-client-of-its-own"
     ],
     "metadata": {
       "vendor": "Vercel Labs",
@@ -12540,9 +12490,6 @@
             "path": "packages/eve/src/connections/runtime/mcp-client.ts:McpConnectionClient.createClient,McpConnectionClient.executeTool,McpConnectionClient.sdkTool,McpConnectionClient.fetchToolsInner,McpConnectionClient.close",
             "note": "The SDK calls in this file: createMCPClient, listTools, toolsFromDefinitions and close."
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "deferredToolLoading": {
@@ -13420,9 +13367,6 @@
           "path": "packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.withClient",
           "note": "The one retry of read-only requests after a transient HTTP error."
         }
-      ],
-      "research": [
-        "model-initiated-resource-read"
       ]
     },
     "prompts": {
@@ -14023,7 +13967,6 @@
           }
         ],
         "research": [
-          "model-initiated-resource-read",
           "pi-keeps-mcp-tools-out-of-the-models-tool-list"
         ]
       },
@@ -14228,9 +14171,6 @@
             "commit": "9f191f94",
             "path": "packages/coding-agent/docs/mcp.md:Extensions and SDK"
           }
-        ],
-        "research": [
-          "pi-dropped-no-mcp-and-shipped-its-own-client"
         ]
       },
       "conformanceSuiteInCi": {
@@ -14276,7 +14216,6 @@
       }
     },
     "research": [
-      "pi-dropped-no-mcp-and-shipped-its-own-client",
       "pi-keeps-mcp-tools-out-of-the-models-tool-list",
       "pi-uses-a-per-server-client-id-document-without-iss",
       "pi-runs-the-official-conformance-suite-in-ci",
@@ -14520,7 +14459,6 @@
           }
         ],
         "research": [
-          "pi-dropped-no-mcp-and-shipped-its-own-client",
           "pi-sends-initialize-first-and-turns-to-2026-07-28-only-when-rejected"
         ]
       }
@@ -15670,9 +15608,6 @@
             "commit": "e6c827a0",
             "path": "strands-py/src/strands/vended_tools/mcp_router/mcp_router.py"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "sessionRecovery": {
@@ -16261,8 +16196,7 @@
           }
         ],
         "research": [
-          "crewai-reaches-mcp-through-four-entry-points",
-          "crewai-caps-the-sdk-below-mcp-2"
+          "crewai-reaches-mcp-through-four-entry-points"
         ]
       }
     },
@@ -17080,9 +17014,6 @@
             "commit": "9368f4b4",
             "path": "lib/crewai/src/crewai/mcp/client.py:MCPClient"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "sessionPerToolCall": {
@@ -17204,8 +17135,7 @@
     },
     "research": [
       "crewai-reaches-mcp-through-four-entry-points",
-      "crewai-opens-a-new-mcp-session-for-every-tool-call",
-      "crewai-caps-the-sdk-below-mcp-2"
+      "crewai-opens-a-new-mcp-session-for-every-tool-call"
     ],
     "metadata": {
       "vendor": "crewAI, Inc.",
@@ -17304,9 +17234,6 @@
             "path": "mcp/client/session.py",
             "note": "mcp 1.30.0 wheel. DEFAULT_CLIENT_INFO, the fallback, and the initialize request."
           }
-        ],
-        "research": [
-          "crewai-caps-the-sdk-below-mcp-2"
         ]
       }
     }
@@ -18400,9 +18327,6 @@
             "commit": "e81a51f7",
             "path": "libs/code/deepagents_code/mcp_tools.py:discover"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "deferredToolLoading": {
@@ -18543,7 +18467,6 @@
       }
     },
     "research": [
-      "deepagents-core-library-has-no-mcp-client",
       "deepagents-code-declares-capabilities-it-cannot-serve",
       "deepagents-code-inherits-the-handshake-era-from-fastmcps-proxy-client"
     ],
@@ -18696,7 +18619,6 @@
           }
         ],
         "research": [
-          "deepagents-core-library-has-no-mcp-client",
           "deepagents-code-inherits-the-handshake-era-from-fastmcps-proxy-client"
         ]
       }
@@ -19197,8 +19119,7 @@
         }
       ],
       "research": [
-        "adk-python-loads-resources-by-name",
-        "model-initiated-resource-read"
+        "adk-python-loads-resources-by-name"
       ]
     },
     "prompts": {
@@ -19610,8 +19531,7 @@
           }
         ],
         "research": [
-          "adk-python-loads-resources-by-name",
-          "model-initiated-resource-read"
+          "adk-python-loads-resources-by-name"
         ]
       },
       "protocolEraForcing": {
@@ -21128,9 +21048,6 @@
             "commit": "e48a96ed",
             "path": "python/packages/core/agent_framework/_skills.py:MCPSkill.get_content"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "deferredToolLoading": {
@@ -21640,9 +21557,6 @@
         }
       ]
     },
-    "research": [
-      "gemini-cli-succeeded-by-closed-source-antigravity"
-    ],
     "metadata": {
       "vendor": "Google",
       "openSource": false
@@ -25111,9 +25025,6 @@
             "path": "mcp/client/stdio/__init__.py",
             "note": "mcp 1.30.0 wheel. The config env is merged over get_default_environment()."
           }
-        ],
-        "research": [
-          "langflow-caps-the-sdk-below-mcp-2"
         ]
       },
       "sse": {
@@ -25830,9 +25741,6 @@
             "commit": "4319299e",
             "path": "src/lfx/src/lfx/base/mcp/util.py:_convert_mcp_result"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "pooledSessions": {
@@ -25935,8 +25843,6 @@
       }
     },
     "research": [
-      "langflow-speaks-mcp-through-its-own-sdk-wrapper",
-      "langflow-caps-the-sdk-below-mcp-2",
       "langflow-gives-streamable-http-two-seconds-to-initialize"
     ],
     "metadata": {
@@ -26042,10 +25948,6 @@
             "path": "mcp/client/session.py",
             "note": "mcp 1.30.0 wheel. DEFAULT_CLIENT_INFO, the fallback, and the initialize request."
           }
-        ],
-        "research": [
-          "langflow-caps-the-sdk-below-mcp-2",
-          "langflow-speaks-mcp-through-its-own-sdk-wrapper"
         ]
       }
     }
@@ -26968,9 +26870,6 @@
             "commit": "316afb62",
             "path": "libraries/typescript/packages/agent/src/adapters/native_adapter.ts:NativeAdapter.convertResource"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       }
     },
@@ -28903,8 +28802,7 @@
       }
     },
     "research": [
-      "ts-sdk-client-default-construction-speaks-2025-only",
-      "ts-sdk-client-probe-auto-config-ran-legacy"
+      "ts-sdk-client-default-construction-speaks-2025-only"
     ],
     "metadata": {
       "vendor": "Model Context Protocol",
@@ -29398,9 +29296,6 @@
           "commit": "6d363ca2",
           "path": "crates/ai/src/agent/action_result/convert.rs:convert_mcp_resource_content"
         }
-      ],
-      "research": [
-        "model-initiated-resource-read"
       ]
     },
     "prompts": {
@@ -29714,9 +29609,6 @@
             "commit": "6d363ca2",
             "path": "app/src/ai/blocklist/action_model/execute/read_mcp_resource.rs:ReadMCPResourceExecutor.execute"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "toolCallCancellation": {
@@ -30556,9 +30448,6 @@
             "commit": "2679150e",
             "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
           }
-        ],
-        "research": [
-          "model-initiated-resource-read"
         ]
       },
       "toolCallRetry": {

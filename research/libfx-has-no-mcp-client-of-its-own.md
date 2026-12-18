@@ -72,7 +72,6 @@ status: current
 lastVerified: 2026-11-27
 related:
   - fx-probes-server-discover-before-initialize
-  - libfx-passes-the-abort-signal-in-the-sdk-v1-position
 ---
 
 # libfx has no MCP client and no SDK dependency, and wraps a client the application supplies

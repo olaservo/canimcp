@@ -43,7 +43,6 @@ sources:
 status: current
 lastVerified: 2026-11-16
 related:
-  - utilized-capability-declarations
   - cline-declares-no-client-capabilities
   - fast-agent-declares-capabilities-per-server
   - adk-python-modern-protocol-needs-sdk-2-and-a-flag

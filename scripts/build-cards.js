@@ -16,7 +16,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join } from 'path';
 import { evidenceUrl, observedSourceLabel } from './lib/data-sources.js';
-import { KIND_MEANING, kindOf, showNoteKind } from './lib/kinds.js';
+import { KIND_MEANING, kindOf } from './lib/kinds.js';
 import { capabilityNodes, newestRevision, recordedPerRevision } from './lib/capabilities.js';
 
 const REGISTRY = 'data/clients.json';
@@ -639,8 +639,7 @@ function renderCard(id, entry, notes, verified, observed) {
         L.push(`- \`${ref}\` — note missing`);
         continue;
       }
-      const label = showNoteKind(n.kind) ? `*${n.kind}*. ` : '';
-      L.push(`- [${escapeCell(n.title)}](../research/${n.file}) — ${label}${escapeCell(n.summary)}`);
+      L.push(`- [${escapeCell(n.title)}](../research/${n.file}) — *${n.kind}*. ${escapeCell(n.summary)}`);
     }
     for (const p of pointers) {
       const e = p.evidence;

@@ -57,7 +57,6 @@ sources:
 status: current
 lastVerified: 2026-12-18
 related:
-  - pi-dropped-no-mcp-and-shipped-its-own-client
   - pi-uses-a-per-server-client-id-document-without-iss
   - pi-sends-initialize-first-and-turns-to-2026-07-28-only-when-rejected
 ---

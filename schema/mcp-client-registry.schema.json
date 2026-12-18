@@ -103,7 +103,7 @@
         },
         "research": {
           "$ref": "#/$defs/ResearchRefs",
-          "description": "Client-level research notes: idiosyncrasies, gaps, and in-flight work that span more than one capability."
+          "description": "Client-level research notes: idiosyncrasies and nuances that span more than one capability."
         },
         "metadata": {
           "$ref": "#/$defs/ClientMetadata",

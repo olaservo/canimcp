@@ -67,8 +67,6 @@ status: current
 lastVerified: 2026-11-27
 related:
   - crewai-opens-a-new-mcp-session-for-every-tool-call
-  - crewai-caps-the-sdk-below-mcp-2
-  - hermes-goes-on-the-wire-as-mcp
 ---
 
 # crewAI reaches MCP servers through four entry points on three client code paths
@@ -106,7 +104,7 @@ crewAI's own package reaches this route too. A `@CrewBase` class with an `mcp_se
 
 ## One name on the wire
 
-Every route constructs the SDK's `ClientSession` with no `client_info`: `MCPClient.connect`, `_discover_mcp_tools`, `MCPToolWrapper._execute_tool` and mcpadapt's `mcptools`. mcp 1.30.0 falls back to `Implementation(name="mcp", version="0.1.0")`. The probe recorded that name on both configurations of 1.15.37, with `capabilities: {}`. A server cannot tell crewAI from any other caller that leaves the SDK default in place. [[hermes-goes-on-the-wire-as-mcp]] records the same for older Hermes builds.
+Every route constructs the SDK's `ClientSession` with no `client_info`: `MCPClient.connect`, `_discover_mcp_tools`, `MCPToolWrapper._execute_tool` and mcpadapt's `mcptools`. mcp 1.30.0 falls back to `Implementation(name="mcp", version="0.1.0")`. The probe recorded that name on both configurations of 1.15.37, with `capabilities: {}`. A server cannot tell crewAI from any other caller that leaves the SDK default in place.
 
 ## A fifth caller that is not an MCP client
 
