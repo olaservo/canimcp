@@ -51,10 +51,6 @@ sources:
     date: 2026-11-16
 status: stale
 lastVerified: 2026-12-06
-related:
-  - pi-dropped-no-mcp-and-shipped-its-own-client
-  - model-initiated-resource-read
-  - kilocode-runs-opencodes-mcp-client-behind-every-surface
 ---
 
 # pi does not declare MCP tools to the model by default

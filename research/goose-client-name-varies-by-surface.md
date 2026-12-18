@@ -42,8 +42,6 @@ sources:
     date: 2026-08-23
 status: current
 lastVerified: 2026-11-26
-related:
-  - utilized-capability-declarations
 ---
 
 # goose never sends the client name every registry lists it under
@@ -61,7 +59,7 @@ let name = host_info
 
 At `d1438fde` the desktop app is an ACP client of `goose serve --platform desktop`. Its ACP `initialize` carries `clientInfo.name` from its `package.json`, which is `goose-app`, and goose copies that into `client_name` for the sessions the app attaches to. `goose-desktop` is the fallback for a session on that server with no ACP client attached.
 
-A server keying on `clientInfo.name == "goose"` matches nothing. Since name sniffing is the only mechanism available for adapting to a client — see [[utilized-capability-declarations]] — a registry record under an unsendable key is inert.
+A server keying on `clientInfo.name == "goose"` matches nothing. Since name sniffing is the only mechanism available for adapting to a client, a registry record under an unsendable key is inert.
 
 ## It is not one client
 

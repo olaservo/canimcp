@@ -54,7 +54,6 @@ sources:
 status: stale
 lastVerified: 2026-11-16
 related:
-  - hermes-goes-on-the-wire-as-mcp
   - eve-patches-ai-sdk-mcp-at-build-time
 ---
 

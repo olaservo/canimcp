@@ -30,8 +30,6 @@ sources:
     date: 2026-12-18
 status: stale
 lastVerified: 2026-11-26
-related:
-  - utilized-capability-declarations
 ---
 
 # opencode declares roots and nothing else, with sampling, elicitation and tasks commented out

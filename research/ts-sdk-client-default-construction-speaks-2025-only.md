@@ -47,7 +47,6 @@ sources:
 status: current
 lastVerified: 2026-12-18
 related:
-  - ts-sdk-client-probe-auto-config-ran-legacy
   - mastra-declares-only-mcp-apps-and-dropped-roots-and-sampling
   - fast-agent-leads-with-the-modern-discover-probe
 ---

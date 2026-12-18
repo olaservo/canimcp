@@ -43,7 +43,6 @@ status: stale
 lastVerified: 2026-11-26
 related:
   - reachy-mini-conversation-app-connects-once-per-tool-call
-  - hermes-goes-on-the-wire-as-mcp
 ---
 
 # The Reachy Mini conversation app connects only to Hugging Face Gradio Spaces
@@ -66,4 +65,4 @@ The only header the app sets is `Authorization: Bearer <token>`, with `HF_TOKEN`
 
 ## Wire name
 
-`Client(transport)` passes no `client_info`, so mcp 2.2.0 sends its placeholder `mcp` 0.1.0, in the `initialize` request and in the per-request `_meta` on `2026-07-28`. The capability object is empty. A server cannot tell this app from any other caller that leaves the SDK default. Hermes sent the same name until it set `client_info` ([[hermes-goes-on-the-wire-as-mcp]]).
+`Client(transport)` passes no `client_info`, so mcp 2.2.0 sends its placeholder `mcp` 0.1.0, in the `initialize` request and in the per-request `_meta` on `2026-07-28`. The capability object is empty. A server cannot tell this app from any other caller that leaves the SDK default. Hermes sent the same name until it set `client_info`.

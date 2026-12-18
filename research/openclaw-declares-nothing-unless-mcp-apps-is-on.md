@@ -53,7 +53,6 @@ lastVerified: 2026-11-26
 related:
   - cline-declares-no-client-capabilities
   - opencode-declares-only-roots
-  - utilized-capability-declarations
 ---
 
 Stale at c44c610d (2026-11-26): a default install now declares elicitation: { url: {} } and the agent bundle handles elicitation/create for every non-native session. Form elicitation and both extensions are still behind mcp.apps.enabled. The registry's elicitation and MCP Apps rows describe the current behaviour.

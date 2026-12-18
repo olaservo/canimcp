@@ -35,8 +35,6 @@ lastVerified: 2026-12-06
 related:
   - cline-declares-no-client-capabilities
   - opencode-declares-only-roots
-  - utilized-capability-declarations
-  - fast-agent-never-sends-roots-list-changed
 ---
 
 # fast-agent's capability declaration varies from server to server
@@ -71,4 +69,4 @@ Two of the three carry sub-flags that the SDK fills in without asking fast-agent
 
 - `sampling` is declared as `SamplingCapability(tools=SamplingToolsCapability())`. That claim is real: `sample()` passes `params.tools` to the LLM and returns `CreateMessageResultWithTools` with `stopReason: "toolUse"` when the model calls one.
 - `elicitation` is declared with both `form` and `url` sub-capabilities whenever any elicitation callback exists. That claim is also real — the forms handler branches on `ElicitRequestURLParams` — but fast-agent has no way to declare one without the other.
-- `roots` is declared with `listChanged: true` unconditionally, and that claim is not real. See [[fast-agent-never-sends-roots-list-changed]].
+- `roots` is declared with `listChanged: true` unconditionally, and that claim is not real.

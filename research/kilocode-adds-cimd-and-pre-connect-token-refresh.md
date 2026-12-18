@@ -33,8 +33,6 @@ sources:
     date: 2026-11-10
 status: current
 lastVerified: 2026-12-06
-related:
-  - kilocode-runs-opencodes-mcp-client-behind-every-surface
 ---
 
 # Kilo Code adds CIMD and a pre-connect token refresh to opencode's OAuth path

@@ -380,7 +380,7 @@ function buildServer(read) {
 
   tool('get_research_note', {
     inputSchema: z.object({
-      id: str.regex(/^[a-z0-9-]+$/).describe('Note id, from search_research_notes. Example: fast-agent-never-sends-roots-list-changed'),
+      id: str.regex(/^[a-z0-9-]+$/).describe('Note id, from search_research_notes. Example: fast-agent-declares-capabilities-per-server'),
     }),
   }, async ({ id }) => {
     const index = await read('/data/research/index.json');

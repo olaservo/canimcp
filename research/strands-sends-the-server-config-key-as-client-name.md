@@ -53,7 +53,6 @@ sources:
 status: current
 lastVerified: 2026-12-18
 related:
-  - hermes-goes-on-the-wire-as-mcp
   - goose-client-name-varies-by-surface
   - strands-python-and-typescript-clients-differ
   - mastra-sends-the-server-config-key-as-its-client-name

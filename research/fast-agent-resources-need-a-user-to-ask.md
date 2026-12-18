@@ -40,7 +40,6 @@ sources:
 status: current
 lastVerified: 2026-12-18
 related:
-  - model-initiated-resource-read
   - cline-lists-resources-and-prompts-but-never-reads-them
   - codex-reads-one-page-of-tools
 ---

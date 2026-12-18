@@ -28,7 +28,6 @@ status: current
 lastVerified: 2026-12-18
 related:
   - openclaw-names-its-resource-tools-a-fourth-way
-  - model-initiated-resource-read
   - cline-lists-resources-and-prompts-but-never-reads-them
 ---
 

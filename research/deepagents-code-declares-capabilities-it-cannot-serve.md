@@ -54,11 +54,7 @@ sources:
 status: current
 lastVerified: 2026-11-27
 related:
-  - utilized-capability-declarations
-  - deepagents-core-library-has-no-mcp-client
   - deepagents-code-inherits-the-handshake-era-from-fastmcps-proxy-client
-  - fast-agent-never-sends-roots-list-changed
-  - hermes-declares-url-elicitation-it-declines
 ---
 
 # deepagents-code declares sampling, elicitation and roots to every server and answers none of them

@@ -52,7 +52,6 @@ related:
   - cline-declares-no-client-capabilities
   - opencode-declares-only-roots
   - fast-agent-leads-with-the-modern-discover-probe
-  - utilized-capability-declarations
 ---
 
 # A default Mastra MCPClient declares the MCP Apps extension and nothing else

@@ -49,7 +49,6 @@ status: current
 lastVerified: 2026-12-06
 related:
   - goose-client-name-varies-by-surface
-  - utilized-capability-declarations
 ---
 
 # Hugging Face Chat UI sends a different client name for each kind of connection

@@ -49,7 +49,6 @@ sources:
 status: current
 lastVerified: 2026-11-27
 related:
-  - hermes-goes-on-the-wire-as-mcp
   - goose-client-name-varies-by-surface
   - mastra-studio-previews-servers-with-a-hand-written-initialize
   - strands-sends-the-server-config-key-as-client-name

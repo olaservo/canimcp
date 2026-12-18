@@ -44,7 +44,6 @@ sources:
 status: current
 lastVerified: 2026-11-16
 related:
-  - fast-agent-ships-skills-over-mcp-ahead-of-the-sdk
   - agent-framework-python-and-dotnet-are-two-mcp-clients
 ---
 

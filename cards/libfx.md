@@ -176,8 +176,6 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Research notes
 
-- [Nothing in the spec says the model can read a resource](../research/model-initiated-resource-read.md) — *in-flight*. Resources are specified as application-driven, with no guidance on whether the model itself can pull one by URI. The PR adding a SHOULD has been open and conflicted since April.
-- [libfx passes the turn's abort signal where only the v1 TypeScript SDK reads it](../research/libfx-passes-the-abort-signal-in-the-sdk-v1-position.md) — *gap*. libfx calls `client.callTool(params, undefined, { signal })`, the TypeScript SDK v1 signature. `@modelcontextprotocol/client` 2.4.0 declares `callTool(params, options)`, so a v2 client does not receive the signal. Read from source and both packages. No cancellation was run.
 - [libfx has no MCP client and no SDK dependency, and wraps a client the application supplies](../research/libfx-has-no-mcp-client-of-its-own.md) — *idiosyncrasy*. libfx depends on no MCP SDK and holds no MCP client. `createMcpAdapter` wraps a client the application already connected, so the wire name, revision, capabilities, transport and auth are the application's. fx's Zig engine is switched off in the libfx core.
 - [dist/esm/client/stdio.js](https://www.npmjs.com/package/@modelcontextprotocol/sdk/v/1.32.2) — *transports.stdio*, read 2026-11-16 at `?` in @modelcontextprotocol/sdk.
 - [dist/esm/client/sse.js](https://www.npmjs.com/package/@modelcontextprotocol/sdk/v/1.32.2) — *transports.sse*, read 2026-11-16 at `?` in @modelcontextprotocol/sdk.

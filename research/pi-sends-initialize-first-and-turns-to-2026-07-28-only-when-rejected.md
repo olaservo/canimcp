@@ -65,7 +65,6 @@ related:
   - hermes-leads-with-the-legacy-handshake
   - fast-agent-leads-with-the-modern-discover-probe
   - pi-runs-the-official-conformance-suite-in-ci
-  - pi-dropped-no-mcp-and-shipped-its-own-client
 ---
 
 # pi sends initialize first and speaks 2026-07-28 only with a server that rejects it

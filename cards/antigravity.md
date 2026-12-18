@@ -77,10 +77,6 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 - **elicitation** — recorded as `untested`, but declared-tier evidence at `2025-06-18` says `unsupported`.
   <br>apify/mcp-client-capabilities `2b28e97` (2026-11-11) — No elicitation key on the antigravity-client record.
 
-## Research notes
-
-- [Gemini CLI was retired for consumers and its successor is closed source](../research/gemini-cli-succeeded-by-closed-source-antigravity.md) — *gap*. Gemini CLI stopped serving consumer accounts on 2026-06-18 and is now maintenance-only. Antigravity CLI replaces it as a closed-source Go binary, so its MCP behaviour cannot be read from source.
-
 ## Provenance
 
 No source read is recorded for this client. Every claim above comes from another tier.
