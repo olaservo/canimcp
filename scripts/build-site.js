@@ -132,12 +132,34 @@ const skills = skillCatalog.entries.map((s) => {
   };
 });
 
+/**
+ * A client card in the order a reader wants it: the description, a list of
+ * the sections, the capability tables, the research notes, the rest of the
+ * evidence, then the metadata the card opens with.
+ */
+function clientPageOrder(md) {
+  const [intro, ...sections] = md.split(/\n(?=## )/);
+  const title = (s) => s.match(/^## (.+)$/m)[1].trim();
+  const rank = (s) => {
+    const t = title(s);
+    if (t === 'Capabilities' || /^On \d{4}-\d{2}-\d{2}$/.test(t)) return 0;
+    if (t === 'Research notes') return 1;
+    return t === 'At a glance' || t === 'Provenance' ? 3 : 2;
+  };
+  const ordered = sections
+    .map((s) => (title(s) === 'At a glance' ? s.replace('## At a glance', '## Details').replace(/\(see below\)/g, '(see above)').replace(/" below \|/, '" above |') : s))
+    .map((s, i) => [rank(sections[i]), i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(([, , s]) => s.trimEnd());
+  const contents = ordered.map((s) => `[${title(s)}](#${title(s).toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').replace(/\s+/g, '-')})`).join(' · ');
+  return `${intro.trimEnd()}\n\n${contents}\n\n${ordered.join('\n\n')}\n`;
+}
+
 // Client cards, and the two generated cross-client cards.
 const cardFiles = readdirSync(join(root, 'cards')).filter((f) => f.endsWith('.md')).sort();
 for (const f of cardFiles) {
   const id = f.slice(0, -3);
   if (id === 'tool-results') continue;
-  const md = siteLinks(read('cards', f), 'cards', `cards/${f}`);
+  const card = siteLinks(read('cards', f), 'cards', `cards/${f}`);
+  const md = card.includes('\n## At a glance\n') ? clientPageOrder(card) : card;
   page({ url: cardUrl(id), title: h1(md), description: firstParagraph(md), md, lastmod: lastmod(`cards/${f}`) });
 }
 
