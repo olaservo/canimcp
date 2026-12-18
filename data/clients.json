@@ -1803,9 +1803,18 @@
             "date": "2026-12-18",
             "commit": "5f9e262c",
             "path": "packages/core/src/mcp/resilience.ts:nextRetry,nextColdStartRetry"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-18",
+            "commit": "5f9e262c",
+            "path": "packages/core/src/mcp/pool.ts:layer",
+            "note": "A key whose server refused the shared handshake is marked unpoolable and the directory opens its own connection."
           }
         ],
-        "notes": "opencode does not use the SDK's StdioClientTransport. It has its own stdio transport that spawns the server through the location's execution environment and hands it to the SDK Client. Frames are newline-delimited JSON with a 16 MiB cap on a single line. By default the SDK sends server/discover at 2026-07-28 on the same pipe, with a probe timeout of the lesser of 5 s and the startup timeout. A JSON-RPC error such as -32601, or a timeout, falls back to initialize at 2025-11-25 in place. A server that exits on the probe is respawned for a plain initialize. Since v2.4.5 a dropped connection keeps its last tools, instructions and skills (stored for 30 days) and reconnects when a request needs it, retrying from 1 s up to 10 s. A configured server that fails its first start is retried when a request arrives or a step starts, after 2 s × 4^n, up to six times. A server that is missing (no such command, or a 404 or 410 from a remote server that has not connected yet) is not retried and its saved tools are deleted.",
+        "notes": "opencode does not use the SDK's StdioClientTransport. It has its own stdio transport that spawns the server through the location's execution environment and hands it to the SDK Client. Frames are newline-delimited JSON with a 16 MiB cap on a single line. By default the SDK sends server/discover at 2026-07-28 on the same pipe, with a probe timeout of the lesser of 5 s and the startup timeout. A JSON-RPC error such as -32601, or a timeout, falls back to initialize at 2025-11-25 in place. A server that exits on the probe is respawned for a plain initialize. On a connection shared through pool: true that respawn does not happen, and the pool falls back to a per-directory connection for a server that refused the shared handshake. Since v2.4.5 a dropped connection keeps its last tools, instructions and skills (stored for 30 days) and reconnects when a request needs it, retrying from 1 s up to 10 s. A configured server that fails its first start is retried when a request arrives or a step starts, after 2 s × 4^n, up to six times. A server that is missing (no such command, or a 404 or 410 from a remote server that has not connected yet) is not retried and its saved tools are deleted.",
         "research": [
           "opencode-wraps-the-sdks-discover-fallback"
         ]
@@ -2375,7 +2384,7 @@
     "bonusFeatures": {
       "modelInitiatedResourceRead": {
         "status": "full",
-        "notes": "Two tools, list_mcp_resources and read_mcp_resource, registered in the opencode namespace, so the effective names are opencode_list_mcp_resources and opencode_read_mcp_resource. The list tool returns resources and templates together, for one server or all. Each call is permission-gated. Image and PDF blobs are passed to the model as files. The list tool leaves out resources and templates whose URI starts with ui:// (#69443, in the v2.5.0 release commit; the changelog lists it under v2.5.1). Since v2.6.0 read_mcp_resource returns text parts alongside image and PDF parts (#69561) and refuses a skill://<id>/<file> address of an MCP-served skill, pointing the model at the read tool (#69577).",
+        "notes": "Two tools, list_mcp_resources and read_mcp_resource, registered in the opencode namespace, so the effective names are opencode_list_mcp_resources and opencode_read_mcp_resource. The list tool returns resources and templates together, for one server or all. Each call is permission-gated. Image and PDF blobs are passed to the model as files. The list tool leaves out resources and templates whose URI starts with ui:// (#69443, in the v2.5.0 release commit; the changelog lists it under v2.5.1). Since v2.6.0 read_mcp_resource returns text parts alongside image and PDF parts (#69561) and refuses a skill://<id>/<file> address of an MCP-served skill, pointing the model at the read tool (#69577). read_mcp_resource removes _meta from each content part of its output.",
         "evidence": [
           {
             "tier": "read",
@@ -28369,7 +28378,7 @@
     },
     "logging": {
       "status": "opt-in",
-      "notes": "No notifications/message handler is registered by default, and the Protocol layer drops a notification with no handler. The application registers one with setNotificationHandler and may call setLoggingLevel(), which is marked deprecated as of 2026-07-28. The logger option added after 2.4.0 is for the SDK's own diagnostics.",
+      "notes": "No notifications/message handler is registered by default, and the Protocol layer drops a notification with no handler. The application registers one with setNotificationHandler and may call setLoggingLevel(), which is marked deprecated as of 2026-07-28. The logger option added in 2.5.0 (#2370) is for the SDK's own diagnostics.",
       "evidence": [
         {
           "tier": "read",
@@ -28386,6 +28395,15 @@
           "date": "2026-12-18",
           "commit": "fae78de4",
           "path": "packages/core-internal/src/shared/protocol.ts:Protocol._onnotification"
+        },
+        {
+          "tier": "read",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/typescript-sdk",
+          "date": "2026-12-18",
+          "commit": "fae78de4",
+          "path": "packages/client/CHANGELOG.md",
+          "note": "The logger option is listed under 2.5.0 (#2370)."
         }
       ]
     },
@@ -28839,7 +28857,7 @@
         "resolved": "2.4.0",
         "patched": false,
         "pinsProtocolVersion": "2025-11-25",
-        "notes": "This entry is the SDK itself. declared is packages/client/package.json at HEAD, which reads 2.6.0; HEAD is the commit the @modelcontextprotocol/client@2.6.0 tag points at (fae78de4, 2026-12-17). resolved is the published 2.4.0, which the probe and Mastra install, read from the npm tarball. 2.4.0 depends on @modelcontextprotocol/core 2.4.0 exactly. patched does not apply to the SDK's own source. 2.5.0 adds ClientOptions.extensions (experimental), an injectable logger, OpenTelemetry instrumentation that is off unless the application passes openTelemetry: true (it injects trace context only when an OpenTelemetry propagator is registered), and skipOfflineAccessConsentPrompt. 2.6.0 adds the Events and Tasks client extensions under the ext/events and ext/tasks subpaths. None changes the declared capabilities of a default Client, the protocol versions or the negotiation default. The handshake accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07, a revision this registry does not track.",
+        "notes": "This entry is the SDK itself. declared is packages/client/package.json at HEAD, which reads 2.6.0; HEAD is the commit the @modelcontextprotocol/client@2.6.0 tag points at (fae78de4, 2026-12-17). resolved is the published 2.4.0, which the probe and Mastra install, read from the npm tarball. npm listed 2.6.0 as latest on 2026-12-18, and Mastra still pins 2.4.0 exactly at 1060ee0a. 2.4.0 depends on @modelcontextprotocol/core 2.4.0 exactly. patched does not apply to the SDK's own source. 2.5.0 adds ClientOptions.extensions (experimental), an injectable logger, OpenTelemetry instrumentation that is off unless the application passes openTelemetry: true (it injects trace context only when an OpenTelemetry propagator is registered), and skipOfflineAccessConsentPrompt. 2.6.0 adds the Events and Tasks client extensions under the ext/events and ext/tasks subpaths. None changes the declared capabilities of a default Client, the protocol versions or the negotiation default. The handshake accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07, a revision this registry does not track.",
         "evidence": [
           {
             "tier": "read",
@@ -28927,6 +28945,23 @@
             "commit": "fae78de4",
             "path": "packages/client/src/client/client.ts:Client",
             "note": "From 2.5.0: the constructor installs OpenTelemetry instrumentation only when openTelemetry is true, and calls installClientExtensions."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "@modelcontextprotocol/client",
+            "url": "https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.6.0",
+            "date": "2026-12-18",
+            "note": "npm view reports version 2.6.0 under the latest dist-tag."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "mastra-ai/mastra",
+            "date": "2026-12-18",
+            "commit": "1060ee0a",
+            "path": "packages/mcp/package.json",
+            "note": "@modelcontextprotocol/client and core are pinned at 2.4.0."
           }
         ],
         "research": [
