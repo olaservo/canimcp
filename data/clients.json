@@ -7708,7 +7708,7 @@
     "extensions": {
       "io.modelcontextprotocol/ui": {
         "status": "opt-in",
-        "notes": "Behind KILO_EXPERIMENTAL_MCP_APPS. KILO_EXPERIMENTAL=true also turns it on when that variable is not set. A tool with _meta.ui.resourceUri gets mcpApp metadata on its tool part, and two experimental HTTP endpoints read a resource and call a tool for a widget. The extension is not declared in the capability object, and no widget host is in the repo. On main and not yet in a release (v7.9.3 lacks it), the tool endpoint calls only a tool in that server's listed catalog, and answers 400 when organization policy or a matching permission rule in the config does not allow the call without a prompt.",
+        "notes": "Behind KILO_EXPERIMENTAL_MCP_APPS. KILO_EXPERIMENTAL=true also turns it on when that variable is not set. A tool with _meta.ui.resourceUri gets mcpApp metadata on its tool part, and two experimental HTTP endpoints read a resource and call a tool for a widget. The resource endpoint has no permission check. The extension is not declared in the capability object, and no widget host is in the repo. On main and not yet in a release (v7.9.3 lacks it), the tool endpoint calls only a tool in that server's listed catalog, and answers 400 when organization policy or a matching permission rule in the config does not allow the call without a prompt.",
         "evidence": [
           {
             "tier": "read",
@@ -7841,7 +7841,7 @@
     "bonusFeatures": {
       "modelInitiatedResourceRead": {
         "status": "full",
-        "notes": "The same three tool names as opencode and Codex, each permission-gated. On main and not yet in a release (v7.9.3 lacks it), an organization permission policy can allow, ask or deny MCP tool and resource calls by tool name and server URL.",
+        "notes": "The same three tool names as opencode and Codex, each permission-gated. On main and not yet in a release (v7.9.3 lacks it), an organization permission policy can allow, ask or deny MCP tool and resource calls by tool name and server URL. A rule that names a server URL never matches a stdio server, which has no URL bound to it.",
         "evidence": [
           {
             "tier": "read",
