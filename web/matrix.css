@@ -40,5 +40,14 @@ main h1 + p { margin:.2em 0 .8em }
 .pocket-display {display:grid;gap:.18rem;background:var(--bg);padding:.8rem 1rem;border:1px solid var(--edge);border-radius:.5rem}
 .pocket-display:empty {display:none}
 @media(max-width:550px){.matrix-scroll :is(th,td):nth-child(2){display:none}.matrix-scroll thead th{min-width:5.7rem}.matrix-scroll td button{min-height:44px}#matrix-tools :is(input,select,button){min-height:44px}}
+.mark { font-size:1.2em; line-height:1; color:var(--fg) }
+:is(.s-full,.s-partial).mark,:is(.s-full,.s-partial) .mark { color:var(--sea) }
+.s-opt-in.mark,.s-opt-in .mark { color:var(--link) }
+:is(.s-unsupported,.s-untested,.s-empty).mark,:is(.s-unsupported,.s-untested,.s-empty) .mark { color:var(--muted) }
+.s-untested.mark,.s-untested .mark { font-weight:700 }
+.matrix-scroll td.s-full { background:var(--wash) }
+.matrix-scroll .tiers { margin-left:.3em; font-size:.72em; letter-spacing:.04em; color:var(--muted) }
+.matrix-key { display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; margin:.6rem 0; padding:0; list-style:none; font-size:.9rem }
+.matrix-key .s-full { background:var(--wash); padding:0 .25em; border-radius:.2rem }
 .matrix-scroll .status-word { display:none }
 .matrix-scroll.shortlist .status-word { display:inline }
