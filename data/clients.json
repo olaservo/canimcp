@@ -20935,7 +20935,7 @@
       "claude-code"
     ],
     "url": "https://claude.com/product/claude-code",
-    "description": "Anthropic's coding agent for the terminal and IDEs. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. 99.2% of its tool calls in the feed are at 2026-07-28. The two disagree on elicitation.",
+    "description": "Anthropic's coding agent for the terminal and IDEs. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. 99.4% of its tool calls in the feed are at 2026-07-28. The two disagree on elicitation.",
     "category": "cli",
     "kind": "host",
     "protocolVersions": [
@@ -21082,7 +21082,7 @@
       "claude-ai"
     ],
     "url": "https://claude.ai",
-    "description": "Anthropic's chat product. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. 99.7% of its tool calls in the feed are at 2026-07-28.",
+    "description": "Anthropic's chat product. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. 99.0% of its tool calls in the feed are at 2026-07-28.",
     "category": "chat",
     "kind": "host",
     "protocolVersions": [
@@ -21227,7 +21227,7 @@
       "ChatGPT"
     ],
     "url": "https://chatgpt.com",
-    "description": "OpenAI's chat product. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. Its tool calls in the feed are split: 53.8% at 2025-11-25, 46.2% at 2026-07-28. Apify's record is under the wire name ChatGPT. The traffic is under openai-mcp, which the feed labels OpenAI ChatGPT, and that label is what joins the two.",
+    "description": "OpenAI's chat product. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. Its tool calls in the feed are split: 83.9% at 2026-07-28, 16.1% at 2025-11-25. Apify's record is under the wire name ChatGPT. The traffic is under openai-mcp, which the feed labels OpenAI ChatGPT, and that label is what joins the two.",
     "category": "chat",
     "kind": "host",
     "protocolVersions": [
@@ -21372,7 +21372,7 @@
       "openai-mcp (Codex)"
     ],
     "url": "https://openai.com/codex",
-    "description": "OpenAI's Codex outside the CLI. Closed source, so nothing here is a read. Apify has no record for it, so the entry rests on Hugging Face MCP traffic alone. 96.5% of its tool calls in the feed are at 2026-07-28. What the traffic declares is on the capability pages. The feed labels the wire name `openai-mcp (Codex)` as Codex Desktop, under the id codex-web, and that label is the only source here for which product this is. Codex CLI has its own entry.",
+    "description": "OpenAI's Codex outside the CLI. Closed source, so nothing here is a read. Apify has no record for it, so the entry rests on Hugging Face MCP traffic alone. 97.7% of its tool calls in the feed are at 2026-07-28. What the traffic declares is on the capability pages. The feed labels the wire name `openai-mcp (Codex)` as Codex Desktop, under the id codex-web, and that label is the only source here for which product this is. Codex CLI has its own entry.",
     "category": "other",
     "kind": "host",
     "protocolVersions": [
@@ -22403,7 +22403,7 @@
       "cursor-vscode"
     ],
     "url": "https://cursor.com",
-    "description": "AI code editor from Anysphere. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. 99.9% of its tool calls in the feed are at 2025-11-25.",
+    "description": "AI code editor from Anysphere. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. Over 99.9% of its tool calls in the feed are at 2025-11-25.",
     "category": "ide",
     "kind": "host",
     "protocolVersions": [
