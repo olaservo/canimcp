@@ -28,7 +28,9 @@ export default {
   // goose names a --with-streamable-http-extension server after its URL (localhost_<port>_mcp).
   goose: { timeoutMs: 60000, script: { mcpMatch: '^localhost_\\d+' } },
   // The default config puts MCP tools behind Code Mode's execute tool; with it off the model sees them directly.
-  opencode: { config: 'codemode-off', timeoutMs: 60000 },
+  // With mcp_skills on, opencode registers a server's skills as <server>:<name> after it connects, which can be
+  // after the first model request.
+  opencode: { config: 'codemode-off', timeoutMs: 60000, script: { skill: { tool: 'skill', id: 'probe:pdf-processing', delayMs: 3000 } } },
   // The TypeScript SDK client with a minimal agent loop, as a control for the bridge (hosts/sdk-host).
   'sdk-host': {},
 };
