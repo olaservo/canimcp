@@ -21,6 +21,16 @@ sources:
     commit: b1f08e60
     path: src/google/adk/tools/mcp_tool/mcp_toolset.py:McpToolset.__init__,McpToolset
     date: 2026-12-18
+  - url: https://github.com/google/adk-python
+    title: src/google/adk/tools/_confirmation_utils.py, apply_confirmation_gate
+    commit: b1f08e60
+    path: src/google/adk/tools/_confirmation_utils.py:apply_confirmation_gate
+    date: 2026-12-18
+  - url: https://github.com/google/adk-python
+    title: src/google/adk/flows/llm_flows/tools/_caller.py, execute_single_prepared_call
+    commit: b1f08e60
+    path: src/google/adk/flows/llm_flows/tools/_caller.py:execute_single_prepared_call
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:
@@ -51,6 +61,7 @@ Read at `c6586f19`.
 - Reading one resource costs a `resources/list` and a `resources/read`, and every model request adds one more `resources/list`.
 - The contents are appended to the outgoing request only. The status text tells the model to call the tool again when it needs them later.
 - A failure to list or read is logged as a warning and the request goes ahead without the content.
+- On main and not yet in a release (5c12a7fe, after v2.17.1), `require_confirmation` on the toolset applies to `load_mcp_resource`. A held or rejected call is answered by `apply_confirmation_gate` with an error dict that has no `resource_names` key, and the hook reads names from that response, so no contents are read for the call. An after-tool callback can replace the response. Read at `b1f08e60`.
 
 ## Against the other reads
 

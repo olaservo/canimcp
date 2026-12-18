@@ -19065,7 +19065,7 @@
           "url": "https://pypi.org/project/mcp/2.3.0/",
           "date": "2026-11-16",
           "path": "mcp/client/session.py",
-          "note": "mcp 2.3.0. list_tools sends one request and takes the cursor only through params."
+          "note": "mcp 2.3.0. Each list_tools call sends one tools/list request and takes the cursor only through params, so the paging is done by ADK's _list_all_tools."
         }
       ]
     },
