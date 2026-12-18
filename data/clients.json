@@ -17756,11 +17756,21 @@
             "tier": "read",
             "at": "2025-11-25",
             "source": "olaservo/canimcp",
-            "url": "https://github.com/olaservo/canimcp/blob/7b846008eedbeb5e2a22883e16e31069b0acc8ae/research/tool-results/deepagents-tool-result-handling.md",
-            "date": "2026-11-16",
-            "commit": "7b846008eedbeb5e2a22883e16e31069b0acc8ae",
+            "url": "https://github.com/olaservo/canimcp/blob/f0861cf4242edb57c9be270c6bb476614bf46ef1/research/tool-results/deepagents-tool-result-handling.md",
+            "date": "2026-12-16",
+            "commit": "f0861cf4242edb57c9be270c6bb476614bf46ef1",
             "path": "research/tool-results/deepagents-tool-result-handling.md",
-            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the deepagents source at a93aed4 with langchain 1.5.0, fastmcp 4.1.2 and mcp 2.3.0."
+            "note": "The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the deepagents source at 8f0497d with langchain 1.6.0, fastmcp 4.1.2 and mcp 2.3.0."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/langchain",
+            "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/mcp/tools.py",
+            "date": "2026-12-18",
+            "commit": "10e49245",
+            "path": "libs/langchain_v1/langchain/mcp/tools.py:_call_failure_message,_MCPToolError,_handle_mcp_tool_error,_TRANSPORT_FAILURES",
+            "note": "The langchain==1.7.0 tag, the version libs/code/uv.lock resolves. The file is identical at the langchain==1.6.0 tag."
           }
         ],
         "content": {
@@ -17781,7 +17791,7 @@
         },
         "isError": {
           "status": "full",
-          "notes": "The content blocks become a ToolMessage with status error. structuredContent is dropped. With no content blocks the text is \"The MCP tool reported an error with empty content.\""
+          "notes": "The content blocks become a ToolMessage with status error. structuredContent is dropped. With no content blocks the text is \"The MCP tool reported an error with empty content.\" A call that fails without a result is reported the same way: a timeout, a lost connection, an HTTP 401 or 403, or a JSON-RPC error other than URL_ELICITATION_REQUIRED becomes a ToolMessage with status error whose text names only the failure type or the error code."
         },
         "media": {
           "status": "partial",
@@ -18510,7 +18520,7 @@
       },
       "deferredToolLoading": {
         "status": "partial",
-        "notes": "models.provider_tool_search defaults to on. On a listed OpenAI Responses or Anthropic model, reached directly or through the LangSmith gateway, MCP tool schemas are left to the provider's native tool search. Every other route loads all schemas up front. Since deepagents-code 0.2.20 the option models.mcp_tool_search_dispatch, off by default and marked experimental, replaces native search on the main agent with LangChain's client-side ToolSearchMiddleware in dispatch mode, on any provider. MCP tools are hidden until a search_tools call finds them, and the model runs a found tool through call_tool. Subagents keep the native route. deepagents-talon 0.1.3 defers MCP tool schemas by default on any provider and loads them on demand by exact name or keyword search. DEEPAGENTS_TALON_DEFER_MCP_TOOLS=0 restores eager binding. On main and not yet in a release (0.1.3 lacks it), Talon's model reaches deferred tools through list_mcp_tools, describe_mcp_tools and call_mcp_tool, and call arguments are checked locally against the input schema.",
+        "notes": "models.provider_tool_search defaults to on. On a listed OpenAI Responses or Anthropic model, reached directly or through the LangSmith gateway, MCP tool schemas are left to the provider's native tool search. Every other route loads all schemas up front. Since deepagents-code 0.2.20 the option models.mcp_tool_search_dispatch, off by default and marked experimental, replaces native search on the main agent with LangChain's client-side ToolSearchMiddleware in dispatch mode, on any provider. MCP tools are hidden until a search_tools call finds them, and the model runs a found tool through call_tool. Subagents keep the native route. deepagents-talon 0.1.3 defers MCP tool schemas by default on any provider when a session has more than 10 MCP tools, and loads them on demand by exact name or keyword search. DEEPAGENTS_TALON_DEFER_MCP_TOOLS=0 restores eager binding and DEEPAGENTS_TALON_MCP_EAGER_TOOL_LIMIT changes the 10. On main and not yet in a release (0.1.3 lacks it), Talon's model reaches deferred tools through list_mcp_tools, describe_mcp_tools and call_mcp_tool, call arguments are checked locally against the input schema, and the limit is 0, so any MCP tool is deferred.",
         "evidence": [
           {
             "tier": "read",
@@ -18572,6 +18582,24 @@
             "commit": "e81a51f7",
             "path": "libs/talon/deepagents_talon/mcp_middleware.py:DeferredMCPMiddleware,_argument_error",
             "note": "On main after the deepagents-talon 0.1.3 tag: list_mcp_tools, describe_mcp_tools and call_mcp_tool, with jsonschema validation of the arguments. The 0.1.3 tag has list_mcp_tools, search_mcp_tools and select_mcp_tools."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/talon/deepagents_talon/runtime.py:DEFAULT_EAGER_MCP_TOOL_LIMIT",
+            "note": "0 on main. 10 at the deepagents-talon==0.1.3 tag, the newest Talon tag."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/talon/deepagents_talon/mcp_middleware.py:deferred_mcp_middleware",
+            "note": "Deferral is installed only when the MCP tool count is above the limit."
           }
         ]
       },
@@ -18586,6 +18614,63 @@
             "date": "2026-12-18",
             "commit": "e81a51f7",
             "path": "libs/code/deepagents_code/mcp_proxy.py:MCPBackendMiddleware"
+          }
+        ]
+      },
+      "gracefulToolErrors": {
+        "status": "partial",
+        "notes": "langchain.mcp, at the langchain 1.7.0 that deepagents-code resolves, catches a tools/call that times out, loses its connection, is refused with HTTP 401 or 403, or gets a JSON-RPC error, and returns a ToolMessage with status error. The text names the failure type or the error code and leaves out the error's own message, which the source says can carry URLs or credentials. Other exceptions propagate and the call ends without a ToolMessage: a URL_ELICITATION_REQUIRED error, an audio block, a result that fails the SDK's outputSchema check, and an OSError such as a stdio command that does not exist.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/langchain",
+            "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/mcp/tools.py",
+            "date": "2026-12-18",
+            "commit": "10e49245",
+            "path": "libs/langchain_v1/langchain/mcp/tools.py:_call_failure_message,_MCPToolError,_handle_mcp_tool_error,_TRANSPORT_FAILURES",
+            "note": "The langchain==1.7.0 tag. as_langchain_tool wraps the call in a try and raises _MCPToolError for the failures _call_failure_message describes."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/code/uv.lock",
+            "note": "langchain resolves to 1.7.0."
+          }
+        ]
+      },
+      "toolAnnotationPolicies": {
+        "status": "full",
+        "notes": "An MCP tool is called without approval only when its annotations carry a literal readOnlyHint: true, no destructiveHint: true, and no hint that is not a boolean. Every other MCP tool is added to the approval list, and Auto mode sends it to review. Since deepagents-code 0.2.24 the interpreter.ptc setting takes mcp:<server> and mcp:<server>/<tool-glob> selectors, and a selector admits only the tools that pass the same check, so a js_eval script can call them. No hint changes retries.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/code/deepagents_code/auto_mode.py:mcp_tool_is_coherently_read_only,gated_mcp_tool_names,_deterministic_allow"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/code/deepagents_code/agent.py:_add_interrupt_on",
+            "note": "Skips the approval entry for a tool that passes the check."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-18",
+            "commit": "e81a51f7",
+            "path": "libs/code/deepagents_code/_ptc_selectors.py:expand_mcp_selectors,parse_mcp_selector",
+            "note": "In the deepagents-code==0.2.24 tag and absent at 0.2.23."
           }
         ]
       },
@@ -18647,7 +18732,8 @@
     },
     "research": [
       "deepagents-code-declares-capabilities-it-cannot-serve",
-      "deepagents-code-inherits-the-handshake-era-from-fastmcps-proxy-client"
+      "deepagents-code-inherits-the-handshake-era-from-fastmcps-proxy-client",
+      "deepagents-talon-bounds-mcp-http-timeouts"
     ],
     "metadata": {
       "vendor": "LangChain",
@@ -18669,6 +18755,8 @@
           "libs/code/deepagents_code/mcp_config.py",
           "libs/code/deepagents_code/mcp_providers",
           "libs/code/deepagents_code/provider_tool_search.py",
+          "libs/code/deepagents_code/auto_mode.py",
+          "libs/code/deepagents_code/_ptc_selectors.py",
           "libs/code/deepagents_code/server_graph.py",
           "libs/code/pyproject.toml",
           "libs/code/uv.lock",
