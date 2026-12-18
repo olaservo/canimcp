@@ -38,8 +38,8 @@ Anthropic's coding agent for the terminal and IDEs. Closed source, so nothing he
 | JSON Schema | — not recorded | | |
 | **Extensions** | | | |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/ui | ○ unsupported | observed | `2026-07-28` |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ○ unsupported | observed | `2026-07-28` |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | · untested |  |  |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ◐ partial | observed, declared | `2026-07-28` |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | ◐ partial | declared |  |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/events | · untested |  |  |
 | Beyond the spec | — not recorded | | |
 
@@ -52,8 +52,8 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **tools** — Hugging Face traffic includes tool calls from this client.
 - **elicitation** — The tiers disagree. Apify's record has no elicitation key at 2025-06-18. Hugging Face traffic declares elicitation, with no revision recorded, and URL elicitation at 2026-07-28. Neither tier exercised it, and the source cannot be read.
 - **extensions.io.modelcontextprotocol/ui** — Not declared in traffic: the HF telemetry (claude-code) sees io.modelcontextprotocol/ui in at most half of this client's 2026-07-28 tool calls.
-- **extensions.io.modelcontextprotocol/tasks** — Not declared in traffic: the HF telemetry (claude-code) sees the tasks extension in at most half of this client's 2026-07-28 tool calls. No source to read.
-- **extensions.io.modelcontextprotocol/skills** — No source to read. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it.
+- **extensions.io.modelcontextprotocol/tasks** — Depends on the plan. Anthropic's announcement of 2026-11-24 says Tasks is generally available in Claude and Claude Code on Pro, Max and Ultra plans and is rolling out to Team and Enterprise organizations. It names no setting. The MCP docs extension matrix has a check for Claude Code under Tasks. The HF telemetry (claude-code) sees the tasks extension declared in at most half of this client's 2026-07-28 tool calls, and the report does not give the share. No source to read, and no probe has run it.
+- **extensions.io.modelcontextprotocol/skills** — Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude Code under Skills. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.
 - **extensions.io.modelcontextprotocol/events** — No source to read, and the HF telemetry does not report events.
 
 ## Observed in traffic
@@ -65,7 +65,7 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 | elicitation | ● full | ? | · untested ≠ | Set because the initialize-era backfill (2026-06-07/2026-07-26) has it, or because more than 50% of 2026-07-28 tool calls declared it; the report does not say which, so no revision is recorded. |
 | elicitation.url | ● full | `2026-07-28` | — not recorded | More than 50% of this client's 2026-07-28 tool calls in the window declared it. |
 | apps | ○ unsupported | `2026-07-28` | ○ unsupported | At most 50% of this client's 2026-07-28 tool calls in the window declared it, and the initialize-era backfill does not have it. |
-| tasks | ○ unsupported | `2026-07-28` | ○ unsupported | At most 50% of this client's 2026-07-28 tool calls in the window declared it. |
+| tasks | ○ unsupported | `2026-07-28` | ◐ partial ≠ | At most 50% of this client's 2026-07-28 tool calls in the window declared it. |
 
 `≠` the observed status differs from the registry's. The registry status may be about a different revision; compare the At column with the evidence above. Every row is read against the source's policy block, carried verbatim in `data/observed/hf-mcp-clients.json`.
 
@@ -73,6 +73,12 @@ From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/d
 
 - **elicitation** — recorded as `untested`, but declared-tier evidence at `2025-06-18` says `unsupported`.
   <br>apify/mcp-client-capabilities `2b28e97` (2026-11-15) — No elicitation key on the claude-code record.
+- **extensions.io.modelcontextprotocol/tasks** — recorded as `partial`, but observed-tier evidence at `2026-07-28` says `unsupported`.
+  <br>evalstate/mcp-clients 2026-09-27/2026-11-25 (2026-11-26) — At most 50% of this client's 2026-07-28 tool calls in the window declared it.
+- **extensions.io.modelcontextprotocol/tasks** — recorded as `partial`, but declared-tier evidence at `?` says `full`.
+  <br>modelcontextprotocol/modelcontextprotocol `f6120005` (2026-12-18) — The extension client matrix has a check for Claude Code under Tasks, with no plan condition.
+- **extensions.io.modelcontextprotocol/skills** — recorded as `partial`, but declared-tier evidence at `?` says `full`.
+  <br>modelcontextprotocol/modelcontextprotocol `f6120005` (2026-12-18) — The extension client matrix has a check for Claude Code under Skills, with no plan condition.
 
 ## Provenance
 

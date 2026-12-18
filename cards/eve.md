@@ -1,6 +1,6 @@
 # eve
 
-Vercel's TypeScript framework for durable backend agents, authored as files under agent/. An MCP server is one connection file with a URL. The MCP client is @ai-sdk/mcp, compiled into the eve package with three build-time patches. It declares no capabilities and uses tools only, which the model reaches through eve__search and eve__tool.
+Vercel's TypeScript framework for durable backend agents, authored as files under agent/. An MCP server is one connection file with a URL. The MCP client is @ai-sdk/mcp, compiled into the eve package with three build-time patches. It declares no capabilities and uses tools only, which the model reaches through eve__search and eve__tool. Since eve 1.11.0 the only client name sent is ai-sdk-mcp-client. Through eve 1.10.0 the dev TUI also sent eve in a reachability probe.
 
 ## At a glance
 
