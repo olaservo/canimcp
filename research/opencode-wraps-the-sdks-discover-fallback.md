@@ -25,9 +25,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/stdio.ts, the pid and stderr accessors
-    commit: e243abbf
+    commit: 5f9e262c
     path: packages/core/src/mcp/stdio.ts:make
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/anomalyco/opencode/commit/70e8a0f6f3
     title: fix(core) fall back to legacy when the MCP probe gets an HTTP 5xx (#66588)
     commit: 70e8a0f6

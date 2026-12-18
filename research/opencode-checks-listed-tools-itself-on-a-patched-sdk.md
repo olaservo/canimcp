@@ -14,9 +14,9 @@ specVersions:
 sources:
   - url: https://github.com/anomalyco/opencode
     title: patches/@modelcontextprotocol%2Fclient@2.4.0.patch
-    commit: e243abbf
+    commit: 5f9e262c
     path: patches/@modelcontextprotocol%2Fclient@2.4.0.patch
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/anomalyco/opencode
     title: package.json and bun.lock, the patch registration
     commit: e243abbf
@@ -24,9 +24,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/anomalyco/opencode
     title: script/upgrade-mcp-sdk.ts, the list of edits and the PR behind each
-    commit: e243abbf
+    commit: 5f9e262c
     path: script/upgrade-mcp-sdk.ts:edits
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, tools
     commit: e243abbf
@@ -39,9 +39,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/connection.ts, recover and recovering
-    commit: e243abbf
+    commit: 5f9e262c
     path: packages/core/src/mcp/connection.ts:make
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:

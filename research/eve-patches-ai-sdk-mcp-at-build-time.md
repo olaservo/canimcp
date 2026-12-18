@@ -13,9 +13,9 @@ specVersions:
 sources:
   - url: https://github.com/vercel/eve
     title: packages/eve/scripts/vendor-compiled/@ai-sdk/mcp.mjs, the three patch plugins and the vendor config
-    commit: 1bcf1efb
+    commit: 163ad37e
     path: packages/eve/scripts/vendor-compiled/@ai-sdk/mcp.mjs:patchMcpSourcePlugin,supportedProtocolVersionFallback,singleInboundSseStream
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel/eve
     title: packages/eve/package.json, dependencies and the devDependency on the SDK
     commit: 1bcf1efb

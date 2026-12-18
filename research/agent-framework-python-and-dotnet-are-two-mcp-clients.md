@@ -32,19 +32,19 @@ sources:
     date: 2026-12-06
   - url: https://github.com/microsoft/agent-framework
     title: DefaultMcpToolHandler.CreateClientAsync, one of two McpClient constructions in dotnet/src
-    commit: 567e4d45
+    commit: e48a96ed
     path: dotnet/src/Microsoft.Agents.AI.Workflows.Declarative.Mcp/DefaultMcpToolHandler.cs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/microsoft/agent-framework
     title: FoundryToolboxService.OpenToolboxAsync, the other McpClient construction
-    commit: 567e4d45
+    commit: e48a96ed
     path: dotnet/src/Microsoft.Agents.AI.Foundry.Hosting/FoundryToolboxService.cs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/microsoft/agent-framework
     title: McpClientTaskExtensions.ListAgentToolsWithTasksAsync
-    commit: 567e4d45
+    commit: e48a96ed
     path: dotnet/src/Microsoft.Agents.AI.Mcp/McpClientTaskExtensions.cs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/microsoft/agent-framework
     title: agent_framework_claude/_agent.py, mcp_servers passed to the Claude Agent SDK
     commit: 567e4d45

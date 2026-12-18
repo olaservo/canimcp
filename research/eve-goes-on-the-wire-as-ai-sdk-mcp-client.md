@@ -19,9 +19,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/vercel/eve
     title: packages/eve/src/runtime/connections/events/actions.ts, the second client for experimental.events
-    commit: 1bcf1efb
+    commit: 163ad37e
     path: packages/eve/src/runtime/subscriptions/actions.ts:ConnectionEventActions.withClient
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://www.npmjs.com/package/@ai-sdk/mcp/v/2.0.99
     title: "@ai-sdk/mcp 2.0.99, CLIENT_VERSION, the clientName default and the per-request clientInfo"
     path: dist/index.js
@@ -43,14 +43,14 @@ sources:
     date: 2026-12-06
   - url: https://github.com/vercel/eve
     title: packages/eve/src/setup/scaffold/connections/catalog.ts, CONNECTION_CATALOG
-    commit: 1bcf1efb
+    commit: 163ad37e
     path: packages/eve/src/setup/scaffold/connections/catalog.ts:CONNECTION_CATALOG
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/vercel/eve
     title: apps/templates/personal-agent-template, a hand-written client in a template web app
-    commit: 1bcf1efb
+    commit: 163ad37e
     path: apps/templates/personal-agent-template/apps/web/server/utils/linear-mcp.ts:fetchLinearIssuesViaMcp
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-16
 related:

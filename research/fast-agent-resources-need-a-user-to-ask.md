@@ -14,9 +14,9 @@ specVersions:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/ui/prompt/resource_mentions.py, resolve_mentions
-    commit: 77e9b629
+    commit: 9bcfd219
     path: src/fast_agent/ui/prompt/resource_mentions.py:resolve_mentions
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/agents/mcp_agent.py, get_resource and apply_prompt
     commit: 77e9b629
@@ -24,9 +24,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/core/harness_tools.py, the opt-in get_resource tool
-    commit: 77e9b629
+    commit: 9bcfd219
     path: src/fast_agent/core/harness_tools.py:_read_resource,set_harness_tools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/agents/agent_types.py, AgentConfig.harness_tools
     commit: 77e9b629

@@ -20,9 +20,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/deepagents_code/mcp_tools.py, module docstring and _mount_backends
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/code/deepagents_code/mcp_tools.py:_mount_backends
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/pyproject.toml and uv.lock, fastmcp, mcp and langchain
     commit: 1a78691d
@@ -30,9 +30,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/CHANGELOG.md, the 0.1.71 entry
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/code/CHANGELOG.md:[0.1.71](https://github.com/langchain-ai/deepagents/compare/deepagents-code==0.1.70...deepagents-code==0.1.71) (2026-09-18)
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/talon/deepagents_talon/mcp.py, load_mcp_tools
     commit: 1a78691d
@@ -45,14 +45,14 @@ sources:
     date: 2026-12-06
   - url: https://github.com/langchain-ai/deepagents
     title: libs/acp/deepagents_acp/server.py, _session_mcp_servers
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/acp/deepagents_acp/server.py:AgentServerACP.__init__,AgentServerACP.new_session,AgentServerACP.load_session
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/deepagents
     title: libs/code/THREAT_MODEL.md, two lines that still name langchain_mcp_adapters
-    commit: 1a78691d
+    commit: e81a51f7
     path: libs/code/THREAT_MODEL.md:TB4: MCP Config → Process / Network,T10: MCP Stdio Env Dict Forwarded Without Filtering
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langchain-ai/langchain
     title: langchain 1.5.2 wheel, langchain/mcp/adapter.py, MCPAdapter.__init__
     path: langchain/mcp/adapter.py

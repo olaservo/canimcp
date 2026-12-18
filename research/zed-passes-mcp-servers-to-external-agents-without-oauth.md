@@ -14,9 +14,9 @@ specVersions:
 sources:
   - url: https://github.com/zed-industries/zed
     title: crates/agent_servers/src/acp/v2.rs, building SessionContext.mcp_servers
-    commit: 344bcda0
+    commit: 11f973cc
     path: crates/agent_servers/src/acp/v2.rs:AcpV2Connection.session_context
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/zed-industries/zed
     title: crates/agent_servers/src/acp/v1.rs, mcp_servers_for_project
     commit: 344bcda0
@@ -24,14 +24,14 @@ sources:
     date: 2026-12-06
   - url: https://github.com/zed-industries/zed
     title: crates/agent_servers/src/acp.rs, mcp_configurations_for_project
-    commit: 344bcda0
+    commit: 11f973cc
     path: crates/agent_servers/src/acp.rs:mcp_configurations_for_project
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/zed-industries/zed
     title: crates/project/src/context_server_store.rs, OAuth session in the keychain
-    commit: 344bcda0
+    commit: 11f973cc
     path: crates/project/src/context_server_store.rs:ContextServerStore.create_context_server
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-12-06
 related:

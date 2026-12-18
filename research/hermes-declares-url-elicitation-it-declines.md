@@ -14,19 +14,19 @@ specVersions:
 sources:
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_sampling.py, the elicitation callback with the empty accept
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/mcp/elicitation.py:ElicitationHandler
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_sampling.py, the elicitation callback and the consent fallback
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/mcp/elicitation.py:_accepted_consent_content,ElicitationHandler
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_elicitation_form.py, form collection through the clarify callback
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/mcp/elicitation.py:_collect,ask_consent,ask_form
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: agent/tool_executor.py, binding the clarify callback per tool call
     commit: ae260598

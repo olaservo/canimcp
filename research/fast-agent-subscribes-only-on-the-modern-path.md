@@ -16,9 +16,9 @@ specVersions:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/mcp_connection_manager.py, _subscription_filter and _run_subscription_loop
-    commit: 77e9b629
+    commit: 9bcfd219
     path: src/fast_agent/mcp/mcp_connection_manager.py:_subscription_filter,_subscription_filter_fully_honored,_run_subscription_loop
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/client_callback_runtime.py, _handle_message
     commit: 77e9b629

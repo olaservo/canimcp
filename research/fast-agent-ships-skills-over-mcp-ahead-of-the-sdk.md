@@ -20,9 +20,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/skills/mcp_registry.py, scan_mcp_skill_registry and the install limits
-    commit: 77e9b629
+    commit: 9bcfd219
     path: src/fast_agent/skills/mcp_registry.py:_validate_resource_set,_refresh_before_fetch,_stage_verified_mcp_skill
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/client_connection.py, list_skills / get_skill / read_directory
     commit: 77e9b629

@@ -19,19 +19,19 @@ sources:
     date: 2026-12-06
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/rmcp_client.rs, the operation wrapper and session recovery
-    commit: 57a86aa4
+    commit: dee711f1
     path: codex-rs/rmcp-client/src/rmcp_client.rs:RmcpClient.run_service_operation_with_pause_state,RmcpClient.reinitialize_after_session_expiry_inner,RmcpClient.is_session_expired_404,InitializeMode
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/session_expiry_transport.rs, SessionExpiryTransport
-    commit: 57a86aa4
+    commit: dee711f1
     path: codex-rs/rmcp-client/src/session_expiry_transport.rs:SessionExpiryTransport,send,serve_http_transport
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/recovery_handshake_cleanup.rs, RecoveryHandshakeCleanup
-    commit: 57a86aa4
+    commit: dee711f1
     path: codex-rs/rmcp-client/src/recovery_handshake_cleanup.rs:RecoveryHandshakeCleanup
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openai/codex/pull/63782
     title: Recover when an MCP reply hits an expired HTTP session (#63782)
     commit: 358e3dd0

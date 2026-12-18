@@ -31,9 +31,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/vercel/eve
     title: docs/connections/mcp.mdx, Vercel Connect and when eve asks for sign-in
-    commit: 1bcf1efb
+    commit: 163ad37e
     path: docs/connections/mcp.mdx:Use Vercel Connect for OAuth,When eve asks for sign-in
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://www.npmjs.com/package/@vercel/connect/v/2.9.2
     title: "@vercel/connect 2.9.2, the token and authorize endpoints"
     path: dist/token.js

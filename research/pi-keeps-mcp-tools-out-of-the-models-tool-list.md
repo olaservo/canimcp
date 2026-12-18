@@ -17,9 +17,9 @@ specVersions:
 sources:
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/core/mcp-servers.ts, the McpExposure type and getMcpToolExposure
-    commit: 38884a82
+    commit: 9f191f94
     path: packages/coding-agent/src/core/mcp-servers.ts:McpExposure,MCP_EXPOSURES,MCP_EXPOSURE_ALIASES,getMcpToolExposure
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/index.ts, renderServersSection
     commit: 38884a82
@@ -37,9 +37,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/tools.ts, toToolExposure
-    commit: 38884a82
+    commit: 9f191f94
     path: packages/coding-agent/src/extensions/mcp/tools.ts:toToolExposure
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/docs/mcp.md, Control tool exposure
     commit: 38884a82

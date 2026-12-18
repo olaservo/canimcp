@@ -28,9 +28,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/google/adk-python
     title: src/google/adk/agents/mcp_instruction_provider.py, a session manager with no callbacks
-    commit: b454d287
+    commit: b1f08e60
     path: src/google/adk/agents/mcp_instruction_provider.py:McpInstructionProvider.__init__
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/google/adk-python
     title: src/google/adk/tools/mcp_tool/mcp_tool.py, the tools/call request and the error boundary
     commit: b454d287

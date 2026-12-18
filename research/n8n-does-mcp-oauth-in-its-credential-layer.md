@@ -15,14 +15,14 @@ specVersions:
 sources:
   - url: https://github.com/n8n-io/n8n
     title: McpOAuth2Api credential, useDynamicClientRegistration default true
-    commit: a6dfac00
+    commit: 395f1240
     path: packages/@n8n/nodes-langchain/credentials/McpOAuth2Api.credentials.ts:McpOAuth2Api
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/n8n-io/n8n
     title: oauth.service.ts, protected resource discovery and resource resolution
-    commit: a6dfac00
+    commit: 395f1240
     path: packages/cli/src/oauth/oauth.service.ts:OauthService.discoverAndResolveResource
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/n8n-io/n8n
     title: oauth.service.ts, registerClient (AS metadata, CIMD, DCR)
     commit: a6dfac00
@@ -30,19 +30,19 @@ sources:
     date: 2026-12-06
   - url: https://github.com/n8n-io/n8n
     title: auth.config.ts, N8N_OAUTH_CIMD_ENABLED
-    commit: a6dfac00
+    commit: 395f1240
     path: packages/@n8n/config/src/configs/auth.config.ts:AuthConfig
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/n8n-io/n8n
     title: shared/utils.ts, auth headers and the 401 refresh
-    commit: a6dfac00
+    commit: 395f1240
     path: packages/@n8n/nodes-langchain/nodes/mcp/shared/utils.ts
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/n8n-io/n8n
     title: pkce-challenge patch
-    commit: a6dfac00
+    commit: 395f1240
     path: patches/pkce-challenge@5.0.0.patch
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-12-06
 related:

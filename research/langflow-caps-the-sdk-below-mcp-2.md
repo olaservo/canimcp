@@ -34,19 +34,19 @@ sources:
     date: 2026-12-06
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/uvx.py, the injected SDK constraint and its reason
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/base/mcp/uvx.py:DEFAULT_MCP_SDK_CONSTRAINT,mcp_sdk_constraint_args
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/services/settings/groups/mcp.py, LANGFLOW_MCP_SDK_CONSTRAINT
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/services/settings/groups/mcp.py:McpSettings
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/backend/base/langflow/api/utils/mcp/config_utils.py, the uvx mcp-proxy entry written for each user's starter project
-    commit: effd1a5d
+    commit: 4319299e
     path: src/backend/base/langflow/api/utils/mcp/config_utils.py:auto_configure_starter_projects_mcp
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, LATEST_PROTOCOL_VERSION and SUPPORTED_PROTOCOL_VERSIONS
     path: mcp/types.py

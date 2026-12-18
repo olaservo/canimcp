@@ -26,14 +26,14 @@ sources:
     date: 2026-12-06
   - url: https://github.com/langflow-ai/langflow
     title: src/lfx/src/lfx/base/mcp/util.py, ClientSession construction on the stdio, Streamable HTTP and SSE paths
-    commit: effd1a5d
+    commit: 4319299e
     path: src/lfx/src/lfx/base/mcp/util.py:MCPSessionManager.session_task
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/langflow-ai/langflow
     title: src/backend/base/langflow/api/utils/mcp/discovery.py, the server-list check uses the same two client classes
-    commit: effd1a5d
+    commit: 4319299e
     path: src/backend/base/langflow/api/utils/mcp/discovery.py:discovery_clients
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, DEFAULT_CLIENT_INFO and the capability object built in initialize
     path: mcp/client/session.py

@@ -12,9 +12,9 @@ specVersions:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-metadata.ts, sanitizeMcpMetadataText
-    commit: aa899639
+    commit: c40d6968
     path: src/agents/mcp-metadata.ts:sanitizeMcpMetadataText
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-catalog-projection.ts, applied to tool.description
     commit: aa899639

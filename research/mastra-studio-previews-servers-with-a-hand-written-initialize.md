@@ -15,14 +15,14 @@ specVersions:
 sources:
   - url: https://github.com/mastra-ai/mastra
     title: client-sdks/react/src/hooks/mcps/use-try-connect-mcp.ts, connectAndListTools
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: client-sdks/react/src/hooks/mcps/use-try-connect-mcp.ts
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/playground mcp-client-create-content.tsx, the form that calls it
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/playground/src/domains/mcps/components/mcp-client-create/mcp-client-create-content.tsx:MCPClientCreateContent
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, the SDK-based client
     commit: 86efa1ff
@@ -30,14 +30,14 @@ sources:
     date: 2026-12-06
   - url: https://github.com/mastra-ai/mastra
     title: packages/editor/src/namespaces/agent.ts, stored MCP clients resolved through MCPClient
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/editor/src/namespaces/agent.ts:resolveStoredMCPTools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: mastracode/sdk/src/mcp/manager.ts, Mastra Code's MCPClient
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: mastracode/sdk/src/mcp/manager.ts:connectAndCollectTools
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:

@@ -23,9 +23,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/elicitation_factory.py, resolve_elicitation_handler
-    commit: 77e9b629
+    commit: 9bcfd219
     path: src/fast_agent/mcp/elicitation_factory.py:resolve_elicitation_handler
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/modelcontextprotocol/python-sdk
     title: mcp 2.3.0, mcp/client/session.py, _build_capabilities
     path: mcp/client/session.py

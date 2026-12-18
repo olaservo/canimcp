@@ -13,16 +13,16 @@ specVersions:
 sources:
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/versionNegotiation.ts, DEFAULT_VERSION_NEGOTIATION_MODE
-    commit: 5ee54ee3
+    commit: fae78de4
     path: packages/client/src/client/versionNegotiation.ts:DEFAULT_VERSION_NEGOTIATION_MODE
-    date: 2026-11-20
+    date: 2026-12-18
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/versionNegotiation.ts, resolveVersionNegotiation
-    commit: 5ee54ee3
+    commit: fae78de4
     path: packages/client/src/client/versionNegotiation.ts:resolveVersionNegotiation
-    date: 2026-11-20
+    date: 2026-12-18
 status: current
-lastVerified: 2026-11-20
+lastVerified: 2026-12-18
 related:
   - ts-sdk-client-default-construction-speaks-2025-only
 ---

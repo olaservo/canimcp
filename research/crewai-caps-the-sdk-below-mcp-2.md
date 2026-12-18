@@ -33,19 +33,19 @@ sources:
     date: 2026-12-06
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/transports/http.py, the streamablehttp_client import
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/mcp/transports/http.py:HTTPTransport.connect
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/tool_resolver.py, the same import on the https string route
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/mcp/tool_resolver.py:MCPToolResolver._discover_mcp_tools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/tools/mcp_tool_wrapper.py, the same import in MCPToolWrapper
-    commit: 4a8b2e56
+    commit: 9368f4b4
     path: lib/crewai/src/crewai/tools/mcp_tool_wrapper.py:MCPToolWrapper._execute_tool
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, LATEST_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS and the deprecated streamablehttp_client alias
     path: mcp/types.py

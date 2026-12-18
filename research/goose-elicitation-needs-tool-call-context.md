@@ -20,14 +20,14 @@ sources:
     date: 2026-12-10
   - url: https://github.com/aaif-goose/goose
     title: CLI form collector
-    commit: 12226d47d49606fae384e3e212c68f08ef862454
+    commit: a01ae3bf
     path: crates/goose-cli/src/session/elicitation.rs
-    date: 2026-12-10
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: ACP form handler
-    commit: 12226d47d49606fae384e3e212c68f08ef862454
+    commit: a01ae3bf
     path: crates/goose/src/acp/server/elicitation.rs
-    date: 2026-12-10
+    date: 2026-12-18
 status: current
 lastVerified: 2026-12-10
 ---

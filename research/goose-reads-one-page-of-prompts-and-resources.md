@@ -28,29 +28,29 @@ sources:
     date: 2026-12-06
   - url: https://github.com/aaif-goose/goose
     title: crates/oi-kit-agent/src/mcp/client.rs, the ClientHandler implementation
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/oi-kit-agent/src/mcp/client.rs:GooseClient.on_tool_list_changed
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/agents/platform_extensions/ext_manager.rs, the list_resources and read_resource tools
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/agents/platform_extensions/ext_manager.rs:ListResourcesParams,ReadResourceParams,ExtensionManagerClient.get_tools
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/agents/tool_snapshot.rs, what the resource tools return
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/agents/tool_snapshot.rs:ToolSnapshot.list_resources,ToolSnapshot.read_resource_tool,ToolSnapshot.ui_resources
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/agents/state_machine/ops_mcp_prompts.rs, the prompt commands
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/agents/state_machine/ops_mcp_prompts.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/goose/src/goose_apps/app.rs, fetch_mcp_apps
-    commit: fa09753f
+    commit: a01ae3bf
     path: crates/goose/src/goose_apps/app.rs:fetch_mcp_apps
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://crates.io/crates/rmcp/3.11.0
     title: rmcp 3.11.0, ClientHandler default on_prompt_list_changed and on_resource_list_changed
     path: src/handler/client.rs

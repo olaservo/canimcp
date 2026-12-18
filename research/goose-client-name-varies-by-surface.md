@@ -28,9 +28,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/aaif-goose/goose
     title: ui/desktop/src/acp/acpConnection.ts, the desktop app's ACP initialize
-    commit: fa09753f
+    commit: a01ae3bf
     path: ui/desktop/src/acp/acpConnection.ts
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/aaif-goose/goose
     title: crates/oi-kit-agent/src/mcp/client.rs, resolved_extensions and resolved_client_info
     commit: fa09753f

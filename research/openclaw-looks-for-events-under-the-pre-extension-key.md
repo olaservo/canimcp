@@ -29,14 +29,14 @@ sources:
     date: 2026-12-06
   - url: https://github.com/openclaw/openclaw
     title: extensions/mcp-events/src/protocol.ts, MCP_EVENTS_PROFILE
-    commit: aa899639
+    commit: c40d6968
     path: extensions/mcp-events/src/protocol.ts:MCP_EVENTS_PROFILE
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: extensions/mcp-events/README.md, the server requirement and the protocol reference
-    commit: aa899639
+    commit: c40d6968
     path: extensions/mcp-events/README.md
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-event-request.ts, requestMcpEvent and the per-request _meta
     commit: aa899639

@@ -295,9 +295,9 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **elicitation** — recorded as `partial`, but declared-tier evidence at `2025-11-25` says `full`.
   <br>canimcp-probe (2026-11-08) — initialize.capabilities on the wire was {"sampling":{},"elicitation":{"form":{},"url":{}}} (wire.jsonl).
 - **elicitation.form** — recorded as `full`, but read-tier evidence at `2025-11-25` says `partial`.
-  <br>NousResearch/hermes-agent `ae260598` `tools/mcp/elicitation.py:ElicitationHandler` (2026-12-06)
+  <br>NousResearch/hermes-agent `a4c1df0f` `tools/mcp/elicitation.py:ElicitationHandler` (2026-12-18)
 - **elicitation.form** — recorded as `full`, but read-tier evidence at `2025-11-25` says `partial`.
-  <br>NousResearch/hermes-agent `ae260598` `tools/mcp/elicitation.py:ElicitationHandler.__call__` (2026-12-06)
+  <br>NousResearch/hermes-agent `a4c1df0f` `tools/mcp/elicitation.py:ElicitationHandler.__call__` (2026-12-18)
 - **elicitation.url** — recorded as `unsupported`, but declared-tier evidence at `2025-11-25` says `full`.
   <br>canimcp-probe (2026-11-08) — initialize.capabilities on the wire was {"sampling":{},"elicitation":{"form":{},"url":{}}} (wire.jsonl).
 

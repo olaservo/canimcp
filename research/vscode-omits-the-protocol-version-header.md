@@ -22,24 +22,24 @@ specAssessments:
 sources:
   - url: https://github.com/microsoft/vscode
     title: extHostMcp.ts, McpHTTPHandle._sendStreamableHttp
-    commit: c7aacae9
+    commit: a20760f3
     path: src/vs/workbench/api/common/extHostMcp.ts:McpHTTPHandle._sendStreamableHttp
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/microsoft/vscode
     title: extHostMcp.ts, _fetchWithAuthRetry, the only place the header is set
-    commit: c7aacae9
+    commit: a20760f3
     path: src/vs/workbench/api/common/extHostMcp.ts:McpHTTPHandle._fetchWithAuthRetry
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/microsoft/vscode
     title: mcpServerRequestHandler.ts, initialize and the stored reply
-    commit: c7aacae9
+    commit: a20760f3
     path: src/vs/workbench/contrib/mcp/common/mcpServerRequestHandler.ts:McpServerRequestHandler.create
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://modelcontextprotocol.io/specification/2025-11-25/basic/transports
     title: Streamable HTTP, protocol version header
     date: 2026-11-20
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-18
 ---
 
 # VS Code sends no MCP-Protocol-Version header on Streamable HTTP requests

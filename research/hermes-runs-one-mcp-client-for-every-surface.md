@@ -51,19 +51,19 @@ sources:
     date: 2026-12-06
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_transport.py, the two ClientSession construction sites on the configurable path
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/mcp/connection.py:MCPServerTask._serve_transport,MCPServerTask._run_stdio
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/computer_use/cua_backend_session.py, the internal cua-driver session
-    commit: ae260598
+    commit: a4c1df0f
     path: tools/computer_use/cua_backend_session.py:_CuaDriverSession._lifecycle_coro
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
     title: hermes_platform/resolver/app.py, desktop-app liveness probe
-    commit: ae260598
+    commit: a4c1df0f
     path: hermes_platform/resolver/app.py:_mcp_initialize
-    date: 2026-12-06
+    date: 2026-12-18
 status: current
 lastVerified: 2026-11-27
 related:

@@ -13,9 +13,9 @@ specVersions:
 sources:
   - url: https://github.com/google/adk-python
     title: src/google/adk/tools/mcp_tool/session_context.py, _CLIENT_INFO and _connect
-    commit: b454d287
+    commit: b1f08e60
     path: src/google/adk/tools/mcp_tool/session_context.py:_connect,_warn_probe_unavailable
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/google/adk-python
     title: src/google/adk/features/_feature_registry.py, _MCP_MODERN_PROTOCOL and is_feature_enabled
     commit: b454d287
@@ -43,9 +43,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/google/adk-python
     title: scripts/update_constraints.sh, the existing file passed back as a constraint
-    commit: b454d287
+    commit: b1f08e60
     path: scripts/update_constraints.sh
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/google/adk-python
     title: README.md, the recommended install with a constraints file
     commit: b454d287

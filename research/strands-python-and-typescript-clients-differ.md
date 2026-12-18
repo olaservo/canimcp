@@ -21,9 +21,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py _compat, negotiate_session and the tools-changed subscription
-    commit: 7fbb3f8f
+    commit: e6c827a0
     path: strands-py/src/strands/tools/mcp/_compat.py:negotiate_session,tools_changed_subscription
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpClient, constructor and _createClient
     commit: 7fbb3f8f
@@ -41,9 +41,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpTool, content mapping
-    commit: 7fbb3f8f
+    commit: e6c827a0
     path: strands-ts/src/tools/mcp-tool.ts:McpTool
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts package.json, MCP dependencies and engines
     commit: 7fbb3f8f
@@ -60,9 +60,9 @@ sources:
     date: 2026-11-16
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts TaskTransport, the raw JSON-RPC path and the stdio probe shape
-    commit: 7fbb3f8f
+    commit: e6c827a0
     path: strands-ts/src/mcp/task-transport.ts
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://pypi.org/project/mcp/2.3.0/
     title: mcp 2.3.0, negotiate_auto
     path: mcp/client/_probe.py

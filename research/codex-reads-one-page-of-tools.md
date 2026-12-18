@@ -17,9 +17,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/openai/codex
     title: codex-rs/codex-mcp/src/pagination.rs
-    commit: 57a86aa4
+    commit: dee711f1
     path: codex-rs/codex-mcp/src/pagination.rs:collect_paginated_with_limit
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/openai/codex/pull/50035
     title: Follow MCP tool pagination in legacy protocol mode
     commit: cc31e374

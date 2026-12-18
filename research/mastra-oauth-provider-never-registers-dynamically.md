@@ -16,19 +16,19 @@ specVersions:
 sources:
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/oauth-provider.ts, header comment, constructor and clientInformation()
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/oauth-provider.ts:MCPOAuthClientProvider,MCPOAuthClientProvider.clientInformation
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/configuration.ts, authenticate() and runAuthorizationFlow
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/configuration.ts:MCPClient.authenticate,MCPClient.runAuthorizationFlow
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, finishAuth
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: packages/mcp/src/client/client.ts:InternalMastraMCPClient.finishAuth
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/CHANGELOG.md, 2.0.0 OAuth change and the 1.0.0 provider description
     commit: 86efa1ff
@@ -36,9 +36,9 @@ sources:
     date: 2026-12-06
   - url: https://github.com/mastra-ai/mastra
     title: mastracode/sdk/src/mcp/manager.ts, Mastra Code's provider construction
-    commit: 86efa1ff
+    commit: 1060ee0a
     path: mastracode/sdk/src/mcp/manager.ts:createOAuthProvider
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.4.0
     title: "@modelcontextprotocol/client 2.4.0, dist/public-CvV4ZHkX.mjs, client identity branch of auth()"
     path: dist/public-CvV4ZHkX.mjs

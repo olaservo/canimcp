@@ -27,9 +27,9 @@ sources:
     date: 2026-08-24
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/logging_client_handler.rs, the full ClientHandler impl
-    commit: 57a86aa4
+    commit: dee711f1
     path: codex-rs/rmcp-client/src/logging_client_handler.rs
-    date: 2026-12-06
+    date: 2026-12-18
   - url: https://modelcontextprotocol.io/specification/2026-07-28/changelog
     title: 2026-07-28 changelog, major change 5
     date: 2026-08-23
