@@ -674,7 +674,7 @@
       "codex"
     ],
     "url": "https://openai.com/codex",
-    "description": "OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp (3.6.0 in stable 0.175.0, 3.14.0 on main) as its MCP client through a codex-rmcp-client wrapper crate. Codex also runs as an MCP server, which is a separate code path and not described here.",
+    "description": "OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp (3.6.0 in stable 0.175.0, 3.14.0 on main) as its MCP client through a codex-rmcp-client wrapper crate. Codex also runs as an MCP server, which is a separate code path and not described here. From stable 0.175.0 a default install sends server/discover at 2026-07-28 first to an eligible local stdio server, and initialize at 2025-06-18 to a Streamable HTTP server.",
     "category": "cli",
     "kind": "host",
     "platforms": [
@@ -686,7 +686,7 @@
       "2025-06-18",
       "2026-07-28"
     ],
-    "preferredProtocolVersion": "2025-06-18",
+    "preferredProtocolVersion": "2026-07-28",
     "transports": {
       "stdio": {
         "status": "full",
@@ -2352,7 +2352,7 @@
           "date": "2026-12-18",
           "commit": "5f9e262c",
           "path": "packages/core/src/mcp/index.ts:layer",
-          "note": "The mcp_skills exclusion."
+          "note": "MCP.instructions leaves no server out for listing skills. The mcp_skills flag is gone."
         },
         {
           "tier": "read",
@@ -5963,7 +5963,7 @@
             "date": "2026-12-18",
             "commit": "c40d6968",
             "path": "src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime",
-            "note": "versionNegotiation mode 'legacy' on every production path."
+            "note": "Client options come from src/agents/mcp-metadata.ts:buildMcpClientProtocol: versionNegotiation mode 'auto' for a streamable-http server or a native capability context unless legacy is set, and 'legacy' otherwise."
           },
           {
             "tier": "read",
@@ -7693,7 +7693,7 @@
     "extensions": {
       "io.modelcontextprotocol/ui": {
         "status": "opt-in",
-        "notes": "Behind KILO_EXPERIMENTAL_MCP_APPS. A tool with _meta.ui.resourceUri gets mcpApp metadata on its tool part, and two experimental HTTP endpoints read a resource and call a tool for a widget. The extension is not declared in the capability object, and no widget host is in the repo. On main and not yet in a release (v7.9.3 lacks it), the tool endpoint calls only a tool in that server's listed catalog, and answers 400 when organization policy or a matching permission rule in the config does not allow the call without a prompt.",
+        "notes": "Behind KILO_EXPERIMENTAL_MCP_APPS. KILO_EXPERIMENTAL=true also turns it on when that variable is not set. A tool with _meta.ui.resourceUri gets mcpApp metadata on its tool part, and two experimental HTTP endpoints read a resource and call a tool for a widget. The extension is not declared in the capability object, and no widget host is in the repo. On main and not yet in a release (v7.9.3 lacks it), the tool endpoint calls only a tool in that server's listed catalog, and answers 400 when organization policy or a matching permission rule in the config does not allow the call without a prompt.",
         "evidence": [
           {
             "tier": "read",
@@ -7710,6 +7710,15 @@
             "date": "2026-12-18",
             "commit": "b7cd003b",
             "path": "packages/opencode/src/kilocode/mcp/apps.ts"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "Kilo-Org/kilocode",
+            "date": "2026-12-18",
+            "commit": "b7cd003b",
+            "path": "packages/opencode/src/effect/runtime-flags.ts:enabledByExperimental",
+            "note": "experimentalMcpApps reads KILO_EXPERIMENTAL_MCP_APPS and falls back to KILO_EXPERIMENTAL."
           },
           {
             "tier": "read",
@@ -11503,7 +11512,7 @@
       "eve"
     ],
     "url": "https://eve.dev/",
-    "description": "Vercel's TypeScript framework for durable backend agents, authored as files under agent/. An MCP server is one connection file with a URL. The MCP client is @ai-sdk/mcp, compiled into the eve package with three build-time patches. It declares no capabilities and uses tools only, which the model reaches through eve__search and eve__tool.",
+    "description": "Vercel's TypeScript framework for durable backend agents, authored as files under agent/. An MCP server is one connection file with a URL. The MCP client is @ai-sdk/mcp, compiled into the eve package with three build-time patches. It declares no capabilities and uses tools only, which the model reaches through eve__search and eve__tool. Since eve 1.11.0 the only client name sent is ai-sdk-mcp-client. Through eve 1.10.0 the dev TUI also sent eve in a reachability probe.",
     "category": "agent-framework",
     "kind": "framework",
     "speaksMcpVia": {
@@ -21802,8 +21811,8 @@
         ]
       },
       "io.modelcontextprotocol/tasks": {
-        "status": "unsupported",
-        "notes": "Not declared in traffic: the HF telemetry (claude-code) sees the tasks extension in at most half of this client's 2026-07-28 tool calls. No source to read.",
+        "status": "partial",
+        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Tasks is generally available in Claude and Claude Code on Pro, Max and Ultra plans and is rolling out to Team and Enterprise organizations. It names no setting. The MCP docs extension matrix has a check for Claude Code under Tasks. The HF telemetry (claude-code) sees the tasks extension declared in at most half of this client's 2026-07-28 tool calls, and the report does not give the share. No source to read, and no probe has run it.",
         "evidence": [
           {
             "tier": "observed",
@@ -21814,12 +21823,48 @@
             "status": "unsupported",
             "at": "2026-07-28",
             "note": "At most 50% of this client's 2026-07-28 tool calls in the window declared it."
+          },
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "claude.com",
+            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+            "date": "2026-12-18",
+            "note": "Announcement dated 2026-11-24: Tasks is generally available in Claude and Claude Code for Pro, Max and Ultra plans and rolling out to Team and Enterprise organizations. It names no extension identifier or protocol revision, and links to the Tasks extension overview."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Claude Code under Tasks, with no plan condition."
           }
         ]
       },
       "io.modelcontextprotocol/skills": {
-        "status": "untested",
-        "notes": "No source to read. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it."
+        "status": "partial",
+        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude Code under Skills. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "claude.com",
+            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+            "date": "2026-12-18",
+            "note": "Announcement dated 2026-11-24: Skills over MCP is in public beta in Claude and Claude Code, on by default for Pro, Max and Ultra plans, available to Team plans once an admin enables it, and coming soon to Enterprise. It names no extension identifier or protocol revision, and links to the Skills extension overview."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Claude Code under Skills, with no plan condition."
+          }
+        ]
       },
       "io.modelcontextprotocol/events": {
         "status": "untested",
@@ -21947,8 +21992,8 @@
         ]
       },
       "io.modelcontextprotocol/tasks": {
-        "status": "unsupported",
-        "notes": "Not declared in traffic: the HF telemetry (claude-ai) sees the tasks extension in at most half of this client's 2026-07-28 tool calls. No source to read.",
+        "status": "partial",
+        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Tasks is generally available in Claude and Claude Code on Pro, Max and Ultra plans and is rolling out to Team and Enterprise organizations. It names no setting. The MCP docs extension matrix has a check for Claude (web) under Tasks. The announcement says Claude and does not name claude.ai, the desktop app or the mobile apps. The matrix row is Claude (web), and its Claude Desktop row has no check. The HF telemetry (claude-ai) sees the tasks extension declared in at most half of this client's 2026-07-28 tool calls, and the report does not give the share. No source to read, and no probe has run it.",
         "evidence": [
           {
             "tier": "observed",
@@ -21959,12 +22004,48 @@
             "status": "unsupported",
             "at": "2026-07-28",
             "note": "At most 50% of this client's 2026-07-28 tool calls in the window declared it."
+          },
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "claude.com",
+            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+            "date": "2026-12-18",
+            "note": "Announcement dated 2026-11-24: Tasks is generally available in Claude and Claude Code for Pro, Max and Ultra plans and rolling out to Team and Enterprise organizations. It names no extension identifier or protocol revision, and links to the Tasks extension overview."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Claude (web) under Tasks, with no plan condition."
           }
         ]
       },
       "io.modelcontextprotocol/skills": {
-        "status": "untested",
-        "notes": "No source to read. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it."
+        "status": "partial",
+        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude (web) under Skills. The announcement says Claude and does not name claude.ai, the desktop app or the mobile apps. The matrix row is Claude (web), and its Claude Desktop row has no check. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "claude.com",
+            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+            "date": "2026-12-18",
+            "note": "Announcement dated 2026-11-24: Skills over MCP is in public beta in Claude and Claude Code, on by default for Pro, Max and Ultra plans, available to Team plans once an admin enables it, and coming soon to Enterprise. It names no extension identifier or protocol revision, and links to the Skills extension overview."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Claude (web) under Skills, with no plan condition."
+          }
+        ]
       },
       "io.modelcontextprotocol/events": {
         "status": "untested",
@@ -22200,7 +22281,7 @@
       "chat-ui-mcp-probe"
     ],
     "url": "https://github.com/huggingface/chat-ui",
-    "description": "Hugging Face's open-source chat interface, the app behind HuggingChat. Its SvelteKit server is the MCP client and reaches remote servers only, over Streamable HTTP with an SSE fallback. It is built on @modelcontextprotocol/client 2.0.0 with versionNegotiation set to auto, so it sends server/discover at 2026-07-28 first and falls back to initialize at 2025-11-25. From servers it uses tools and form and URL elicitation, and nothing else. Servers come from the MCP_SERVERS setting or are added by users in the UI, and authenticate with OAuth (CIMD, DCR or a manually entered client) or with headers. It sends four client names, one per connection purpose.",
+    "description": "Hugging Face's open-source chat interface, the app behind HuggingChat. Its SvelteKit server is the MCP client and reaches remote servers only, over Streamable HTTP with an SSE fallback. It is built on @modelcontextprotocol/client 2.0.0 with versionNegotiation set to auto, so it sends server/discover at 2026-07-28 first and falls back to initialize at 2025-11-25. From servers it uses tools and form and URL elicitation, and nothing else. Servers come from the MCP_SERVERS setting or are added by users in the UI, and authenticate with OAuth (CIMD, DCR or a manually entered client) or with headers. It sends four client names, one per connection purpose. The entry describes main: the newest tag, v0.10.0 (2026-05-11), declares @modelcontextprotocol/sdk ^1.26.0.",
     "category": "chat",
     "kind": "host",
     "platforms": [
@@ -23888,7 +23969,7 @@
       },
       "io.modelcontextprotocol/tasks": {
         "status": "full",
-        "notes": "The read disagrees with the Apify record, which has tasks declared as {\"requests\":{\"tools\":{\"call\":{}}}}. At 8e900494 the client declares {list:{}, cancel:{}, requests:{sampling:{createMessage:{}}, elicitation:{create:{}}}} and answers tasks/get, tasks/result, tasks/list and tasks/cancel for task-augmented sampling and elicitation. tools.call is a server-side task capability. On the other side, a tools/call is sent as a task when the server declares tasks.requests.tools.call and the tool's execution.taskSupport is required or optional, and the result is polled.",
+        "notes": "The io.modelcontextprotocol/tasks extension (SEP-2663) is not declared: the initialize capabilities list only io.modelcontextprotocol/ui under extensions, and the client sends no tasks/update. VS Code's newest revision is 2025-11-25, so this row records the core experimental tasks capability of that revision (SEP-1686). The client declares tasks as {list:{}, cancel:{}, requests:{sampling:{createMessage:{}}, elicitation:{create:{}}}} and answers tasks/get, tasks/result, tasks/list and tasks/cancel for task-augmented sampling and elicitation. A tools/call is sent as a task when the server declares tasks.requests.tools.call and the tool's execution.taskSupport is required or optional, and the result is polled. The read disagrees with the Apify record, which has tasks declared as {\"requests\":{\"tools\":{\"call\":{}}}}. tools.call is a server-side task capability.",
         "list": {
           "status": "full"
         },
@@ -24152,10 +24233,11 @@
       "@n8n/n8n-nodes-langchain.mcpClientTool",
       "@n8n/n8n-nodes-langchain.mcpClient",
       "@n8n/agents",
+      "mcp-guard",
       "Microsoft-Agent-365"
     ],
     "url": "https://n8n.io",
-    "description": "Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MCP Client Tool node, which an AI Agent node uses as a toolkit, the standalone MCP Client node, and hidden MCP registry nodes, all on one connect function over SDK 1.32.0. A second client in @n8n/agents serves the Agents module and Instance AI. Both declare no client capabilities and use only tools.",
+    "description": "Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MCP Client Tool node, which an AI Agent node uses as a toolkit, the standalone MCP Client node, and hidden MCP registry nodes, all on one connect function over SDK 1.32.0. A second client in @n8n/agents serves the Agents module and Instance AI. A third, in the mcp-guard module from n8n@3.5.0, sends the name mcp-guard and is off unless MCP_GUARD_HYDRATION=plan is set. All three declare no client capabilities and use only tools.",
     "category": "automation",
     "kind": "host",
     "platforms": [
@@ -24537,7 +24619,7 @@
     },
     "sampling": {
       "status": "unsupported",
-      "notes": "Every client is constructed with capabilities: {}.",
+      "notes": "No client declares it. The node and @n8n/agents clients are constructed with capabilities: {}, and the mcp-guard client passes no options, which the SDK sends as empty capabilities.",
       "evidence": [
         {
           "tier": "read",
@@ -24554,6 +24636,15 @@
           "date": "2026-12-18",
           "commit": "395f1240",
           "path": "packages/@n8n/agents/src/runtime/mcp/mcp-connection.ts:McpConnection.doConnect"
+        },
+        {
+          "tier": "read",
+          "at": "2025-11-25",
+          "source": "n8n-io/n8n",
+          "date": "2026-12-18",
+          "commit": "395f1240",
+          "path": "packages/cli/src/modules/mcp-guard/mcp-upstream.ts:createMcpCaller",
+          "note": "new Client({ name: 'mcp-guard', version: '0.1.0' }) with no options. It calls tools/list and tools/call only."
         }
       ]
     },
@@ -24676,7 +24767,7 @@
       },
       "io.modelcontextprotocol/ui": {
         "status": "unsupported",
-        "notes": "Not declared and not implemented on the client side. Both MCP clients build the SDK Client with capabilities {} and nothing reads _meta.ui.resourceUri or fetches ui:// resources. The @n8n/mcp-apps package serves an MCP App from n8n's own MCP server and is not used by the client nodes or @n8n/agents.",
+        "notes": "Not declared and not implemented on the client side. Every MCP client sends empty capabilities and nothing reads _meta.ui.resourceUri or fetches ui:// resources. The @n8n/mcp-apps package serves an MCP App from n8n's own MCP server and is not used by the client nodes or @n8n/agents.",
         "evidence": [
           {
             "tier": "read",
@@ -24707,7 +24798,7 @@
       },
       "io.modelcontextprotocol/skills": {
         "status": "unsupported",
-        "notes": "Not declared and not implemented on the client side. Neither MCP client sends skills/list or skills/get. The skills extension code in the repo belongs to n8n's MCP server.",
+        "notes": "Not declared and not implemented on the client side. No MCP client sends skills/list or skills/get. The skills extension code in the repo belongs to n8n's MCP server.",
         "evidence": [
           {
             "tier": "read",
@@ -26791,13 +26882,47 @@
         "status": "opt-in",
         "notes": "Since @mcp-use/client 2.5.0 (#3211) the TypeScript HTTP connector declares the extension, and @mcp-use/client/events exports listEvents, pollEvents, subscribeEvent, unsubscribeEvent and createWebhookReceiver for the application. They are marked experimental, and MCPAgent does not call them, so no event reaches a model unless the application wires it. The stdio connector declares nothing. The Python binding builds a ClientSession with no extension capabilities, and mcp 1.30.0, the newest release in its range, has no events code and cannot negotiate 2026-07-28.",
         "poll": {
-          "status": "unsupported"
+          "status": "opt-in",
+          "notes": "pollEvents sends events/poll with the cursor the application passes. The application calls it.",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "mcp-use/mcp-use",
+              "date": "2026-12-18",
+              "commit": "316afb62",
+              "path": "libraries/typescript/packages/client/src/events.ts:pollEvents"
+            }
+          ]
         },
         "push": {
-          "status": "unsupported"
+          "status": "unsupported",
+          "notes": "No code in the repo sends events/stream.",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "mcp-use/mcp-use",
+              "date": "2026-12-18",
+              "commit": "316afb62",
+              "path": "libraries/typescript/packages/client/src/events.ts",
+              "note": "The requests sent are events/list, events/poll, events/subscribe and events/unsubscribe."
+            }
+          ]
         },
         "webhook": {
-          "status": "unsupported"
+          "status": "opt-in",
+          "notes": "subscribeEvent sends events/subscribe with delivery mode webhook, a callback URL and a secret. createWebhookReceiver verifies the signature, answers the verification challenge and drops duplicate deliveries. The application calls both and hosts the callback.",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "mcp-use/mcp-use",
+              "date": "2026-12-18",
+              "commit": "316afb62",
+              "path": "libraries/typescript/packages/client/src/events.ts:subscribeEvent,createWebhookReceiver"
+            }
+          ]
         },
         "evidence": [
           {
@@ -29837,7 +29962,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:74-85,144-152"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:validate_http_mcp_url,_load_mcp_sdk"
           }
         ]
       },
@@ -29851,15 +29976,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:144-152"
-          },
-          {
-            "tier": "read",
-            "at": "2026-07-28",
-            "source": "pollen-robotics/reachy_mini_conversation_app",
-            "date": "2026-12-18",
-            "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/tool_spaces.py:514-534"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:_load_mcp_sdk"
           },
           {
             "tier": "read",
@@ -29881,7 +29998,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:366-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
           },
           {
             "tier": "read",
@@ -29933,7 +30050,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:366-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
           }
         ]
       },
@@ -30003,7 +30120,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:366-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
           },
           {
             "tier": "read",
@@ -30011,7 +30128,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/tools/core_tools.py:323-373"
+            "path": "src/reachy_mini_conversation_app/tools/core_tools.py:_resolve_remote_tools"
           }
         ],
         "research": [
@@ -30025,7 +30142,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:88-92,204-231,292-364",
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:build_namespaced_tool_name,RemoteToolSpec.from_mcp_tool,RemoteToolSpec.to_function_spec,RemoteMcpToolClient.list_tool_specs,RemoteMcpToolClient.list_function_specs,RemoteMcpToolClient.call_tool,RemoteMcpToolClient._resolve_tool_spec,RemoteMcpToolClient._list_all_tools",
           "note": "Pagination loop, namespacing, and the fields read from each tool."
         },
         {
@@ -30034,7 +30151,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/tool_spaces.py:648-683,691-770",
+          "path": "src/reachy_mini_conversation_app/tool_spaces.py:resolve_tool_space,install_tool_space",
           "note": "Install resolves the Space, lists its tools and writes the manifest."
         },
         {
@@ -30043,7 +30160,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/tools/core_tools.py:101-140,323-373,447-452"
+          "path": "src/reachy_mini_conversation_app/tools/core_tools.py:RemoteMcpTool,_resolve_remote_tools,get_tool_specs"
         },
         {
           "tier": "read",
@@ -30081,7 +30198,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
           }
         ]
       },
@@ -30094,7 +30211,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
           }
         ]
       },
@@ -30105,7 +30222,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381",
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient",
           "note": "RemoteMcpToolClient is the only class that holds an SDK Client, and its methods are list_tool_specs and call_tool."
         }
       ]
@@ -30120,7 +30237,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
         }
       ]
     },
@@ -30134,7 +30251,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
         }
       ]
     },
@@ -30148,7 +30265,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:377-381"
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
         },
         {
           "tier": "read",
@@ -30173,7 +30290,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:377-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
           }
         ]
       },
@@ -30186,7 +30303,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:377-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
           }
         ]
       },
@@ -30213,7 +30330,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:377-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
           }
         ]
       },
@@ -30238,7 +30355,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:377-381"
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
         },
         {
           "tier": "read",
@@ -30260,7 +30377,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
         },
         {
           "tier": "read",
@@ -30282,7 +30399,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:204-222"
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteToolSpec.from_mcp_tool"
         },
         {
           "tier": "read",
@@ -30290,7 +30407,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/tool_space_routes.py:32-43"
+          "path": "src/reachy_mini_conversation_app/tool_space_routes.py:_space_settings_payload"
         }
       ]
     },
@@ -30304,7 +30421,7 @@
           "source": "pollen-robotics/reachy_mini_conversation_app",
           "date": "2026-12-18",
           "commit": "2679150e",
-          "path": "src/reachy_mini_conversation_app/mcp_client.py:204-231"
+          "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteToolSpec.from_mcp_tool,RemoteToolSpec.to_function_spec"
         },
         {
           "tier": "read",
@@ -30327,7 +30444,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:204-222,377-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteToolSpec.from_mcp_tool,RemoteMcpToolClient._connected_client"
           },
           {
             "tier": "read",
@@ -30350,7 +30467,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:312-343,377-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient.call_tool,RemoteMcpToolClient._connected_client"
           }
         ]
       },
@@ -30364,7 +30481,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
           }
         ]
       },
@@ -30381,7 +30498,7 @@
               "source": "pollen-robotics/reachy_mini_conversation_app",
               "date": "2026-12-18",
               "commit": "2679150e",
-              "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+              "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
             }
           ]
         },
@@ -30395,7 +30512,7 @@
               "source": "pollen-robotics/reachy_mini_conversation_app",
               "date": "2026-12-18",
               "commit": "2679150e",
-              "path": "src/reachy_mini_conversation_app/mcp_client.py:366-381"
+              "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client"
             }
           ]
         },
@@ -30409,7 +30526,7 @@
               "source": "pollen-robotics/reachy_mini_conversation_app",
               "date": "2026-12-18",
               "commit": "2679150e",
-              "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+              "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
             }
           ]
         },
@@ -30420,7 +30537,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:377-381",
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client",
             "note": "Client(transport) with no extensions argument."
           }
         ]
@@ -30437,7 +30554,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:284-381"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient"
           }
         ],
         "research": [
@@ -30454,7 +30571,8 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/tools/core_tools.py:96,125-140"
+            "path": "src/reachy_mini_conversation_app/tools/core_tools.py:RemoteMcpTool.__call__",
+            "note": "The delay is the module constant _REMOTE_TOOL_RETRY_DELAY_S, 0.25."
           },
           {
             "tier": "read",
@@ -30462,7 +30580,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:312-343"
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient.call_tool"
           }
         ],
         "research": [
@@ -30574,7 +30692,7 @@
             "source": "pollen-robotics/reachy_mini_conversation_app",
             "date": "2026-12-18",
             "commit": "2679150e",
-            "path": "src/reachy_mini_conversation_app/mcp_client.py:377-381",
+            "path": "src/reachy_mini_conversation_app/mcp_client.py:RemoteMcpToolClient._connected_client",
             "note": "client_cls(transport) with no keyword arguments, and the comment on mode auto."
           },
           {

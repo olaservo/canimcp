@@ -1,6 +1,6 @@
 # Codex CLI
 
-OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp (3.6.0 in stable 0.175.0, 3.14.0 on main) as its MCP client through a codex-rmcp-client wrapper crate. Codex also runs as an MCP server, which is a separate code path and not described here.
+OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp (3.6.0 in stable 0.175.0, 3.14.0 on main) as its MCP client through a codex-rmcp-client wrapper crate. Codex also runs as an MCP server, which is a separate code path and not described here. From stable 0.175.0 a default install sends server/discover at 2026-07-28 first to an eligible local stdio server, and initialize at 2025-06-18 to a Streamable HTTP server.
 
 ## At a glance
 
@@ -17,7 +17,7 @@ OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp (3.
 | Home | <https://openai.com/codex> |
 | Wire names | `codex-mcp-client`, `codex` |
 | SDK | `rmcp` 3.14.0 · declares `=3.14.0 (git rev 3a03a841)` · official Rust SDK · unpatched |
-| Prefers | `2025-06-18` |
+| Prefers | `2026-07-28` |
 | Speaks | `2025-06-18`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
 | Source last updated | 2026-12-06 |

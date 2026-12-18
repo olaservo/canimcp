@@ -15,42 +15,42 @@ specVersions:
   - 2025-11-25
 sources:
   - url: https://github.com/NousResearch/hermes-agent
-    title: gateway/session.py, imports tools.mcp_tool_discovery
+    title: gateway/session.py, imports tools.mcp.manager
     commit: a4c1df0f
     path: gateway/session.py
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
-    title: tui_gateway/server.py, imports tools.mcp_tool_discovery and tools.mcp_tool_agent
+    title: tui_gateway/server.py, imports tools.mcp.manager
     commit: a4c1df0f
     path: tui_gateway/server.py
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
-    title: tui_gateway/agent_factory.py, imports tools.mcp_tool_common
+    title: tui_gateway/agent_factory.py, imports tools.mcp.models
     commit: a4c1df0f
     path: tui_gateway/agent_factory.py
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
-    title: acp_adapter/server.py, imports tools.mcp_tool_discovery and tools.mcp_tool_agent
+    title: acp_adapter/server.py, imports tools.mcp.manager
     commit: a4c1df0f
     path: acp_adapter/server.py
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
-    title: cron/scheduler.py, imports tools.mcp_tool_discovery and tools.mcp_tool_costs
+    title: cron/scheduler.py, imports tools.mcp.manager, tools.mcp.policy and tools.mcp.runtime
     commit: a4c1df0f
     path: cron/scheduler.py
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
-    title: hermes_cli/cli_info_mixin.py, imports tools.mcp_tool_lifecycle, _discovery and _agent, for the interactive CLI
+    title: hermes_cli/cli_info_mixin.py, imports tools.mcp.manager, tools.mcp.runtime and tools.mcp.schema, for the interactive CLI
     commit: a4c1df0f
     path: hermes_cli/cli_info_mixin.py
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
-    title: hermes_cli/web_routers/mcp.py, imports tools.mcp_tool_common, for the web server
+    title: hermes_cli/web_routers/mcp.py, imports tools.mcp.auth.flows, for the web server
     commit: a4c1df0f
     path: hermes_cli/web_routers/mcp.py
     date: 2026-12-18
   - url: https://github.com/NousResearch/hermes-agent
-    title: tools/mcp_tool_transport.py, the two ClientSession construction sites on the configurable path
+    title: tools/mcp/connection.py, the two ClientSession construction sites on the configurable path
     commit: a4c1df0f
     path: tools/mcp/connection.py:MCPServerTask._serve_transport,MCPServerTask._run_stdio
     date: 2026-12-18

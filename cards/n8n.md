@@ -1,6 +1,6 @@
 # n8n
 
-Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MCP Client Tool node, which an AI Agent node uses as a toolkit, the standalone MCP Client node, and hidden MCP registry nodes, all on one connect function over SDK 1.32.0. A second client in @n8n/agents serves the Agents module and Instance AI. Both declare no client capabilities and use only tools.
+Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MCP Client Tool node, which an AI Agent node uses as a toolkit, the standalone MCP Client node, and hidden MCP registry nodes, all on one connect function over SDK 1.32.0. A second client in @n8n/agents serves the Agents module and Instance AI. A third, in the mcp-guard module from n8n@3.5.0, sends the name mcp-guard and is off unless MCP_GUARD_HYDRATION=plan is set. All three declare no client capabilities and use only tools.
 
 ## At a glance
 
@@ -14,7 +14,7 @@ Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MC
 | Licence | closed source (LicenseRef-n8n-sustainable-use) |
 | Source | <https://github.com/n8n-io/n8n> |
 | Home | <https://n8n.io> |
-| Wire names | `@n8n/n8n-nodes-langchain.mcpClientTool`, `@n8n/n8n-nodes-langchain.mcpClient`, `@n8n/agents`, `Microsoft-Agent-365` |
+| Wire names | `@n8n/n8n-nodes-langchain.mcpClientTool`, `@n8n/n8n-nodes-langchain.mcpClient`, `@n8n/agents`, `mcp-guard`, `Microsoft-Agent-365` |
 | SDK | `@modelcontextprotocol/sdk` 1.32.0 · declares `catalog:` · official TypeScript SDK · unpatched · pins `2025-11-25` |
 | Prefers | `2025-11-25` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` |
@@ -78,15 +78,15 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **prompts** — No call to this method in the MCP node code or in @n8n/agents. Searched for the SDK client methods with git grep at this commit.
 - **prompts.listChanged** — No handler registered.
 - **completions** — No call to this method in the MCP node code or in @n8n/agents. Searched for the SDK client methods with git grep at this commit.
-- **sampling** — Every client is constructed with capabilities: {}.
+- **sampling** — No client declares it. The node and @n8n/agents clients are constructed with capabilities: {}, and the mcp-guard client passes no options, which the SDK sends as empty capabilities.
 - **elicitation** — Not declared. capabilities is {}.
 - **roots** — Not declared. capabilities is {}.
 - **logging** — No notifications/message handler and no logging/setLevel call.
 - **instructions** — The SDK stores the server instructions, and nothing calls getInstructions().
 - **icons** — Tool icons are not read. Every MCP tool node shows n8n's own MCP icon.
 - **extensions.io.modelcontextprotocol/tasks** — Not declared. capabilities is {}.
-- **extensions.io.modelcontextprotocol/ui** — Not declared and not implemented on the client side. Both MCP clients build the SDK Client with capabilities {} and nothing reads _meta.ui.resourceUri or fetches ui:// resources. The @n8n/mcp-apps package serves an MCP App from n8n's own MCP server and is not used by the client nodes or @n8n/agents.
-- **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented on the client side. Neither MCP client sends skills/list or skills/get. The skills extension code in the repo belongs to n8n's MCP server.
+- **extensions.io.modelcontextprotocol/ui** — Not declared and not implemented on the client side. Every MCP client sends empty capabilities and nothing reads _meta.ui.resourceUri or fetches ui:// resources. The @n8n/mcp-apps package serves an MCP App from n8n's own MCP server and is not used by the client nodes or @n8n/agents.
+- **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented on the client side. No MCP client sends skills/list or skills/get. The skills extension code in the repo belongs to n8n's MCP server.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. No code in the repo sends events/list, events/poll, events/stream or events/subscribe. The client capabilities are built here.
 - **bonusFeatures.sessionReusePerExecution** — MCP Client Tool v1.4 and registry nodes v1.1 keep one client per execution and node, closed when the execution finishes or is cancelled, on a transport error, or after an idle TTL. Earlier versions connect and close per tool call.
 
