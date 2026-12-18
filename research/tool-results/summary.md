@@ -108,7 +108,8 @@ Seven clients render `outputSchema` as a return type the model sees before it wr
 | the view receives `structuredContent` | goose, LibreChat°, VS Code, mastra (Studio) |
 | the view receives the call, not the result | adk-python |
 | both fields passed on to app-server clients, no view of its own | codex |
-| a route exists but nothing turns it on | kilocode, cline, opencode |
+| the server side sits behind a flag that is off in release builds, and no view is in the tree | opencode |
+| a route exists but nothing turns it on | kilocode, cline |
 | no MCP Apps route | zed, strands, crewAI, deepagents, pi, fast-agent, agent-framework, eve, hermes-agent, fx |
 
 Seven clients hide a tool from the model when its `_meta.ui.visibility` leaves out `model`: goose, LibreChat, VS Code, codex, fast-agent, cline and mastra. opencode does the same when its `mcp_apps` flag is on. Two read the `audience` annotation on the model path: goose and VS Code.

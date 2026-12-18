@@ -972,7 +972,7 @@
           },
           {
             "tier": "read",
-            "at": "2026-07-28",
+            "at": "2025-06-18",
             "source": "openai/codex",
             "date": "2026-12-16",
             "commit": "5158940af5b2ca4289ee7b273f1b3daeb320aa8f",
@@ -986,7 +986,7 @@
         },
         "content": {
           "status": "partial",
-          "notes": "Dropped whenever structuredContent is non-null. Reaches the model only when structuredContent is absent or null, or when a block carries the private _meta key codex/encryptedContent. Under the off-by-default, under-development feature mcp_direct_call_mixed_output (#68392, on main and not yet in a release), the model gets the serialized structuredContent first and then the content blocks, with a successful result's bare text copy of the same JSON skipped."
+          "notes": "Dropped whenever structuredContent is non-null. Reaches the model only when structuredContent is absent or null, or when a block carries the private _meta key codex/encryptedContent. Under the off-by-default, under-development feature mcp_direct_call_mixed_output (#68392, in 0.180.0-alpha.2 and later pre-releases and not in stable 0.179.0), the model gets the serialized structuredContent first and then the content blocks, with a successful result's bare text copy of the same JSON skipped."
         },
         "audience": {
           "status": "unsupported",
@@ -1899,7 +1899,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "Code Mode is the default route: MCP tools are reachable only through the execute script tool, scripts receive structuredContent, and the model sees the script return value. Since v2.4.5 (#68086) the execute tool's first catalog lists each MCP server as a namespace with no tool signatures; the namespace line carries a tool count through v2.5.1, and #68798, on main and not yet in a release, removes it. Only pinned tools are listed in full, and MCP tools are not pinned. The direct path applies with codemode: false.",
+        "notes": "Code Mode is the default route: MCP tools are reachable only through the execute script tool, scripts receive structuredContent, and the model sees the script return value. Since v2.4.5 (#68086) the execute tool's first catalog lists each MCP server as a namespace with no tool signatures; the namespace line carries a tool count through v2.5.1, and #68798 removes it from v2.6.0. Only pinned tools are listed in full, and MCP tools are not pinned. The direct path applies with codemode: false.",
         "evidence": [
           {
             "tier": "read",
@@ -1945,7 +1945,7 @@
         },
         "structuredContent": {
           "status": "partial",
-          "notes": "On the direct path it fills in as one text block of JSON.stringify(structuredContent) only when content is empty, and is otherwise held in a tool output field that is not persisted. On the default Code Mode route scripts receive it directly. For an isError result it becomes the error text as compact JSON on the Code Mode route, and on the direct path when the result has no text (#71425, on main)."
+          "notes": "On the direct path it fills in as one text block of JSON.stringify(structuredContent) only when content is empty, and is otherwise held in a tool output field that is not persisted. On the default Code Mode route scripts receive it directly. For an isError result it becomes the error text as compact JSON on the Code Mode route, and on the direct path when the result has no text (#71425, in v2.6.0)."
         }
       },
       "evidence": [
@@ -11272,7 +11272,7 @@
             "date": "2026-12-15",
             "commit": "d30f89f2221758459fc752de9a1ca06a4ed7429f",
             "path": "packages/eve/src/execution/code-mode/program-step.ts:programOutput",
-            "note": "Calls from a workflow({ mode: \"execute\", tools: true }) program are checked against the tool's outputSchema and a mismatch throws InvalidToolOutput; the model path passes no schemas to toolsFromDefinitions and is not checked."
+            "note": "Calls from a workflow({ mode: \"execute\", tools: true }) program are checked against the tool's outputSchema, except a result that is an MCP block list (resolveProgramOutputSchema returns no schema for it), and a mismatch throws a ProgramCallError whose message starts InvalidToolOutput; the model path passes no schemas to toolsFromDefinitions and is not checked."
           }
         ],
         "content": {
@@ -11285,7 +11285,7 @@
         },
         "outputSchema": {
           "status": "unsupported",
-          "notes": "Not validated on the model path, because eve does not pass schemas to the SDK's toolsFromDefinitions. Calls from workflow({ mode: \"execute\", tools: true }) programs are validated, and a mismatch throws InvalidToolOutput. The schema is rendered into the signature eve__search returns, and its presence turns off JSON parsing of text-only results."
+          "notes": "Not validated on the model path, because eve does not pass schemas to the SDK's toolsFromDefinitions. Calls from workflow({ mode: \"execute\", tools: true }) programs are validated unless the result is an MCP block list with a non-text block, and a mismatch throws an error whose message starts InvalidToolOutput. The schema is rendered into the signature eve__search returns, and its presence turns off JSON parsing of text-only results."
         },
         "audience": {
           "status": "unsupported",
@@ -18300,12 +18300,12 @@
           },
           {
             "tier": "read",
-            "at": "2026-07-28",
+            "at": "2025-11-25",
             "source": "google/adk-python",
             "date": "2026-12-16",
             "commit": "2459a46e3307eef28e8a027ae39e727d557c1521",
             "path": "src/google/adk/models/anthropic_llm.py:function_declaration_to_tool_param",
-            "note": "With FeatureName.TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION (features/_feature_registry.py, EXPERIMENTAL, default_on=False) enabled, _schema_utils.append_response_schema_to_description adds the response schema to the tool description; apigee_llm.py CompletionsHTTPClient._function_declaration_to_tool does the same with max_length 1024 (a646e88, 9c47fbb)."
+            "note": "With FeatureName.TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION (features/_feature_registry.py, EXPERIMENTAL, default_on=False) enabled, _schema_utils.append_response_schema_to_description adds the response schema to the tool description; apigee_llm.py CompletionsHTTPClient._function_declaration_to_tool does the same with max_length 1024, as do integrations/openai/_openai_llm.py and _openai_responses_llm.py (1024) and integrations/oci/_oci_genai_llm.py (no ceiling) (a646e88, 9c47fbb)."
           }
         ],
         "content": {
@@ -18318,7 +18318,7 @@
         },
         "outputSchema": {
           "status": "full",
-          "notes": "Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {\"error\": \"Unexpected error during MCP tool execution: ...\"}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off. The size limit and the option are on main since cecb9de8 and not yet in a release (v2.16.1 lacks them). Since a646e88 and 9c47fbb (on main), the experimental, off-by-default feature TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION also renders the schema into the tool description on Anthropic and Apigee (Apigee caps the description at 1,024 characters)."
+          "notes": "Validated by the SDK inside call_tool. ADK runs no validation of its own. On a mismatch the model receives only {\"error\": \"Unexpected error during MCP tool execution: ...\"}. The schema is also sent to Gemini as response_json_schema and rendered into the tool description on LiteLLM, unless it serializes to more than 16,384 characters; the include_output_schema option (McpTool, McpToolset) forces it on or off. The size limit and the option shipped in v2.17.0 (cecb9de8). Since a646e88 and 9c47fbb (on main, not in v2.17.1), the experimental, off-by-default feature TOOL_OUTPUT_SCHEMA_IN_DESCRIPTION also renders the schema into the tool description on the Anthropic, OpenAI, Apigee and OCI adapters (Apigee and OpenAI cap the description at 1,024 characters)."
         },
         "audience": {
           "status": "unsupported",

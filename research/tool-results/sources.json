@@ -62,7 +62,7 @@
   "librechat": {
     "commit": "b370119",
     "note": "librechat-tool-result-handling.md",
-    "repo": "https://github.com/danny-avila/LibreChat"
+    "repo": "https://github.com/LibreChat-AI/LibreChat"
   },
   "mastra": {
     "commit": "b0c3d466",

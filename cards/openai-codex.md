@@ -38,10 +38,10 @@ OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp 3.6
 | &nbsp;&nbsp;↳ header | ● full | read | `2025-06-18` |
 | **Tools** | ● full | read, declared | `2025-06-18` |
 | &nbsp;&nbsp;↳ listChanged | ◐ partial | read | `2025-06-18` |
-| &nbsp;&nbsp;↳ result | ● full | read | `2025-06-18`, `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ structuredContent | ● full | read ⇧ | `2025-06-18`, `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ content | ◐ partial | read ⇧ | `2025-06-18`, `2026-07-28` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ audience | ○ unsupported | read ⇧ | `2025-06-18`, `2026-07-28` |
+| &nbsp;&nbsp;↳ result | ● full | read | `2025-06-18` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ structuredContent | ● full | read ⇧ | `2025-06-18` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ content | ◐ partial | read ⇧ | `2025-06-18` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ audience | ○ unsupported | read ⇧ | `2025-06-18` |
 | **Resources** | ● full | read | `2025-06-18` |
 | &nbsp;&nbsp;↳ listChanged | ◐ partial | read | `2025-06-18` |
 | &nbsp;&nbsp;↳ subscribe | ○ unsupported | read | `2025-06-18` |
@@ -87,7 +87,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **tools.listChanged** — The notification is received, written to the tracing log and counted per connection. A default install does not re-list, so a tool added mid-session is not picked up. The mcp_tool_list_changed flag, under development and off, re-lists after a notification.
 - **tools.result** — structuredContent replaces content. Every payload is prefixed with a Wall time header.
 - **tools.result.structuredContent** — Serialized compact JSON of structuredContent is the whole tool output whenever it is non-null, including {}.
-- **tools.result.content** — Dropped whenever structuredContent is non-null. Reaches the model only when structuredContent is absent or null, or when a block carries the private _meta key codex/encryptedContent. Under the off-by-default, under-development feature mcp_direct_call_mixed_output (#68392, on main and not yet in a release), the model gets the serialized structuredContent first and then the content blocks, with a successful result's bare text copy of the same JSON skipped.
+- **tools.result.content** — Dropped whenever structuredContent is non-null. Reaches the model only when structuredContent is absent or null, or when a block carries the private _meta key codex/encryptedContent. Under the off-by-default, under-development feature mcp_direct_call_mixed_output (#68392, in 0.180.0-alpha.2 and later pre-releases and not in stable 0.179.0), the model gets the serialized structuredContent first and then the content blocks, with a successful result's bare text copy of the same JSON skipped.
 - **tools.result.audience** — convert_mcp_content_to_items reads text, data, mimeType and _meta only, so annotations.audience is not read on the model path.
 - **resources** — list, templates and read are all implemented, and all three are exposed to the model as built-in tools rather than through a host-side picker.
 - **resources.listChanged** — Received and logged only, like tools/list_changed.

@@ -16,7 +16,7 @@ These notes trace how clients handle one MCP tool response containing `content` 
 | [goose](goose-tool-result-handling.md) | [`aef2817`](https://github.com/aaif-goose/goose/commit/aef2817) |
 | [hermes-agent](hermes-agent-tool-result-handling.md) | [`4ff69a6e`](https://github.com/NousResearch/hermes-agent/commit/4ff69a6e) |
 | [kilocode](kilocode-tool-result-handling.md) | [`db3eb8a`](https://github.com/Kilo-Org/kilocode/commit/db3eb8a) |
-| [librechat](librechat-tool-result-handling.md) | [`b370119`](https://github.com/danny-avila/LibreChat/commit/b370119) |
+| [librechat](librechat-tool-result-handling.md) | [`b370119`](https://github.com/LibreChat-AI/LibreChat/commit/b370119) |
 | [mastra](mastra-tool-result-handling.md) | [`b0c3d466`](https://github.com/mastra-ai/mastra/commit/b0c3d466) |
 | [opencode](opencode-tool-result-handling.md) | [`839093d5`](https://github.com/anomalyco/opencode/commit/839093d5) |
 | [pi-mono](pi-mono-tool-result-handling.md) | [`b450987`](https://github.com/earendil-works/pi/commit/b450987) |
