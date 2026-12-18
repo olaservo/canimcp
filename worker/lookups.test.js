@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compareTargets, resolveCapability, resolveName, singleAnswer } from './lookups.js';
+import { capabilityPagePath, compareTargets, resolveCapability, resolveName, singleAnswer } from './lookups.js';
 
 test('resolve a named capability and ask which client when the surface is ambiguous', () => {
   const hit = { id: 'elicitation.url' };
@@ -44,4 +44,21 @@ test('a target checklist joins the negotiated rows and keeps evidence gaps disti
   assert.equal(result[0].requirements.resources.coverage, 'not-recorded');
   assert.equal(result[1].coverage, 'no-common-revision');
   assert.equal(result[2].requirements.tasks.coverage, 'evidence-only');
+});
+
+test('a capability id in a page path maps to its slug page, keeping .md', () => {
+  const capabilities = [
+    { id: 'tools', slug: 'tools' },
+    { id: 'tools.result.structuredContent', slug: 'tools-result-structuredContent' },
+    { id: 'extensions.io.modelcontextprotocol/ui', slug: 'extensions-io-modelcontextprotocol-ui' },
+  ];
+  const at = (path) => capabilityPagePath(path, capabilities);
+  assert.equal(at('/capabilities/tools.result.structuredContent'), '/capabilities/tools-result-structuredContent');
+  assert.equal(at('/capabilities/tools.result.structuredContent.md'), '/capabilities/tools-result-structuredContent.md');
+  assert.equal(at('/capabilities/tools.result.structuredContent.html'), '/capabilities/tools-result-structuredContent');
+  assert.equal(at('/capabilities/extensions.io.modelcontextprotocol/ui.md'), '/capabilities/extensions-io-modelcontextprotocol-ui.md');
+  assert.equal(at('/capabilities/extensions.io.modelcontextprotocol%2Fui'), '/capabilities/extensions-io-modelcontextprotocol-ui');
+  for (const path of ['/capabilities/tools', '/capabilities/tools-result-structuredContent', '/capabilities/llms.txt', '/capabilities/no.such.id', '/clients/tools.result', '/capabilities/%E0%A4%A']) {
+    assert.equal(at(path), null);
+  }
 });

@@ -37,6 +37,24 @@ export function resolveCapability(input, index) {
   return resolveName(alias, index.capabilities, 'capability');
 }
 
+/**
+ * The page path for `/capabilities/<capability id>`, with or without `.md` or `.html`,
+ * or null when the path names no capability by an id that differs from its slug.
+ */
+export function capabilityPagePath(pathname, capabilities) {
+  const prefix = '/capabilities/';
+  if (!pathname.startsWith(prefix)) return null;
+  let rest;
+  try { rest = decodeURIComponent(pathname.slice(prefix.length)); } catch { return null; }
+  for (const ext of ['', '.md', '.html']) {
+    if (!rest.endsWith(ext)) continue;
+    const id = rest.slice(0, rest.length - ext.length);
+    const hit = capabilities.find((c) => c.id === id);
+    if (hit && hit.slug !== id) return `${prefix}${hit.slug}${ext === '.md' ? ext : ''}`;
+  }
+  return null;
+}
+
 function parentsOf(nodes, capability) {
   return nodes.filter(({ id }) => capability !== id && below(capability, id))
     .sort((a, b) => b.id.length - a.id.length);
