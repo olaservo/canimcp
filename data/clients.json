@@ -9650,7 +9650,7 @@
     "authentication": {
       "oauth": {
         "status": "full",
-        "notes": "Discovery reads the WWW-Authenticate challenge, then RFC 9728 resource metadata, then authorization server metadata with OpenID Connect discovery as a fallback. The server must list S256. Registration tries a configured oauth.client_id, then a client ID metadata document when the server supports them and the entry sets oauth.client_metadata_url, then Dynamic Client Registration as a native public client named fx. Through v0.0.20 fx names no metadata document of its own, so a default install registers dynamically and clientIdMetadataDocument is recorded false. On main and not yet in a release (v0.0.20 lacks it), an HTTP entry that sets no oauth.client_metadata_url uses fx's document at https://fx.sh/oauth/client-metadata.json, so a default install registers dynamically only where the server does not support such documents. The redirect is a loopback listener on 127.0.0.1. A 403 insufficient_scope challenge starts a step-up sign-in. A missing iss is refused when the server advertised it. Sign-out revokes the token.",
+        "notes": "Discovery reads the WWW-Authenticate challenge, then RFC 9728 resource metadata, then authorization server metadata with OpenID Connect discovery as a fallback. The server must list S256. Registration tries a configured oauth.client_id, then a client ID metadata document when the server supports them and the entry sets oauth.client_metadata_url, then Dynamic Client Registration as a native public client named fx. For Slack's MCP server at https://mcp.slack.com, an entry with no oauth.client_id signs in as fx's own Slack app, with that app's scopes and callback port 3118 unless the entry sets its own. Through v0.0.20 fx names no metadata document of its own, so a default install registers dynamically and clientIdMetadataDocument is recorded false. On main and not yet in a release (v0.0.20 lacks it), an HTTP entry that sets no oauth.client_metadata_url uses fx's document at https://fx.sh/oauth/client-metadata.json, so a default install registers dynamically only where the server does not support such documents. The redirect is a loopback listener on 127.0.0.1. A 403 insufficient_scope challenge starts a step-up sign-in. A missing iss is refused when the server advertised it. Sign-out revokes the token.",
         "version": "2.1",
         "pkce": true,
         "dynamicRegistration": true,
@@ -9681,6 +9681,15 @@
             "commit": "7f281fdb",
             "path": "src/core/mcp_host/config.zig:fx_client_metadata_url,resolve",
             "note": "On main and not in v0.0.20: resolve gives an HTTP server fx's own document URL when its config names none."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel-labs/fx",
+            "date": "2026-12-18",
+            "commit": "7f281fdb",
+            "path": "src/core/mcp_host/slack.zig:client_id,callback_port,scopes,isSlack,appServer",
+            "note": "resolve in config.zig sets slack.client_id when the URL is Slack's and the entry names none. Also in v0.0.20."
           },
           {
             "tier": "read",
@@ -10040,7 +10049,7 @@
       "notes": "Declared per surface. The terminal app declares form and url. fx ask declares both only when the output mode is a terminal and stdin and stderr are TTYs, and nothing otherwise. An ACP session declares the modes the editor declared and forwards the questions to it. On 2026-07-28 the questions arrive as input_required rounds on tools/call, on 2025 as elicitation/create requests.",
       "form": {
         "status": "full",
-        "notes": "A flat object of string, number, integer, boolean, single-select and multi-select properties, at most 32. The answer is checked against the schema before it is sent. A form the client cannot read gets -32602 on 2025 and ends the call as malformed on 2026.",
+        "notes": "A flat object of string, number, integer, boolean, single-select and multi-select properties, at most 32. The answer is checked against the schema before it is sent. A form the client cannot read gets -32602 on 2025 and ends the call as malformed on 2026. fx refuses a server's form when a field's name or title names a secret, such as a password, token, API key or card number, and tells the user that it never takes a secret in a form.",
         "evidence": [
           {
             "tier": "read",
@@ -10049,6 +10058,24 @@
             "date": "2026-12-18",
             "commit": "7f281fdb",
             "path": "src/mcp/protocol/elicitation.zig"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel-labs/fx",
+            "date": "2026-12-18",
+            "commit": "7f281fdb",
+            "path": "src/core/mcp/elicitation.zig:isSecretField,Limits",
+            "note": "refuse_secret_fields defaults to true and only fx's own question forms turn it off. v0.0.20 has isSecretField and applies it to every form."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel-labs/fx",
+            "date": "2026-12-18",
+            "commit": "7f281fdb",
+            "path": "src/core/mcp/elicitation_interaction.zig:declinedText",
+            "note": "The text shown for error.SecretField."
           },
           {
             "tier": "read",
