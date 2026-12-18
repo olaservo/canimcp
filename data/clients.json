@@ -760,7 +760,7 @@
       },
       "sse": {
         "status": "unsupported",
-        "notes": "rmcp 3.6.0, which stable 0.175.0 pins, has no standalone SSE client feature. Codex enables transport-child-process, transport-async-rw and the streamable HTTP client and server, and its config has only stdio and streamable HTTP transports. Main pins rmcp 3.14.0 from rust-v0.180.0-alpha.2 (alpha tags only) with the same feature list, and 3.14.0 was not read for an SSE client feature.",
+        "notes": "rmcp 3.6.0, which stable 0.175.0 pins, has no standalone SSE client feature. Codex enables transport-child-process, transport-async-rw and the streamable HTTP client and server, and its config has only stdio and streamable HTTP transports. Main pins rmcp 3.14.0 from rust-v0.180.0-alpha.2 (alpha tags only) with the same feature list, and 3.14.0 has no standalone SSE client feature either.",
         "evidence": [
           {
             "tier": "read",
@@ -769,6 +769,15 @@
             "date": "2026-12-18",
             "commit": "dee711f1",
             "path": "codex-rs/rmcp-client/Cargo.toml"
+          },
+          {
+            "tier": "read",
+            "at": "2025-06-18",
+            "source": "modelcontextprotocol/rust-sdk",
+            "date": "2026-12-18",
+            "commit": "3a03a841",
+            "path": "crates/rmcp/Cargo.toml",
+            "note": "Tag rmcp-v3.14.0, the rev main pins. The only SSE feature is client-side-sse, the stream parser the streamable HTTP client uses."
           }
         ]
       },
@@ -1412,7 +1421,7 @@
       },
       "io.modelcontextprotocol/tasks": {
         "status": "unsupported",
-        "notes": "The latest stable release, rust-v0.175.0, sends no tasks/* calls. From rust-v0.180.0-alpha.2 (b2dc2010, alpha tags only), in a 2026-07-28 session whose server advertises io.modelcontextprotocol/tasks, Codex adds the extension to the client capabilities in the tools/call request _meta. When the reply is a CreateTaskResult it polls tasks/get at the server's pollIntervalMs, or with a 1 to 30 second backoff without one, answers input requests with tasks/update, and sends tasks/cancel when the caller drops the call. It does not send tools/call again once the server has accepted the call as a task. Only tools/call can become a task. Forwarding the task's statusMessage as tool call progress is on main and not yet in a release (fb14bc4c, after rust-v0.180.0-alpha.3). A default install reaches a 2026-07-28 session only with a local stdio server that answers server/discover.",
+        "notes": "The latest stable release, rust-v0.175.0, sends no tasks/* calls. From rust-v0.180.0-alpha.2 (b2dc2010, alpha tags only), in a 2026-07-28 session whose server advertises io.modelcontextprotocol/tasks, Codex adds the extension to the client capabilities in the tools/call request _meta. When the reply is a CreateTaskResult it polls tasks/get at the server's pollIntervalMs, or with a 1 to 30 second backoff without one, answers input requests with tasks/update, and sends tasks/cancel when the caller drops the call. An input round takes sampling, elicitation and roots/list requests, and any other request type fails the call. A task status Codex does not know fails the call with \"unsupported MCP task status\". It does not send tools/call again once the server has accepted the call as a task. Only tools/call can become a task. Forwarding the task's statusMessage as tool call progress is on main and not yet in a release (fb14bc4c, after rust-v0.180.0-alpha.3). A default install reaches a 2026-07-28 session only with a local stdio server that answers server/discover.",
         "evidence": [
           {
             "tier": "read",
@@ -1430,12 +1439,21 @@
             "date": "2026-12-18",
             "commit": "dee711f1",
             "path": "codex-rs/rmcp-client/src/rmcp_client.rs"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "openai/codex",
+            "date": "2026-12-18",
+            "commit": "dee711f1",
+            "path": "codex-rs/rmcp-client/src/request_input.rs:standard_input",
+            "note": "The request types a task input round accepts."
           }
         ]
       },
       "io.modelcontextprotocol/skills": {
         "status": "unsupported",
-        "notes": "Not declared and not implemented. Codex never sends skills/list, skills/get or resources/directory/read to an MCP server, and the extension allowlist drops io.modelcontextprotocol/skills if the app-server host declares it. The skills/list method in the repo is Codex's own app-server protocol, which lists local, executor and cloud skills for Codex frontends. Cloud skills come from the host-owned codex_apps server or a frozen snapshot file, not from SEP-2640. rmcp at rev b11a40d8 (3.6.0), which stable 0.175.0 pins, has no skills support. Main pins 3a03a841 (3.14.0) from rust-v0.180.0-alpha.2, and that rev was not read.",
+        "notes": "Not declared and not implemented. Codex never sends skills/list, skills/get or resources/directory/read to an MCP server, and the extension allowlist drops io.modelcontextprotocol/skills if the app-server host declares it. The skills/list method in the repo is Codex's own app-server protocol, which lists local, executor and cloud skills for Codex frontends. Cloud skills come from the host-owned codex_apps server or a frozen snapshot file, not from SEP-2640. rmcp at rev b11a40d8 (3.6.0), which stable 0.175.0 pins, has no skills support. Main pins 3a03a841 (3.14.0) from rust-v0.180.0-alpha.2. rmcp 3.14.0 has list_skills and get_skill on the client, and Codex calls neither.",
         "evidence": [
           {
             "tier": "read",
@@ -1468,16 +1486,25 @@
             "tier": "read",
             "at": "2026-07-28",
             "source": "modelcontextprotocol/rust-sdk",
-            "date": "2026-11-26",
+            "date": "2026-12-18",
             "commit": "b11a40d8",
             "path": "crates/rmcp",
-            "note": "No skills/list or io.modelcontextprotocol/skills in rmcp 3.6.0 at the rev rust-v0.175.0 pins. Main pins 3a03a841 (3.14.0), and that rev was not read."
+            "note": "No skills/list or io.modelcontextprotocol/skills in rmcp 3.6.0 at the rev rust-v0.175.0 pins."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/rust-sdk",
+            "date": "2026-12-18",
+            "commit": "3a03a841",
+            "path": "crates/rmcp/src/service/client.rs:Peer",
+            "note": "Tag rmcp-v3.14.0, the rev main pins. list_skills and get_skill are explicit calls, not sent by default."
           }
         ]
       },
       "io.modelcontextprotocol/events": {
         "status": "opt-in",
-        "notes": "Push delivery only, and only against the host-owned codex_apps server. An app-server host that opts into the experimental API calls mcpServer/event/stream/start, and Codex opens a separate MCP client to codex_apps and sends events/stream. Codex forwards each notifications/events/* message unchanged to that host as mcpServer/event/stream/notification, reconnects up to three times, and stops on notifications/events/terminated. Delivered events do not reach the model or wake a turn in Codex itself. Codex does not declare io.modelcontextprotocol/events or check the server's entry, and the extension allowlist drops it if the host declares it. McpResourceClient::list_events sends events/list but has no caller outside tests. rmcp at rev b11a40d8 (3.6.0), which stable 0.175.0 pins, has no events support. Main pins 3a03a841 (3.14.0) from rust-v0.180.0-alpha.2, and that rev was not read. Codex sends events/stream as a custom request.",
+        "notes": "Push delivery only, and only against the host-owned codex_apps server. An app-server host that opts into the experimental API calls mcpServer/event/stream/start, and Codex opens a separate MCP client to codex_apps and sends events/stream. Codex forwards each notifications/events/* message unchanged to that host as mcpServer/event/stream/notification, reconnects up to three times, and stops on notifications/events/terminated. Delivered events do not reach the model or wake a turn in Codex itself. Codex does not declare io.modelcontextprotocol/events or check the server's entry, and the extension allowlist drops it if the host declares it. McpResourceClient::list_events sends events/list but has no caller outside tests. rmcp at rev b11a40d8 (3.6.0), which stable 0.175.0 pins, has no events support. Main pins 3a03a841 (3.14.0) from rust-v0.180.0-alpha.2, which has none either. Codex sends events/stream as a custom request.",
         "poll": {
           "status": "unsupported",
           "notes": "No events/poll request in the repo.",
@@ -1579,10 +1606,19 @@
             "tier": "read",
             "at": "2026-07-28",
             "source": "modelcontextprotocol/rust-sdk",
-            "date": "2026-11-26",
+            "date": "2026-12-18",
             "commit": "b11a40d8",
             "path": "crates/rmcp",
-            "note": "No events/* methods in rmcp 3.6.0 at the rev rust-v0.175.0 pins. Main pins 3a03a841 (3.14.0), and that rev was not read."
+            "note": "No events/* methods in rmcp 3.6.0 at the rev rust-v0.175.0 pins."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "modelcontextprotocol/rust-sdk",
+            "date": "2026-12-18",
+            "commit": "3a03a841",
+            "path": "crates/rmcp/src",
+            "note": "Tag rmcp-v3.14.0, the rev main pins. No events/* methods and no io.modelcontextprotocol/events in the SDK source."
           }
         ]
       },
@@ -1714,7 +1750,7 @@
         "declared": "=3.14.0 (git rev 3a03a841)",
         "resolved": "3.14.0",
         "patched": false,
-        "notes": "A git dependency on upstream modelcontextprotocol/rust-sdk at rev 3a03a841, with version pinned '=3.14.0', and the lockfile resolves the same rev. That pin is in alpha tags from rust-v0.180.0-alpha.2. Stable 0.175.0 pins rev b11a40d8, three commits after the rmcp-v3.6.0 tag, with version '=3.6.0'. patches/ at the repo root holds 33 build-toolchain and native-dependency patches and none touch rmcp, and the [patch.crates-io] rmcp override is commented out as a local-debug escape hatch. Codex selects its protocol version through its own protocol mode and does not inherit one from rmcp.",
+        "notes": "A git dependency on upstream modelcontextprotocol/rust-sdk at rev 3a03a841, with version pinned '=3.14.0', and the lockfile resolves the same rev, which is the rmcp-v3.14.0 tag. That pin is in alpha tags from rust-v0.180.0-alpha.2. Stable 0.175.0 pins rev b11a40d8, three commits after the rmcp-v3.6.0 tag, with version '=3.6.0'. patches/ at the repo root holds 33 build-toolchain and native-dependency patches and none touch rmcp, and the [patch.crates-io] rmcp override is commented out as a local-debug escape hatch. Codex selects its protocol version through its own protocol mode and does not inherit one from rmcp.",
         "evidence": [
           {
             "tier": "read",
@@ -1740,6 +1776,15 @@
             "commit": "dee711f1",
             "path": "codex-rs/rmcp-client/src/protocol_mode.rs:McpProtocolMode",
             "note": "Codex names 2025-06-18 and 2026-07-28 itself."
+          },
+          {
+            "tier": "read",
+            "at": "2025-06-18",
+            "source": "modelcontextprotocol/rust-sdk",
+            "date": "2026-12-18",
+            "commit": "3a03a841",
+            "path": "crates/rmcp/Cargo.toml",
+            "note": "The rmcp-v3.14.0 tag points at this rev. b11a40d8 is three commits after rmcp-v3.6.0."
           }
         ]
       }
