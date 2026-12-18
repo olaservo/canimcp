@@ -47,4 +47,4 @@ This is the second client entry with an SSE default for a bare URL, and the two 
 
 The practical consequence is the same either way. An operator who pastes a URL into config and assumes the current transport gets the one deprecated in `2025-03-26`, and nothing in either client says so at connect time.
 
-Recorded as an idiosyncrasy on both clients rather than a gap. The spec does not tell a client how to guess a transport from a bare URL, which is arguably the thing worth fixing.
+Recorded as an idiosyncrasy on both clients. The spec does not tell a client how to guess a transport from a bare URL, which is arguably the thing worth fixing.

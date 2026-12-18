@@ -46,6 +46,6 @@ Arguments are filled by index rather than by name. Each declared argument gets t
 
 This is fine for a one-argument prompt and gets worse as arguments accumulate, particularly where several are optional — there is no way to supply the third without supplying the first two.
 
-## Why it is a nuance and not a gap
+## Why it is a nuance
 
 Nothing here is a spec violation. A client may render a prompt however it likes, and reducing prompts to a text template is a defensible fit for a terminal agent. But a matrix cell reading "prompts: yes" carries the implication that a server's prompts arrive intact, and for any prompt that is not pure text they do not.
