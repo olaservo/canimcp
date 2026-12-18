@@ -524,7 +524,7 @@ const PROVISIONAL_MD = `> **${PROVISIONAL.replace('contact page', `[contact page
 function renderHtml(p, { robots } = {}) {
   if (p.html) return p.html;
   slugs = new Map();
-  const body = marked.parse(p.humanMd ?? p.md).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
+  const body = marked.parse(p.humanMd ?? p.md).replace(/<table>([\s\S]*?)<\/table>/g, '<div class="scroll"><table>$1</table></div>');
   const canonical = `${ORIGIN}${p.url}`;
   const title = p.url === '/registry' ? `${SITE_NAME}: MCP client support, with evidence` : `${p.title} · ${SITE_NAME}`;
   const jsonLd = p.url !== '/registry' ? '' : `<script type="application/ld+json">${JSON.stringify({
