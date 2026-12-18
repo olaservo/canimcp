@@ -262,7 +262,9 @@ export function matrixTableHtml(index, { origin }) {
     L.push(`<tbody><tr class="group-row"><th scope="rowgroup" colspan="${columns.length + 2}"><button type="button" aria-expanded="true" disabled>${esc(g.label)} <span>${g.capabilities.length}</span></button></th></tr>`);
     for (const cap of g.capabilities) {
       const since = cap.lifecycle?.introducedIn;
-      L.push(`<tr data-group="${esc(g.key)}"><td><a href="${pageOf(cap)}" title="${esc(cap.definition)}"><code>${esc(cap.id)}</code></a></td><td>${since ? `<code>${esc(since)}</code>` : ''}</td>`);
+      // A long id wraps after a dot or a slash in the narrow first column.
+      const id = esc(cap.id).replace(/([./])(?=.)/g, '$1<wbr>');
+      L.push(`<tr data-group="${esc(g.key)}"><td><a href="${pageOf(cap)}" title="${esc(cap.definition)}"><code>${id}</code></a></td><td>${since ? `<code>${esc(since)}</code>` : ''}</td>`);
       for (const s of columns) {
         const { kind, mark, tiers, dagger, text } = matrixCell(cap.subjects[s.id]);
         const known = [...tiers].map((t) => TIER_NAME[t]).join(', ');

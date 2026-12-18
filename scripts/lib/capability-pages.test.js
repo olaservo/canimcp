@@ -41,6 +41,7 @@ test('the HTML table carries the marks, labels and group headings', () => {
   assert.match(html, /<td class="s-none"><button [^>]*data-mark="□ O"/);
   assert.match(html, /<td class="s-empty"><button [^>]*data-mark="" aria-label="Old, jsonSchema: Not recorded\."[^>]*><span class="mark">—<\/span>/);
   assert.match(html, /<th><a href="\/clients\/old">Old<\/a> \*<\/th>/);
+  assert.match(html, /<code>tools\.<wbr>listChanged<\/code>/);
   assert.doesNotMatch(html, /\n\n/);
 });
 
