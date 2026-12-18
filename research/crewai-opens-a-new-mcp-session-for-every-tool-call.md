@@ -26,6 +26,11 @@ sources:
     path: lib/crewai/src/crewai/mcp/tool_resolver.py:MCPToolResolver._resolve_native,MCPToolResolver._client_factory
     date: 2026-12-18
   - url: https://github.com/crewAIInc/crewAI
+    title: docs/edge/en/mcp/dsl-integration.mdx, upstream's statement of the per-call connection (#10742, on main and not in 1.15.52)
+    commit: 9368f4b4
+    path: docs/edge/en/mcp/dsl-integration.mdx
+    date: 2026-12-18
+  - url: https://github.com/crewAIInc/crewAI
     title: lib/crewai/src/crewai/mcp/client.py, timeouts, the tool list cache and _retry_operation
     commit: 9368f4b4
     path: lib/crewai/src/crewai/mcp/client.py:MCPClient.connect,MCPClient.list_tools,MCPClient._retry_operation

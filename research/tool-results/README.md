@@ -22,6 +22,7 @@ These notes trace how clients handle one MCP tool response containing `content` 
 | [pi-mono](pi-mono-tool-result-handling.md) | [`b450987`](https://github.com/earendil-works/pi/commit/b450987) |
 | [strands](strands-tool-result-handling.md) | [`fadc816`](https://github.com/strands-agents/harness-sdk/commit/fadc816) |
 | [vscode](vscode-tool-result-handling.md) | [`26ed3bf3`](https://github.com/microsoft/vscode/commit/26ed3bf3) |
+| [warp](warp-tool-result-handling.md) | [`6d363ca2`](https://github.com/warpdotdev/warp/commit/6d363ca2) |
 | [zed](zed-tool-result-handling.md) | [`94963a0`](https://github.com/zed-industries/zed/commit/94963a0) |
 
 [Claude client issue reports](claude-tool-result-issues.md) cover reported behavior. [Source-read checklist](CHECKLIST.md) · [Imported refresh history](refresh-history.md)
