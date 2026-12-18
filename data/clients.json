@@ -21802,8 +21802,8 @@
         ]
       },
       "io.modelcontextprotocol/tasks": {
-        "status": "unsupported",
-        "notes": "Not declared in traffic: the HF telemetry (claude-code) sees the tasks extension in at most half of this client's 2026-07-28 tool calls. No source to read.",
+        "status": "partial",
+        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Tasks is generally available in Claude and Claude Code on Pro, Max and Ultra plans and is rolling out to Team and Enterprise organizations. It names no setting. The MCP docs extension matrix has a check for Claude Code under Tasks. The HF telemetry (claude-code) sees the tasks extension declared in at most half of this client's 2026-07-28 tool calls, and the report does not give the share. No source to read, and no probe has run it.",
         "evidence": [
           {
             "tier": "observed",
@@ -21814,12 +21814,48 @@
             "status": "unsupported",
             "at": "2026-07-28",
             "note": "At most 50% of this client's 2026-07-28 tool calls in the window declared it."
+          },
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "claude.com",
+            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+            "date": "2026-12-18",
+            "note": "Announcement dated 2026-11-24: Tasks is generally available in Claude and Claude Code for Pro, Max and Ultra plans and rolling out to Team and Enterprise organizations. It names no extension identifier or protocol revision, and links to the Tasks extension overview."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Claude Code under Tasks, with no plan condition."
           }
         ]
       },
       "io.modelcontextprotocol/skills": {
-        "status": "untested",
-        "notes": "No source to read. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it."
+        "status": "partial",
+        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude Code under Skills. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "claude.com",
+            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+            "date": "2026-12-18",
+            "note": "Announcement dated 2026-11-24: Skills over MCP is in public beta in Claude and Claude Code, on by default for Pro, Max and Ultra plans, available to Team plans once an admin enables it, and coming soon to Enterprise. It names no extension identifier or protocol revision, and links to the Skills extension overview."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Claude Code under Skills, with no plan condition."
+          }
+        ]
       },
       "io.modelcontextprotocol/events": {
         "status": "untested",
@@ -21947,8 +21983,8 @@
         ]
       },
       "io.modelcontextprotocol/tasks": {
-        "status": "unsupported",
-        "notes": "Not declared in traffic: the HF telemetry (claude-ai) sees the tasks extension in at most half of this client's 2026-07-28 tool calls. No source to read.",
+        "status": "partial",
+        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Tasks is generally available in Claude and Claude Code on Pro, Max and Ultra plans and is rolling out to Team and Enterprise organizations. It names no setting. The MCP docs extension matrix has a check for Claude (web) under Tasks. The announcement says Claude and does not name claude.ai, the desktop app or the mobile apps. The matrix row is Claude (web), and its Claude Desktop row has no check. The HF telemetry (claude-ai) sees the tasks extension declared in at most half of this client's 2026-07-28 tool calls, and the report does not give the share. No source to read, and no probe has run it.",
         "evidence": [
           {
             "tier": "observed",
@@ -21959,12 +21995,48 @@
             "status": "unsupported",
             "at": "2026-07-28",
             "note": "At most 50% of this client's 2026-07-28 tool calls in the window declared it."
+          },
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "claude.com",
+            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+            "date": "2026-12-18",
+            "note": "Announcement dated 2026-11-24: Tasks is generally available in Claude and Claude Code for Pro, Max and Ultra plans and rolling out to Team and Enterprise organizations. It names no extension identifier or protocol revision, and links to the Tasks extension overview."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Claude (web) under Tasks, with no plan condition."
           }
         ]
       },
       "io.modelcontextprotocol/skills": {
-        "status": "untested",
-        "notes": "No source to read. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it."
+        "status": "partial",
+        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude (web) under Skills. The announcement says Claude and does not name claude.ai, the desktop app or the mobile apps. The matrix row is Claude (web), and its Claude Desktop row has no check. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "claude.com",
+            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+            "date": "2026-12-18",
+            "note": "Announcement dated 2026-11-24: Skills over MCP is in public beta in Claude and Claude Code, on by default for Pro, Max and Ultra plans, available to Team plans once an admin enables it, and coming soon to Enterprise. It names no extension identifier or protocol revision, and links to the Skills extension overview."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Claude (web) under Skills, with no plan condition."
+          }
+        ]
       },
       "io.modelcontextprotocol/events": {
         "status": "untested",
@@ -23888,7 +23960,7 @@
       },
       "io.modelcontextprotocol/tasks": {
         "status": "full",
-        "notes": "The read disagrees with the Apify record, which has tasks declared as {\"requests\":{\"tools\":{\"call\":{}}}}. At 8e900494 the client declares {list:{}, cancel:{}, requests:{sampling:{createMessage:{}}, elicitation:{create:{}}}} and answers tasks/get, tasks/result, tasks/list and tasks/cancel for task-augmented sampling and elicitation. tools.call is a server-side task capability. On the other side, a tools/call is sent as a task when the server declares tasks.requests.tools.call and the tool's execution.taskSupport is required or optional, and the result is polled.",
+        "notes": "The io.modelcontextprotocol/tasks extension (SEP-2663) is not declared: the initialize capabilities list only io.modelcontextprotocol/ui under extensions, and the client sends no tasks/update. VS Code's newest revision is 2025-11-25, so this row records the core experimental tasks capability of that revision (SEP-1686). The client declares tasks as {list:{}, cancel:{}, requests:{sampling:{createMessage:{}}, elicitation:{create:{}}}} and answers tasks/get, tasks/result, tasks/list and tasks/cancel for task-augmented sampling and elicitation. A tools/call is sent as a task when the server declares tasks.requests.tools.call and the tool's execution.taskSupport is required or optional, and the result is polled. The read disagrees with the Apify record, which has tasks declared as {\"requests\":{\"tools\":{\"call\":{}}}}. tools.call is a server-side task capability.",
         "list": {
           "status": "full"
         },
@@ -26791,13 +26863,47 @@
         "status": "opt-in",
         "notes": "Since @mcp-use/client 2.5.0 (#3211) the TypeScript HTTP connector declares the extension, and @mcp-use/client/events exports listEvents, pollEvents, subscribeEvent, unsubscribeEvent and createWebhookReceiver for the application. They are marked experimental, and MCPAgent does not call them, so no event reaches a model unless the application wires it. The stdio connector declares nothing. The Python binding builds a ClientSession with no extension capabilities, and mcp 1.30.0, the newest release in its range, has no events code and cannot negotiate 2026-07-28.",
         "poll": {
-          "status": "unsupported"
+          "status": "opt-in",
+          "notes": "pollEvents sends events/poll with the cursor the application passes. The application calls it.",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "mcp-use/mcp-use",
+              "date": "2026-12-18",
+              "commit": "316afb62",
+              "path": "libraries/typescript/packages/client/src/events.ts:pollEvents"
+            }
+          ]
         },
         "push": {
-          "status": "unsupported"
+          "status": "unsupported",
+          "notes": "No code in the repo sends events/stream.",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "mcp-use/mcp-use",
+              "date": "2026-12-18",
+              "commit": "316afb62",
+              "path": "libraries/typescript/packages/client/src/events.ts",
+              "note": "The requests sent are events/list, events/poll, events/subscribe and events/unsubscribe."
+            }
+          ]
         },
         "webhook": {
-          "status": "unsupported"
+          "status": "opt-in",
+          "notes": "subscribeEvent sends events/subscribe with delivery mode webhook, a callback URL and a secret. createWebhookReceiver verifies the signature, answers the verification challenge and drops duplicate deliveries. The application calls both and hosts the callback.",
+          "evidence": [
+            {
+              "tier": "read",
+              "at": "2026-07-28",
+              "source": "mcp-use/mcp-use",
+              "date": "2026-12-18",
+              "commit": "316afb62",
+              "path": "libraries/typescript/packages/client/src/events.ts:subscribeEvent,createWebhookReceiver"
+            }
+          ]
         },
         "evidence": [
           {

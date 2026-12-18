@@ -56,9 +56,9 @@ Open source MCP framework from mcp-use, Inc. with a TypeScript binding and a Pyt
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ○ unsupported | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | ◇ opt-in | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ◇ opt-in | read | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read ⇧ | `2025-11-25` |
-| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2025-11-25` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ◇ opt-in | read | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ◇ opt-in | read | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ◐ partial | read | `2026-07-28` |
 
@@ -108,6 +108,9 @@ When a server's newest revision is `2025-11-25`, mcp-use negotiates it and these
 - **extensions.io.modelcontextprotocol/skills** — The session has listSkills, listAllSkills, getSkill and readResourceDirectory, sent as raw requests. MCPAgent never calls them and the client declares nothing for the extension.
 - **extensions.io.modelcontextprotocol/tasks** — No code in either client package sends tasks/* or declares a tasks capability or extension.
 - **extensions.io.modelcontextprotocol/events** — Since @mcp-use/client 2.5.0 (#3211) the TypeScript HTTP connector declares the extension, and @mcp-use/client/events exports listEvents, pollEvents, subscribeEvent, unsubscribeEvent and createWebhookReceiver for the application. They are marked experimental, and MCPAgent does not call them, so no event reaches a model unless the application wires it. The stdio connector declares nothing. The Python binding builds a ClientSession with no extension capabilities, and mcp 1.30.0, the newest release in its range, has no events code and cannot negotiate 2026-07-28.
+- **extensions.io.modelcontextprotocol/events.poll** — pollEvents sends events/poll with the cursor the application passes. The application calls it.
+- **extensions.io.modelcontextprotocol/events.push** — No code in the repo sends events/stream.
+- **extensions.io.modelcontextprotocol/events.webhook** — subscribeEvent sends events/subscribe with delivery mode webhook, a callback URL and a secret. createWebhookReceiver verifies the signature, answers the verification challenge and drops duplicate deliveries. The application calls both and hosts the callback.
 - **bonusFeatures.modelInitiatedResourceRead** — Each concrete resource listed at initialize becomes its own tool with no arguments. The model cannot read a URI that was not listed, and templates are not exposed.
 
 ## Research notes
