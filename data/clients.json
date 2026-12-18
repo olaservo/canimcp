@@ -30626,5 +30626,408 @@
         ]
       }
     }
+  },
+  "kiro": {
+    "title": "Kiro",
+    "url": "https://kiro.dev",
+    "description": "AWS's coding agent: the Kiro IDE, the Kiro CLI, Kiro Web and Kiro Mobile on one agent. Closed source, so nothing here is a read. Every row is what Kiro's own documentation and the MCP docs extension matrix say, read on 2026-12-18. Kiro's docs name no protocol revision that Kiro negotiates. They link the 2025-06-18 specification, which is the only revision listed here, and the IDE 1.0.395 changelog of 2026-08-27 says it added the latest MCP protocol revision without naming it. Neither Apify's list nor the Hugging Face telemetry has a record for Kiro, so no wire name is known.",
+    "category": "ide",
+    "kind": "host",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux",
+      "web",
+      "ios"
+    ],
+    "protocolVersions": [
+      "2025-06-18"
+    ],
+    "transports": {
+      "stdio": {
+        "status": "full",
+        "notes": "Local servers are a command, args and env in mcp.json, on the IDE, CLI, Web and Mobile.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/",
+            "date": "2026-12-18",
+            "note": "The capability table lists Local (stdio) MCP servers for IDE, CLI, Web and Mobile."
+          }
+        ]
+      },
+      "streamableHttp": {
+        "status": "full",
+        "notes": "Kiro's pages call remote servers HTTP/SSE and configure them with a url and optional headers. The enterprise registry format names the remote type, which must be streamable-http or sse. The overview and the Web sandbox page say Kiro Web supports remote servers, and the Tools page says Web supports only local stdio servers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/",
+            "date": "2026-12-18",
+            "note": "The capability table lists Remote (HTTP/SSE) MCP servers for IDE, CLI, Web and Mobile."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/enterprise/governance/mcp/",
+            "date": "2026-12-18",
+            "note": "A registry remote has type streamable-http or sse."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "Says remote HTTP/SSE MCP servers are not supported in Web."
+          }
+        ]
+      },
+      "sse": {
+        "status": "full",
+        "notes": "Listed beside HTTP for remote servers, and sse is one of the two remote types in the enterprise registry format. The docs do not say how Kiro chooses between the two for a url in mcp.json.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/",
+            "date": "2026-12-18",
+            "note": "The capability table lists Remote (HTTP/SSE) MCP servers."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/enterprise/governance/mcp/",
+            "date": "2026-12-18",
+            "note": "A registry remote has type streamable-http or sse."
+          }
+        ]
+      }
+    },
+    "authentication": {
+      "oauth": {
+        "status": "full",
+        "notes": "Browser sign-in for remote servers in the IDE and CLI. Kiro tries Dynamic Client Registration first. A pre-registered oauth.clientId skips it, with a client secret entered in the IDE or in /mcp for confidential clients. Since CLI 3.2.0 and IDE 1.4.178 Kiro signs in with its own hosted Client ID Metadata Document when the authorization server supports CIMD and has no registration endpoint, and oauth.clientMetadataUrl points at a user-hosted one. Kiro compares the authorization server URL in the protected-resource metadata with the issuer in the RFC 8414 metadata, character for character. A server can ask for another scope mid-request in a V3 session. The client credentials grant is CLI 3.10.1 or later, in local V3 sessions. Kiro Web and Mobile ignore the oauth settings and offer OAuth only through Powers. The docs do not mention PKCE or resource indicators.",
+        "dynamicRegistration": true,
+        "clientIdMetadataDocument": true,
+        "protectedResourceMetadata": true,
+        "grantTypes": [
+          "authorization_code",
+          "refresh_token",
+          "client_credentials"
+        ],
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "OAuth authentication section: DCR, clientId, clientSecret, issuer, clientMetadataUrl, scopes, mid-session token refresh, and Sign in as a service client."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/",
+            "date": "2026-12-18",
+            "note": "The capability table lists OAuth sign-in for remote MCP servers for IDE and CLI, and Powers only for Web and Mobile."
+          }
+        ]
+      },
+      "header": {
+        "status": "full",
+        "notes": "A remote server entry takes a headers object. Kiro Web and Mobile use headers, such as an Authorization header built from a secret, where the IDE and CLI would use OAuth.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "Remote server properties: headers, \"Headers to pass to the MCP server during connection\"."
+          }
+        ]
+      }
+    },
+    "tools": {
+      "status": "full",
+      "notes": "The agent picks MCP tools itself and asks for approval before each call, unless the tool is in autoApprove. disabledTools hides tools from the agent. A tool is dropped when its name with the server prefix passes 64 characters, does not match ^[a-zA-Z][a-zA-Z0-9_]*$, or has an empty description. Since IDE 1.7.43 and CLI 3.12.0 a call has a total limit of 24 hours and an idle limit of 5 minutes for remote and 30 minutes for local servers, both changed by requestTimeout, and Kiro asks the server to cancel a call that passes either.",
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/usage/",
+          "date": "2026-12-18",
+          "note": "Interacting with MCP tools, Managing MCP tools and Tool approval process."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/",
+          "date": "2026-12-18",
+          "note": "Tool validation errors."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/configuration/",
+          "date": "2026-12-18",
+          "note": "Tool call limits."
+        }
+      ]
+    },
+    "resources": {
+      "status": "full",
+      "notes": "The overview lists server-provided resources for IDE, CLI and Web. The Tools page describes resource templates only: they appear in the # mention list, a form collects the parameters, and Kiro resolves the URI and adds the content to the conversation. A person picks them. Kiro Mobile has no # menu. The docs do not mention subscriptions or list changes.",
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/",
+          "date": "2026-12-18",
+          "note": "The capability table lists Server-provided prompts and resources for IDE, CLI and Web, and not Mobile."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/usage/",
+          "date": "2026-12-18",
+          "note": "MCP resource templates."
+        }
+      ]
+    },
+    "prompts": {
+      "status": "full",
+      "notes": "Prompts from connected servers appear in the # mention list in chat. A prompt with arguments opens an inline form, and the resolved content is inserted into the chat context. A person always selects them. Not on Kiro Mobile, which has no # menu.",
+      "listChanged": {
+        "status": "full",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "\"The list of available prompts updates automatically when servers add or remove them.\""
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/usage/",
+          "date": "2026-12-18",
+          "note": "MCP prompts. The section links the 2025-06-18 prompts specification."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/",
+          "date": "2026-12-18",
+          "note": "The capability table lists Server-provided prompts and resources for IDE, CLI and Web, and not Mobile."
+        }
+      ]
+    },
+    "sampling": {
+      "status": "untested",
+      "notes": "Kiro's MCP documentation does not mention sampling. No source to read, and no probe or telemetry covers Kiro."
+    },
+    "elicitation": {
+      "status": "full",
+      "notes": "The IDE shows elicitation requests in chat. Kiro CLI supports them in local V3 sessions from 2.34, and from 3.12.0 also for a Power's MCP server. A person can submit, decline or dismiss. The docs do not say what the client declares on the wire.",
+      "form": {
+        "status": "full",
+        "notes": "An inline form in the execution timeline: text, number, checkbox and select fields, with required fields marked and defaults pre-filled.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "Form-based elicitation. The section links the 2025-06-18 elicitation specification."
+          }
+        ]
+      },
+      "url": {
+        "status": "full",
+        "notes": "Kiro shows the URL with an Open button, and the tool continues after the person finishes the external step.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "URL-based elicitation."
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/docs/mcp/usage/",
+          "date": "2026-12-18",
+          "note": "MCP elicitation."
+        },
+        {
+          "tier": "declared",
+          "source": "kiro.dev",
+          "url": "https://kiro.dev/changelog/cli/2-34/",
+          "date": "2026-12-18",
+          "note": "Kiro CLI 2.34, 2026-10-23: in local V3 sessions MCP tools can pause and show a form or link."
+        }
+      ]
+    },
+    "roots": {
+      "status": "untested",
+      "notes": "Kiro's MCP documentation for the IDE and CLI does not mention roots. No source to read, and no probe or telemetry covers Kiro."
+    },
+    "extensions": {
+      "io.modelcontextprotocol/ui": {
+        "status": "partial",
+        "notes": "Kiro CLI 3.11.1 or later opens an MCP App view in the browser, from a page it serves on 127.0.0.1, in interactive V3 sessions. V2 sessions, Lite mode and --no-interactive runs show the tool result without a view. Kiro's docs do not describe MCP Apps in the IDE. The MCP docs extension matrix marks Kiro Partial and links Kiro Crew's MCP Apps page.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/usage/",
+            "date": "2026-12-18",
+            "note": "Open MCP App views."
+          },
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix marks Kiro Partial under MCP Apps, linking Kiro Crew's MCP Apps doc. The row was added in PR #3642, merged 2026-12-10."
+          }
+        ]
+      },
+      "io.modelcontextprotocol/oauth-client-credentials": {
+        "status": "opt-in",
+        "notes": "Set per server with oauth.mode client-credentials, a client ID and an issuer, and a client secret entered in /mcp. Kiro's docs give it to local V3 sessions of Kiro CLI 3.10.1 or later, and say Kiro does not support private_key_jwt. The matrix PR also names Kiro IDE 1.7.2, which Kiro's configuration page does not.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "Sign in as a service client."
+          },
+          {
+            "tier": "declared",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Kiro under Client Credentials. The PR body gives Kiro CLI 3.10.1 and Kiro IDE 1.7.2. The row was added in PR #3642, merged 2026-12-10."
+          }
+        ]
+      },
+      "io.modelcontextprotocol/enterprise-managed-authorization": {
+        "status": "opt-in",
+        "notes": "Kiro's docs call it organization sign-in: an identityProvider block with the issuer and client ID, and oauth.mode enterprise or auto on each server, in Kiro IDE 1.4.236 or later and Kiro CLI 3.5.0 or later V3 sessions. An organization's MCP registry can set it for a server. The docs do not name the extension. The matrix PR gives the same versions.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "Organization sign-in."
+          },
+          {
+            "tier": "declared",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Kiro under Enterprise Auth. The PR body gives Kiro CLI 3.5.0 and Kiro IDE 1.4.236. The row was added in PR #3642, merged 2026-12-10."
+          }
+        ]
+      },
+      "io.modelcontextprotocol/tasks": {
+        "status": "full",
+        "notes": "Rests on the MCP docs extension matrix. Kiro's own docs mention MCP Tasks once: a call to a server that supports MCP Tasks has no idle limit. They do not say what Kiro declares or which task requests it sends.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Kiro under Tasks. The PR body gives Kiro CLI 3.6.0 and Kiro IDE 1.6.2. The row was added in PR #3642, merged 2026-12-10."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/configuration/",
+            "date": "2026-12-18",
+            "note": "Tool call limits: \"Calls to a server that supports MCP Tasks have no idle limit; only the total applies.\""
+          }
+        ]
+      },
+      "io.modelcontextprotocol/skills": {
+        "status": "full",
+        "since": "Kiro CLI 3.7.0, Kiro IDE 1.7.2",
+        "notes": "When a configured server declares the io.modelcontextprotocol/skills extension, Kiro CLI 3.7 or later adds its skills to the catalog beside local skills. A skill loads by a namespaced handle such as mcp/docs::pdf-forms, Kiro asks before loading it, a local skill with the same handle wins, and supporting files are read from the server while the skill is loaded. The IDE lists MCP-served skills under Agent Steering & Skills from 1.7.2.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/skills/",
+            "date": "2026-12-18",
+            "note": "Skills from MCP servers."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/changelog/cli/3-7/",
+            "date": "2026-12-18",
+            "note": "Kiro CLI 3.7.0, 2026-11-27: Use skills from your MCP servers."
+          },
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/changelog/ide/1-7-2/",
+            "date": "2026-12-18",
+            "note": "Kiro IDE 1.7.2: shows skills that MCP servers serve."
+          },
+          {
+            "tier": "declared",
+            "status": "full",
+            "source": "modelcontextprotocol/modelcontextprotocol",
+            "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
+            "date": "2026-12-18",
+            "commit": "f6120005",
+            "note": "The extension client matrix has a check for Kiro under Skills. The PR body gives Kiro CLI 3.7.0 and Kiro IDE 1.7.2. The row was added in PR #3642, merged 2026-12-10."
+          }
+        ]
+      },
+      "io.modelcontextprotocol/events": {
+        "status": "untested",
+        "notes": "The MCP docs extension matrix leaves Events blank for Kiro, and Kiro's docs do not mention MCP Events. No source to read."
+      }
+    },
+    "bonusFeatures": {
+      "deferredToolLoading": {
+        "status": "full",
+        "notes": "Tool Search. The model gets a compact list of MCP tools, and Kiro loads a tool's description and input schema when it is needed. Automatic in Kiro IDE 1.3 and later and in local V3 sessions of Kiro CLI 2.31 and later, opt-in in V2 sessions, and not on Web or Mobile.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "kiro.dev",
+            "url": "https://kiro.dev/docs/mcp/tool-search/",
+            "date": "2026-12-18"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "vendor": "Amazon Web Services",
+      "openSource": false,
+      "lastVerified": "2026-12-18"
+    }
   }
 }
