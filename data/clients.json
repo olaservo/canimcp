@@ -14518,7 +14518,7 @@
     "transports": {
       "stdio": {
         "status": "full",
-        "notes": "The application passes a transport factory, usually the SDK's stdio_client. MCPClient.load_servers builds one from a command entry, with ${VAR} interpolation and ~ expansion on command and cwd. TypeScript: StdioClientTransport, passed in or built by loadServers, in Node only. Under the auto negotiation that binding sets, the SDK probes server/discover on a second, disposable process started from the same command before it starts the session process. From typescript/v1.29.0 that probe is given a timeout of a quarter of startupTimeout, which defaults to 30 seconds.",
+        "notes": "The application passes a transport factory, usually the SDK's stdio_client. MCPClient.load_servers builds one from a command entry, with ${VAR} interpolation and ~ expansion on command and cwd. TypeScript: StdioClientTransport, passed in or built by loadServers, in Node only. Under the auto negotiation that binding sets, the SDK probes server/discover on a second, disposable process started from the same command before it starts the session process. From typescript/v1.29.0 that probe is given a timeout of a quarter of startupTimeout, which defaults to 30 seconds. The same release bounds the whole TypeScript connect, on any transport, by startupTimeout and fails it with McpStartupTimeoutError, and loadServers reads startupTimeout per server.",
         "evidence": [
           {
             "tier": "read",
@@ -14562,6 +14562,24 @@
             "date": "2026-11-16",
             "path": "dist/index.mjs",
             "note": "negotiateStdioViaSibling: the discover probe runs on a sibling process built from the same parameters, and the session transport starts once the era is known."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-ts/src/mcp/client.ts:McpClient._connectWithinStartupBudget,McpStartupTimeoutError",
+            "note": "TypeScript binding: the whole connect runs inside the startupTimeout budget."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-ts/src/mcp/config.node.ts:baseOptions",
+            "note": "TypeScript binding: startupTimeout and autoReconnect are per-server loadServers keys. autoReconnect is absent from typescript/v1.29.0."
           }
         ],
         "research": [
@@ -14825,11 +14843,20 @@
             "commit": "e6c827a0",
             "path": "strands-ts/src/tools/mcp-tool.ts:McpTool,McpTool._mapMcpContent",
             "note": "Not covered by that note. At this commit the TypeScript McpTool also maps content blocks only and does not read structuredContent. A block type it does not know becomes a JSON block, and empty content becomes a fixed sentence."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-py/src/strands/tools/mcp/mcp_client.py:_media_type,MCPClient.map_mcp_content_to_tool_result_content",
+            "note": "MIME types are classified on the bare, lower-cased media type. In python/v1.70.0 (ee7ef676c)."
           }
         ],
         "content": {
           "status": "full",
-          "notes": "Text blocks, embedded text resources and images reach the model. Audio and resource-link blocks are dropped. Empty content reaches the model as an empty result. A result with no content key fails SDK validation and the model sees the validation error."
+          "notes": "Text blocks, embedded text resources and images reach the model. An embedded blob with a text, JSON, XML, YAML or JavaScript media type is decoded as text, and from python/v1.70.0 the type is matched in lower case with parameters removed, so application/json; charset=utf-8 decodes as text. Audio and resource-link blocks are dropped. Empty content reaches the model as an empty result. A result with no content key fails SDK validation and the model sees the validation error."
         },
         "structuredContent": {
           "status": "unsupported",
@@ -14849,7 +14876,7 @@
         },
         "media": {
           "status": "partial",
-          "notes": "JPEG, PNG, GIF and WebP images become image blocks. Any other image MIME type fails the whole call with a tool error. Audio and resource links are dropped."
+          "notes": "JPEG, PNG, GIF and WebP images become image blocks. Any other image MIME type fails the whole call with a tool error. From python/v1.70.0 the MIME type is matched in lower case with parameters removed, so image/png; charset=utf-8 and IMAGE/PNG map to an image. Audio and resource links are dropped."
         },
         "_meta": {
           "status": "unsupported",
@@ -15116,7 +15143,7 @@
       },
       "url": {
         "status": "opt-in",
-        "notes": "The SDK declares url together with form whenever a callback is present, so the application's callback has to handle both. A -32042 error on a tool call becomes a tool error whose text carries the elicitation data, so the model receives the URL. TypeScript does the same.",
+        "notes": "The SDK declares url together with form whenever a callback is present, so the application's callback has to handle both. A -32042 error on a tool call becomes a tool error whose text carries the elicitation data, so the model receives the URL. From python/v1.70.0 the text holds the elicitations list from the error data as the server sent it, and an error whose data has no non-empty elicitations list becomes the generic tool failure text. TypeScript does the same.",
         "evidence": [
           {
             "tier": "read",
@@ -15744,6 +15771,30 @@
             "commit": "e6c827a0",
             "path": "strands-ts/src/vended-tools/mcp-router/mcp-router.ts:mcpRouterInputSchema",
             "note": "TypeScript binding."
+          }
+        ]
+      },
+      "deferredToolLoading": {
+        "status": "partial",
+        "notes": "TypeScript binding only, and opt-in there. The context manager's deferredToolLoading preset, in typescript/v1.28.0 and v1.29.0, defers tools' input schemas once a model call has 20 tools, until the model loads them. Most models get each deferred tool as its name and description. The SDK's own tools and tools without parameters are sent in full. The count covers every tool in the call, so MCP tools are deferred with the rest. On main and not yet in a release (beb8fd7ac), the preset searches with the provider's tool search where the model has one and with a search_tools tool elsewhere. No equivalent was found in the Python binding.",
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-ts/src/context-manager/presets.ts:STRATEGY_PRESET_NAMES,resolvePreset",
+            "note": "TypeScript binding. The preset resolves to Offload.defer over tool specs from 20 tools."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-18",
+            "commit": "e6c827a0",
+            "path": "strands-ts/src/context-manager/strategies/deferred-tool-loading.ts",
+            "note": "TypeScript binding. The toolCount condition counts every tool in the call."
           }
         ]
       }
