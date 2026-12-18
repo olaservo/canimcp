@@ -19,9 +19,15 @@
 // eve__search and eve__tool. `route: 'fx-select'` (fx 0.0.16) searches with
 // capability_search, selects each quoted name with mcp_select_tool, then calls
 // the tools fx then offers. `finish` names a tool to call once the plan is
-// done (cline's submit_and_exit). Built-in host tools are never called.
+// done (cline's submit_and_exit). `skill` ({ tool, arg, id, delayMs }) names the
+// host's skill-loading tool: in the skills verify scenarios the model loads the
+// served skill by ID with it once, `delayMs` after the first request, before
+// anything else. Other built-in host tools are never called.
 
 const CALL_PREFIX = 'call_conf_';
+const SKILL_PREFIX = 'call_confskill_';
+// The scenarios whose checks need the host to load the served skill.
+const SKILL_SCENARIO = /^sep-2640-client-verify-/;
 const SEARCH_PREFIX = 'call_confsearch_';
 const FINISH_PREFIX = 'call_conffinish_';
 const SELECT_PREFIX = 'call_confselect_';
@@ -229,8 +235,18 @@ function finish(ctx, prof, text) {
   return { type: 'text', text };
 }
 
+function loadSkill(ctx, prof) {
+  const s = prof.skill;
+  if (!s || !SKILL_SCENARIO.test(process.env.MCP_CONFORMANCE_SCENARIO ?? '')) return undefined;
+  if (!ctx.offeredTools.some((t) => t.name === s.tool)) return undefined;
+  if (ctx.toolResults.some((r) => r.callId?.startsWith(SKILL_PREFIX))) return undefined;
+  return { type: 'call', tool: s.tool, args: { [s.arg ?? 'id']: s.id }, callId: `${SKILL_PREFIX}${ctx.seq}`, delayMs: s.delayMs };
+}
+
 export default function script(ctx) {
   const prof = profile();
+  const skill = loadSkill(ctx, prof);
+  if (skill) return skill;
   let tools;
   if (prof.route === 'eve') {
     if (!ctx.offeredTools.some((t) => t.name === 'eve__tool')) return { type: 'text', text: 'PROBE_NO_EVE_TOOL' };
