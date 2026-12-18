@@ -450,9 +450,9 @@ page({
   lastmod: lastmod('scripts/lib/api-files.js', 'data', 'schema'),
 });
 
-// The home page is a placeholder until launch. The registry overview is at /registry.
+// The home page is hand-written HTML with the same content as web/index.md. The registry overview is at /registry.
 page({
-  url: '/', title: 'canimcp.io', description: 'Pardon our dust! Come back soon! canimcp.io is a personal project, not an official Model Context Protocol site.',
+  url: '/', title: 'canimcp.io', description: 'Which MCP clients support what, and how each claim is known. Start from a question, the compatibility matrix, the client list or the research notes. A personal project, not an official Model Context Protocol site.',
   md: read('web', 'index.md'), html: read('web', 'construction.html'), lastmod: lastmod('web/index.md', 'web/construction.html'),
 });
 
@@ -494,7 +494,8 @@ marked.use({
 
 const themeJs = read('web', 'theme.js').replace(/^\/\/.*\n/, '');
 
-// Shown on every page, in its Markdown copy and in llms.txt while the site is in development.
+// While the site is in development: one collapsed line on every HTML page, open on About,
+// and in full in each Markdown copy and in llms.txt.
 const PROVISIONAL = 'Alpha: work in progress. canimcp is an alpha, built by one person and changing often. Statuses, notes and probe results may be incomplete or inaccurate, and pages, data and the API can change without notice. Check the cited source before relying on a claim, and send corrections through the contact page.';
 const PROVISIONAL_MD = `> **${PROVISIONAL.replace('contact page', `[contact page](${ORIGIN}/contact)`)}**\n`;
 
@@ -552,7 +553,7 @@ ${p.url === '/research/assessments' ? '<script src="/assessments.js" defer></scr
 <script>${themeJs}</script>
 ${jsonLd}</head>
 <body>
-${p.matrix ? '<details class="matrix-alpha"><summary>Alpha · About this data</summary>' : '<aside class="provisional" role="note">'} <strong class="provisional-title">Alpha: work in progress</strong> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}${p.matrix ? '</details>' : '</aside>'}
+<details class="provisional"${p.url === '/about' ? ' open' : ''}><summary>Alpha · About this data</summary> ${esc(PROVISIONAL.replace(/^Alpha: work in progress\. /, '')).replace('contact page', '<a href="/contact">contact page</a>')}</details>
 <nav aria-label="Site">
 <a href="/registry">canimcp</a><a href="/capabilities/">Full matrix</a><a href="/standings">Standings</a><a href="/clients/">Clients</a><a href="/tool-results">Tool results</a><a href="/observed">Observed</a><a href="/research/">Research notes</a><a href="/api">API</a><a href="/about">About</a><button id="theme" type="button" hidden>Theme: system</button>
 </nav>
@@ -710,12 +711,20 @@ canimcp is a registry of Model Context Protocol clients. A capability carries ev
 - To find out what a client does with a tool result: which of \`content\` and \`structuredContent\` reaches the model.
 - To see where a client's declared capabilities, its source and its observed traffic disagree.
 
-For one client, fetch \`${ORIGIN}/data/clients/<id>.json\` or its page below. Every page is Markdown at the URL with \`.md\` appended, and at the page URL with \`Accept: text/markdown\`. Nothing here needs authentication.
+## Fastest routes
+
+- MCP server: \`${api.mcpUrl}\`, Streamable HTTP, read-only, no authentication, ${MCP_TOOLS.length} tools; [server card](${abs(MCP_SERVER.cardPath)})
+- Agent Skills: ${skills.map((s) => `[${s.name}](${s.url})`).join(', ')}, listed in the [Agent Skills index](${abs('/.well-known/agent-skills/index.json')}); the MCP server serves the same skills at \`skill://\` URIs
+- One client as JSON: \`${ORIGIN}/data/clients/<id>.json\`; the ids are in the [client index](${abs('/data/clients/index.json')})
+- One capability as JSON: \`${ORIGIN}/data/capabilities/<slug>.json\`; the slug is the capability id with dots and slashes as hyphens, listed in the [capability index](${abs('/data/capabilities/index.json')})
+- One capability as a page: \`${ORIGIN}/capabilities/<slug>.md\`; \`/capabilities/<id>.md\` redirects there
+
+Every page is Markdown at the URL with \`.md\` appended, and at the page URL with \`Accept: text/markdown\`. Nothing here needs authentication.
 
 ## Clients
 
-${clientPages.map((p) => mdLink(p.title, p.url, p.description)).join('\n')}
-- [All clients](${abs('/clients/llms.txt')}): the section index
+${clientPages.map((p) => mdLink(p.title, p.url)).join('\n')}
+- [All clients](${abs('/clients/llms.txt')}): the section index, with a description of each client
 
 ## Across clients
 
@@ -745,8 +754,6 @@ ${mdLink('Research notes', '/research/', 'client idiosyncrasies and nuances of f
 ## API
 
 ${mdLink('Data API', '/api', 'the JSON above as an API: endpoints, examples, errors and versioning')}
-- MCP server: \`${api.mcpUrl}\`, Streamable HTTP, read-only, no authentication, ${MCP_TOOLS.length} tools; [server card](${abs(MCP_SERVER.cardPath)})
-- [Agent Skills index](${abs('/.well-known/agent-skills/index.json')}): ${skills.map((s) => `[${s.name}](${s.url})`).join(', ')}; the MCP server serves the same skills at \`skill://\` URIs
 - [OpenAPI description](${abs('/openapi.json')}): OpenAPI 3.1, ${api.operations.length} operations, no authentication
 - [API catalog](${abs('/.well-known/api-catalog')}): RFC 9727 linkset
 - [ARD catalog](${abs('/.well-known/ard.json')}): Agentic Resource Discovery entries

@@ -1,7 +1,5 @@
 body { --sea:light-dark(#175e60,#9fdfd7); --wash:light-dark(#e8f2ed,#253635); --edge:light-dark(#adc6be,#486261); }
-.matrix-alpha { order:-2; margin:10px 0 0; color:var(--muted); font-size:.88rem }
-.matrix-alpha summary,.matrix-guide summary { cursor:pointer; width:fit-content; text-underline-offset:.2em }
-.matrix-alpha .provisional-title { display:none }
+.matrix-guide summary { cursor:pointer; width:fit-content; text-underline-offset:.2em }
 main h1 { margin:.7em 0 .15em; font-size:clamp(2rem,5vw,3.25rem); letter-spacing:-.055em }
 main h1 + p { margin:.2em 0 .8em }
 .matrix-guide { margin:0 0 .8rem }
