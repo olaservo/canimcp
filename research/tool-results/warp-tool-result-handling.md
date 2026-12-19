@@ -1,6 +1,6 @@
 # How warp handles MCP tool results
 
-Notes from reading the Warp source (`_clients/warp`, at commit 6d363ca25408de4fd165809ec2acb0e23fea8960 (6d363ca2), read on 2026-12-18). The repository has no release tag after `v0.2026.06.09.19.54.dev_00` and no changelog file, so the build this commit ships in was not identified. File references are relative to the repository root.
+Notes from reading the Warp source (`_clients/warp`, at commit ba9667492417de0636f11299876a61b4303bc3f3 (ba966749), read on 2026-12-19). The repository has no release tag after `v0.2026.06.09.19.54.dev_00` and no changelog file, so the build this commit ships in was not identified. File references are relative to the repository root.
 
 Warp's client does not build the model request. It converts each tool result into a protobuf message (`warp_multi_agent_api`, from `warpdotdev/warp-proto-apis`, pinned in the root `Cargo.toml`) and sends it to Warp's server, which is not in this repository. Everything below says what the client sends to that server. What the server puts in front of the model was not read.
 
