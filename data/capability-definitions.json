@@ -908,7 +908,7 @@
       ]
     },
     "bonusFeatures.projectConfigTrustGate": {
-      "definition": "Does the client check that a project is trusted before applying the MCP settings stored in that project?",
+      "definition": "Does the client check that a project is trusted before applying the MCP settings stored in that project, or before starting MCP servers for a session in it?",
       "kind": "client-behavior",
       "sources": [
         "localSecurity",

@@ -1,14 +1,13 @@
-// Enhance the server-rendered matrix. Its capability and client links also work without JS.
+// Adds behaviour to the matrix the build renders: search, comparison, collapsing groups and the pocket tester.
 (() => {
   const { revision, definitions, clients, observedSources } = JSON.parse(document.querySelector('#matrix-data').textContent);
   const tools = document.querySelector('#matrix-tools');
   const grid = tools.nextElementSibling;
   const table = grid.querySelector('table');
-  const rows = [...table.tBodies[0].rows];
+  const rows = [...table.querySelectorAll('tbody tr:not(.group-row)')];
   const heads = [...table.tHead.rows[0].cells];
   const idOf = (row) => row.cells[0].textContent.trim();
   const statuses = { '●': 'Full', '◐': 'Partial', '◇': 'Opt-in', '○': 'Unsupported', '·': 'Untested', '□': 'Evidence, no status' };
-  const statusClass = { '●': 'full', '◐': 'partial', '◇': 'opt-in', '○': 'unsupported', '·': 'untested', '□': 'none' };
   const tierNames = { R: 'source read', V: 'verified', O: 'observed', D: 'declared' };
   const normalize = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
   const statusOf = (value) => statuses[value[0]] ?? (value ? 'Evidence, no status' : 'Not recorded');
@@ -23,7 +22,6 @@
     <div id="matrix-chips"></div><p id="matrix-count" role="status"></p>
     <section id="pocket" hidden aria-labelledby="pocket-name"><div class="pocket-top"><h2 id="pocket-name" tabindex="-1">Pocket tester</h2><button id="back-matrix" type="button">Back to matrix</button></div>
     <div id="pocket-content" aria-live="polite"></div></section>`;
-  grid.classList.add('matrix-scroll');
   const search = tools.querySelector('#matrix-search');
   const picker = tools.querySelector('#matrix-clients');
   const chips = tools.querySelector('#matrix-chips');
@@ -75,26 +73,16 @@
     e.preventDefault();
     if (next) (vertical ? next.cells[td.cellIndex] : next).firstElementChild.focus();
   });
-  // One tbody per top-level capability, in the table's order, under a heading that collapses it.
+  // The build writes one tbody per top-level capability, under a heading row whose button collapses it.
   const collapsed = new Set();
   const groups = new Map();
   const toggleAll = tools.querySelector('#matrix-groups');
-  for (const row of rows) {
-    const key = idOf(row).split('.')[0];
-    if (!groups.has(key)) {
-      const body = add(table, 'tbody');
-      const head = add(body, 'tr'); head.className = 'group-row';
-      const th = add(head, 'th'); th.scope = 'rowgroup';
-      const button = add(th, 'button', key[0].toUpperCase() + key.slice(1).replace(/[A-Z]/g, (c) => ' ' + c.toLowerCase()) + ' ');
-      button.type = 'button';
-      button.onclick = () => { if (!collapsed.delete(key)) collapsed.add(key); filter(); };
-      groups.set(key, { key, head, th, button, count: add(button, 'span'), rows: [] });
-    }
-    groups.get(key).rows.push(row);
-    groups.get(key).head.parentElement.append(row);
-    row.dataset.group = key;
+  for (const head of table.querySelectorAll('tr.group-row')) {
+    const key = head.nextElementSibling.dataset.group;
+    const button = head.querySelector('button');
+    button.onclick = () => { if (!collapsed.delete(key)) collapsed.add(key); filter(); };
+    groups.set(key, { key, head, th: head.cells[0], button, count: button.querySelector('span'), rows: rows.filter((row) => row.dataset.group === key) });
   }
-  table.tBodies[0].remove();
   toggleAll.onclick = () => {
     if (collapsed.size === groups.size) collapsed.clear(); else for (const key of groups.keys()) collapsed.add(key);
     filter();
@@ -254,21 +242,9 @@
   for (const row of rows) {
     const id = idOf(row);
     row.dataset.search = normalize(id) + ' ' + normalize(definitions[id]);
-    row.cells[0].querySelector('a').title = definitions[id];
-    for (const [i,client] of clients.entries()) {
-      const td=row.cells[i+2]; const mark=td.textContent.trim(); td.replaceChildren();
-      const tiers=tiersOf(mark), kind=mark ? statusClass[mark[0]] ?? 'none' : 'empty';
-      td.className='s-' + kind;
-      const b=add(td,'button'); b.type='button'; b.tabIndex=-1; b.dataset.mark=mark;
-      // The status is the main mark. The tier letters and the revision dagger follow it, smaller.
-      add(b,'span',mark ? mark[0] : '—').className = 'mark';
-      add(b,'span',' ' + statusOf(mark)).className = 'status-word';
-      if (tiers.length) add(b,'span',tiers.join('')).className = 'tiers';
-      if (mark.includes('†')) add(b,'span','†').className = 'tiers';
-      b.setAttribute('aria-label',client.title+', '+idOf(row)+': '+statusOf(mark)
-        +(tiers.length ? '. Known from: '+tiers.map((c) => tierNames[c]).join(', ') : '')
-        +(mark.includes('†') ? ". From the client's record for this revision" : '')+'.');
-      b.title=b.getAttribute('aria-label');
+    for (const i of clients.keys()) {
+      const b=row.cells[i+2].firstElementChild;
+      b.disabled=false;
       b.onclick=() => inspect(row,i,b);
     }
   }

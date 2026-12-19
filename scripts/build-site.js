@@ -166,6 +166,10 @@ for (const f of cardFiles) {
 // cards/tool-results.md is over the page budget, so the per-client record
 // tables under "Every record" become one page each.
 const toolResultPages = [];
+// The source-read notes: one per client in sources.json, then the checklist and the Claude issue reports.
+const sourceReadDir = ['research', 'tool-results'];
+const sourceReads = Object.entries(readJson(...sourceReadDir, 'sources.json'));
+const sourceReadExtra = { 'CHECKLIST.md': 'checklist', 'claude-tool-result-issues.md': 'claude-issues' };
 {
   const src = siteLinks(read('cards', 'tool-results.md'), 'cards', 'cards/tool-results.md');
   const mod = lastmod('cards/tool-results.md');
@@ -188,17 +192,22 @@ const toolResultPages = [];
       lastmod: mod,
     });
   }
+  // Every source note is linked here, so each is two clicks from the home page.
+  const sourceNotes = [
+    ...sourceReads.map(([name]) => `[${name}](${SOURCE_READS}/${name})`),
+    ...Object.entries(sourceReadExtra).map(([file, slug]) => `[${h1(read(...sourceReadDir, file))}](${SOURCE_READS}/${slug})`),
+  ].join(' · ');
   const list = toolResultPages.map((p) => `- [${p.title}](/tool-results/${p.slug}): ${p.summary}`).join('\n');
-  const md = `${head}\n\n## Read from source\n\n[Tool result handling, read from source](${SOURCE_READS}) shows what each client's code does with the same fields, with one note per client.\n\n## Every record\n\nThe full verdict line per run, with a link to the record and its captures, one page per client.\n\n${list}\n`;
+  const md = `${head}\n\n## Read from source\n\n[Tool result handling, read from source](${SOURCE_READS}) shows what each client's code does with the same fields, with one note per client: ${sourceNotes}.\n\n## Every record\n\nThe full verdict line per run, with a link to the record and its captures, one page per client.\n\n${list}\n`;
   page({ url: '/tool-results', title: h1(md), description: firstParagraph(md), md, lastmod: mod });
 }
 
 // Source reads: research/tool-results/summary.md, and one page per note
 // listed in sources.json, with the checklist and the Claude issue reports.
 {
-  const dir = ['research', 'tool-results'];
-  const sources = Object.entries(readJson(...dir, 'sources.json'));
-  const extra = { 'CHECKLIST.md': 'checklist', 'claude-tool-result-issues.md': 'claude-issues' };
+  const dir = sourceReadDir;
+  const sources = sourceReads;
+  const extra = sourceReadExtra;
   const noteUrl = Object.fromEntries([
     ...sources.map(([name, s]) => [s.note, `${SOURCE_READS}/${name}`]),
     ...Object.entries(extra).map(([file, slug]) => [file, `${SOURCE_READS}/${slug}`]),
@@ -524,7 +533,7 @@ const PROVISIONAL_MD = `> **${PROVISIONAL.replace('contact page', `[contact page
 function renderHtml(p, { robots } = {}) {
   if (p.html) return p.html;
   slugs = new Map();
-  const body = marked.parse(p.humanMd ?? p.md).replace(/<table>/g, '<div class="scroll"><table>').replace(/<\/table>/g, '</table></div>');
+  const body = marked.parse(p.humanMd ?? p.md).replace(/<table>([\s\S]*?)<\/table>/g, '<div class="scroll"><table>$1</table></div>');
   const canonical = `${ORIGIN}${p.url}`;
   const title = p.url === '/registry' ? `${SITE_NAME}: MCP client support, with evidence` : `${p.title} · ${SITE_NAME}`;
   const jsonLd = p.url !== '/registry' ? '' : `<script type="application/ld+json">${JSON.stringify({

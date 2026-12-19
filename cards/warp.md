@@ -35,6 +35,14 @@ Terminal with a built-in coding agent, for macOS, Linux and Windows, plus a TUI 
 | &nbsp;&nbsp;↳ header | ● full | read | `2026-07-28` |
 | **Tools** | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ listChanged | ○ unsupported | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ result | ● full | read | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ content | ● full | read ⇧ | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ structuredContent | ● full | read ⇧ | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ outputSchema | ○ unsupported | read ⇧ | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ audience | ○ unsupported | read ⇧ | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ isError | ◐ partial | read ⇧ | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ media | ◐ partial | read ⇧ | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ _meta | ○ unsupported | read ⇧ | `2026-07-28` |
 | **Resources** | ◐ partial | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ listChanged | ○ unsupported | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ subscribe | ○ unsupported | read | `2026-07-28` |
@@ -76,6 +84,14 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **authentication.header** — A URL server's headers map is sent on every request, preflight included. Values can be templated from variables and managed secrets. For managed servers in agent runs the headers can be replaced on an open Streamable HTTP connection (managed_mcp_credential_refresh, on by default). Since 2ceab37d5 (2026-12-13, on main) replaceable headers are also re-read on each request of an OAuth-authenticated Streamable HTTP connection, except Authorization, which is left to the OAuth client. The repository has no release tag after v0.2026.06.09.19.54.dev_00 and no changelog, so the release that first carries this was not identified.
 - **tools** — tools/list is called once per connection, only when the server declares tools, through rmcp's list_all_tools, which follows every cursor. A listing error leaves the server connected with no tools. Only name, description and inputSchema go to the model; a tool whose schema cannot be converted to a protobuf Struct is dropped. Whole-number floats are coerced to integers for integer-typed arguments. Calls are permission-gated and have a 30-minute deadline. Since c9545fcc4 (2026-12-15, on main) a successful result's structuredContent is sent to Warp's server as one more text item after the content items, serialized as JSON. Text items that repeat it are not removed. The repository has no release tag after v0.2026.06.09.19.54.dev_00 and no changelog, so the release that first carries this was not identified.
 - **tools.listChanged** — The handler is rmcp's ClientConfig, whose on_tool_list_changed is a no-op. The list is refreshed only when the server reconnects.
+- **tools.result** — Warp's client sends each result to Warp's server, which builds the model request and is not in the repository, so these rows say what the client sends. It sends text, image and embedded resource blocks from content in order, then structuredContent as one more text item of compact JSON. outputSchema, annotations and _meta are not read. rmcp treats a missing content key as an empty list.
+- **tools.result.content** — Text blocks are sent as text items in order. An empty content array with no structuredContent sends an empty list, and the client substitutes no placeholder.
+- **tools.result.structuredContent** — Sent after the content items as one text item of compact JSON, since c9545fcc4 (2026-12-15, on main). Text that repeats it is not removed. An explicit null is sent as the text null. The release that first carries this was not identified.
+- **tools.result.outputSchema** — Not read. The client does not validate against it and sends only name, description and inputSchema for each tool.
+- **tools.result.audience** — No code on the MCP path reads annotations, so a block addressed to the user is sent like any other.
+- **tools.result.isError** — The call is sent as an error with one message. The message is structuredContent as compact JSON when the result has one, so the text blocks are dropped. Without structuredContent it is the text blocks joined with newlines, or 'MCP tool call returned an error.' when there is no text.
+- **tools.result.media** — Image blocks are sent with their data and MIME type, and embedded resources with their URI, MIME type and text or blob. Audio and resource_link blocks are logged and dropped.
+- **tools.result._meta** — Kept on the parsed result and not read on the model path.
 - **resources** — resources/list (all pages) runs once per connection when the server declares resources. The uri, name, description and mimeType of each resource go to Warp's server with the tools, and the agent can ask for a read, which the client sends as resources/read with one retry after a closed transport. Text and blob contents are passed back. Resource templates are never listed.
 - **resources.listChanged** — on_resource_list_changed is rmcp's no-op default.
 - **resources.subscribe** — No resources/subscribe or subscriptions/listen call.
@@ -108,6 +124,8 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - [src/transport/auth.rs](https://crates.io/crates/rmcp/3.5.0) — *authentication.oauth*, read 2026-11-21 at `?` in rmcp. PKCE, the resource parameter, PRM and OIDC discovery, and the iss check are rmcp 3.5.0 behaviour, not re-read at 3.9.0.
 - [src/service/client.rs](https://crates.io/crates/rmcp/3.5.0) — *tools*, read 2026-11-21 at `?` in rmcp.
 - [src/handler/client.rs](https://crates.io/crates/rmcp/3.5.0) — *tools.listChanged*, read 2026-11-21 at `?` in rmcp.
+- [research/tool-results/warp-tool-result-handling.md](https://github.com/olaservo/canimcp/blob/d48745e445b4afa03225eaacf29859a60d299af6/research/tool-results/warp-tool-result-handling.md) — *tools.result*, read 2026-12-18 at `d48745e445b4afa03225eaacf29859a60d299af6` in olaservo/canimcp. The read tier for tool result handling is recorded in the linked client note; this entry summarises its note, which read the Warp source at 6d363ca2.
+- [crates/rmcp/src/model.rs:CallToolResult](https://github.com/modelcontextprotocol/rust-sdk/blob/rmcp-v3.9.0/crates/rmcp/src/model.rs) — *tools.result*, read 2026-12-18 at `?` in modelcontextprotocol/rust-sdk. rmcp 3.9.0, the version Cargo.lock resolves.
 - [src/handler/client.rs](https://crates.io/crates/rmcp/3.5.0) — *resources.listChanged*, read 2026-11-21 at `?` in rmcp.
 - [src/handler/client.rs](https://crates.io/crates/rmcp/3.5.0) — *sampling*, read 2026-11-21 at `?` in rmcp.
 - [src/handler/client.rs](https://crates.io/crates/rmcp/3.5.0) — *elicitation*, read 2026-11-21 at `?` in rmcp.

@@ -1,6 +1,6 @@
 # Tool result handling, read from source
 
-An MCP tool result has two payload fields. This page shows what twenty client implementations do with them, read from their source.
+An MCP tool result has two payload fields. This page shows what twenty-one client implementations do with them, read from their source.
 
 ## Two fields, no stated audience
 
@@ -8,9 +8,9 @@ A [tool result](https://modelcontextprotocol.io/specification/2026-07-28/server/
 
 One result can have several consumers: the model's context, a script the model wrote, an [MCP App](https://modelcontextprotocol.io/extensions/apps) view, and hooks or plugins. The protocol's only audience signal is the `audience` annotation on individual `content` blocks. It is advisory, and `structuredContent` has no equivalent annotation. This means that a server author can't tell from the result alone which consumer will read which field. The essay [Humans are still the users](https://www.carbonbasedcontent.com/p/humans-are-still-the-users) covers why that matters for what gets shown to people.
 
-The twenty implementations come from nineteen open source repositories, and the tables use three example results. Each client links to its note, which has the file paths, the quoted source and the commit it was read at.
+The twenty-one implementations come from twenty open source repositories, and the tables use three example results. Each client links to its note, which has the file paths, the quoted source and the commit it was read at.
 
-Every row describes a default installation at the commit its note names, read from source against [a fixed checklist](CHECKLIST.md) and not run. Opt-in routes are marked. The cells were last reconciled with the notes at their 2026-12-18 commits. What built clients sent to a model for the same kinds of result is on [Tool result handling, verified](../../cards/tool-results.md).
+Every row describes a default installation at the commit its note names, read from source against [a fixed checklist](CHECKLIST.md) and not run. Opt-in routes are marked. The cells were last reconciled with the notes at their 2026-12-19 commits. What built clients sent to a model for the same kinds of result is on [Tool result handling, verified](../../cards/tool-results.md).
 
 ### Notation
 
@@ -39,7 +39,7 @@ This is the MCP Apps pattern: a short text for the model and the full data for t
 |---|---|
 | `[…]` the summary only | zed, goose, strands, crewAI, deepagents, LibreChat, kilocode, pi |
 | `{…}` the data only | codex, VS Code, agent-framework (Python), eve |
-| `[…]` and `{…}` | hermes-agent, as `{"result": <summary>, "structuredContent": <data>}` |
+| `[…]` and `{…}` | hermes-agent, as `{"result": <summary>, "structuredContent": <data>}`. warp, as the content items followed by the data as one more text item. Warp's client sends these to Warp's server, which builds the model request and was not read. |
 | `⟨…⟩` the whole envelope | cline, agent-framework (.NET), fx |
 | it depends | mastra on whether the tool declares an `outputSchema` (summary with one, data without). adk-python on the model backend (envelope on Gemini, summary on Anthropic). opencode routes MCP tools through a script by default, so the model reads whatever the script returns. fast-agent does the same on a local POSIX host for the models its catalog marks, and reads the data for the rest. |
 
@@ -59,7 +59,7 @@ This follows the specification's recommendation: the text block is an exact JSON
 | once, from the text | zed, goose, strands, crewAI, deepagents, LibreChat, kilocode, pi, mastra with an `outputSchema`, adk-python on Anthropic |
 | once, from `structuredContent` | codex, VS Code, fast-agent, agent-framework (Python), eve, mastra without an `outputSchema` |
 | once, after a duplicate check | hermes-agent drops the structured copy when a text block parses to an equal value. fx drops a text item whose JSON equals `structuredContent` when the result is not an error and fits the result cap, and its libfx adapter drops the text when it is byte-identical to the compact JSON. |
-| twice | cline, agent-framework (.NET), adk-python on Gemini |
+| twice | cline, agent-framework (.NET), adk-python on Gemini, warp (as sent to Warp's server) |
 
 Only hermes-agent and fx compare the fields. The others pick a field, or send both, without checking whether the two hold the same data.
 
@@ -78,7 +78,7 @@ Some servers send only `structuredContent`.
 |---|---|
 | a placeholder | zed `<Tool returned an empty string>`, goose `(empty result)` |
 | an empty result | strands, deepagents |
-| `{…}` as JSON | kilocode, opencode (direct path), pi (pretty-printed), LibreChat (pretty-printed), mastra, codex, VS Code, fast-agent, agent-framework (Python), eve, hermes-agent |
+| `{…}` as JSON | kilocode, opencode (direct path), pi (pretty-printed), LibreChat (pretty-printed), mastra, codex, VS Code, fast-agent, agent-framework (Python), eve, hermes-agent, warp |
 | `⟨…⟩` with `"content": []` | cline, agent-framework (.NET), adk-python, fx |
 | a Python repr | crewAI, which prints the whole result object, `structuredContent` included |
 
@@ -97,7 +97,7 @@ In programmatic tool calling, or code mode, the model writes a script that calls
 | text to parse | no | goose?, LibreChat?, agent-framework (Python)° |
 | `[…]` blocks | no | deepagents° |
 | `{…}` printed as JSON, else the `[…]` text | no | fx (`fx mcp call` from a shell command, Linux and macOS) |
-| — | | zed, crewAI, VS Code, hermes-agent, cline, adk-python |
+| — | | zed, crewAI, VS Code, hermes-agent, cline, adk-python, warp |
 
 Seven clients render `outputSchema` as a return type the model sees before it writes code: opencode, kilocode, mastra, codex and pi as TypeScript, fast-agent as a `Returns` line in the stub, and eve as `Promise<T>` in tool search results.
 
@@ -109,7 +109,7 @@ Seven clients render `outputSchema` as a return type the model sees before it wr
 | the view receives the call, not the result | adk-python |
 | both fields passed on to app-server clients, no view of its own | codex |
 | a route exists but nothing turns it on | kilocode, cline |
-| no MCP Apps route | zed, strands, crewAI, deepagents, pi, fast-agent, agent-framework, eve, hermes-agent, fx |
+| no MCP Apps route | zed, strands, crewAI, deepagents, pi, fast-agent, agent-framework, eve, hermes-agent, fx, warp |
 
 Seven clients hide a tool from the model when its `_meta.ui.visibility` leaves out `model`: goose, LibreChat, VS Code, codex, fast-agent, cline and mastra. opencode does the same when its `mcp_apps` flag is on. Two read the `audience` annotation on the model path: goose and VS Code.
 
@@ -165,3 +165,4 @@ The model columns show the default.
 | [cline](cline-tool-result-handling.md) | `⟨…⟩` | `⟨…⟩` | — | dormant |
 | [adk-python](adk-python-tool-result-handling.md) | `⟨…⟩` on Gemini, `[…]` on Anthropic | `⟨…⟩` | — | call only |
 | [fx](fx-tool-result-handling.md) | `⟨…⟩` | `⟨…⟩` | `{…}`, else `[…]` text (`fx mcp call`) | — |
+| [warp](warp-tool-result-handling.md) | `[…]` and `{…}`, as sent to Warp's server | `{…}` | — | — |
