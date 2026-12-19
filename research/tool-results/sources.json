@@ -89,6 +89,11 @@
     "note": "vscode-tool-result-handling.md",
     "repo": "https://github.com/microsoft/vscode"
   },
+  "warp": {
+    "commit": "6d363ca2",
+    "note": "warp-tool-result-handling.md",
+    "repo": "https://github.com/warpdotdev/warp"
+  },
   "zed": {
     "commit": "19a29e3",
     "note": "zed-tool-result-handling.md",

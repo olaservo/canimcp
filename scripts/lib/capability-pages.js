@@ -15,6 +15,9 @@ const MATRIX_KEY = [
   ...[['full', 'Full'], ['partial', 'Partial'], ['opt-in', 'Opt-in'], ['unsupported', 'Unsupported'], ['untested', 'Untested']].map(([status, label]) => [status, STATUS_MARK[status], label]),
   ['none', NO_STATUS_MARK, 'Evidence, no status'], ['empty', '—', 'Not recorded'],
 ];
+const STATUS_LABEL = Object.fromEntries(MATRIX_KEY.map(([status, , label]) => [status, label]));
+const TIER_NAME = { R: 'source read', V: 'verified', O: 'observed', D: 'declared' };
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const MODEL_API = { anthropic: 'Anthropic Messages', chat: 'Chat Completions', responses: 'Responses', gemini: 'Gemini' };
 const IMAGE_OUTCOME = { 'image-part': 'image part', 'base64-text': 'base64 pasted into text', absent: 'dropped' };
 const cellText = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
@@ -226,6 +229,57 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
   return L.join('\n');
 }
 
+/** The matrix rows under their top-level capability, in the order each group first appears. */
+export function matrixGroups(capabilities) {
+  const groups = new Map();
+  for (const cap of capabilities) {
+    const key = cap.id.split('.')[0];
+    if (!groups.has(key)) groups.set(key, { key, label: key[0].toUpperCase() + key.slice(1).replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`), capabilities: [] });
+    groups.get(key).capabilities.push(cap);
+  }
+  return [...groups.values()];
+}
+
+/** One matrix cell: the status class, the mark, the tier letters, and whether it comes from a revision record. */
+export function matrixCell(c) {
+  if (!c || (c.status === undefined && !c.tiers.length)) return { kind: 'empty', mark: '', tiers: '', dagger: false, text: '' };
+  const kind = STATUS_MARK[c.status] ? c.status : 'none';
+  const mark = STATUS_MARK[c.status] ?? NO_STATUS_MARK;
+  const tiers = c.tiers.map((t) => TIER_LETTER[t]).join('');
+  const dagger = Boolean(c.revisionRecord);
+  return { kind, mark, tiers, dagger, text: `${mark} ${tiers}${dagger ? ' †' : ''}`.trim() };
+}
+
+const columnHead = (s, index, origin) => `[${cellText(s.title)}](${local(s.page, origin)})${s.revision < index.revision ? ' *' : ''}`;
+
+/** The matrix as an HTML table with one tbody per group. web/matrix.js adds the search, the comparison and the collapsing. */
+export function matrixTableHtml(index, { origin }) {
+  const columns = index.subjects.filter((s) => s.registry);
+  const L = ['<div class="scroll matrix-scroll"><table class="matrix"><thead><tr><th>Capability</th><th>Since</th>'];
+  for (const s of columns) L.push(`<th><a href="${esc(local(s.page, origin))}">${esc(s.title)}</a>${s.revision < index.revision ? ' *' : ''}</th>`);
+  L.push('</tr></thead>');
+  for (const g of matrixGroups(index.capabilities)) {
+    L.push(`<tbody><tr class="group-row"><th scope="rowgroup" colspan="${columns.length + 2}"><button type="button" aria-expanded="true" disabled>${esc(g.label)} <span>${g.capabilities.length}</span></button></th></tr>`);
+    for (const cap of g.capabilities) {
+      const since = cap.lifecycle?.introducedIn;
+      // A long id wraps after a dot or a slash in the narrow first column.
+      const id = esc(cap.id).replace(/([./])(?=.)/g, '$1<wbr>');
+      L.push(`<tr data-group="${esc(g.key)}"><td><a href="${pageOf(cap)}" title="${esc(cap.definition)}"><code>${id}</code></a></td><td>${since ? `<code>${esc(since)}</code>` : ''}</td>`);
+      for (const s of columns) {
+        const { kind, mark, tiers, dagger, text } = matrixCell(cap.subjects[s.id]);
+        const known = [...tiers].map((t) => TIER_NAME[t]).join(', ');
+        const label = esc(`${s.title}, ${cap.id}: ${STATUS_LABEL[kind]}${known ? `. Known from: ${known}` : ''}${dagger ? ". From the client's record for this revision" : ''}.`);
+        // The status is the main mark. The tier letters and the revision dagger follow it, smaller.
+        L.push(`<td class="s-${kind}"><button type="button" tabindex="-1" disabled data-mark="${text}" aria-label="${label}" title="${label}"><span class="mark">${mark || '—'}</span><span class="status-word"> ${STATUS_LABEL[kind]}</span>${tiers ? `<span class="tiers">${tiers}</span>` : ''}${dagger ? '<span class="tiers">†</span>' : ''}</button></td>`);
+      }
+      L.push('</tr>');
+    }
+    L.push('</tbody>');
+  }
+  L.push('</table></div>');
+  return L.join('\n');
+}
+
 /** The matrix: capabilities down, registry entries across. */
 export function matrixPage(index, { origin, views = [index.revision], omitted = [], credit, interactive = false }) {
   const columns = index.subjects.filter((s) => s.registry);
@@ -255,17 +309,21 @@ export function matrixPage(index, { origin, views = [index.revision], omitted = 
   } else {
     L.push(`A cell is the status the registry records, then the tiers it is known from: **R** read, **V** verified, **O** observed, **D** declared. ● full, ◐ partial, ◇ opt-in, ○ unsupported, · untested. ${NO_STATUS_MARK} means there is evidence and the registry records no status. An empty cell means nothing is recorded, which is not the same as unsupported.`, '');
   }
-  L.push(`| Capability | Since | ${columns.map((s) => `[${cellText(s.title)}](${local(s.page, origin)})${s.revision < index.revision ? ' *' : ''}`).join(' | ')} |`);
-  L.push(`|---|---|${columns.map(() => '---').join('|')}|`);
-  for (const cap of index.capabilities) {
-    const row = columns.map((s) => {
-      const c = cap.subjects[s.id];
-      if (!c || (c.status === undefined && !c.tiers.length)) return '';
-      return `${STATUS_MARK[c.status] ?? NO_STATUS_MARK} ${c.tiers.map((t) => TIER_LETTER[t]).join('')}${c.revisionRecord ? ' †' : ''}`.trim();
-    });
-    L.push(`| ${link(cap)} | ${cap.lifecycle?.introducedIn ? code(cap.lifecycle.introducedIn) : ''} | ${row.join(' | ')} |`);
+  if (interactive) {
+    L.push(matrixTableHtml(index, { origin }), '');
+  } else {
+    // One table per group, so each stays a valid Markdown table under its heading.
+    L.push('## Matrix', '');
+    for (const g of matrixGroups(index.capabilities)) {
+      L.push(`### ${g.label}`, '');
+      L.push(`| Capability | Since | ${columns.map((s) => columnHead(s, index, origin)).join(' | ')} |`);
+      L.push(`|---|---|${columns.map(() => '---').join('|')}|`);
+      for (const cap of g.capabilities) {
+        L.push(`| ${link(cap)} | ${cap.lifecycle?.introducedIn ? code(cap.lifecycle.introducedIn) : ''} | ${columns.map((s) => matrixCell(cap.subjects[s.id]).text).join(' | ')} |`);
+      }
+      L.push('');
+    }
   }
-  L.push('');
   if (others.length && baseline) {
     L.push('## Evidence without a registry entry', '');
     L.push('These have probe records or telemetry and no researched entry yet, so they are not columns above. They appear on the page of each capability they have evidence for.', '');
