@@ -1362,6 +1362,86 @@
           "tier": "verified",
           "at": "2026-07-28",
           "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.app_only",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.app_only",
+          "note": "tool not offered to the model",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "app_only",
+            "api": "chat",
+            "toolOffered": false,
+            "toolCalled": false,
+            "resultSentToModel": false,
+            "form": "unknown",
+            "markers": [],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "notes": [],
+            "finalText": "PROBE_TOOL_NOT_OFFERED: list_functions did not list probe_app_only among: "
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 515,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.app_only",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.app_only",
+          "note": "tool not offered to the model",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "app_only",
+            "api": "chat",
+            "toolOffered": false,
+            "toolCalled": false,
+            "resultSentToModel": false,
+            "form": "unknown",
+            "markers": [],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "notes": [],
+            "finalText": "PROBE_TOOL_NOT_OFFERED: list_functions did not list probe_app_only among: "
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 403,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
           "date": "2026-11-26",
           "scenario": "tools.result.app_only",
           "clientVersion": "1.61.0",
@@ -1876,6 +1956,198 @@
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.audience_user",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.audience_user",
+          "note": "[…] content only (1x, as text); user-only block did not reach the model; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "audience_user",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_audience_user)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Shown to the user only MARK_USER_5a1d",
+                  "annotations": {
+                    "audience": [
+                      "user"
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 527,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.audience_user",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.audience_user",
+          "note": "[…] content only (1x, as text); user-only block did not reach the model; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "audience_user",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_audience_user)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Shown to the user only MARK_USER_5a1d",
+                  "annotations": {
+                    "audience": [
+                      "user"
+                    ]
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 412,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -2434,6 +2706,108 @@
           "tier": "verified",
           "at": "2026-07-28",
           "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.empty_object",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.empty_object",
+          "note": "\"…\" no marker reached the model; payload: \"Result: \\\"\\\"\"; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "empty_object",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_empty_object)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"\"",
+            "payloadBytes": 10,
+            "form": "text",
+            "markers": [],
+            "placeholder": "Result: \"\"",
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "raw",
+            "sentResult": {
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 535,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.empty_object",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.empty_object",
+          "note": "\"…\" no marker reached the model; payload: \"Result: \\\"\\\"\"; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "empty_object",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_empty_object)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"\"",
+            "payloadBytes": 10,
+            "form": "text",
+            "markers": [],
+            "placeholder": "Result: \"\"",
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "raw",
+            "sentResult": {
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 375,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
           "date": "2026-11-26",
           "scenario": "tools.result.empty_object",
           "clientVersion": "1.61.0",
@@ -2848,6 +3222,134 @@
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.large",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.large",
+          "note": "[…] content only (1x, as text); large result intact: 41006 bytes reached the model (the fixture's content text is 40996 bytes); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "large",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_large)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"MARK_LARGE_START_e2c4 MARK_CONTENT_7f3a Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result  ... [37006 chars omitted] ... e cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap.  MARK_LARGE_END_e2c4\"",
+            "payloadBytes": 41006,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "largeStart",
+                "count": 1,
+                "firstIndex": 9
+              },
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 31
+              },
+              {
+                "marker": "largeEnd",
+                "count": 1,
+                "firstIndex": 40986
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": "<large; see wire.jsonl>",
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 573,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.large",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.large",
+          "note": "[…] content only (1x, as text); large result intact: 41006 bytes reached the model (the fixture's content text is 40996 bytes); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "large",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_large)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"MARK_LARGE_START_e2c4 MARK_CONTENT_7f3a Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result  ... [37006 chars omitted] ... e cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap.  MARK_LARGE_END_e2c4\"",
+            "payloadBytes": 41006,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "largeStart",
+                "count": 1,
+                "firstIndex": 9
+              },
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 31
+              },
+              {
+                "marker": "largeEnd",
+                "count": 1,
+                "firstIndex": 40986
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": "<large; see wire.jsonl>",
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 450,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -3344,6 +3846,146 @@
             "serverMode": "raw",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.no_content_key",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.no_content_key",
+          "note": "\"…\" no marker reached the model; payload: \"Result: \\\"\\\"\"; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "no_content_key",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_no_content_key)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"\"",
+            "payloadBytes": 10,
+            "form": "text",
+            "markers": [],
+            "placeholder": "Result: \"\"",
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "raw",
+            "sentResult": {
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 548,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.no_content_key",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.no_content_key",
+          "note": "\"…\" no marker reached the model; payload: \"Result: \\\"\\\"\"; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "no_content_key",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_no_content_key)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"\"",
+            "payloadBytes": 10,
+            "form": "text",
+            "markers": [],
+            "placeholder": "Result: \"\"",
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "raw",
+            "sentResult": {
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 378,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -3882,6 +4524,150 @@
           "tier": "verified",
           "at": "2026-07-28",
           "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.is_error",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.is_error",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "is_error",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_is_error)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Error: Error: Tool probe__probe_is_error failed: \"Lookup failed MARK_CONTENT_7f3a\" (native)",
+            "payloadBytes": 91,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 64
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Lookup failed MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "error": "rate limited MARK_SC_91be"
+              },
+              "isError": true,
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 534,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.is_error",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.is_error",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "is_error",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_is_error)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Error: Error: Tool 127_0_0_1_37525_mcp__probe_is_error failed: \"Lookup failed MARK_CONTENT_7f3a\" (native)",
+            "payloadBytes": 105,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 78
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Lookup failed MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "error": "rate limited MARK_SC_91be"
+              },
+              "isError": true,
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 420,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
           "date": "2026-11-26",
           "scenario": "tools.result.is_error",
           "clientVersion": "1.61.0",
@@ -4408,6 +5194,146 @@
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.meta_only",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.meta_only",
+          "note": "[…] content only (1x, as text, _meta did not reach the model); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "meta_only",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_meta_only)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "_meta": {
+                "probe/trace": "trace MARK_META_4d2e",
+                "probe/source": "fixture",
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 537,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.meta_only",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.meta_only",
+          "note": "[…] content only (1x, as text, _meta did not reach the model); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "meta_only",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_meta_only)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "_meta": {
+                "probe/trace": "trace MARK_META_4d2e",
+                "probe/source": "fixture",
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 428,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -5004,6 +5930,184 @@
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.with_meta",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.with_meta",
+          "note": "[…] content only (1x, as text, _meta did not reach the model); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "with_meta",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_with_meta)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "_meta": {
+                "probe/trace": "trace MARK_META_4d2e",
+                "probe/source": "fixture",
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 566,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.with_meta",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.with_meta",
+          "note": "[…] content only (1x, as text, _meta did not reach the model); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "with_meta",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_with_meta)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "_meta": {
+                "probe/trace": "trace MARK_META_4d2e",
+                "probe/source": "fixture",
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              },
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 444,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -5678,6 +6782,182 @@
           "tier": "verified",
           "at": "2026-07-28",
           "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.mirror",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.mirror",
+          "note": "payload once (as json); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "mirror",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_mirror)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: {\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}",
+            "payloadBytes": 222,
+            "form": "json",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 64
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name",
+              "client prefixed the payload with a header: \"Result:\""
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 541,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.mirror",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.mirror",
+          "note": "payload once (as json); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "mirror",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_mirror)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: {\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}",
+            "payloadBytes": 222,
+            "form": "json",
+            "markers": [
+              {
+                "marker": "sc",
+                "count": 1,
+                "firstIndex": 64
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name",
+              "client prefixed the payload with a header: \"Result:\""
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 411,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
           "date": "2026-11-26",
           "scenario": "tools.result.mirror",
           "clientVersion": "1.61.0",
@@ -6262,6 +7542,144 @@
           "tier": "verified",
           "at": "2026-07-28",
           "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.sc_empty",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_empty",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "sc_empty",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_sc_empty)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {},
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 561,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.sc_empty",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_empty",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "sc_empty",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_sc_empty)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {},
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 435,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
           "date": "2026-11-26",
           "scenario": "tools.result.sc_empty",
           "clientVersion": "1.61.0",
@@ -6750,6 +8168,132 @@
           "tier": "verified",
           "at": "2026-07-28",
           "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.sc_null",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_null",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "sc_null",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_sc_null)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "raw",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": null,
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 559,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.sc_null",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_null",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "sc_null",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_sc_null)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "raw",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": null,
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 401,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
           "date": "2026-11-26",
           "scenario": "tools.result.sc_null",
           "clientVersion": "1.61.0",
@@ -7208,6 +8752,132 @@
             "serverMode": "raw",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.sc_string",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_string",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "sc_string",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_sc_string)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "raw",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": "three issues MARK_SC_91be",
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 526,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.sc_string",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_string",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "sc_string",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_sc_string)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "raw",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": "three issues MARK_SC_91be",
+              "resultType": "complete"
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 399,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -7728,6 +9398,160 @@
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.structured_only",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.structured_only",
+          "note": "\"…\" no marker reached the model; payload: \"Result: \\\"\\\"\"; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "structured_only",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_structured_only)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"\"",
+            "payloadBytes": 10,
+            "form": "text",
+            "markers": [],
+            "placeholder": "Result: \"\"",
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 539,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.structured_only",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.structured_only",
+          "note": "\"…\" no marker reached the model; payload: \"Result: \\\"\\\"\"; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "structured_only",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_structured_only)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"\"",
+            "payloadBytes": 10,
+            "form": "text",
+            "markers": [],
+            "placeholder": "Result: \"\"",
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 427,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -8344,6 +10168,180 @@
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.summary_and_data",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.summary_and_data",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "summary_and_data",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_summary_and_data)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 530,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.summary_and_data",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.summary_and_data",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "summary_and_data",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_summary_and_data)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 462,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -9010,6 +11008,180 @@
           "tier": "verified",
           "at": "2026-07-28",
           "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.schema_match",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.schema_match",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "schema_match",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_schema_match)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 525,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.schema_match",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.schema_match",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "schema_match",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_schema_match)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 419,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
           "date": "2026-11-26",
           "scenario": "tools.result.schema_match",
           "clientVersion": "1.61.0",
@@ -9596,6 +11768,148 @@
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.schema_mismatch",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.schema_mismatch",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "schema_mismatch",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_schema_mismatch)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "wrong": "not issues MARK_SC_91be"
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 538,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.schema_mismatch",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.schema_mismatch",
+          "note": "[…] content only (1x, as text); called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "schema_mismatch",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_schema_mismatch)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                }
+              ],
+              "structuredContent": {
+                "wrong": "not issues MARK_SC_91be"
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 749,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
@@ -10236,6 +12550,192 @@
             "serverMode": "sdk",
             "eraPolicy": "both",
             "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.with_image",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.with_image",
+          "note": "[…] content only (1x, as text); image dropped; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "with_image",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_with_image)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "image": "absent",
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                },
+                {
+                  "type": "image",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+                  "mimeType": "image/png"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 527,
+            "transport": "stdio",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tools.result.with_image",
+          "clientVersion": "1.62.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.62.0/code-mode/both-http/tools.result.with_image",
+          "note": "[…] content only (1x, as text); image dropped; called through execute_javascript, the client named the tool to the model outside the tool list",
+          "observation": {
+            "type": "tools.result",
+            "fixture": "with_image",
+            "api": "chat",
+            "toolOffered": true,
+            "offeredAs": "execute_javascript (indirect: probe_with_image)",
+            "toolNamedBy": "client",
+            "toolCalled": true,
+            "resultSentToModel": true,
+            "payloadExcerpt": "Result: \"Found 3 open issues MARK_CONTENT_7f3a\"",
+            "payloadBytes": 47,
+            "form": "text",
+            "markers": [
+              {
+                "marker": "content",
+                "count": 1,
+                "firstIndex": 29
+              }
+            ],
+            "image": "absent",
+            "negotiatedRevision": "2026-07-28",
+            "serverMode": "sdk",
+            "sentResult": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Found 3 open issues MARK_CONTENT_7f3a"
+                },
+                {
+                  "type": "image",
+                  "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+                  "mimeType": "image/png"
+                }
+              ],
+              "structuredContent": {
+                "issues": [
+                  {
+                    "id": 101,
+                    "title": "Login button unresponsive MARK_SC_91be",
+                    "state": "open"
+                  },
+                  {
+                    "id": 102,
+                    "title": "Dark mode flickers on load",
+                    "state": "open"
+                  },
+                  {
+                    "id": 103,
+                    "title": "Export CSV drops header row",
+                    "state": "open"
+                  }
+                ]
+              },
+              "resultType": "complete",
+              "_meta": {
+                "io.modelcontextprotocol/serverInfo": {
+                  "name": "canimcp-probe-fixture",
+                  "version": "0.1.0"
+                }
+              }
+            },
+            "sentUnchanged": true,
+            "notes": [
+              "fixture tool reached through another tool, not offered to the model by name"
+            ],
+            "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 438,
+            "transport": "http",
+            "serverMode": "sdk",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         },
         {
