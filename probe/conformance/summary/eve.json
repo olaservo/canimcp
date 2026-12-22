@@ -165,8 +165,10 @@
       "verdict": "fail",
       "clientExitCode": 0,
       "passed": 4,
-      "failed": 1,
-      "failedChecks": [
+      "failed": 0,
+      "failedChecks": [],
+      "warned": 1,
+      "warnedChecks": [
         "sep-2575-client-retry-supported-version"
       ],
       "capabilities": [
@@ -288,9 +290,12 @@
       "verdict": "fail",
       "clientExitCode": 124,
       "passed": 1,
-      "failed": 2,
+      "failed": 1,
       "failedChecks": [
-        "client-sse-retry-timing",
+        "client-sse-retry-timing"
+      ],
+      "warned": 1,
+      "warnedChecks": [
         "client-sse-last-event-id"
       ],
       "capabilities": [

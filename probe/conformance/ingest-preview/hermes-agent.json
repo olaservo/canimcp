@@ -582,7 +582,7 @@
           "configKind": "setting",
           "platform": "windows",
           "artifact": "probe/conformance/summary/hermes-agent.json",
-          "note": "conformance request-metadata at 2026-07-28: 2/4 checks pass; failed sep-2575-client-populates-meta, sep-2575-client-sends-client-info",
+          "note": "conformance request-metadata at 2026-07-28: 2/4 checks pass; failed sep-2575-client-populates-meta; warned sep-2575-client-sends-client-info",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",

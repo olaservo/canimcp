@@ -12,6 +12,7 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { summaryFilename } from './summary-filename.mjs';
+import { tally, tallyText } from './check-tally.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, '../..');
@@ -79,6 +80,7 @@ function capabilityFor(checkId, scenario) {
 }
 
 // Status per (run, capability): checks that decide something are SUCCESS, FAILURE and WARNING.
+// A warning is counted and worded on its own. It still keeps a run from full, as a failure does.
 // A run whose client exited non-zero after passing its checks is incomplete, unless the suite accepted the exit.
 const rows = [];
 const evidence = {};
@@ -98,15 +100,17 @@ for (const run of raw.runs) {
     }
     (byCap[cap] ??= []).push(c);
   }
+  const counts = tally(scored);
   const row = {
     scenario: run.scenario,
     specVersion: run.specVersion,
     forced: run.forced,
     verdict: run.verdict,
     clientExitCode: run.clientExitCode,
-    passed: scored.filter((c) => c.status === 'SUCCESS').length,
-    failed: scored.filter((c) => c.status !== 'SUCCESS').length,
-    failedChecks: scored.filter((c) => c.status !== 'SUCCESS').map((c) => c.id),
+    passed: counts.passed,
+    failed: counts.failed.length,
+    failedChecks: counts.failed,
+    ...(counts.warned.length ? { warned: counts.warned.length, warnedChecks: counts.warned } : {}),
     ...(untestable.length ? { notTestable: untestable.map((c) => c.id) } : {}),
     capabilities: Object.keys(byCap),
   };
@@ -122,10 +126,8 @@ for (const run of raw.runs) {
     // Negative auth scenarios expect the client to abort; the suite then passes the run despite the exit code.
     const exitOk = run.cliExit === 0 || (run.clientExitCode === 0 && !run.clientTimedOut);
     const status = okPositive === 0 ? undefined : ok === checks.length && exitOk ? 'full' : 'partial';
-    const failedIds = checks.filter((c) => c.status !== 'SUCCESS').map((c) => c.id);
     const note =
-      `conformance ${run.scenario} at ${run.specVersion}${run.forced ? ' (forced)' : ''}: ${ok}/${checks.length} checks pass` +
-      (failedIds.length ? `; failed ${failedIds.join(', ')}` : '') +
+      `conformance ${run.scenario} at ${run.specVersion}${run.forced ? ' (forced)' : ''}: ${tallyText(tally(checks))}` +
       (ok > 0 && okPositive === 0 ? '; only absence checks passed, which a client that ignores the feature also passes' : '') +
       (exitOk ? '' : `; client exited ${run.clientTimedOut ? 'by timeout' : run.clientExitCode}`);
     (evidence[cap] ??= []).push({
