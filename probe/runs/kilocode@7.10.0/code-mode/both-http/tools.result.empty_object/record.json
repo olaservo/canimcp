@@ -1,0 +1,50 @@
+{
+  "client": "kilocode",
+  "capability": "tools.result.content",
+  "scenario": "tools.result.empty_object",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "tools.result.empty_object",
+    "clientVersion": "7.10.0",
+    "config": "code-mode",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/kilocode@7.10.0/code-mode/both-http/tools.result.empty_object",
+    "note": "\"…\" no marker reached the model; payload: \"null\"; called through execute, the client named the tool to the model outside the tool list",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "empty_object",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "execute (indirect: probe_empty_object)",
+      "toolNamedBy": "client",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "null",
+      "payloadBytes": 4,
+      "form": "text",
+      "markers": [],
+      "placeholder": "null",
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "raw",
+      "sentResult": {},
+      "sentUnchanged": true,
+      "notes": [
+        "fixture tool reached through another tool, not offered to the model by name"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 14255,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

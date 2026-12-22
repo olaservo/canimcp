@@ -1,0 +1,58 @@
+{
+  "client": "kilocode",
+  "capability": "tools.result.structuredContent",
+  "scenario": "tools.result.sc_null",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "tools.result.sc_null",
+    "clientVersion": "7.10.0",
+    "config": "code-mode",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/kilocode@7.10.0/code-mode/both-stdio/tools.result.sc_null",
+    "note": "\"…\" no marker reached the model; payload: \"[\\n  {\\n    \\\"expected\\\": \\\"record\\\",\\n    \\\"code\\\": \\\"invalid_type\\\",\\n    \\\"path\\\": [\\n      \"; called through execute, the client named the tool to the model outside the tool list",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "sc_null",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "execute (indirect: probe_sc_null)",
+      "toolNamedBy": "client",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[\n  {\n    \"expected\": \"record\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"structuredContent\"\n    ],\n    \"message\": \"Invalid input: expected record, received null\"\n  }\n]",
+      "payloadBytes": 175,
+      "form": "json",
+      "markers": [],
+      "placeholder": "[\n  {\n    \"expected\": \"record\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"structuredContent\"\n    ],\n    \"message\": \"Invalid input: expected record, received null\"\n  }\n]",
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "raw",
+      "sentResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 3 open issues MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": null
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "fixture tool reached through another tool, not offered to the model by name"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 14313,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

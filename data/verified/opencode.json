@@ -5,9 +5,462 @@
   "title": "opencode",
   "versions": [
     "0.0.0-82d8fc5",
-    "2.4.5"
+    "2.4.5",
+    "2.6.7"
   ],
   "capabilities": {
+    "apps": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "apps.view_tool",
+          "clientVersion": "2.6.7",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/apps.view_tool",
+          "note": "not declared; tool called; view not read",
+          "observation": {
+            "type": "extension",
+            "target": "apps",
+            "extension": "io.modelcontextprotocol/ui",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3436,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "apps.view_tool",
+          "clientVersion": "2.6.7",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/default/both-http/apps.view_tool",
+          "note": "not declared; tool called; view not read",
+          "observation": {
+            "type": "extension",
+            "target": "apps",
+            "extension": "io.modelcontextprotocol/ui",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2468,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "apps.view_tool",
+          "clientVersion": "2.6.7",
+          "config": "flags-all",
+          "configKind": "setting",
+          "build": {
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/flags-all/both-stdio/apps.view_tool",
+          "note": "declared; tool called; view not read",
+          "observation": {
+            "type": "extension",
+            "target": "apps",
+            "extension": "io.modelcontextprotocol/ui",
+            "declared": true,
+            "declaredSettings": {
+              "mimeTypes": [
+                "text/html;profile=mcp-app"
+              ]
+            },
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3327,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "apps.view_tool",
+          "clientVersion": "2.6.7",
+          "config": "flags-all",
+          "configKind": "setting",
+          "build": {
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/flags-all/both-http/apps.view_tool",
+          "note": "declared; tool called; view not read",
+          "observation": {
+            "type": "extension",
+            "target": "apps",
+            "extension": "io.modelcontextprotocol/ui",
+            "declared": true,
+            "declaredSettings": {
+              "mimeTypes": [
+                "text/html;profile=mcp-app"
+              ]
+            },
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2987,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        }
+      ]
+    },
+    "events.poll": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.poll.one_event",
+          "clientVersion": "2.6.7",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/events.poll.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-poll",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 7102,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.poll.one_event",
+          "clientVersion": "2.6.7",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/default/both-http/events.poll.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-poll",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6721,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.poll.one_event",
+          "clientVersion": "2.6.7",
+          "config": "flags-all",
+          "configKind": "setting",
+          "build": {
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/flags-all/both-stdio/events.poll.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-poll",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6210,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.poll.one_event",
+          "clientVersion": "2.6.7",
+          "config": "flags-all",
+          "configKind": "setting",
+          "build": {
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/flags-all/both-http/events.poll.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-poll",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 7045,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        }
+      ]
+    },
+    "events.push": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.push.one_event",
+          "clientVersion": "2.6.7",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/events.push.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-push",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5065,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.push.one_event",
+          "clientVersion": "2.6.7",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/default/both-http/events.push.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-push",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5029,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.push.one_event",
+          "clientVersion": "2.6.7",
+          "config": "flags-all",
+          "configKind": "setting",
+          "build": {
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/flags-all/both-stdio/events.push.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-push",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6329,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.push.one_event",
+          "clientVersion": "2.6.7",
+          "config": "flags-all",
+          "configKind": "setting",
+          "build": {
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/flags-all/both-http/events.push.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-push",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6367,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        }
+      ]
+    },
     "protocol.initializeHandshake": {
       "evidence": [
         {
@@ -1354,7 +1807,7 @@
           "at": "2025-06-18",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/initialize",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -1378,7 +1831,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2231,
+            "durationMs": 2723,
             "checks": [
               {
                 "id": "mcp-client-initialization",
@@ -1393,7 +1846,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/initialize",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -1417,7 +1870,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2204,
+            "durationMs": 2717,
             "checks": [
               {
                 "id": "mcp-client-initialization",
@@ -1495,6 +1948,82 @@
             "timedOut": false,
             "durationMs": 2084,
             "checks": [
+              {
+                "id": "mcp-client-initialization",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/initialize",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance initialize at 2025-06-18: 2/2 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3640,
+            "checks": [
+              {
+                "id": "mcp-client-initialization",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "mcp-client-initialization",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/initialize",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance initialize at 2025-11-25: 2/2 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3576,
+            "checks": [
+              {
+                "id": "mcp-client-initialization",
+                "status": "SUCCESS"
+              },
               {
                 "id": "mcp-client-initialization",
                 "status": "SUCCESS"
@@ -1878,7 +2407,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/request-metadata",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -1902,7 +2431,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2147,
+            "durationMs": 2217,
             "checks": [
               {
                 "id": "sep-2575-client-retry-supported-version",
@@ -1947,6 +2476,194 @@
                 "status": "SUCCESS"
               }
             ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/request-metadata",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance request-metadata at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4855,
+            "checks": [
+              {
+                "id": "sep-2575-client-retry-supported-version",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tasks": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "2.6.7",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/tasks.working_then_completed",
+          "note": "not declared; client sent no tasks method; the server answered the call without a task",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": [
+              "the call was answered with an ordinary result, since the client did not declare tasks on it"
+            ]
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3405,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "2.6.7",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/default/both-http/tasks.working_then_completed",
+          "note": "not declared; client sent no tasks method; the server answered the call without a task",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": [
+              "the call was answered with an ordinary result, since the client did not declare tasks on it"
+            ]
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2987,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "2.6.7",
+          "config": "flags-all",
+          "configKind": "setting",
+          "build": {
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/flags-all/both-stdio/tasks.working_then_completed",
+          "note": "not declared; client sent no tasks method; the server answered the call without a task",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": [
+              "the call was answered with an ordinary result, since the client did not declare tasks on it"
+            ]
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3719,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "2.6.7",
+          "config": "flags-all",
+          "configKind": "setting",
+          "build": {
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/opencode@2.6.7/flags-all/both-http/tasks.working_then_completed",
+          "note": "not declared; client sent no tasks method; the server answered the call without a task",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": [
+              "the call was answered with an ordinary result, since the client did not declare tasks on it"
+            ]
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3199,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         }
       ]
@@ -24296,7 +25013,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/elicitation-sep1034-client-defaults",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -24320,7 +25037,7 @@
             "cliExit": 1,
             "exitCode": 1,
             "timedOut": false,
-            "durationMs": 2362,
+            "durationMs": 2423,
             "checks": [
               {
                 "id": "client-elicitation-sep1034-general",
@@ -24407,6 +25124,60 @@
               }
             ]
           }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/elicitation-sep1034-client-defaults",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default; client exited 1",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 1,
+            "timedOut": false,
+            "durationMs": 5159,
+            "checks": [
+              {
+                "id": "client-elicitation-sep1034-general",
+                "status": "FAILURE",
+                "errorMessage": "Expected action 'accept', got 'cancel'"
+              },
+              {
+                "id": "client-elicitation-sep1034-string-default",
+                "status": "FAILURE"
+              },
+              {
+                "id": "client-elicitation-sep1034-integer-default",
+                "status": "FAILURE"
+              },
+              {
+                "id": "client-elicitation-sep1034-number-default",
+                "status": "FAILURE"
+              },
+              {
+                "id": "client-elicitation-sep1034-enum-default",
+                "status": "FAILURE"
+              },
+              {
+                "id": "client-elicitation-sep1034-boolean-default",
+                "status": "FAILURE"
+              }
+            ]
+          }
         }
       ]
     },
@@ -24418,7 +25189,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/http-custom-headers",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -24442,7 +25213,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2375,
+            "durationMs": 2549,
             "checks": [
               {
                 "id": "sep-2243-client-supports-custom-headers",
@@ -24525,7 +25296,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/http-invalid-tool-headers",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -24549,7 +25320,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2238,
+            "durationMs": 2356,
             "checks": [
               {
                 "id": "sep-2243-client-reject-invalid-tool",
@@ -24608,7 +25379,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/http-standard-headers",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -24632,7 +25403,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2326,
+            "durationMs": 2461,
             "checks": [
               {
                 "id": "sep-2243-client-includes-standard-headers",
@@ -24890,6 +25661,232 @@
               }
             ]
           }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/http-custom-headers",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance http-custom-headers at 2026-07-28: 18/18 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4296,
+            "checks": [
+              {
+                "id": "sep-2243-client-supports-custom-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-encode-values",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-base64-unsafe",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-mirrors-designated-params",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-omit-null",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/http-invalid-tool-headers",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4051,
+            "checks": [
+              {
+                "id": "sep-2243-client-reject-invalid-tool",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-not-empty",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-primitive-only",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-primitive-only",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-primitive-only",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-primitive-only",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-unique",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-unique",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-charset",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-charset",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-charset",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-x-mcp-header-charset",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/http-standard-headers",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance http-standard-headers at 2026-07-28: 4/4 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4611,
+            "checks": [
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2243-client-includes-standard-headers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
         }
       ]
     },
@@ -24901,7 +25898,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/request-metadata",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -24925,7 +25922,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2147,
+            "durationMs": 2217,
             "checks": [
               {
                 "id": "sep-2575-http-client-sends-version-header",
@@ -24979,6 +25976,44 @@
               }
             ]
           }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/request-metadata",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance request-metadata at 2026-07-28: 2/2 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4855,
+            "checks": [
+              {
+                "id": "sep-2575-http-client-sends-version-header",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2575-http-version-header-matches-meta",
+                "status": "SUCCESS"
+              }
+            ]
+          }
         }
       ]
     },
@@ -24990,7 +26025,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sep-2322-client-request-state",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -25014,7 +26049,7 @@
             "cliExit": 1,
             "exitCode": 1,
             "timedOut": false,
-            "durationMs": 2375,
+            "durationMs": 2469,
             "checks": [
               {
                 "id": "sep-2322-client-request-state-echoed",
@@ -25065,6 +26100,52 @@
             "exitCode": 1,
             "timedOut": false,
             "durationMs": 2374,
+            "checks": [
+              {
+                "id": "sep-2322-client-request-state-echoed",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2322-client-jsonrpc-id-different",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2322-client-no-state-omitted",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "sep-2322-client-parallel-isolation",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "partial",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2322-client-request-state",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2322-client-request-state at 2026-07-28: 4/4 checks pass; client exited 1",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 1,
+            "timedOut": false,
+            "durationMs": 5151,
             "checks": [
               {
                 "id": "sep-2322-client-request-state-echoed",
@@ -25094,7 +26175,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sep-2322-client-request-state",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -25118,7 +26199,7 @@
             "cliExit": 1,
             "exitCode": 1,
             "timedOut": false,
-            "durationMs": 2375,
+            "durationMs": 2469,
             "checks": [
               {
                 "id": "sep-2322-default-result-type-complete",
@@ -25163,6 +26244,39 @@
               }
             ]
           }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2322-client-request-state",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes; client exited 1",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 1,
+            "timedOut": false,
+            "durationMs": 5151,
+            "checks": [
+              {
+                "id": "sep-2322-default-result-type-complete",
+                "status": "SUCCESS"
+              }
+            ]
+          }
         }
       ]
     },
@@ -25173,7 +26287,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sep-2640-client-no-prefetch",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -25197,7 +26311,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2159,
+            "durationMs": 2714,
             "checks": [
               {
                 "id": "sep-2640-host-no-prefetch",
@@ -25211,7 +26325,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sep-2640-client-no-prefetch",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -25235,10 +26349,514 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2136,
+            "durationMs": 2792,
             "checks": [
               {
                 "id": "sep-2640-host-no-prefetch",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-digest",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-digest at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5878,
+            "checks": [
+              {
+                "id": "sep-2640-host-verify-digest",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-digest",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-digest at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5328,
+            "checks": [
+              {
+                "id": "sep-2640-host-verify-digest",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-frontmatter",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-frontmatter at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5486,
+            "checks": [
+              {
+                "id": "sep-2640-host-frontmatter-comparison",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-frontmatter",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-frontmatter at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5111,
+            "checks": [
+              {
+                "id": "sep-2640-host-frontmatter-comparison",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-size",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-size at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5165,
+            "checks": [
+              {
+                "id": "sep-2640-host-size-mismatch-failure",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-size",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-size at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4729,
+            "checks": [
+              {
+                "id": "sep-2640-host-size-mismatch-failure",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-no-prefetch",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2640-client-no-prefetch at 2025-11-25 (forced): 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3637,
+            "checks": [
+              {
+                "id": "sep-2640-host-no-prefetch",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-no-prefetch",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2640-client-no-prefetch at 2026-07-28 (forced): 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3662,
+            "checks": [
+              {
+                "id": "sep-2640-host-no-prefetch",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-digest",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2640-client-verify-digest at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6612,
+            "checks": [
+              {
+                "id": "sep-2640-host-verify-digest",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-digest",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2640-client-verify-digest at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6560,
+            "checks": [
+              {
+                "id": "sep-2640-host-verify-digest",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-frontmatter",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2640-client-verify-frontmatter at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6763,
+            "checks": [
+              {
+                "id": "sep-2640-host-frontmatter-comparison",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-frontmatter",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2640-client-verify-frontmatter at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6825,
+            "checks": [
+              {
+                "id": "sep-2640-host-frontmatter-comparison",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-size",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2640-client-verify-size at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6433,
+            "checks": [
+              {
+                "id": "sep-2640-host-size-mismatch-failure",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-size",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sep-2640-client-verify-size at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6335,
+            "checks": [
+              {
+                "id": "sep-2640-host-size-mismatch-failure",
                 "status": "SUCCESS"
               }
             ]
@@ -25254,7 +26872,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sse-retry",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -25278,7 +26896,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2823,
+            "durationMs": 2929,
             "checks": [
               {
                 "id": "client-sse-graceful-reconnect",
@@ -25340,6 +26958,48 @@
               }
             ]
           }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sse-retry",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance sse-retry at 2025-11-25: 3/3 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5627,
+            "checks": [
+              {
+                "id": "client-sse-graceful-reconnect",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "client-sse-retry-timing",
+                "status": "SUCCESS"
+              },
+              {
+                "id": "client-sse-last-event-id",
+                "status": "SUCCESS"
+              }
+            ]
+          }
         }
       ]
     },
@@ -25351,7 +27011,7 @@
           "at": "2025-06-18",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/tools_call",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -25375,7 +27035,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2471,
+            "durationMs": 2957,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -25390,7 +27050,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/tools_call",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -25414,7 +27074,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2474,
+            "durationMs": 2550,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -25429,7 +27089,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/tools_call",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -25453,7 +27113,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2383,
+            "durationMs": 2441,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -25568,6 +27228,108 @@
             "exitCode": 0,
             "timedOut": false,
             "durationMs": 2336,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3821,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5219,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "2.6.7",
+          "config": "codemode-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode@2.6.7.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs opencode (profile config codemode-off; npm @opencode/cli 2.6.7), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5075,
             "checks": [
               {
                 "id": "tool-add-numbers",

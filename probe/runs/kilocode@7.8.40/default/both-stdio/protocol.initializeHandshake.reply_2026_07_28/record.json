@@ -4,7 +4,6 @@
   "scenario": "protocol.initializeHandshake.reply_2026_07_28",
   "evidence": {
     "tier": "verified",
-    "at": "2026-07-28",
     "source": "canimcp-probe",
     "date": "2026-11-28",
     "scenario": "protocol.initializeHandshake.reply_2026_07_28",
@@ -33,7 +32,6 @@
       "requestMetaVersions": [],
       "headerVersions": [],
       "toolCalled": false,
-      "negotiatedRevision": "2026-07-28",
       "notes": []
     }
   },

@@ -1,0 +1,41 @@
+{
+  "client": "ts-sdk-client",
+  "capability": "tasks",
+  "scenario": "tasks.working_then_completed",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "tasks.working_then_completed",
+    "clientVersion": "2.6.0",
+    "config": "legacy",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/ts-sdk-client@2.6.0/legacy/both-stdio/tasks.working_then_completed",
+    "note": "not declared; client sent no tasks method; the server answered the call without a task",
+    "observation": {
+      "type": "extension",
+      "target": "tasks",
+      "extension": "io.modelcontextprotocol/tasks",
+      "declared": false,
+      "methods": {},
+      "received": {},
+      "toolCalled": true,
+      "payloadReachedHost": false,
+      "negotiatedRevision": "2025-11-25",
+      "notes": [
+        "the call was answered with an ordinary result, since the client did not declare tasks on it"
+      ]
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 463,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "client": "kilocode",
+  "capability": "events.poll",
+  "scenario": "events.poll.one_event",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "events.poll.one_event",
+    "clientVersion": "7.10.0",
+    "config": "code-mode",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/kilocode@7.10.0/code-mode/both-stdio/events.poll.one_event",
+    "note": "not declared; client sent no events method; the server sent no event",
+    "observation": {
+      "type": "extension",
+      "target": "events-poll",
+      "extension": "io.modelcontextprotocol/events",
+      "declared": false,
+      "methods": {},
+      "received": {},
+      "toolCalled": true,
+      "payloadReachedModel": false,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 17974,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

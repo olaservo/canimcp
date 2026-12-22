@@ -1,0 +1,42 @@
+{
+  "models": {
+    "providers": {
+      "probe": {
+        "baseUrl": "http://127.0.0.1:42095/v1",
+        "api": "openai-completions",
+        "apiKey": "probe",
+        "models": [
+          {
+            "id": "gpt-probe",
+            "name": "gpt-probe",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 16384
+          }
+        ]
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "probe": {
+        "url": "http://127.0.0.1:46133/mcp",
+        "transport": "streamable-http",
+        "connectionTimeoutMs": 60000
+      }
+    },
+    "apps": {
+      "enabled": true
+    }
+  }
+}

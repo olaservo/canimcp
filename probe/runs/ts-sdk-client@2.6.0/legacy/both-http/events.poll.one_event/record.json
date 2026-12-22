@@ -1,0 +1,39 @@
+{
+  "client": "ts-sdk-client",
+  "capability": "events.poll",
+  "scenario": "events.poll.one_event",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "events.poll.one_event",
+    "clientVersion": "2.6.0",
+    "config": "legacy",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/ts-sdk-client@2.6.0/legacy/both-http/events.poll.one_event",
+    "note": "not declared; client sent no events method; the server sent no event",
+    "observation": {
+      "type": "extension",
+      "target": "events-poll",
+      "extension": "io.modelcontextprotocol/events",
+      "declared": false,
+      "methods": {},
+      "received": {},
+      "toolCalled": true,
+      "payloadReachedHost": false,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 285,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

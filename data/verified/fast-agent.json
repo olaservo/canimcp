@@ -4,9 +4,468 @@
   "registryId": "fast-agent",
   "title": "fast-agent",
   "versions": [
-    "0.10.53"
+    "0.10.53",
+    "0.11.0"
   ],
   "capabilities": {
+    "apps": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "apps.view_tool",
+          "clientVersion": "0.11.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/default/both-stdio/apps.view_tool",
+          "note": "not declared; tool called; view read from the server",
+          "observation": {
+            "type": "extension",
+            "target": "apps",
+            "extension": "io.modelcontextprotocol/ui",
+            "declared": false,
+            "methods": {
+              "resources/read": 1
+            },
+            "received": {},
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4114,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "apps.view_tool",
+          "clientVersion": "0.11.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/default/both-http/apps.view_tool",
+          "note": "not declared; tool called; view read from the server",
+          "observation": {
+            "type": "extension",
+            "target": "apps",
+            "extension": "io.modelcontextprotocol/ui",
+            "declared": false,
+            "methods": {
+              "resources/read": 1
+            },
+            "received": {},
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3231,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "apps.view_tool",
+          "clientVersion": "0.11.0",
+          "config": "events",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/events/both-stdio/apps.view_tool",
+          "note": "not declared; tool called; view read from the server",
+          "observation": {
+            "type": "extension",
+            "target": "apps",
+            "extension": "io.modelcontextprotocol/ui",
+            "declared": false,
+            "methods": {
+              "resources/read": 1
+            },
+            "received": {},
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5048,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "apps.view_tool",
+          "clientVersion": "0.11.0",
+          "config": "events",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/events/both-http/apps.view_tool",
+          "note": "not declared; tool called; view read from the server",
+          "observation": {
+            "type": "extension",
+            "target": "apps",
+            "extension": "io.modelcontextprotocol/ui",
+            "declared": false,
+            "methods": {
+              "resources/read": 1
+            },
+            "received": {},
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4306,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        }
+      ]
+    },
+    "events.poll": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.poll.one_event",
+          "clientVersion": "0.11.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/default/both-stdio/events.poll.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-poll",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 8654,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.poll.one_event",
+          "clientVersion": "0.11.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/default/both-http/events.poll.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-poll",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 8082,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.poll.one_event",
+          "clientVersion": "0.11.0",
+          "config": "events",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/events/both-stdio/events.poll.one_event",
+          "note": "declared; client sent events/list, events/poll ×5; server sent event in events/poll result; the event reached the model in a message",
+          "observation": {
+            "type": "extension",
+            "target": "events-poll",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "events/list": 1,
+              "events/poll": 5
+            },
+            "received": {
+              "event in events/poll result": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "message",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 8592,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.poll.one_event",
+          "clientVersion": "0.11.0",
+          "config": "events",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/events/both-http/events.poll.one_event",
+          "note": "declared; client sent events/list, events/poll ×5; server sent event in events/poll result; the event reached the model in a message",
+          "observation": {
+            "type": "extension",
+            "target": "events-poll",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "events/list": 1,
+              "events/poll": 5
+            },
+            "received": {
+              "event in events/poll result": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "message",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 8476,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        }
+      ]
+    },
+    "events.push": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.push.one_event",
+          "clientVersion": "0.11.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/default/both-stdio/events.push.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-push",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 7566,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.push.one_event",
+          "clientVersion": "0.11.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/default/both-http/events.push.one_event",
+          "note": "declared; client sent no events method; the server sent no event",
+          "observation": {
+            "type": "extension",
+            "target": "events-push",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6482,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.push.one_event",
+          "clientVersion": "0.11.0",
+          "config": "events",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/events/both-stdio/events.push.one_event",
+          "note": "declared; client sent events/list, events/stream; server sent notifications/events/active, notifications/events/event; the event reached the model in a message",
+          "observation": {
+            "type": "extension",
+            "target": "events-push",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "events/list": 1,
+              "events/stream": 1
+            },
+            "received": {
+              "notifications/events/active": 1,
+              "notifications/events/event": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "message",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 6861,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "events.push.one_event",
+          "clientVersion": "0.11.0",
+          "config": "events",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/events/both-http/events.push.one_event",
+          "note": "declared; client sent events/list, events/stream; server sent notifications/events/active, notifications/events/event; the event reached the model in a message",
+          "observation": {
+            "type": "extension",
+            "target": "events-push",
+            "extension": "io.modelcontextprotocol/events",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "events/list": 1,
+              "events/stream": 1
+            },
+            "received": {
+              "notifications/events/active": 1,
+              "notifications/events/event": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "message",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 7545,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        }
+      ]
+    },
     "protocol.initializeHandshake": {
       "evidence": [
         {
@@ -1733,6 +2192,170 @@
                 "status": "SUCCESS"
               }
             ]
+          }
+        }
+      ]
+    },
+    "tasks": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.11.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/default/both-stdio/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5399,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.11.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/default/both-http/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3620,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.11.0",
+          "config": "events",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/events/both-stdio/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5309,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-22",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.11.0",
+          "config": "events",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/fast-agent@0.11.0/events/both-http/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4947,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
           }
         }
       ]
