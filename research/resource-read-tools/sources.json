@@ -1,0 +1,15 @@
+{
+  "codex": { "commit": "dbce6dd126", "note": "codex-resource-read-tools.md", "repo": "https://github.com/openai/codex" },
+  "kilocode": { "commit": "ad34562c6c", "note": "kilocode-resource-read-tools.md", "repo": "https://github.com/Kilo-Org/kilocode" },
+  "opencode": { "commit": "626ef411be", "note": "opencode-resource-read-tools.md", "repo": "https://github.com/anomalyco/opencode" },
+  "pi-mono": { "commit": "7fd9cc8f0d", "note": "pi-mono-resource-read-tools.md", "repo": "https://github.com/earendil-works/pi" },
+  "goose": { "commit": "5e5728c80f", "note": "goose-resource-read-tools.md", "repo": "https://github.com/aaif-goose/goose" },
+  "claude-code": { "note": "claude-code-resource-read-tools.md", "observed": "2026-12-22" },
+  "hermes-agent": { "commit": "34b850e5dc", "note": "hermes-agent-resource-read-tools.md", "repo": "https://github.com/NousResearch/hermes-agent" },
+  "openclaw": { "commit": "37fc04e64d", "note": "openclaw-resource-read-tools.md", "repo": "https://github.com/openclaw/openclaw" },
+  "fast-agent": { "commit": "d21c20b2a4", "note": "fast-agent-resource-read-tools.md", "repo": "https://github.com/evalstate/fast-agent" },
+  "vscode": { "commit": "1c91914aed", "note": "vscode-resource-read-tools.md", "repo": "https://github.com/microsoft/vscode" },
+  "cline": { "commit": "9989d14323", "note": "cline-resource-read-tools.md", "repo": "https://github.com/cline/cline" },
+  "zed": { "commit": "f8d55a03a6", "note": "zed-resource-read-tools.md", "repo": "https://github.com/zed-industries/zed" },
+  "deepagents": { "commit": "5071b938ab", "note": "deepagents-resource-read-tools.md", "repo": "https://github.com/langchain-ai/deepagents" }
+}

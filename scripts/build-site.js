@@ -87,6 +87,7 @@ const h1 = (md) => (md.match(/^# (.+)$/m) || [, ''])[1].trim();
 const cardUrl = (id) => (id === 'observed' || id === 'tool-results' ? `/${id}` : `/clients/${id}`);
 const SOURCE_READS = '/tool-results/source-reads';
 const SKILL_CATALOGS = '/skill-catalogs';
+const RESOURCE_READ_TOOLS = '/resource-read-tools';
 
 /** Rewrites a source file's relative links to site paths. `from` is `cards` or `research`. */
 function siteLinks(md, from, label) {
@@ -279,6 +280,32 @@ const sourceReadExtra = { 'CHECKLIST.md': 'checklist', 'claude-tool-result-issue
   page({ url: SKILL_CATALOGS, title: h1(md), description: firstParagraph(md), md, lastmod: lastmod(dir) });
 }
 
+// Resource read tools: research/resource-read-tools/ holds one note per client.
+{
+  const dir = 'research/resource-read-tools';
+  const sources = Object.entries(readJson(dir, 'sources.json'));
+  const siteUrl = Object.fromEntries(sources.map(([name, s]) => [s.note, `${RESOURCE_READ_TOOLS}/${name}`]));
+  const links = (md, label) => md.replace(/\]\((?!https?:|mailto:|#|\/)([^)\s]+)\)/g, (_, target) => {
+    const [path, frag = ''] = target.split('#');
+    const hash = frag ? `#${frag}` : '';
+    if (siteUrl[path]) return `](${siteUrl[path]}${hash})`;
+    const note = path.match(/^\.\.\/([^/]+)\.md$/);
+    if (note && existsSync(join(root, 'research', `${note[1]}.md`))) return `](/research/${note[1]}${hash})`;
+    throw new Error(`${label}: no site path for relative link "${target}"`);
+  });
+  const rows = sources.map(([, s]) => {
+    // A closed source client has no commit, and its note records what a session showed.
+    const pin = s.commit ? `[\`${s.commit}\`](${s.repo}/commit/${s.commit})` : '';
+    const readAt = pin ? `Source read at ${pin}` : `Observed ${s.observed}`;
+    const lead = `${readAt}. [All resource read tool notes](${RESOURCE_READ_TOOLS})`;
+    const md = links(read(dir, s.note), `${dir}/${s.note}`).replace(/^(# .+)$/m, `$1\n\n${lead}`);
+    page({ url: siteUrl[s.note], title: h1(md), description: firstParagraph(md.replace(lead, '')), md, lastmod: lastmod(`${dir}/${s.note}`) });
+    return `- [${h1(md)}](${siteUrl[s.note]}): ${pin ? `read at ${pin}` : `observed ${s.observed}`}`;
+  });
+  const md = `${links(read(dir, 'README.md'), `${dir}/README.md`).trimEnd()}\n\n## Source notes\n\n${rows.join('\n')}\n`;
+  page({ url: RESOURCE_READ_TOOLS, title: h1(md), description: firstParagraph(md), md, lastmod: lastmod(dir) });
+}
+
 // Research notes.
 const assessmentOutcome = { met: 'Met', 'not-met': 'Not met' };
 function assessmentLinks(assessment) {
@@ -463,7 +490,7 @@ const RESEARCH_SECTIONS = [
     url: '/research/',
     title: 'Research notes',
     description: 'Distinctive MCP client behavior and the conditions that qualify feature support.',
-    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\nAcross clients: [Tool result handling, verified](/tool-results) · [Tool result handling, read from source](${SOURCE_READS}) · [Skill catalogs, read from source](${SKILL_CATALOGS}) · [Capabilities observed in traffic](/observed)\n\n${sections}\n`,
+    md: `# Research notes\n\n${jumpLinks}\n\n<a id="by-client"></a>\n\n[Browse by client](/clients/) · [Filter findings with a spec assessment](/research/assessments)\n\nAcross clients: [Tool result handling, verified](/tool-results) · [Tool result handling, read from source](${SOURCE_READS}) · [Skill catalogs, read from source](${SKILL_CATALOGS}) · [Resource read tools, read from source](${RESOURCE_READ_TOOLS}) · [Capabilities observed in traffic](/observed)\n\n${sections}\n`,
     lastmod: newest(pages.filter((p) => p.url.startsWith('/research/')).map((p) => p.lastmod)),
   });
 }
@@ -493,7 +520,7 @@ const registry = page({
   title: SITE_NAME,
   description: TAGLINE,
   type: 'website',
-  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Client standings](/standings) ranks clients by recorded full feature support.\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Skill catalogs, read from source](${SKILL_CATALOGS}): how clients list installed skills for the model, and what they do as the list grows.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/) covers client idiosyncrasies and nuances of feature support.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
+  md: `${read('web', 'registry.md').trimEnd()}\n\n## Clients\n\n${clientTable}\n\n## Across clients\n\n- [Client standings](/standings) ranks clients by recorded full feature support.\n- [Capabilities](/capabilities/): the matrix, ${capIndex.capabilities.length} capabilities by client, with a page per capability that has the evidence behind every cell.\n- [Tool result handling, verified](/tool-results): what reached the model when each client called a fixture tool, from ${toolResultPages.length} clients run through the probe.\n- [Skill catalogs, read from source](${SKILL_CATALOGS}): how clients list installed skills for the model, and what they do as the list grows.\n- [Resource read tools, read from source](${RESOURCE_READ_TOOLS}): which clients give the model a tool that reads an MCP resource, and what it is called.\n- [Capabilities observed in traffic](/observed): which capabilities clients declare in real traffic, by protocol revision.\n- [Research notes](/research/) covers client idiosyncrasies and nuances of feature support.\n\n## Data and schemas\n\n- [Data API](/api): the files below as an API, described by [\`/openapi.json\`](/openapi.json).\n- [MCP server](/api#mcp-server): the same data over MCP at \`${api.mcpUrl}\`, read-only, no authentication.\n- [\`/data/clients.json\`](/data/clients.json): the registry. One entry per client is at \`/data/clients/<id>.json\`, listed in [\`/data/clients/index.json\`](/data/clients/index.json).\n- [\`/data/spec-versions.json\`](/data/spec-versions.json): the lifecycle of each capability across protocol revisions.\n- \`/data/verified/<client>.json\`: the probe's records per client, listed in [\`/data/verified/index.json\`](/data/verified/index.json).\n- [\`/data/observed/hf-mcp-clients.json\`](/data/observed/hf-mcp-clients.json): the telemetry feed.\n- [\`/schemas/client-registry.json\`](/schemas/client-registry.json), [\`research-note.json\`](/schemas/research-note.json), [\`verified-evidence.json\`](/schemas/verified-evidence.json), [\`observed-evidence.json\`](/schemas/observed-evidence.json): JSON Schemas, served at their \`$id\`.\n\nThe source is at <${REPO}>. [About](/about) covers where the data comes from and how to report a correction.\n`,
   lastmod: lastmod('web/registry.md'),
 });
 // The registry overview lists every other page, so it is as new as the newest of them.
@@ -592,7 +619,7 @@ ${jsonLd}</head>
 <main>
 ${body}</main>
 <footer>
-<p><a href="/standings">Standings</a> · <a href="/tool-results">Tool results</a> · <a href="${SKILL_CATALOGS}">Skill catalogs</a> · <a href="/observed">Observed in traffic</a> · <a href="/api">API</a></p>
+<p><a href="/standings">Standings</a> · <a href="/tool-results">Tool results</a> · <a href="${SKILL_CATALOGS}">Skill catalogs</a> · <a href="${RESOURCE_READ_TOOLS}">Resource read tools</a> · <a href="/observed">Observed in traffic</a> · <a href="/api">API</a></p>
 <p>Updated ${p.lastmod}.${robots ? '' : ` <a href="${mdPath(p.url)}">This page as Markdown</a>.`} <a href="/llms.txt">llms.txt</a>. <a href="${REPO}">Source on GitHub</a>. Data and writing under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="/contact">Contact</a>. <a href="/privacy">Privacy</a>.</p>
 </footer>
 </body>
@@ -767,6 +794,7 @@ ${mdLink('Capabilities', '/capabilities/', `the matrix of ${capIndex.capabilitie
 ${mdLink('Tool result handling, verified', '/tool-results', 'what reached the model when each client called a fixture tool; links to one record page per client')}
 ${mdLink('Tool result handling, read from source', SOURCE_READS, 'what each client’s code does with content and structuredContent; links to one source note per client')}
 ${mdLink('Skill catalogs, read from source', SKILL_CATALOGS, 'how clients list installed skills for the model and limit the size of that list; links to one source note per client')}
+${mdLink('Resource read tools, read from source', RESOURCE_READ_TOOLS, 'which clients give the model a tool that reads an MCP resource and what it is called; links to one note per client')}
 ${mdLink('Capabilities observed in traffic', '/observed', 'capabilities clients declare in real traffic, by protocol revision')}
 
 ## Research notes
