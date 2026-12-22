@@ -20,14 +20,14 @@
       "offeredAs": "mcp__probe__probe_is_error",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_is_error: Lists open issues. Always fails.\",\"Lookup failed MARK_CONTENT_7f3a\"]",
-      "payloadBytes": 156,
+      "payloadExcerpt": "Lookup failed MARK_CONTENT_7f3a",
+      "payloadBytes": 31,
       "form": "text",
       "markers": [
         {
           "marker": "content",
           "count": 1,
-          "firstIndex": 137
+          "firstIndex": 14
         }
       ],
       "negotiatedRevision": "2025-11-25",
@@ -45,10 +45,7 @@
         "isError": true
       },
       "sentUnchanged": true,
-      "notes": [
-        "2 text block(s) joined for classification",
-        "2 tool results in one request"
-      ],
+      "notes": [],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },
     "platform": "windows"

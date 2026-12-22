@@ -1041,7 +1041,6 @@
         },
         {
           "tier": "verified",
-          "at": "2026-07-28",
           "source": "canimcp-probe",
           "date": "2026-11-22",
           "scenario": "protocol.initializeHandshake.reply_2026_07_28",
@@ -1069,7 +1068,6 @@
             "requestMetaVersions": [],
             "headerVersions": [],
             "toolCalled": false,
-            "negotiatedRevision": "2026-07-28",
             "notes": []
           },
           "platform": "windows",
@@ -1086,7 +1084,6 @@
         },
         {
           "tier": "verified",
-          "at": "2026-07-28",
           "source": "canimcp-probe",
           "date": "2026-11-22",
           "scenario": "protocol.initializeHandshake.reply_2026_07_28",
@@ -1114,7 +1111,6 @@
             "requestMetaVersions": [],
             "headerVersions": [],
             "toolCalled": false,
-            "negotiatedRevision": "2026-07-28",
             "notes": []
           },
           "platform": "windows",

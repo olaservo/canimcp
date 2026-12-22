@@ -20,19 +20,19 @@
       "offeredAs": "mcp_probe_probe_schema_mismatch",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_schema_mismatch\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Declares an outputSchema the result does not match.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_schema_mismatch\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_schema_mismatch\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"wrong\\\":\\\"not issues MARK_SC_91be\\\"},\\\"isError\\\":false}}\"]",
-      "payloadBytes": 612,
+      "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_schema_mismatch\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"wrong\":\"not issues MARK_SC_91be\"},\"isError\":false}}",
+      "payloadBytes": 217,
       "form": "envelope",
       "markers": [
         {
           "marker": "content",
           "count": 1,
-          "firstIndex": 507
+          "firstIndex": 123
         },
         {
           "marker": "sc",
           "count": 1,
-          "firstIndex": 575
+          "firstIndex": 185
         }
       ],
       "negotiatedRevision": "2026-07-28",
@@ -56,11 +56,7 @@
         }
       },
       "sentUnchanged": true,
-      "notes": [
-        "2 text block(s) joined for classification",
-        "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_schema_mismatch\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. D\"",
-        "2 tool results in one request"
-      ],
+      "notes": [],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },
     "platform": "linux"

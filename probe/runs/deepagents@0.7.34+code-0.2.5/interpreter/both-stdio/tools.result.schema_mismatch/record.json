@@ -11,12 +11,13 @@
     "clientVersion": "0.7.34+code-0.2.5",
     "config": "interpreter",
     "artifact": "probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.schema_mismatch",
-    "note": "tool not offered to the model",
+    "note": "result never sent to the model",
     "observation": {
       "type": "tools.result",
       "fixture": "schema_mismatch",
       "api": "chat",
-      "toolOffered": false,
+      "toolOffered": true,
+      "offeredAs": "js_eval (renamed)",
       "toolCalled": true,
       "resultSentToModel": false,
       "form": "unknown",
@@ -36,6 +37,7 @@
       },
       "sentUnchanged": true,
       "notes": [
+        "tool offered under a name the matcher did not recognise; the mock called it and the call reached the server",
         "tool was called on the wire but no tool result reached the model"
       ]
     },

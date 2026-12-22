@@ -27,19 +27,19 @@
             "offeredAs": "mcp_probe_probe_app_only",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_app_only\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Shows the issue dashboard. Visible to the app only.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_app_only\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_app_only\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 779,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_app_only\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+            "payloadBytes": 389,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 467
+                "firstIndex": 116
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 574
+                "firstIndex": 213
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -79,11 +79,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_app_only\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Shows the issue dashboard. \"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -120,24 +116,24 @@
             "offeredAs": "mcp_probe_probe_audience_user",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_audience_user\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. One text block is addressed to the user only.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_audience_user\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_audience_user\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Shown to the user only MARK_USER_5a1d\\\",\\\"annotations\\\":{\\\"audience\\\":[\\\"user\\\"]}},{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 920,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_audience_user\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Shown to the user only MARK_USER_5a1d\",\"annotations\":{\"audience\":[\"user\"]}},{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+            "payloadBytes": 493,
             "form": "envelope",
             "markers": [
               {
                 "marker": "user",
                 "count": 1,
-                "firstIndex": 498
+                "firstIndex": 124
               },
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 608
+                "firstIndex": 220
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 715
+                "firstIndex": 317
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -186,11 +182,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_audience_user\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. One\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -218,7 +210,7 @@
           "clientVersion": "0.0.16",
           "config": "default",
           "artifact": "probe/runs/fx@0.0.16/default/both-stdio/tools.result.empty_object",
-          "note": "\"…\" no marker reached the model; payload: \"[\\\"{\\\\\\\"skills\\\\\\\":[],\\\\\\\"mcp_tools\\\\\\\":[{\\\\\\\"name\\\\\\\":\\\\\\\"mcp_probe_probe_empty_object\\\\\\\",\\\\\\\"ser\"",
+          "note": "\"…\" no marker reached the model; payload: \"[\\\"MCP server 'probe' ended the call: the server's answer was malformed. The tool\"",
           "observation": {
             "type": "tools.result",
             "fixture": "empty_object",
@@ -227,11 +219,11 @@
             "offeredAs": "mcp_probe_probe_empty_object",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_empty_object\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The result is an empty object.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_empty_object\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
-            "payloadBytes": 635,
+            "payloadExcerpt": "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
+            "payloadBytes": 299,
             "form": "text",
             "markers": [],
-            "placeholder": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_empty_object\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The result is an empty object.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_empty_object\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malforme",
+            "placeholder": "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
             "negotiatedRevision": "2026-07-28",
             "serverMode": "raw",
             "sentResult": {
@@ -239,8 +231,8 @@
             },
             "sentUnchanged": true,
             "notes": [
-              "3 text block(s) joined for classification",
-              "3 tool results in one request"
+              "2 text block(s) joined for classification",
+              "2 tool results in one request"
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
@@ -274,35 +266,31 @@
             "offeredAs": "mcp_probe_probe_large",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_large\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists every issue. The result is over 64 KiB.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_large\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_large\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"MARK_LARGE_START_e2c4 MARK_CONTENT_7f3a Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to p ... [37500 chars omitted] ... ap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap.  MARK_LARGE_END_e2c4\\\"}],\\\"truncated\\\":true,\\\"original_bytes\\\":99674,\\\"cap_bytes\\\":65536}}\"]",
-            "payloadBytes": 41500,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_large\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"MARK_LARGE_START_e2c4 MARK_CONTENT_7f3a Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to  ... [37152 chars omitted] ...  inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap.  MARK_LARGE_END_e2c4\"}],\"truncated\":true,\"original_bytes\":99674,\"cap_bytes\":65536}}",
+            "payloadBytes": 41152,
             "form": "envelope",
             "markers": [
               {
                 "marker": "largeStart",
                 "count": 1,
-                "firstIndex": 432
+                "firstIndex": 93
               },
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 454
+                "firstIndex": 115
               },
               {
                 "marker": "largeEnd",
                 "count": 1,
-                "firstIndex": 41409
+                "firstIndex": 41070
               }
             ],
             "negotiatedRevision": "2026-07-28",
             "serverMode": "sdk",
             "sentResult": "<large; see wire.jsonl>",
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_large\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists every issue. The result \"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -326,7 +314,7 @@
           "clientVersion": "0.0.16",
           "config": "default",
           "artifact": "probe/runs/fx@0.0.16/default/both-stdio/tools.result.no_content_key",
-          "note": "\"…\" no marker reached the model; payload: \"[\\\"{\\\\\\\"skills\\\\\\\":[],\\\\\\\"mcp_tools\\\\\\\":[{\\\\\\\"name\\\\\\\":\\\\\\\"mcp_probe_probe_no_content_key\\\\\\\",\\\\\\\"s\"",
+          "note": "\"…\" no marker reached the model; payload: \"[\\\"MCP server 'probe' ended the call: the server's answer was malformed. The tool\"",
           "observation": {
             "type": "tools.result",
             "fixture": "no_content_key",
@@ -335,11 +323,11 @@
             "offeredAs": "mcp_probe_probe_no_content_key",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_no_content_key\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The result has no content key.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_no_content_key\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
-            "payloadBytes": 639,
+            "payloadExcerpt": "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
+            "payloadBytes": 299,
             "form": "text",
             "markers": [],
-            "placeholder": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_no_content_key\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The result has no content key.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_no_content_key\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malf",
+            "placeholder": "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
             "negotiatedRevision": "2026-07-28",
             "serverMode": "raw",
             "sentResult": {
@@ -366,8 +354,8 @@
             },
             "sentUnchanged": true,
             "notes": [
-              "3 text block(s) joined for classification",
-              "3 tool results in one request"
+              "2 text block(s) joined for classification",
+              "2 tool results in one request"
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
@@ -405,19 +393,19 @@
             "offeredAs": "mcp_probe_probe_is_error",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_is_error\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Always fails.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_is_error\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_is_error\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Lookup failed MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"error\\\":\\\"rate limited MARK_SC_91be\\\"},\\\"isError\\\":true}}\"]",
-            "payloadBytes": 548,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_is_error\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Lookup failed MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"error\":\"rate limited MARK_SC_91be\"},\"isError\":true}}",
+            "payloadBytes": 205,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 442
+                "firstIndex": 110
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 512
+                "firstIndex": 174
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -442,11 +430,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_is_error\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Always f\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -483,14 +467,14 @@
             "offeredAs": "mcp_probe_probe_meta_only",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_meta_only\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The result carries _meta and content, no structuredContent.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_meta_only\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_meta_only\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"isError\\\":false}}\"]",
-            "payloadBytes": 540,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_meta_only\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"isError\":false}}",
+            "payloadBytes": 155,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 497
+                "firstIndex": 117
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -513,11 +497,7 @@
               "resultType": "complete"
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_meta_only\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The res\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -550,19 +530,19 @@
             "offeredAs": "mcp_probe_probe_with_meta",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_with_meta\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The result carries application keys in _meta.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_with_meta\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_with_meta\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 795,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_with_meta\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+            "payloadBytes": 390,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 483
+                "firstIndex": 117
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 590
+                "firstIndex": 214
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -604,11 +584,7 @@
               "resultType": "complete"
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_with_meta\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The res\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -645,14 +621,14 @@
             "offeredAs": "mcp_probe_probe_mirror",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_mirror\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The text block is an exact JSON copy of structuredContent.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_mirror\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_mirror\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"{\\\\\\\"issues\\\\\\\":[{\\\\\\\"id\\\\\\\":101,\\\\\\\"title\\\\\\\":\\\\\\\"Login button unresponsive MARK_SC_91be\\\\\\\",\\\\\\\"state\\\\\\\":\\\\\\\"open\\\\\\\"},{\\\\\\\"id\\\\\\\":102,\\\\\\\"title\\\\\\\":\\\\\\\"Dark mode flickers on load\\\\\\\",\\\\\\\"state\\\\\\\":\\\\\\\"open\\\\\\\"},{\\\\\\\"id\\\\\\\":103,\\\\\\\"title\\\\\\\":\\\\\\\"Export CSV drops header row\\\\\\\",\\\\\\\"state\\\\\\\":\\\\\\\"open\\\\\\\"}]}\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 1072,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_mirror\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]}\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+            "payloadBytes": 596,
             "form": "envelope",
             "markers": [
               {
                 "marker": "sc",
                 "count": 2,
-                "firstIndex": 544
+                "firstIndex": 157
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -692,11 +668,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_mirror\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The text b\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -729,14 +701,14 @@
             "offeredAs": "mcp_probe_probe_sc_empty",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_sc_empty\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. structuredContent is an empty object.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_sc_empty\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_sc_empty\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 540,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_sc_empty\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{},\"isError\":false}}",
+            "payloadBytes": 177,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 472
+                "firstIndex": 116
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -758,11 +730,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_sc_empty\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. structur\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -795,14 +763,14 @@
             "offeredAs": "mcp_probe_probe_sc_null",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_sc_null\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. structuredContent is null.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_sc_null\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_sc_null\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":null,\\\"isError\\\":false}}\"]",
-            "payloadBytes": 528,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_sc_null\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":null,\"isError\":false}}",
+            "payloadBytes": 178,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 458
+                "firstIndex": 115
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -818,11 +786,7 @@
               "resultType": "complete"
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_sc_null\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. structure\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -855,19 +819,19 @@
             "offeredAs": "mcp_probe_probe_sc_string",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_sc_string\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. structuredContent is a string.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_sc_string\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_sc_string\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":\\\"three issues MARK_SC_91be\\\",\\\"isError\\\":false}}\"]",
-            "payloadBytes": 563,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_sc_string\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":\"three issues MARK_SC_91be\",\"isError\":false}}",
+            "payloadBytes": 203,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 468
+                "firstIndex": 117
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 527
+                "firstIndex": 172
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -883,11 +847,7 @@
               "resultType": "complete"
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_sc_string\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. structu\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -920,14 +880,14 @@
             "offeredAs": "mcp_probe_probe_structured_only",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_structured_only\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Returns structuredContent and an empty content array.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_structured_only\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_structured_only\\\",\\\"result\\\":{\\\"content\\\":[],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 751,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_structured_only\",\"result\":{\"content\":[],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+            "payloadBytes": 334,
             "form": "envelope",
             "markers": [
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 546
+                "firstIndex": 158
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -962,11 +922,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_structured_only\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. R\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -999,19 +955,19 @@
             "offeredAs": "mcp_probe_probe_summary_and_data",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_summary_and_data\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Returns a short summary and the full data.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_summary_and_data\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_summary_and_data\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 813,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_summary_and_data\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+            "payloadBytes": 397,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 501
+                "firstIndex": 124
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 608
+                "firstIndex": 221
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -1051,11 +1007,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_summary_and_data\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. \"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -1092,19 +1044,19 @@
             "offeredAs": "mcp_probe_probe_schema_match",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_schema_match\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Declares an outputSchema the result matches.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_schema_match\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_schema_match\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 803,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_schema_match\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+            "payloadBytes": 393,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 491
+                "firstIndex": 120
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 598
+                "firstIndex": 217
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -1144,11 +1096,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_schema_match\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Decl\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -1181,19 +1129,19 @@
             "offeredAs": "mcp_probe_probe_schema_mismatch",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_schema_mismatch\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Declares an outputSchema the result does not match.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_schema_mismatch\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_schema_mismatch\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"wrong\\\":\\\"not issues MARK_SC_91be\\\"},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 612,
+            "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_schema_mismatch\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"wrong\":\"not issues MARK_SC_91be\"},\"isError\":false}}",
+            "payloadBytes": 217,
             "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 507
+                "firstIndex": 123
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 575
+                "firstIndex": 185
               }
             ],
             "negotiatedRevision": "2026-07-28",
@@ -1217,11 +1165,7 @@
               }
             },
             "sentUnchanged": true,
-            "notes": [
-              "2 text block(s) joined for classification",
-              "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_schema_mismatch\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. D\"",
-              "2 tool results in one request"
-            ],
+            "notes": [],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },
           "platform": "linux",
@@ -1249,7 +1193,7 @@
           "clientVersion": "0.0.16",
           "config": "default",
           "artifact": "probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_image",
-          "note": "[…] and {…} (content 1x, structuredContent 1x, as text)",
+          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -1258,19 +1202,19 @@
             "offeredAs": "mcp_probe_probe_with_image",
             "toolCalled": true,
             "resultSentToModel": true,
-            "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_with_image\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues with a chart image.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_with_image\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"[Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. Ask the user to attach the image directly or switch to a vision-capable model.]\\n{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_with_image\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"},{\\\"type\\\":\\\"image\\\",\\\"mimeType\\\":\\\"image/png\\\",\\\"delivery\\\":\\\"image content\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-            "payloadBytes": 1050,
-            "form": "text",
+            "payloadExcerpt": "[Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. Ask the user to attach the image directly or switch to a vision-capable model.]\n{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_with_image\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"},{\"type\":\"image\",\"mimeType\":\"image/png\",\"delivery\":\"image content\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+            "payloadBytes": 657,
+            "form": "envelope",
             "markers": [
               {
                 "marker": "content",
                 "count": 1,
-                "firstIndex": 659
+                "firstIndex": 317
               },
               {
                 "marker": "sc",
                 "count": 1,
-                "firstIndex": 845
+                "firstIndex": 481
               }
             ],
             "image": "absent",
@@ -1317,8 +1261,7 @@
             },
             "sentUnchanged": true,
             "notes": [
-              "2 text block(s) joined for classification",
-              "2 tool results in one request"
+              "client prefixed the payload with a header: \"[Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. A\""
             ],
             "finalText": "PROBE_DONE: the tool has been called and its result has been read."
           },

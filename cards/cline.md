@@ -115,8 +115,8 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
 | **apps.visibility** | | | | | | |
-| [app_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.app_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | tool offered but never called |
-| [app_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | tool offered but never called |
+| [app_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.app_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | tool not offered to the model |
+| [app_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | tool not offered to the model |
 | **elicitation.form** | | | | | | |
 | [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | Windows | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
 | **protocol.initializeHandshake** | | | | | | |
@@ -129,7 +129,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | **protocol.resultType** | | | | | | |
 | [conformance/sep-2322-client-request-state](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete |
 | **protocol.serverDiscover** | | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version |
+| [conformance/request-metadata](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version |
 | **protocol.sseResumability** | | | | | | |
 | [conformance/sse-retry](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | Windows | conformance sse-retry at 2025-11-25: 3/3 checks pass |
 | **protocol.standardRequestHeaders** | | | | | | |

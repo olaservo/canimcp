@@ -20,19 +20,19 @@
       "offeredAs": "mcp_probe_probe_is_error",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_is_error\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Always fails.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_is_error\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_is_error\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Lookup failed MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"error\\\":\\\"rate limited MARK_SC_91be\\\"},\\\"isError\\\":true}}\"]",
-      "payloadBytes": 548,
+      "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_is_error\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Lookup failed MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"error\":\"rate limited MARK_SC_91be\"},\"isError\":true}}",
+      "payloadBytes": 205,
       "form": "envelope",
       "markers": [
         {
           "marker": "content",
           "count": 1,
-          "firstIndex": 442
+          "firstIndex": 110
         },
         {
           "marker": "sc",
           "count": 1,
-          "firstIndex": 512
+          "firstIndex": 174
         }
       ],
       "negotiatedRevision": "2026-07-28",
@@ -57,11 +57,7 @@
         }
       },
       "sentUnchanged": true,
-      "notes": [
-        "2 text block(s) joined for classification",
-        "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_is_error\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Always f\"",
-        "2 tool results in one request"
-      ],
+      "notes": [],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },
     "platform": "linux"

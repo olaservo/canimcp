@@ -20,14 +20,14 @@
       "offeredAs": "mcp__probe__probe_sc_string",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_sc_string: Lists open issues. structuredContent is a string.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-      "payloadBytes": 180,
+      "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+      "payloadBytes": 37,
       "form": "text",
       "markers": [
         {
           "marker": "content",
           "count": 1,
-          "firstIndex": 161
+          "firstIndex": 20
         }
       ],
       "negotiatedRevision": "2025-11-25",
@@ -42,10 +42,7 @@
         "structuredContent": "three issues MARK_SC_91be"
       },
       "sentUnchanged": true,
-      "notes": [
-        "2 text block(s) joined for classification",
-        "2 tool results in one request"
-      ],
+      "notes": [],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },
     "platform": "windows"

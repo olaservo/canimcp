@@ -139,7 +139,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | **protocol.resultType** | | | | | | |
 | [conformance/sep-2322-client-request-state](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete; client exited 1 |
 | **protocol.serverDiscover** | | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version; client exited 1 |
+| [conformance/request-metadata](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version; client exited 1 |
 | **protocol.sseResumability** | | | | | | |
 | [conformance/sse-retry](../probe/conformance/summary/libfx.json) | default | http | `2025-11-25` | 0.0.0-eab1401 | Linux | conformance sse-retry at 2025-11-25: 3/3 checks pass |
 | **protocol.standardRequestHeaders** | | | | | | |

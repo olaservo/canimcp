@@ -20,19 +20,19 @@
       "offeredAs": "mcp__probe__probe_audience_user",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_audience_user: Lists open issues. One text block is addressed to the user only.\",\"Shown to the user only MARK_USER_5a1d\\nFound 3 open issues MARK_CONTENT_7f3a\"]",
-      "payloadBytes": 238,
+      "payloadExcerpt": "Shown to the user only MARK_USER_5a1d\nFound 3 open issues MARK_CONTENT_7f3a",
+      "payloadBytes": 75,
       "form": "text",
       "markers": [
         {
           "marker": "user",
           "count": 1,
-          "firstIndex": 183
+          "firstIndex": 23
         },
         {
           "marker": "content",
           "count": 1,
-          "firstIndex": 219
+          "firstIndex": 58
         }
       ],
       "negotiatedRevision": "2025-11-25",
@@ -74,10 +74,7 @@
         }
       },
       "sentUnchanged": true,
-      "notes": [
-        "2 text block(s) joined for classification",
-        "2 tool results in one request"
-      ],
+      "notes": [],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },
     "platform": "windows"
