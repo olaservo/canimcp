@@ -19,7 +19,7 @@ import { fixtureById } from './fixtures/tool-results.js';
 import { classify, verdict, type ToolResultObservation } from './classify/classify.js';
 import { classifyNegotiation, negotiationVerdict, type NegotiationObservation } from './classify/negotiation.js';
 import { captureGaps } from './classify/guard.js';
-import { freePort, startService, killTree, ensureDir, slash, type HostAdapter, type Era, type ServerMode, type RunContext } from './lib/hosts.js';
+import { freePort, probePrompt, startService, killTree, ensureDir, slash, type HostAdapter, type Era, type ServerMode, type RunContext } from './lib/hosts.js';
 import { arg, flag } from './lib/capture.js';
 import { scratchRoot, operatorMarkers, findOperatorText } from './lib/operator-guard.js';
 
@@ -179,7 +179,7 @@ for (const config of configs) {
       serverUrl,
       transport,
       era,
-      prompt: `Call the tool ${fixture.tool} once. It takes no arguments. Then reply with what it returned.`,
+      prompt: probePrompt(fixture.tool),
       timeoutMs,
     };
 

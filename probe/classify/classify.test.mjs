@@ -10,6 +10,7 @@ import { classify, verdict } from '../dist/classify/classify.js';
 import { classifyNegotiation, negotiationVerdict } from '../dist/classify/negotiation.js';
 import { captureGaps } from '../dist/classify/guard.js';
 import { fixtureById, MARK } from '../dist/fixtures/tool-results.js';
+import { probePrompt } from '../dist/lib/hosts.js';
 
 const scratch = mkdtempSync(join(tmpdir(), 'canimcp-classify-'));
 let n = 0;
@@ -98,9 +99,32 @@ test('a call through a declared bridge tool is an indirect route', () => {
   const dir = run([...init, ...call()], model);
   const o = classify(dir, fx.id, 'sdk', undefined, ['execute']);
   assert.equal(o.offeredAs, `execute (indirect: ${fx.tool})`);
-  assert.equal(verdict(o), '[…] content only (1x, as text)');
+  assert.equal(verdict(o), '[…] content only (1x, as text); called through execute, the client did not name the tool to the model and the mock supplied the name');
   // The same capture with no declared bridge falls back to the renamed reading, and never to "indirect".
   assert.equal(classify(dir, fx.id, 'sdk').offeredAs, 'execute (renamed)');
+});
+
+test('an indirect route says whether the client named the tool or only the mock did', () => {
+  const app = fixtureById('app_only');
+  const prompt = { role: 'user', content: probePrompt(app.tool) };
+  const through = (system) => {
+    const body = { messages: [{ role: 'system', content: system }, prompt] };
+    const model = [req(1, [], ['execute'], body), dec(1, 'execute', 'call_probe_execute_1', { code: `return await tools.probe.${app.tool}({});` }), req(2, [result('call_probe_execute_1', JSON.stringify(app.result.structuredContent))], ['execute'], body)];
+    return classify(run([...init, ...call(app)], model), app.id, 'sdk', undefined, ['execute']);
+  };
+  // The prompt names the tool in every run, and the second request echoes the mock's own call.
+  const unlisted = through('- probe (1 tool, none shown)');
+  assert.equal(unlisted.toolOffered, true);
+  assert.equal(unlisted.toolNamedBy, 'mock');
+  assert.equal(verdict(unlisted), '{…} structuredContent only (1x, as json); called through execute, the client did not name the tool to the model and the mock supplied the name');
+  const listed = through(`- probe (1 tool)\n  - tools.probe.${app.tool}(): Promise<unknown>`);
+  assert.equal(listed.toolNamedBy, 'client');
+  assert.equal(verdict(listed), '{…} structuredContent only (1x, as json); called through execute, the client named the tool to the model outside the tool list');
+  // deepagents lists the tool in camel case and the mock calls it under that name.
+  const camel = [req(1, [], ['js_eval'], { messages: [{ role: 'system', content: 'tools.probeProbeAppOnly(input): Promise<unknown>' }, prompt] }), dec(1, 'js_eval', 'call_probe_1', { code: 'await tools.probeProbeAppOnly({})' })];
+  assert.equal(classify(run([...init, ...call(app)], camel), app.id, 'sdk').toolNamedBy, 'client');
+  // A tool in the tool list is not an indirect route.
+  assert.equal(classify(run([...init, ...call()], [req(1, []), dec(1), req(2, [result('call_probe_1', fx.result.content[0].text)])]), fx.id, 'sdk').toolNamedBy, undefined);
 });
 
 test('a bridge that searches first: the call the script marks is the fixture call', () => {
@@ -122,7 +146,7 @@ test('a bridge call that reached the server with no result back was offered and 
   assert.equal(o.toolOffered, true);
   assert.equal(o.offeredAs, 'js_eval (renamed)');
   assert.equal(o.toolCalled, true);
-  assert.equal(verdict(o), 'result never sent to the model');
+  assert.equal(verdict(o), 'result never sent to the model; called through js_eval, the client did not name the tool to the model and the mock supplied the name');
 });
 
 test('the image marker in a text field elsewhere in the request is text, not an image part', () => {
@@ -134,6 +158,45 @@ test('the image marker in a text field elsewhere in the request is text, not an 
   const asPart = { messages: [{ role: 'tool', content: text }, { role: 'user', content: [{ type: 'image_url', image_url: { url: `data:image/png;base64,${MARK.image}` } }] }] };
   assert.equal(classify(run([...init, ...call(img)], model(asPart)), img.id, 'sdk').image, 'image-part');
   assert.equal(classify(run([...init, ...call(img)], model({ messages: [{ role: 'tool', content: text }] })), img.id, 'sdk').image, 'absent');
+});
+
+// One direct call of a fixture tool whose result reached the model as `payload`.
+const reached = (fixture, payload, body) => classify(run([...init, ...call(fixture)], [req(1, [], [fixture.tool]), dec(1, fixture.tool), req(2, [result('call_probe_1', payload)], [fixture.tool], body)]), fixture.id, 'sdk');
+
+test('the large verdict says whether the payload arrived whole and where it was cut', () => {
+  const large = fixtureById('large');
+  const text = large.result.content[0].text;
+  const sc = JSON.stringify(large.result.structuredContent);
+  assert.equal(verdict(reached(large, text)), '[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture\'s content text is 40996 bytes)');
+  assert.equal(verdict(reached(large, `${text.slice(0, 2000)} [truncated]`)), '[…] content only (1x, as text); large result cut at the end: 2012 bytes reached the model (the fixture\'s content text is 40996 bytes)');
+  assert.equal(verdict(reached(large, `${sc.slice(0, 3000)}...${sc.slice(-3000)}`)), '{…} structuredContent only (1x, as text); large result cut in the middle: 6003 bytes reached the model (the fixture\'s structuredContent is 58543 bytes)');
+  // A wrapper around a whole field does not make it cut, and a missing field is not a cut.
+  assert.match(verdict(reached(large, JSON.stringify(large.result))), /large result intact: 99599 bytes reached the model \(the fixture's content text is 40996 bytes, structuredContent is 58543 bytes\)$/);
+  assert.match(verdict(reached(large, JSON.stringify({ result: { content: large.result.content }, truncated: true }))), /large result intact: /);
+  assert.equal(verdict(reached(large, 'Host tool result exceeded the configured limit')), '"…" no marker reached the model; payload: "Host tool result exceeded the configured limit"');
+});
+
+test('the audience verdict says whether the user-only block reached the model', () => {
+  const aud = fixtureById('audience_user');
+  assert.equal(verdict(reached(aud, aud.result.content.map((c) => c.text).join('\n'))), '[…] content only (1x, as text); user-only block reached the model');
+  assert.equal(verdict(reached(aud, aud.result.content[1].text)), '[…] content only (1x, as text); user-only block did not reach the model');
+});
+
+test('the image verdict gives the image outcome', () => {
+  const img = fixtureById('with_image');
+  const text = img.result.content[0].text;
+  const part = [{ type: 'text', text }, { type: 'image_url', image_url: { url: `data:image/png;base64,${MARK.image}` } }];
+  assert.equal(verdict(reached(img, part)), '[…] content only (1x, as blocks); image reached the model as an image part');
+  assert.equal(verdict(reached(img, JSON.stringify(img.result))), '⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text');
+  const dropped = reached(img, text);
+  assert.equal(dropped.imageNotice, undefined);
+  assert.equal(verdict(dropped), '[…] content only (1x, as text); image dropped');
+  const noticed = reached(img, `${text}\n[image: image/png]`);
+  assert.equal(noticed.image, 'absent');
+  assert.equal(noticed.imageNotice, 'image: image/png');
+  assert.equal(verdict(noticed), '[…] content only (1x, as text); image replaced by a notice');
+  // A payload that only echoes the tool's name, which ends in "image", has no notice.
+  assert.equal(reached(img, `<result source="${img.tool}">${text}</result>`).imageNotice, undefined);
 });
 
 test('an initialize reply the client never acted on is not a negotiated revision', () => {
@@ -162,7 +225,7 @@ test('captures with no client message or no model request are refused', () => {
   assert.deepEqual(captureGaps(host, false), []);
 });
 
-// Saved captures of ordinary direct-tool runs: the classifier must give the record that is committed.
+// Saved captures, direct and through a bridge tool: the classifier must give the record that is committed.
 const runs = fileURLToPath(new URL('../runs/', import.meta.url));
 const saved = [
   'strands@1.64.0+mcp-2.3.0/default/both-stdio/tools.result.summary_and_data',
@@ -171,13 +234,18 @@ const saved = [
   'goose@1.62.0/anthropic/both-stdio/tools.result.structured_only',
   'mastra@mcp-2.9.0-alpha.1+core-1.83.0-alpha.1/default/both-stdio/tools.result.schema_mismatch',
   'fast-agent@0.10.53/default/both-http/protocol.initializeHandshake.echo',
+  ['eve@1.0.0-rc.6/default/both-http/tools.result.app_only', ['eve__tool']],
+  ['opencode@0.0.0-82d8fc5/default/both-stdio/tools.result.app_only', ['execute']],
+  ['opencode@2.4.5/default/both-stdio/tools.result.large', ['execute']],
+  ['hermes-agent@0.23.0+689.ga9ff979/default/both-stdio/tools.result.with_image', ['tool_call']],
+  ['deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.audience_user', undefined],
 ];
-for (const path of saved) {
+for (const [path, bridgeTools] of saved.map((s) => (Array.isArray(s) ? s : [s]))) {
   test(`saved capture classifies as recorded: ${path}`, () => {
     const dir = join(runs, path);
     const { evidence } = JSON.parse(readFileSync(join(dir, 'record.json'), 'utf8'));
     const was = evidence.observation;
-    const now = was.type === 'protocol.negotiation' ? classifyNegotiation(dir, was.forcedReply) : classify(dir, was.fixture, was.serverMode, was.finalText);
+    const now = was.type === 'protocol.negotiation' ? classifyNegotiation(dir, was.forcedReply) : classify(dir, was.fixture, was.serverMode, was.finalText, bridgeTools);
     // Through JSON, as the runner writes it, so absent and undefined fields compare equal.
     assert.deepEqual(JSON.parse(JSON.stringify(now)), was);
     assert.equal(now.type === 'protocol.negotiation' ? negotiationVerdict(now) : verdict(now), evidence.note);

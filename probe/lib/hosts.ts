@@ -77,6 +77,11 @@ export interface HostAdapter {
   run(ctx: RunContext): Promise<RunResult>;
 }
 
+/** The prompt every run gives the client. The classifier discounts it when it asks whether the client named the tool. */
+export function probePrompt(tool: string): string {
+  return `Call the tool ${tool} once. It takes no arguments. Then reply with what it returned.`;
+}
+
 export async function freePort(): Promise<number> {
   return new Promise((res, rej) => {
     const srv = createServer();

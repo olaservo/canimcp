@@ -75,7 +75,7 @@ ode.exe`; the runner passes `node` from PATH. crewAI also hashes long server nam
 2. For HTTP it starts the fixture server on another port; for stdio it hands the adapter the command line the client should spawn.
 3. The adapter writes the client's config into a scratch directory under the run (home directory, settings, MCP server entry, model provider pointing at the mock) and runs the client once with a fixed prompt.
 4. The mock answers the first model request that offers the fixture tool with a call to it, and the next request with text. Turn detection is by tool results in the request, so a client that makes extra calls (codex's warm-up, fx's tool selection) still converges.
-5. The classifier reads the captures: was the tool offered, was it called, did a result reach the model, which markers are in the payload, how many times, in what form (`text`, `json`, `envelope`, `blocks`, `empty`), what the negotiated revision was, and whether the server sent the fixture unchanged.
+5. The classifier reads the captures: was the tool offered, on a bridge-tool route did the client name the tool to the model or did only the mock's script (`toolNamedBy`), was it called, did a result reach the model, which markers are in the payload, how many times, in what form (`text`, `json`, `envelope`, `blocks`, `empty`), what the negotiated revision was, and whether the server sent the fixture unchanged.
 
 ## Fixtures
 
