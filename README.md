@@ -5,17 +5,13 @@
 >
 > canimcp is an alpha, built by one person and changing often. Statuses, notes and probe results may be incomplete or inaccurate, and pages, data and the API can change without notice. Check the cited source before relying on a claim, and send corrections through the [contact page](https://canimcp.io/contact).
 
-Data behind canimcp.io: which MCP clients support what, how each claim is known, and research notes on the parts a support matrix cannot express.
+Data behind [canimcp.io](https://canimcp.io): which MCP clients support what, how each claim is known, and research notes on what a support matrix cannot express.
 
 Addresses [modelcontextprotocol#1814](https://github.com/modelcontextprotocol/modelcontextprotocol/issues/1814) (client compatibility matrix) and [registry#718](https://github.com/modelcontextprotocol/registry/issues/718) (structured client schema).
 
-## Why this is not just another matrix
+## Evidence
 
-A client can advertise a feature, implement it and pass a test for it at different times. CanIMCP keeps the evidence for each claim.
-
-For example, [Apify’s curated record](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) has no elicitation key for Claude Code at protocol revision `2025-06-18`. [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) records Claude Code declaring elicitation in traffic to Hugging Face’s MCP server. The [CanIMCP client card](cards/claude-code.md) links both records and explains why the registry still lists elicitation as untested.
-
-So a capability here is not a boolean. It carries evidence, and evidence carries a tier:
+A client can advertise a feature, implement it and pass a test for it at different times. CanIMCP keeps the evidence for each claim, and each piece of evidence has a tier:
 
 | Tier | Means |
 |---|---|
@@ -26,9 +22,11 @@ So a capability here is not a boolean. It carries evidence, and evidence carries
 
 Evidence also records the protocol revision it applies to, when the source gives one. When two tiers disagree, the registry keeps both records.
 
+For example, [Apify’s curated record](https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json) has no elicitation key for Claude Code at protocol revision `2025-06-18`. [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) records Claude Code declaring elicitation in traffic to Hugging Face’s MCP server. The [Claude Code card](cards/claude-code.md) links both records and explains why the registry lists elicitation as untested.
+
 ## Client cards
 
-`cards/<id>.md` is a one-page profile of a client: the revisions it speaks, its capabilities with the evidence behind each, and where its evidence disagrees. The [clients page](https://canimcp.io/clients/) lists them all. Cards are generated from `data/`, so edit the data and not the card.
+`cards/<id>.md` is a one-page profile of a client: the revisions it speaks, its capabilities with the evidence behind each, and where its evidence disagrees. The [clients page](https://canimcp.io/clients/) lists them all. Cards are generated from `data/`, so edit the data.
 
 ## The probe
 
@@ -36,7 +34,7 @@ Evidence also records the protocol revision it applies to, when the source gives
 
 ## Research notes
 
-A matrix cell says whether something works. A note in `research/` says what is actually going on. Each is one of two kinds:
+A note in `research/` records behaviour a status cannot hold. Each is one of two kinds:
 
 - `nuance`: the feature works, with conditions
 - `idiosyncrasy`: one client behaves unlike the others
