@@ -136,6 +136,12 @@ export function extensionVerdict(o: ExtensionObservation): string {
   parts.push(sent ? `client sent ${sent}` : `client sent no ${o.target === 'tasks' ? 'tasks' : 'events'} method`);
   const got = list(o.received);
   if (got) parts.push(`server sent ${got}`);
+  // With no task or event sent there was nothing to deliver.
+  const sentPayload = Object.keys(o.received).some((k) => k !== 'notifications/events/active' && k !== 'notifications/events/heartbeat');
+  if (!sentPayload) {
+    parts.push(o.target === 'tasks' ? (o.toolCalled ? 'the server answered the call without a task' : 'tool not called') : 'the server sent no event');
+    return parts.join('; ');
+  }
   const what = o.target === 'tasks' ? "the task's result" : 'the event';
   if (o.payloadReachedHost !== undefined) parts.push(`${what} was ${o.payloadReachedHost ? '' : 'not '}returned to the host`);
   else parts.push(o.payloadReachedModel ? `${what} reached the model ${o.payloadAs === 'tool' ? 'as the tool result' : 'in a message'}` : `${what} did not reach the model`);

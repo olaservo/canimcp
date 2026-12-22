@@ -38,6 +38,7 @@ test('tasks: an ordinary result to a client that did not declare tasks is not a 
   assert.equal(o.declared, false);
   assert.equal(o.payloadReachedModel, false);
   assert.equal(o.notes.length, 1);
+  assert.equal(extensionVerdict(o), 'not declared; client sent no tasks method; the server answered the call without a task');
 });
 
 test('tasks: a client that forwards only structuredContent still delivered the result', () => {
@@ -57,7 +58,7 @@ test('events: declared and never used', () => {
   const o = classify('events-push', [inn('tools/call', {}, EVENTS)], [{ toolResults: [], body: {} }]);
   assert.equal(o.declared, true);
   assert.deepEqual(o.methods, {});
-  assert.match(extensionVerdict(o), /client sent no events method; the event did not reach the model/);
+  assert.equal(extensionVerdict(o), 'declared; client sent no events method; the server sent no event');
 });
 
 test('a host with no model is read from its host result', () => {
