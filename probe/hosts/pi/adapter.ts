@@ -18,6 +18,7 @@ const adapter: HostAdapter = {
   id: 'pi',
   title: 'pi',
   mockScript: 'mock-script.js',
+  bridgeTools: ['codemode'],
   configs: [
     {
       name: 'default', kind: 'setting',

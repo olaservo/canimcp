@@ -79,6 +79,7 @@ const adapter: HostAdapter = {
   id: 'hermes-agent',
   title: 'Hermes Agent',
   mockScript: 'mock-script.js',
+  bridgeTools: ['tool_call'],
   configs: [
     {
       name: 'default', kind: 'default',
