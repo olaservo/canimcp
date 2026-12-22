@@ -11,7 +11,7 @@
     "clientVersion": "3.0.74",
     "config": "default",
     "artifact": "probe/runs/cline@3.0.74/default/both-http/tools.result.with_image",
-    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

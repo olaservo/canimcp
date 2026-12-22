@@ -4,6 +4,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { MARK, fixtureById, type Fixture } from '../fixtures/tool-results.js';
 import { matchesFixtureTool } from '../mock-model/script.js';
+import { probePrompt } from '../lib/hosts.js';
 
 export type MarkerKey = keyof typeof MARK;
 
@@ -25,6 +26,11 @@ export interface ToolResultObservation {
   toolOffered: boolean;
   /** The tool name as the client offered it. */
   offeredAs?: string;
+  /**
+   * Indirect and renamed routes only: who named the fixture tool to the model. `client`: a model request named it
+   * (a catalog, a search result) before the mock's first call that names it. `mock`: only the mock's script did.
+   */
+  toolNamedBy?: 'client' | 'mock';
   /** Did the client call the tool on the wire? */
   toolCalled: boolean;
   /** Did a result of the fixture call reach the model? */
@@ -41,6 +47,8 @@ export interface ToolResultObservation {
   placeholder?: string;
   /** Image data reached the model as an image part of the provider API, as text, or not at all. */
   image?: 'image-part' | 'base64-text' | 'absent';
+  /** The image is absent and the payload mentions an image: the text the client put in its place. */
+  imageNotice?: string;
   /** The protocol revision the client negotiated with the fixture server, as seen on the wire. */
   negotiatedRevision?: string;
   /** Which server path served the fixture. */
@@ -211,6 +219,21 @@ function imageDelivery(body: Record<string, unknown> | undefined, serialized: st
   return hasImagePart(body) ? 'image-part' : 'base64-text';
 }
 
+/** Does text name the fixture tool, as registered or with its separators and case changed (deepagents: probeProbeAppOnly)? */
+function namesTool(text: string, tool: string): boolean {
+  if (text.includes(tool)) return true;
+  const bare = tool.replace(/_/g, '').toLowerCase();
+  return text.split(/[^A-Za-z0-9_]+/).some((w) => w.replace(/_/g, '').toLowerCase().includes(bare));
+}
+
+/** The stretch of a payload that mentions an image, when the image itself is not in it. */
+const IMAGE_FILE = /MEDIA:[^\s"]+\.(?:png|jpe?g|gif|webp)\b|[^\s":]+\.(?:png|jpe?g|gif|webp)\b/i;
+
+/** A path to an image file when the payload has one, else the text around a mention of an image. */
+function imageMention(text: string): string | undefined {
+  return IMAGE_FILE.exec(text)?.[0] ?? /[^\n"[\]{}]{0,120}\bimages?\b[^\n"[\]{}]{0,120}/i.exec(text)?.[0].trim();
+}
+
 /** `bridgeTools` are the adapter's declared bridge tools: the only tools through which a mock call counts as reaching the fixture tool indirectly. */
 export function classify(runDir: string, fixtureId: string, serverMode: ToolResultObservation['serverMode'], finalText?: string, bridgeTools: string[] = []): ToolResultObservation {
   const fixture = fixtureById(fixtureId);
@@ -305,6 +328,19 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
     const cameBack = requests.some((r) => (r.toolResults ?? []).length > 0);
     notes.push(`tool offered under a name the matcher did not recognise; the mock called it and ${cameBack ? 'a result came back' : 'the call reached the server'}`);
   }
+  // The runner's prompt names the tool in every run, so it does not count as the client naming it.
+  let toolNamedBy: ToolResultObservation['toolNamedBy'];
+  if (renamed || offeredAs?.includes('(indirect: ')) {
+    const prompt = probePrompt(fixture.tool);
+    toolNamedBy = 'mock';
+    for (const l of model) {
+      if (l.kind === 'decision' && l.decision?.type === 'call' && (l === renamed || bridged.includes(l) || namesTool(JSON.stringify(l.decision.args ?? {}), fixture.tool))) break;
+      if (l.kind === 'request' && namesTool(JSON.stringify(l.body ?? {}).split(prompt).join(''), fixture.tool)) {
+        toolNamedBy = 'client';
+        break;
+      }
+    }
+  }
   // The calls the mock issued for the fixture tool. Warm-up and search calls are not evidence.
   const fixtureCallIds = new Set(
     calls
@@ -340,6 +376,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
   let placeholder: string | undefined;
   let clientError: boolean | undefined;
   let image: ToolResultObservation['image'];
+  let imageNotice: string | undefined;
   if (last) {
     // The host-level result has no call id; every model request here was picked for holding the fixture call's results.
     const results = ofFixture(last).length > 0 ? ofFixture(last) : (last.toolResults ?? []);
@@ -370,7 +407,11 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
       if (markers.length) notes.push('markers appear inside an error message that echoes the rejected value; the field itself did not reach the model');
     }
     if (markers.length === 0) placeholder = serialized.slice(0, 500);
-    if (fixture.id === 'with_image') image = imageDelivery(last.body, serialized, payload);
+    if (fixture.id === 'with_image') {
+      image = imageDelivery(last.body, serialized, payload);
+      // The tool's own name ends in "image".
+      if (image === 'absent') imageNotice = imageMention(serialized.split(fixture.tool).join(''));
+    }
     if (payloads.length > 1) notes.push(`${payloads.length} tool results in one request`);
   }
 
@@ -380,6 +421,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
     api,
     toolOffered,
     offeredAs,
+    ...(toolNamedBy ? { toolNamedBy } : {}),
     toolCalled,
     resultSentToModel: withResults.length > 0,
     ...(uncorrelated ? { uncorrelated } : {}),
@@ -390,6 +432,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
     placeholder,
     clientError,
     image,
+    ...(imageNotice ? { imageNotice } : {}),
     negotiatedRevision,
     serverMode,
     sentResult: sentResult !== undefined && JSON.stringify(sentResult).length < 4000 ? sentResult : sentResult !== undefined ? '<large; see wire.jsonl>' : undefined,
@@ -399,8 +442,57 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
   };
 }
 
-/** A one-line reading of the observation, in the glyphs the clients page uses. */
+/** What the large scenario asks: did the payload arrive whole, and if not, where was it cut. */
+function largeFact(o: ToolResultObservation, to: string): string {
+  const at = (k: MarkerKey) => o.markers.find((m) => m.marker === k);
+  const start = at('largeStart');
+  const end = at('largeEnd');
+  if (!start && !end) return '';
+  const result = fixtureById('large').result as { content: Array<{ text: string }>; structuredContent: unknown };
+  const sent = { content: result.content[0].text, sc: JSON.stringify(result.structuredContent) };
+  let cut: string;
+  if (!end || end.count < (start?.count ?? 0)) cut = 'cut at the end';
+  else if (!start || start.count < end.count) cut = 'cut at the start';
+  else {
+    // Whole when the first field's two markers are at least as far apart as in the fixture.
+    const first = o.markers.find((m) => m.marker === 'content' || m.marker === 'sc')?.marker === 'sc' ? sent.sc : sent.content;
+    cut = end.firstIndex - start.firstIndex >= first.indexOf(MARK.largeEnd) - first.indexOf(MARK.largeStart) ? 'intact' : 'cut in the middle';
+  }
+  const sizes = [at('content') && `content text is ${Buffer.byteLength(sent.content)} bytes`, at('sc') && `structuredContent is ${Buffer.byteLength(sent.sc)} bytes`].filter(Boolean);
+  return `; large result ${cut}: ${o.payloadBytes} bytes ${to}${sizes.length ? ` (the fixture's ${sizes.join(', ')})` : ''}`;
+}
+
+/** The fact the scenario asks about beyond which field won, for the three fixtures that ask one. */
+function scenarioFact(o: ToolResultObservation): string {
+  if (!o.toolCalled || !o.resultSentToModel || o.clientError) return '';
+  // Host-level runs have no model: the result went to the SDK's caller.
+  const host = o.api === undefined;
+  if (o.fixture === 'large') return largeFact(o, host ? 'returned to the host' : 'reached the model');
+  if (o.fixture === 'audience_user') return `; user-only block ${o.markers.some((m) => m.marker === 'user') ? 'reached' : 'did not reach'} the ${host ? 'host' : 'model'}`;
+  if (o.fixture !== 'with_image' || !o.image) return '';
+  if (host) return o.image === 'absent' ? '; image missing from the result' : '; image in the result as base64';
+  if (o.image === 'absent') {
+    if (!o.imageNotice) return '; image dropped';
+    return IMAGE_FILE.test(o.imageNotice) ? '; image saved to a file and the model got its path' : '; image replaced by a notice';
+  }
+  return `; image reached the model as ${o.image === 'image-part' ? 'an image part' : 'base64 text'}`;
+}
+
+/** On an indirect route: whether the client named the tool to the model or only the mock did. */
+function routeFact(o: ToolResultObservation): string {
+  if (!o.toolNamedBy) return '';
+  const through = (o.offeredAs ?? '').split(' (')[0];
+  return o.toolNamedBy === 'client'
+    ? `; called through ${through}, the client named the tool to the model outside the tool list`
+    : `; called through ${through}, the client did not name the tool to the model and the mock supplied the name`;
+}
+
+/** A one-line reading of the observation, in the glyphs the clients page uses. The reading comes first: build-cards.js picks the glyph from how the line starts. */
 export function verdict(o: ToolResultObservation): string {
+  return reading(o) + scenarioFact(o) + routeFact(o);
+}
+
+function reading(o: ToolResultObservation): string {
   if (!o.toolCalled) return o.toolOffered ? 'tool offered but never called' : 'tool not offered to the model';
   if (o.uncorrelated) return 'inconclusive: tool results reached the model but none could be matched to the fixture call';
   if (!o.resultSentToModel) return 'result never sent to the model';

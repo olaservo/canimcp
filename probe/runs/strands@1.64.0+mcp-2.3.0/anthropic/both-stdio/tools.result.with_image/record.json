@@ -11,7 +11,7 @@
     "clientVersion": "1.64.0+mcp-2.3.0",
     "config": "anthropic",
     "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/anthropic/both-stdio/tools.result.with_image",
-    "note": "[…] content only (1x, as blocks)",
+    "note": "[…] content only (1x, as blocks); image reached the model as an image part",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

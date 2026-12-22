@@ -11,7 +11,7 @@
     "clientVersion": "2.4.0",
     "config": "auto",
     "artifact": "probe/runs/ts-sdk-client@2.4.0/auto/both-stdio/tools.result.with_image",
-    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image in the result as base64",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

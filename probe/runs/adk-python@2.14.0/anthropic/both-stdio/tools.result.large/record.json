@@ -11,7 +11,7 @@
     "clientVersion": "2.14.0",
     "config": "anthropic",
     "artifact": "probe/runs/adk-python@2.14.0/anthropic/both-stdio/tools.result.large",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
     "observation": {
       "type": "tools.result",
       "fixture": "large",

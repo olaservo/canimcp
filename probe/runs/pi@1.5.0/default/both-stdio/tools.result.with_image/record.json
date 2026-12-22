@@ -11,7 +11,7 @@
     "clientVersion": "1.5.0",
     "config": "default",
     "artifact": "probe/runs/pi@1.5.0/default/both-stdio/tools.result.with_image",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); image reached the model as an image part",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

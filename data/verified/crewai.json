@@ -241,7 +241,7 @@
           "clientVersion": "1.15.37",
           "config": "crewai-tools",
           "artifact": "probe/runs/crewai@1.15.37/crewai-tools/both-stdio/tools.result.audience_user",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -328,7 +328,7 @@
           "clientVersion": "1.15.37",
           "config": "default",
           "artifact": "probe/runs/crewai@1.15.37/default/both-http/tools.result.audience_user",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -415,7 +415,7 @@
           "clientVersion": "1.15.37",
           "config": "default",
           "artifact": "probe/runs/crewai@1.15.37/default/both-stdio/tools.result.audience_user",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -635,7 +635,7 @@
           "clientVersion": "1.15.37",
           "config": "crewai-tools",
           "artifact": "probe/runs/crewai@1.15.37/crewai-tools/both-stdio/tools.result.large",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); large result cut at the end: 2664 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -687,7 +687,7 @@
           "clientVersion": "1.15.37",
           "config": "default",
           "artifact": "probe/runs/crewai@1.15.37/default/both-http/tools.result.large",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); large result cut at the end: 2688 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -739,7 +739,7 @@
           "clientVersion": "1.15.37",
           "config": "default",
           "artifact": "probe/runs/crewai@1.15.37/default/both-stdio/tools.result.large",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); large result cut at the end: 2677 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -3125,7 +3125,7 @@
           "clientVersion": "1.15.37",
           "config": "crewai-tools",
           "artifact": "probe/runs/crewai@1.15.37/crewai-tools/both-stdio/tools.result.with_image",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); image dropped",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -3204,7 +3204,7 @@
           "clientVersion": "1.15.37",
           "config": "default",
           "artifact": "probe/runs/crewai@1.15.37/default/both-http/tools.result.with_image",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); image replaced by a notice",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -3224,6 +3224,7 @@
               }
             ],
             "image": "absent",
+            "imageNotice": "image: image/png",
             "negotiatedRevision": "2025-11-25",
             "serverMode": "sdk",
             "sentResult": {
@@ -3283,7 +3284,7 @@
           "clientVersion": "1.15.37",
           "config": "default",
           "artifact": "probe/runs/crewai@1.15.37/default/both-stdio/tools.result.with_image",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); image replaced by a notice",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -3303,6 +3304,7 @@
               }
             ],
             "image": "absent",
+            "imageNotice": "image: image/png",
             "negotiatedRevision": "2025-11-25",
             "serverMode": "sdk",
             "sentResult": {

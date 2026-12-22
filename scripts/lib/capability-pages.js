@@ -156,14 +156,20 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
       L.push(`| [${subject[s.subject].title}](${local(wire ? subject[s.subject].page : s.verified.records, origin)}) | ${subject[s.subject].kind} | ${configName(r)} | ${versionsCell(r)} | ${r.runs} | ${r.revisions.map(code).join(', ')} | ${verdicts} |`);
     }
     L.push('', 'The number after each verdict is how many runs ended that way. Each client name links to its full records.', '');
+    // A bridge-tool client whose requests never named the tool: the call shows what a call by name returns, not an offer.
+    const mockNamed = probeRows.filter(({ r }) => r.mockNamed);
+    if (mockNamed.length) {
+      const who = [...new Set(mockNamed.map(({ s, r }) => `${subject[s.subject].title} ${configName(r)}`))].join(', ');
+      L.push(`${who}: in the runs whose verdict says the mock supplied the name, no model request named the fixture tool. The client puts MCP tools behind a bridge tool, and the mock's script called the fixture tool by name through it. Those runs show what a call by name returns. They do not show the client ${cap.id === 'apps.visibility' ? 'offering the app-only tool to the model' : 'listing the tool to the model'}.`, '');
+    }
   }
   if (conformanceRows.length) {
-    L.push('## Conformance suite results', '', 'The [MCP conformance suite](https://github.com/modelcontextprotocol/conformance) ran its client scenarios for this capability against each client, through the probe\'s adapter and mock model. A scenario counts as full when every check passed and the client exited cleanly, partial when some checks passed and one failed, and failed when no check passed. "Absence only" means the only checks that passed are ones a client that ignores the feature also passes.', '', ...(probeRows.length ? [] : [kindLegend, '']));
+    L.push('## Conformance suite results', '', 'The [MCP conformance suite](https://github.com/modelcontextprotocol/conformance) ran its client scenarios for this capability against each client, through the probe\'s adapter and mock model. A scenario counts as full when every check passed and the client exited cleanly, partial when some checks passed and one failed, warned when no check passed or failed and the suite gave a warning, and failed when no check passed and one failed. "Absence only" means the only checks that passed are ones a client that ignores the feature also passes.', '', ...(probeRows.length ? [] : [kindLegend, '']));
     L.push('| Client | Kind | Configuration | Version | Revision | Scenarios | Checks passed |', '|---|---|---|---|---|---|---|');
     for (const { s, r } of conformanceRows) {
       for (const [rev, n] of Object.entries(r.byRevision).sort(([a], [b]) => a.localeCompare(b))) {
-        const scenarios = [n.full && `${n.full} full`, n.partial && `${n.partial} partial`, n.absenceOnly && `${n.absenceOnly} absence only`, n.failed && `${n.failed} failed`].filter(Boolean).join(', ');
-        L.push(`| ${subjectLink(s.subject)} | ${subject[s.subject].kind} | ${configName(r)} | ${versionsCell(r)} | ${code(rev)} | ${scenarios} | ${n.checksPassed} of ${n.checks} |`);
+        const scenarios = [n.full && `${n.full} full`, n.partial && `${n.partial} partial`, n.absenceOnly && `${n.absenceOnly} absence only`, n.warned && `${n.warned} warned`, n.failed && `${n.failed} failed`].filter(Boolean).join(', ');
+        L.push(`| ${subjectLink(s.subject)} | ${subject[s.subject].kind} | ${configName(r)} | ${versionsCell(r)} | ${code(rev)} | ${scenarios} | ${n.checksPassed} of ${n.checks}${n.checksWarned ? `, ${n.checksWarned} warned` : ''} |`);
       }
     }
     L.push('', 'The checks behind each row, with their messages, are in the client\'s record file under `/data/verified/`.', '');

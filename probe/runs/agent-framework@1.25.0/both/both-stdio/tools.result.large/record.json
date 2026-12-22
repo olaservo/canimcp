@@ -11,7 +11,7 @@
     "clientVersion": "1.25.0",
     "config": "both",
     "artifact": "probe/runs/agent-framework@1.25.0/both/both-stdio/tools.result.large",
-    "note": "[…] and {…} (content 1x, structuredContent 1x, as text)",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as text); large result intact: 103640 bytes reached the model (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
     "observation": {
       "type": "tools.result",
       "fixture": "large",

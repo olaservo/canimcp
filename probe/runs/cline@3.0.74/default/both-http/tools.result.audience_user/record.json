@@ -11,7 +11,7 @@
     "clientVersion": "3.0.74",
     "config": "default",
     "artifact": "probe/runs/cline@3.0.74/default/both-http/tools.result.audience_user",
-    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

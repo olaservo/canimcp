@@ -11,7 +11,7 @@
     "clientVersion": "0.10.53",
     "config": "default",
     "artifact": "probe/runs/fast-agent@0.10.53/default/both-http/tools.result.large",
-    "note": "{…} structuredContent only (1x, as text)",
+    "note": "{…} structuredContent only (1x, as text); large result cut in the middle: 16221 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
     "observation": {
       "type": "tools.result",
       "fixture": "large",

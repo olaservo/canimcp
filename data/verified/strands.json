@@ -344,7 +344,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "anthropic",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/anthropic/both-stdio/tools.result.audience_user",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -440,7 +440,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "default",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/default/both-http/tools.result.audience_user",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -534,7 +534,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "default",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/default/both-stdio/tools.result.audience_user",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -628,7 +628,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "responses",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/responses/both-stdio/tools.result.audience_user",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -908,7 +908,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "anthropic",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/anthropic/both-stdio/tools.result.large",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); large result intact: 41023 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -967,7 +967,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "default",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/default/both-http/tools.result.large",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -1024,7 +1024,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "default",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/default/both-stdio/tools.result.large",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -1081,7 +1081,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "responses",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/responses/both-stdio/tools.result.large",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -4483,7 +4483,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "anthropic",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/anthropic/both-stdio/tools.result.with_image",
-          "note": "[…] content only (1x, as blocks)",
+          "note": "[…] content only (1x, as blocks); image reached the model as an image part",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -4574,7 +4574,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "default",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/default/both-http/tools.result.with_image",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); image reached the model as an image part",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -4662,7 +4662,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "default",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/default/both-stdio/tools.result.with_image",
-          "note": "[…] content only (1x, as text)",
+          "note": "[…] content only (1x, as text); image reached the model as an image part",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -4750,7 +4750,7 @@
           "clientVersion": "1.64.0+mcp-2.3.0",
           "config": "responses",
           "artifact": "probe/runs/strands@1.64.0+mcp-2.3.0/responses/both-stdio/tools.result.with_image",
-          "note": "[…] content only (1x, as blocks)",
+          "note": "[…] content only (1x, as blocks); image reached the model as an image part",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",

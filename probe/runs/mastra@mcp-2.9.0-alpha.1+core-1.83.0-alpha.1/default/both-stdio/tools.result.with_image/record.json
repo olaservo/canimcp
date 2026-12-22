@@ -11,7 +11,7 @@
     "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
     "config": "default",
     "artifact": "probe/runs/mastra@mcp-2.9.0-alpha.1+core-1.83.0-alpha.1/default/both-stdio/tools.result.with_image",
-    "note": "{…} structuredContent only (1x, as json)",
+    "note": "{…} structuredContent only (1x, as json); image dropped",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

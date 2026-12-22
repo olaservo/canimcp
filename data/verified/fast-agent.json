@@ -1932,7 +1932,7 @@
           "clientVersion": "0.10.53",
           "config": "anthropic",
           "artifact": "probe/runs/fast-agent@0.10.53/anthropic/both-stdio/tools.result.audience_user",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -2023,7 +2023,7 @@
           "clientVersion": "0.10.53",
           "config": "default",
           "artifact": "probe/runs/fast-agent@0.10.53/default/both-http/tools.result.audience_user",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -2112,7 +2112,7 @@
           "clientVersion": "0.10.53",
           "config": "default",
           "artifact": "probe/runs/fast-agent@0.10.53/default/both-stdio/tools.result.audience_user",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -2201,7 +2201,7 @@
           "clientVersion": "0.10.53",
           "config": "legacy",
           "artifact": "probe/runs/fast-agent@0.10.53/legacy/both-stdio/tools.result.audience_user",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -2283,7 +2283,7 @@
           "clientVersion": "0.10.53",
           "config": "modern",
           "artifact": "probe/runs/fast-agent@0.10.53/modern/both-stdio/tools.result.audience_user",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -2601,7 +2601,7 @@
           "clientVersion": "0.10.53",
           "config": "anthropic",
           "artifact": "probe/runs/fast-agent@0.10.53/anthropic/both-stdio/tools.result.large",
-          "note": "{…} structuredContent only (1x, as text)",
+          "note": "{…} structuredContent only (1x, as text); large result cut in the middle: 18134 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -2660,7 +2660,7 @@
           "clientVersion": "0.10.53",
           "config": "default",
           "artifact": "probe/runs/fast-agent@0.10.53/default/both-http/tools.result.large",
-          "note": "{…} structuredContent only (1x, as text)",
+          "note": "{…} structuredContent only (1x, as text); large result cut in the middle: 16221 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -2717,7 +2717,7 @@
           "clientVersion": "0.10.53",
           "config": "default",
           "artifact": "probe/runs/fast-agent@0.10.53/default/both-stdio/tools.result.large",
-          "note": "{…} structuredContent only (1x, as text)",
+          "note": "{…} structuredContent only (1x, as text); large result cut in the middle: 16221 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -2774,7 +2774,7 @@
           "clientVersion": "0.10.53",
           "config": "legacy",
           "artifact": "probe/runs/fast-agent@0.10.53/legacy/both-stdio/tools.result.large",
-          "note": "{…} structuredContent only (1x, as text)",
+          "note": "{…} structuredContent only (1x, as text); large result cut in the middle: 16221 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -2831,7 +2831,7 @@
           "clientVersion": "0.10.53",
           "config": "modern",
           "artifact": "probe/runs/fast-agent@0.10.53/modern/both-stdio/tools.result.large",
-          "note": "{…} structuredContent only (1x, as text)",
+          "note": "{…} structuredContent only (1x, as text); large result cut in the middle: 16221 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -7003,7 +7003,7 @@
           "clientVersion": "0.10.53",
           "config": "anthropic",
           "artifact": "probe/runs/fast-agent@0.10.53/anthropic/both-stdio/tools.result.with_image",
-          "note": "{…} structuredContent only (1x, as blocks)",
+          "note": "{…} structuredContent only (1x, as blocks); image reached the model as an image part",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -7094,7 +7094,7 @@
           "clientVersion": "0.10.53",
           "config": "default",
           "artifact": "probe/runs/fast-agent@0.10.53/default/both-http/tools.result.with_image",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); image dropped",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -7180,7 +7180,7 @@
           "clientVersion": "0.10.53",
           "config": "default",
           "artifact": "probe/runs/fast-agent@0.10.53/default/both-stdio/tools.result.with_image",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); image dropped",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -7266,7 +7266,7 @@
           "clientVersion": "0.10.53",
           "config": "legacy",
           "artifact": "probe/runs/fast-agent@0.10.53/legacy/both-stdio/tools.result.with_image",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); image dropped",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -7345,7 +7345,7 @@
           "clientVersion": "0.10.53",
           "config": "modern",
           "artifact": "probe/runs/fast-agent@0.10.53/modern/both-stdio/tools.result.with_image",
-          "note": "{…} structuredContent only (1x, as json)",
+          "note": "{…} structuredContent only (1x, as json); image dropped",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",

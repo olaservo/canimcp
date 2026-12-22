@@ -89,7 +89,7 @@
       "clientVersion": "2.14.0",
       "config": "anthropic",
       "artifact": "probe/runs/adk-python@2.14.0/anthropic/both-stdio/tools.result.audience_user",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); user-only block reached the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -289,7 +289,7 @@
       "clientVersion": "2.14.0",
       "config": "anthropic",
       "artifact": "probe/runs/adk-python@2.14.0/anthropic/both-stdio/tools.result.large",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -1028,7 +1028,7 @@
       "clientVersion": "2.14.0",
       "config": "anthropic",
       "artifact": "probe/runs/adk-python@2.14.0/anthropic/both-stdio/tools.result.with_image",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); image reached the model as base64 text",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -1279,7 +1279,7 @@
       "clientVersion": "2.14.0",
       "config": "default",
       "artifact": "probe/runs/adk-python@2.14.0/default/both-http/tools.result.audience_user",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -1489,7 +1489,7 @@
       "clientVersion": "2.14.0",
       "config": "default",
       "artifact": "probe/runs/adk-python@2.14.0/default/both-http/tools.result.large",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); large result intact: 99615 bytes reached the model (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -2248,7 +2248,7 @@
       "clientVersion": "2.14.0",
       "config": "default",
       "artifact": "probe/runs/adk-python@2.14.0/default/both-http/tools.result.with_image",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -2514,7 +2514,7 @@
       "clientVersion": "2.14.0",
       "config": "default",
       "artifact": "probe/runs/adk-python@2.14.0/default/both-stdio/tools.result.audience_user",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -2724,7 +2724,7 @@
       "clientVersion": "2.14.0",
       "config": "default",
       "artifact": "probe/runs/adk-python@2.14.0/default/both-stdio/tools.result.large",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); large result intact: 99615 bytes reached the model (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -3483,7 +3483,7 @@
       "clientVersion": "2.14.0",
       "config": "default",
       "artifact": "probe/runs/adk-python@2.14.0/default/both-stdio/tools.result.with_image",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -3756,7 +3756,7 @@
       "clientVersion": "2.14.0",
       "config": "modern",
       "artifact": "probe/runs/adk-python@2.14.0/modern/both-stdio/tools.result.audience_user",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -3982,7 +3982,7 @@
       "clientVersion": "2.14.0",
       "config": "modern",
       "artifact": "probe/runs/adk-python@2.14.0/modern/both-stdio/tools.result.large",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); large result intact: 99712 bytes reached the model (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -4792,7 +4792,7 @@
       "clientVersion": "2.14.0",
       "config": "modern",
       "artifact": "probe/runs/adk-python@2.14.0/modern/both-stdio/tools.result.with_image",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -5070,7 +5070,7 @@
       "clientVersion": "2.14.0",
       "config": "strict-errors",
       "artifact": "probe/runs/adk-python@2.14.0/strict-errors/both-stdio/tools.result.audience_user",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -5277,7 +5277,7 @@
       "clientVersion": "2.14.0",
       "config": "strict-errors",
       "artifact": "probe/runs/adk-python@2.14.0/strict-errors/both-stdio/tools.result.large",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); large result intact: 99615 bytes reached the model (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -6011,7 +6011,7 @@
       "clientVersion": "2.14.0",
       "config": "strict-errors",
       "artifact": "probe/runs/adk-python@2.14.0/strict-errors/both-stdio/tools.result.with_image",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",

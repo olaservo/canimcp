@@ -11,7 +11,7 @@
     "clientVersion": "0.7.34+code-0.2.5",
     "config": "hooks",
     "artifact": "probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.with_image",
-    "note": "[…] and {…} (content 1x, structuredContent 1x, as blocks)",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as blocks); image reached the model as an image part",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

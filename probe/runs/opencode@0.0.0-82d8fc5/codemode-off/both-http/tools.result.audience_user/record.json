@@ -11,7 +11,7 @@
     "clientVersion": "0.0.0-82d8fc5",
     "config": "codemode-off",
     "artifact": "probe/runs/opencode@0.0.0-82d8fc5/codemode-off/both-http/tools.result.audience_user",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); user-only block reached the model",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

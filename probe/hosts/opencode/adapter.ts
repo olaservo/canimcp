@@ -3,7 +3,7 @@
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, writeFileSync, readFileSync } from 'node:fs';
-import { runCommand, ensureDir, slash, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
+import { runCommand, binaryVersion, ensureDir, slash, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const hostDir = resolve(here, '../../../hosts/opencode');
@@ -31,6 +31,8 @@ const adapter: HostAdapter = {
   ],
   async version() {
     if (!existsSync(bin)) return { missing: `${bin} not found; build opencode at the pin into probe/hosts/opencode/bin (see package.json) or run npm install in probe/hosts/opencode` };
+    // PROBE_OPENCODE_BIN may name a third binary, which neither build.json nor the npm manifest describes.
+    if (bin !== builtBin && bin !== npmBin) return binaryVersion('PROBE_OPENCODE_BIN', bin);
     const r = await runCommand(bin, ['--version'], { timeoutMs: 30000 });
     // `--version` prints `opencode v0.0.0-a98e3fa`; the run directory wants the bare version.
     if (fromSource) {

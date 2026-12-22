@@ -171,7 +171,7 @@ export const FIXTURES: Fixture[] = [
   {
     id: 'large',
     tool: 'probe_large',
-    description: 'Lists every issue. The result is over 64 KiB.',
+    description: 'Lists every issue. The result is about 97 KiB: a 40 KiB text block and 57 KiB of structuredContent.',
     result: { content: [{ type: 'text', text: largeText() }], structuredContent: largeStructured() },
   },
   {

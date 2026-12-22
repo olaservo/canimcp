@@ -11,7 +11,7 @@
     "clientVersion": "0.10.53",
     "config": "modern",
     "artifact": "probe/runs/fast-agent@0.10.53/modern/both-stdio/tools.result.audience_user",
-    "note": "{…} structuredContent only (1x, as json)",
+    "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

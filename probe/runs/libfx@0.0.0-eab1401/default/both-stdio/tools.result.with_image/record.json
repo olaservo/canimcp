@@ -11,7 +11,7 @@
     "clientVersion": "0.0.0-eab1401",
     "config": "default",
     "artifact": "probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.with_image",
-    "note": "[…] and {…} (content 1x, structuredContent 1x, as json)",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as json); image replaced by a notice",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",
@@ -36,6 +36,7 @@
         }
       ],
       "image": "absent",
+      "imageNotice": "Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. Ask the user to attach the image directly or switch to a vision-capable model.",
       "negotiatedRevision": "2025-11-25",
       "serverMode": "sdk",
       "sentResult": {

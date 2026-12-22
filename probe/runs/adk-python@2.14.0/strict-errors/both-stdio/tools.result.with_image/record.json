@@ -11,7 +11,7 @@
     "clientVersion": "2.14.0",
     "config": "strict-errors",
     "artifact": "probe/runs/adk-python@2.14.0/strict-errors/both-stdio/tools.result.with_image",
-    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

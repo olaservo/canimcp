@@ -22,7 +22,7 @@ const CONFIG_KIND_ORDER = ['default', 'setting', 'harness'];
  * The runs of one capability on one client, one row per (source, config): the probe's own
  * scenarios with their verdicts, and conformance scenarios with check counts per revision.
  */
-function configRows(runs) {
+export function configRows(runs) {
   const rows = new Map();
   for (const e of runs) {
     const source = e.source === CONFORMANCE ? 'conformance' : 'probe';
@@ -39,14 +39,18 @@ function configRows(runs) {
     if (source === 'probe') {
       const v = e.note ?? '(no verdict)';
       row.verdicts.set(v, (row.verdicts.get(v) ?? 0) + 1);
+      // Runs where the client did not name the tool to the model and the mock's script supplied the name.
+      if (e.observation?.toolNamedBy === 'mock') row.mockNamed = (row.mockNamed ?? 0) + 1;
     } else {
-      const r = (row.byRevision[e.at ?? 'unknown'] ??= { scenarios: 0, full: 0, partial: 0, absenceOnly: 0, failed: 0, checks: 0, checksPassed: 0 });
+      const r = (row.byRevision[e.at ?? 'unknown'] ??= { scenarios: 0, full: 0, partial: 0, absenceOnly: 0, warned: 0, failed: 0, checks: 0, checksPassed: 0, checksWarned: 0 });
       const checks = e.run?.checks ?? [];
+      const has = (status) => checks.some((c) => c.status === status);
       r.scenarios += 1;
-      // No status: either only absence checks passed, or every check failed.
-      r[e.status ?? (checks.some((c) => c.status === 'SUCCESS') ? 'absenceOnly' : 'failed')] += 1;
+      // No status: only absence checks passed, the suite warned and failed no check, or no check passed and one failed.
+      r[e.status ?? (has('SUCCESS') ? 'absenceOnly' : has('WARNING') && !has('FAILURE') ? 'warned' : 'failed')] += 1;
       r.checks += checks.length;
       r.checksPassed += checks.filter((c) => c.status === 'SUCCESS').length;
+      r.checksWarned += checks.filter((c) => c.status === 'WARNING').length;
     }
   }
   return [...rows.values()]

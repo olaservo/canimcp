@@ -11,7 +11,7 @@
     "clientVersion": "2.4.0",
     "config": "legacy",
     "artifact": "probe/runs/ts-sdk-client@2.4.0/legacy/both-stdio/tools.result.audience_user",
-    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the host",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

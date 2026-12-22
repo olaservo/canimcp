@@ -11,7 +11,7 @@
     "clientVersion": "0.0.0-82d8fc5",
     "config": "protocol-2026-07-28",
     "artifact": "probe/runs/opencode@0.0.0-82d8fc5/protocol-2026-07-28/both-http/tools.result.with_image",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); image reached the model as an image part",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",
