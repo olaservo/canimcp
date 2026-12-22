@@ -21,21 +21,21 @@ const adapter: HostAdapter = {
   title: 'Codex CLI',
   mockScript: 'mock-script.js',
   configs: [
-    { name: 'default', kind: 'default', description: 'Stock settings: rmcp legacy mode, 2025-06-18 preferred.', modelApi: 'responses' },
+    { name: 'default', kind: 'default', description: 'Stock settings. In the 0.174.0-alpha.7 captures a stdio server gets server/discover at 2026-07-28 first, then initialize at 2025-06-18 if it answers method not found, and a Streamable HTTP server gets initialize at 2025-06-18.', modelApi: 'responses' },
     {
       name: 'mcp-2026-07-28', kind: 'setting',
       description:
-        'features.mcp_2026_07_28 = true (also passed as --enable): discover-first, 2026-07-28 preferred. On its own it applies to Streamable HTTP servers only; a stdio server keeps the 2025-06-18 handshake unless it also opts in (rmcp-client protocol_mode.rs stdio_mode), which is the next config.',
+        'features.mcp_2026_07_28 = true (also passed as --enable): discover-first, 2026-07-28 preferred. In the 0.174.0-alpha.7 captures it changes the Streamable HTTP handshake only: a stdio server gets server/discover at 2026-07-28 first with the flag and without it.',
       modelApi: 'responses',
     },
     {
       name: 'mcp-2026-07-28-stdio-opt-in', kind: 'setting',
-      description: 'The feature flag plus CODEX_MCP_PROTOCOL_VERSION = "2026-07-28" in the stdio server\'s env table. Stdio only; over HTTP it is the same as mcp-2026-07-28.',
+      description: 'The feature flag plus CODEX_MCP_PROTOCOL_VERSION = "2026-07-28" in the stdio server\'s env table. Stdio only; over HTTP it is the same as mcp-2026-07-28. In the 0.174.0-alpha.7 captures its stdio handshake is the same as under default.',
       modelApi: 'responses',
     },
     {
       name: 'stdio-opt-in-no-flag', kind: 'setting',
-      description: 'CODEX_MCP_PROTOCOL_VERSION = "2026-07-28" in the stdio server\'s env table with the feature flag off. Stdio only; over HTTP it is the same as default.',
+      description: 'CODEX_MCP_PROTOCOL_VERSION = "2026-07-28" in the stdio server\'s env table with the feature flag off. Stdio only; over HTTP it is the same as default. In the 0.174.0-alpha.7 captures its stdio handshake is the same as under default.',
       modelApi: 'responses',
     },
     // No Chat Completions config: at 0.169.0-alpha.3 `wire_api = "chat"` fails config loading
