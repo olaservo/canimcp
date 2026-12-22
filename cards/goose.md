@@ -115,7 +115,7 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 
 ## Verified by the probe
 
-248 records from the live probe (`probe/`), client versions `1.61.0`, `1.62.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/goose.json`.
+180 records from the live probe (`probe/`), client versions `1.61.0`, `1.62.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/goose.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -128,10 +128,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [app_only](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.app_only/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [app_only](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.app_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
 | [app_only](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.app_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [app_only](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.app_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [app_only](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.app_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [app_only](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.app_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [app_only](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.app_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | **elicitation.form** | | | | | | |
 | [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/goose.json) | default | http | `2025-11-25` | 1.61.0 | Linux | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/5 checks pass; failed client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default; client exited 1 |
 | [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/goose@1.62.0.json) | default | http | `2025-11-25` | 1.62.0 | Linux | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default; client exited 1 |
@@ -194,10 +190,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [meta_only](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.meta_only/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.meta_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.meta_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
-| [meta_only](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.meta_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [meta_only](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.meta_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [meta_only](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.meta_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [meta_only](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.meta_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [with_meta](../probe/runs/goose@1.61.0/default/both-http/tools.result.with_meta/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/goose@1.62.0/default/both-http/tools.result.with_meta/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
@@ -206,10 +198,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [with_meta](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.with_meta/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.with_meta/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.with_meta/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
-| [with_meta](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.with_meta/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [with_meta](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.with_meta/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [with_meta](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.with_meta/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [with_meta](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.with_meta/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | **tools.result.audience** | | | | | | |
 | [audience_user](../probe/runs/goose@1.61.0/default/both-http/tools.result.audience_user/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [audience_user](../probe/runs/goose@1.62.0/default/both-http/tools.result.audience_user/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
@@ -219,10 +207,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [audience_user](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.audience_user/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [audience_user](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.audience_user/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [audience_user](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.audience_user/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [audience_user](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.audience_user/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [audience_user](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.audience_user/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [audience_user](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.audience_user/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [audience_user](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.audience_user/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | **tools.result.content** | | | | | | |
 | [empty_object](../probe/runs/goose@1.61.0/default/both-http/tools.result.empty_object/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [empty_object](../probe/runs/goose@1.62.0/default/both-http/tools.result.empty_object/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
@@ -232,10 +216,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [empty_object](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.empty_object/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [empty_object](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.empty_object/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [empty_object](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.empty_object/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
-| [empty_object](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.empty_object/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [empty_object](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.empty_object/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [empty_object](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.empty_object/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [empty_object](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.empty_object/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [large](../probe/runs/goose@1.61.0/default/both-http/tools.result.large/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [large](../probe/runs/goose@1.62.0/default/both-http/tools.result.large/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [large](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.large/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -244,10 +224,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [large](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.large/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [large](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.large/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [large](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.large/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [large](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.large/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [large](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.large/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [large](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.large/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [large](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.large/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [no_content_key](../probe/runs/goose@1.61.0/default/both-http/tools.result.no_content_key/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [no_content_key](../probe/runs/goose@1.62.0/default/both-http/tools.result.no_content_key/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [no_content_key](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
@@ -256,10 +232,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [no_content_key](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.no_content_key/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [no_content_key](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.no_content_key/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [no_content_key](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.no_content_key/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
-| [no_content_key](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.no_content_key/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [no_content_key](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.no_content_key/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [no_content_key](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.no_content_key/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [no_content_key](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.no_content_key/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | **tools.result.isError** | | | | | | |
 | [is_error](../probe/runs/goose@1.61.0/default/both-http/tools.result.is_error/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [is_error](../probe/runs/goose@1.62.0/default/both-http/tools.result.is_error/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
@@ -269,10 +241,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [is_error](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.is_error/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [is_error](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.is_error/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [is_error](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.is_error/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [is_error](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.is_error/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [is_error](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.is_error/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [is_error](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.is_error/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [is_error](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.is_error/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | **tools.result.media** | | | | | | |
 | [with_image](../probe/runs/goose@1.61.0/default/both-http/tools.result.with_image/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [with_image](../probe/runs/goose@1.62.0/default/both-http/tools.result.with_image/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
@@ -282,10 +250,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [with_image](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.with_image/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as blocks) |
 | [with_image](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.with_image/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as blocks) |
 | [with_image](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.with_image/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as blocks) |
-| [with_image](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.with_image/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [with_image](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.with_image/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [with_image](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.with_image/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [with_image](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.with_image/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | **tools.result.outputSchema** | | | | | | |
 | [schema_match](../probe/runs/goose@1.61.0/default/both-http/tools.result.schema_match/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [schema_match](../probe/runs/goose@1.62.0/default/both-http/tools.result.schema_match/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
@@ -295,10 +259,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [schema_match](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.schema_match/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [schema_match](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.schema_match/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [schema_match](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.schema_match/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [schema_match](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.schema_match/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [schema_match](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.schema_match/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [schema_match](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.schema_match/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [schema_match](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.schema_match/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [schema_mismatch](../probe/runs/goose@1.61.0/default/both-http/tools.result.schema_mismatch/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [schema_mismatch](../probe/runs/goose@1.62.0/default/both-http/tools.result.schema_mismatch/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [schema_mismatch](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -307,10 +267,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [schema_mismatch](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.schema_mismatch/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [schema_mismatch](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.schema_mismatch/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [schema_mismatch](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.schema_mismatch/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [schema_mismatch](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.schema_mismatch/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [schema_mismatch](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.schema_mismatch/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [schema_mismatch](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.schema_mismatch/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [schema_mismatch](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.schema_mismatch/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | **tools.result.structuredContent** | | | | | | |
 | [mirror](../probe/runs/goose@1.61.0/default/both-http/tools.result.mirror/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | payload once (as json) |
 | [mirror](../probe/runs/goose@1.62.0/default/both-http/tools.result.mirror/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | payload once (as json) |
@@ -320,10 +276,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [mirror](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.mirror/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | payload once (as json) |
 | [mirror](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.mirror/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | payload once (as json) |
 | [mirror](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.mirror/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | payload once (as json) |
-| [mirror](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.mirror/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [mirror](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.mirror/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [mirror](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.mirror/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [mirror](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.mirror/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [sc_empty](../probe/runs/goose@1.61.0/default/both-http/tools.result.sc_empty/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/goose@1.62.0/default/both-http/tools.result.sc_empty/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.sc_empty/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -332,10 +284,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [sc_empty](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.sc_empty/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.sc_empty/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.sc_empty/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [sc_empty](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.sc_empty/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_empty](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_empty/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [sc_empty](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.sc_empty/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_empty](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_empty/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [sc_null](../probe/runs/goose@1.61.0/default/both-http/tools.result.sc_null/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_null](../probe/runs/goose@1.62.0/default/both-http/tools.result.sc_null/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_null](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.sc_null/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -344,10 +292,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [sc_null](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.sc_null/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_null](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.sc_null/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_null](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.sc_null/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [sc_null](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.sc_null/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_null](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_null/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [sc_null](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.sc_null/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_null](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_null/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [sc_string](../probe/runs/goose@1.61.0/default/both-http/tools.result.sc_string/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_string](../probe/runs/goose@1.62.0/default/both-http/tools.result.sc_string/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_string](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.sc_string/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -356,10 +300,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [sc_string](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.sc_string/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_string](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.sc_string/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_string](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.sc_string/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [sc_string](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.sc_string/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_string](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_string/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [sc_string](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.sc_string/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_string](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_string/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [structured_only](../probe/runs/goose@1.61.0/default/both-http/tools.result.structured_only/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [structured_only](../probe/runs/goose@1.62.0/default/both-http/tools.result.structured_only/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [structured_only](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.structured_only/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
@@ -368,10 +308,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [structured_only](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.structured_only/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [structured_only](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.structured_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [structured_only](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.structured_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
-| [structured_only](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.structured_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [structured_only](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.structured_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [structured_only](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.structured_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [structured_only](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.structured_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [summary_and_data](../probe/runs/goose@1.61.0/default/both-http/tools.result.summary_and_data/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/goose@1.62.0/default/both-http/tools.result.summary_and_data/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.summary_and_data/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -380,10 +316,6 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | [summary_and_data](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.summary_and_data/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.summary_and_data/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.summary_and_data/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [summary_and_data](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.summary_and_data/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [summary_and_data](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.summary_and_data/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [summary_and_data](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.summary_and_data/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [summary_and_data](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.summary_and_data/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 
 ## Where the evidence disagrees
 
