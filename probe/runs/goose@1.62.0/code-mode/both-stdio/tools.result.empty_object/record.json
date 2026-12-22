@@ -1,0 +1,56 @@
+{
+  "client": "goose",
+  "capability": "tools.result.content",
+  "scenario": "tools.result.empty_object",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "tools.result.empty_object",
+    "clientVersion": "1.62.0",
+    "config": "code-mode",
+    "configKind": "setting",
+    "build": {
+      "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+      "channel": "release"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.empty_object",
+    "note": "\"…\" no marker reached the model; payload: \"Result: \\\"\\\"\"; called through execute_javascript, the client named the tool to the model outside the tool list",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "empty_object",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "execute_javascript (indirect: probe_empty_object)",
+      "toolNamedBy": "client",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "Result: \"\"",
+      "payloadBytes": 10,
+      "form": "text",
+      "markers": [],
+      "placeholder": "Result: \"\"",
+      "negotiatedRevision": "2026-07-28",
+      "serverMode": "raw",
+      "sentResult": {
+        "resultType": "complete"
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "fixture tool reached through another tool, not offered to the model by name"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 535,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}
