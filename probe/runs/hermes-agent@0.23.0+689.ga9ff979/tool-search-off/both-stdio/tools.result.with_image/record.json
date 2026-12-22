@@ -11,7 +11,7 @@
     "clientVersion": "0.23.0+689.ga9ff979",
     "config": "tool-search-off",
     "artifact": "probe/runs/hermes-agent@0.23.0+689.ga9ff979/tool-search-off/both-stdio/tools.result.with_image",
-    "note": "[…] and {…} (content 1x, structuredContent 1x, as text); image replaced by a notice",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as text); image saved to a file and the model got its path",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",
@@ -36,7 +36,7 @@
         }
       ],
       "image": "absent",
-      "imageNotice": "issues MARK_CONTENT_7f3a\\nMEDIA:~\\\\AppData\\\\Local\\\\Temp\\\\canimcp-hermes\\\\tool-search-off-with_image-stdio-35640\\\\cache\\\\images\\\\img_177ac17f144a.png",
+      "imageNotice": "MEDIA:~\\\\AppData\\\\Local\\\\Temp\\\\canimcp-hermes\\\\tool-search-off-with_image-stdio-35640\\\\cache\\\\images\\\\img_177ac17f144a.png",
       "negotiatedRevision": "2025-11-25",
       "serverMode": "sdk",
       "sentResult": {

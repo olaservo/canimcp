@@ -294,7 +294,7 @@ function buildServer(read) {
         date: nullable(str),
         verdict: nullable(str).describe('What reached the model, in one line. On a client that puts MCP tools behind a bridge tool it ends with whether the client named the tool to the model or only the mock\'s script did.'),
         modelApi: nullable(str).describe('The model API the client was talking to: anthropic, chat, responses or gemini. Null when the run had no model call.'),
-        image: nullable(str).describe('The image scenario only: image-part when the image reached the model as an image, base64-text when its data was pasted into text, absent when it was dropped or replaced by a notice, which the verdict says. Null for other scenarios.'),
+        image: nullable(str).describe('The image scenario only: image-part when the image reached the model as an image, base64-text when its data was pasted into text, absent when it was dropped, saved to a file whose path the model got, or replaced by a notice, which the verdict says. Null for other scenarios.'),
         captures: nullable(str).describe('The run\'s captures in the repository.'),
       })),
     }),

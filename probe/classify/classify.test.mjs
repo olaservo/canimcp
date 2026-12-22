@@ -195,6 +195,9 @@ test('the image verdict gives the image outcome', () => {
   assert.equal(noticed.image, 'absent');
   assert.equal(noticed.imageNotice, 'image: image/png');
   assert.equal(verdict(noticed), '[…] content only (1x, as text); image replaced by a notice');
+  const saved = reached(img, `${text}\nMEDIA:/tmp/cache/images/img_1.png`);
+  assert.equal(saved.imageNotice, 'MEDIA:/tmp/cache/images/img_1.png');
+  assert.equal(verdict(saved), '[…] content only (1x, as text); image saved to a file and the model got its path');
   // A payload that only echoes the tool's name, which ends in "image", has no notice.
   assert.equal(reached(img, `<result source="${img.tool}">${text}</result>`).imageNotice, undefined);
 });

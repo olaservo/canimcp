@@ -11,7 +11,7 @@
     "clientVersion": "0.23.0+689.ga9ff979",
     "config": "default",
     "artifact": "probe/runs/hermes-agent@0.23.0+689.ga9ff979/default/both-http/tools.result.with_image",
-    "note": "[…] and {…} (content 1x, structuredContent 1x, as text); image replaced by a notice; called through tool_call, the client named the tool to the model outside the tool list",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as text); image saved to a file and the model got its path; called through tool_call, the client named the tool to the model outside the tool list",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",
@@ -37,7 +37,7 @@
         }
       ],
       "image": "absent",
-      "imageNotice": "d 3 open issues MARK_CONTENT_7f3a\\nMEDIA:~\\\\AppData\\\\Local\\\\Temp\\\\canimcp-hermes\\\\default-with_image-http-17356\\\\cache\\\\images\\\\img_595e154abd10.png",
+      "imageNotice": "MEDIA:~\\\\AppData\\\\Local\\\\Temp\\\\canimcp-hermes\\\\default-with_image-http-17356\\\\cache\\\\images\\\\img_595e154abd10.png",
       "negotiatedRevision": "2025-11-25",
       "serverMode": "sdk",
       "sentResult": {

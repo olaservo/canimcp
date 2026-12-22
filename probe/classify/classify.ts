@@ -227,8 +227,11 @@ function namesTool(text: string, tool: string): boolean {
 }
 
 /** The stretch of a payload that mentions an image, when the image itself is not in it. */
+const IMAGE_FILE = /MEDIA:[^\s"]+\.(?:png|jpe?g|gif|webp)\b|[^\s":]+\.(?:png|jpe?g|gif|webp)\b/i;
+
+/** A path to an image file when the payload has one, else the text around a mention of an image. */
 function imageMention(text: string): string | undefined {
-  return /[^\n"[\]{}]{0,120}\bimages?\b[^\n"[\]{}]{0,120}/i.exec(text)?.[0].trim();
+  return IMAGE_FILE.exec(text)?.[0] ?? /[^\n"[\]{}]{0,120}\bimages?\b[^\n"[\]{}]{0,120}/i.exec(text)?.[0].trim();
 }
 
 /** `bridgeTools` are the adapter's declared bridge tools: the only tools through which a mock call counts as reaching the fixture tool indirectly. */
@@ -468,7 +471,10 @@ function scenarioFact(o: ToolResultObservation): string {
   if (o.fixture === 'audience_user') return `; user-only block ${o.markers.some((m) => m.marker === 'user') ? 'reached' : 'did not reach'} the ${host ? 'host' : 'model'}`;
   if (o.fixture !== 'with_image' || !o.image) return '';
   if (host) return o.image === 'absent' ? '; image missing from the result' : '; image in the result as base64';
-  if (o.image === 'absent') return o.imageNotice ? '; image replaced by a notice' : '; image dropped';
+  if (o.image === 'absent') {
+    if (!o.imageNotice) return '; image dropped';
+    return IMAGE_FILE.test(o.imageNotice) ? '; image saved to a file and the model got its path' : '; image replaced by a notice';
+  }
   return `; image reached the model as ${o.image === 'image-part' ? 'an image part' : 'base64 text'}`;
 }
 
