@@ -13,10 +13,12 @@ probe/
   fixtures/tool-results.ts     the fixtures: one tool per fixture, one fixed CallToolResult each, marker strings in every field
   server/fixture-server.ts     the instrumented MCP server: stdio and Streamable HTTP, 2025 handshake and 2026-07-28 stateless
   server/raw-jsonrpc.ts        the hand-written JSON-RPC path for results the SDK will not send unchanged
+  server/extensions.ts         tasks and events for the extension scenarios, on the raw path
   mock-model/server.ts         the mock model: Chat Completions, Responses, Anthropic Messages; logs every request body
   mock-model/script.ts         the scripted turn: call the fixture tool, then end with text; adapters can supply their own script
   classify/classify.ts         captures in, observation out
   classify/negotiation.ts      the negotiation family's classifier: wire capture in, handshake observation out
+  classify/extension.ts        the extension family's classifier: wire and model captures in, extension observation out
   classify/guard.ts            says when a run's captures are too thin for a record
   registry/scenarios.json      scenario registry: capability id, revisions, fixture, capture, observation type
   registry/clients.json        every client the probe knows about: hosts, harnesses, frameworks, how each is driven
@@ -128,6 +130,21 @@ node dist/runner.js --client codex --scenarios $E --config mcp-2026-07-28 --tran
 ```
 
 On Windows, run `node scripts/strip-operator-skills.js <run-dir>...` and `node scripts/check-private.js --fix` from the repo root before collecting, as for any Codex capture.
+
+## Extension scenarios
+
+The `extension` family (`--set extensions`) records whether a client declares an MCP extension, which of its methods it sends, and whether what only the extension delivers gets through. The scenarios run on the raw server path. Tasks and events are served on 2026-07-28 requests only.
+
+| Scenario | The server |
+|---|---|
+| `tasks.working_then_completed` | answers `tools/call` with a task when the call declares `io.modelcontextprotocol/tasks`, then `tasks/get` with `working` once and `completed` after that. A call that does not declare the extension gets the ordinary result |
+| `events.push.one_event` | lists one event type that offers push alone, and sends one event 300 ms after `events/stream` opens |
+| `events.poll.one_event` | lists one event type that offers poll alone, and returns one event on the first `events/poll` that carries a cursor |
+| `apps.view_tool` | offers a tool with a `ui://` view, visible to the model and the app |
+
+The event scenarios hold the mock model's first tool call for a few seconds (`holdMs`), so an event can arrive before the next model request. An event type has to be subscribed to: fast-agent does it from its config (the `events` config), the TypeScript SDK client from its host code (the `extensions` config). A client whose subscriptions start somewhere a one-shot run does not reach, such as opencode's automations, shows the declaration and no events method. The Apps scenario reads the wire, so it shows the declaration and any read of the view, and says nothing about rendering.
+
+A client library with no model is judged on what it returned to its host, in `payloadReachedHost`.
 
 ## Builds and experimental flags
 
