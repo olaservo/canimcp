@@ -1,0 +1,46 @@
+{
+  "client": "fast-agent",
+  "capability": "events.poll",
+  "scenario": "events.poll.one_event",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "events.poll.one_event",
+    "clientVersion": "0.11.0",
+    "config": "events",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/fast-agent@0.11.0/events/both-http/events.poll.one_event",
+    "note": "declared; client sent events/list, events/poll ×5; server sent event in events/poll result; the event reached the model in a message",
+    "observation": {
+      "type": "extension",
+      "target": "events-poll",
+      "extension": "io.modelcontextprotocol/events",
+      "declared": true,
+      "declaredSettings": {},
+      "methods": {
+        "events/list": 1,
+        "events/poll": 5
+      },
+      "received": {
+        "event in events/poll result": 1
+      },
+      "toolCalled": true,
+      "payloadReachedModel": true,
+      "payloadAs": "message",
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 8476,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "client": "openclaw",
+  "capability": "tools.result.structuredContent",
+  "scenario": "tools.result.structured_only",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "tools.result.structured_only",
+    "clientVersion": "2026.12.17",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/openclaw@2026.12.17/default/both-http/tools.result.structured_only",
+    "note": "{…} structuredContent only (1x, as json)",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "structured_only",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "probe__probe_structured_only",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "structuredContent:\n{\"issues\":[{\"id\":101,\"state\":\"open\",\"title\":\"Login button unresponsive MARK_SC_91be\"},{\"id\":102,\"state\":\"open\",\"title\":\"Dark mode flickers on load\"},{\"id\":103,\"state\":\"open\",\"title\":\"Export CSV drops header row\"}]}",
+      "payloadBytes": 233,
+      "form": "json",
+      "markers": [
+        {
+          "marker": "sc",
+          "count": 1,
+          "firstIndex": 90
+        }
+      ],
+      "negotiatedRevision": "2026-07-28",
+      "serverMode": "sdk",
+      "sentResult": {
+        "content": [],
+        "structuredContent": {
+          "issues": [
+            {
+              "id": 101,
+              "title": "Login button unresponsive MARK_SC_91be",
+              "state": "open"
+            },
+            {
+              "id": 102,
+              "title": "Dark mode flickers on load",
+              "state": "open"
+            },
+            {
+              "id": 103,
+              "title": "Export CSV drops header row",
+              "state": "open"
+            }
+          ]
+        },
+        "resultType": "complete",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "canimcp-probe-fixture",
+            "version": "0.1.0"
+          }
+        }
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "client prefixed the payload with a header: \"structuredContent:\""
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 18907,
+    "transport": "http",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

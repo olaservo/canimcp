@@ -13,7 +13,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/elicitation-sep1034-client-defaults",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -37,7 +37,7 @@
             "cliExit": 1,
             "exitCode": 1,
             "timedOut": false,
-            "durationMs": 2362,
+            "durationMs": 2423,
             "checks": [
               {
                 "id": "client-elicitation-sep1034-general",
@@ -77,7 +77,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/http-custom-headers",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -101,7 +101,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2375,
+            "durationMs": 2549,
             "checks": [
               {
                 "id": "sep-2243-client-supports-custom-headers",
@@ -184,7 +184,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/http-invalid-tool-headers",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -208,7 +208,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2238,
+            "durationMs": 2356,
             "checks": [
               {
                 "id": "sep-2243-client-reject-invalid-tool",
@@ -267,7 +267,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/http-standard-headers",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -291,7 +291,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2326,
+            "durationMs": 2461,
             "checks": [
               {
                 "id": "sep-2243-client-includes-standard-headers",
@@ -322,7 +322,7 @@
           "at": "2025-06-18",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/initialize",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -346,7 +346,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2231,
+            "durationMs": 2723,
             "checks": [
               {
                 "id": "mcp-client-initialization",
@@ -361,7 +361,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/initialize",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -385,7 +385,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2204,
+            "durationMs": 2717,
             "checks": [
               {
                 "id": "mcp-client-initialization",
@@ -404,7 +404,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/json-schema-2020-12-preservation",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -428,7 +428,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2444,
+            "durationMs": 2611,
             "checks": [
               {
                 "id": "json-schema-2020-12-client-tool-found",
@@ -471,7 +471,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/json-schema-2020-12-preservation",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -495,7 +495,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2435,
+            "durationMs": 2595,
             "checks": [
               {
                 "id": "json-schema-2020-12-client-tool-found",
@@ -537,7 +537,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/json-schema-ref-no-deref",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -561,7 +561,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2358,
+            "durationMs": 2466,
             "checks": [
               {
                 "id": "sep-2106-no-network-ref-deref",
@@ -580,7 +580,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/request-metadata",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -604,7 +604,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2147,
+            "durationMs": 2217,
             "checks": [
               {
                 "id": "sep-2575-http-client-sends-version-header",
@@ -627,7 +627,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/request-metadata",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -651,7 +651,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2147,
+            "durationMs": 2217,
             "checks": [
               {
                 "id": "sep-2575-client-populates-meta",
@@ -682,7 +682,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/request-metadata",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -706,7 +706,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2147,
+            "durationMs": 2217,
             "checks": [
               {
                 "id": "sep-2575-client-retry-supported-version",
@@ -725,7 +725,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sep-2322-client-request-state",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -749,7 +749,7 @@
             "cliExit": 1,
             "exitCode": 1,
             "timedOut": false,
-            "durationMs": 2375,
+            "durationMs": 2469,
             "checks": [
               {
                 "id": "sep-2322-client-request-state-echoed",
@@ -779,7 +779,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sep-2322-client-request-state",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -803,7 +803,7 @@
             "cliExit": 1,
             "exitCode": 1,
             "timedOut": false,
-            "durationMs": 2375,
+            "durationMs": 2469,
             "checks": [
               {
                 "id": "sep-2322-default-result-type-complete",
@@ -821,7 +821,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sep-2640-client-no-prefetch",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -845,7 +845,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2159,
+            "durationMs": 2714,
             "checks": [
               {
                 "id": "sep-2640-host-no-prefetch",
@@ -859,7 +859,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sep-2640-client-no-prefetch",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -883,10 +883,244 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2136,
+            "durationMs": 2792,
             "checks": [
               {
                 "id": "sep-2640-host-no-prefetch",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-digest",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-digest at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5878,
+            "checks": [
+              {
+                "id": "sep-2640-host-verify-digest",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-digest",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-digest at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5328,
+            "checks": [
+              {
+                "id": "sep-2640-host-verify-digest",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-frontmatter",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-frontmatter at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5486,
+            "checks": [
+              {
+                "id": "sep-2640-host-frontmatter-comparison",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-frontmatter",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-frontmatter at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5111,
+            "checks": [
+              {
+                "id": "sep-2640-host-frontmatter-comparison",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-size",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-size at 2025-11-25 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5165,
+            "checks": [
+              {
+                "id": "sep-2640-host-size-mismatch-failure",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/sep-2640-client-verify-size",
+          "clientVersion": "2.4.5",
+          "config": "codemode-off-flags-all",
+          "configKind": "setting",
+          "build": {
+            "commit": "891bb1ba27226896e237752663fa4d9e5067ed1d",
+            "channel": "latest",
+            "flags": "all"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/opencode-flags-all.json",
+          "note": "conformance sep-2640-client-verify-size at 2026-07-28 (forced): 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": true,
+            "harness": "bridge/host-bridge.mjs opencode codemode-off-flags-all (release build of v2.4.5, channel latest, experimental.all_flags on), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4729,
+            "checks": [
+              {
+                "id": "sep-2640-host-size-mismatch-failure",
                 "status": "SUCCESS"
               }
             ]
@@ -902,7 +1136,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/sse-retry",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -926,7 +1160,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2823,
+            "durationMs": 2929,
             "checks": [
               {
                 "id": "client-sse-graceful-reconnect",
@@ -953,7 +1187,7 @@
           "at": "2025-06-18",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/tools_call",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -977,7 +1211,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2471,
+            "durationMs": 2957,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -992,7 +1226,7 @@
           "at": "2025-11-25",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/tools_call",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -1016,7 +1250,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2474,
+            "durationMs": 2550,
             "checks": [
               {
                 "id": "tool-add-numbers",
@@ -1031,7 +1265,7 @@
           "at": "2026-07-28",
           "source": "modelcontextprotocol/conformance",
           "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-07",
+          "date": "2026-12-22",
           "scenario": "conformance/tools_call",
           "clientVersion": "2.4.5",
           "config": "codemode-off-flags-all",
@@ -1055,7 +1289,7 @@
             "cliExit": 0,
             "exitCode": 0,
             "timedOut": false,
-            "durationMs": 2383,
+            "durationMs": 2441,
             "checks": [
               {
                 "id": "tool-add-numbers",

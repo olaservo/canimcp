@@ -1,0 +1,87 @@
+{
+  "client": "openclaw",
+  "capability": "tools.result._meta",
+  "scenario": "tools.result.with_meta",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "tools.result.with_meta",
+    "clientVersion": "2026.12.17",
+    "config": "tool-search-off",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/openclaw@2026.12.17/tool-search-off/both-stdio/tools.result.with_meta",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as text, _meta did not reach the model)",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "with_meta",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "probe__probe_with_meta",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "structuredContent:\n{\"issues\":[{\"id\":101,\"state\":\"open\",\"title\":\"Login button unresponsive MARK_SC_91be\"},{\"id\":102,\"state\":\"open\",\"title\":\"Dark mode flickers on load\"},{\"id\":103,\"state\":\"open\",\"title\":\"Export CSV drops header row\"}]}\nFound 3 open issues MARK_CONTENT_7f3a",
+      "payloadBytes": 271,
+      "form": "text",
+      "markers": [
+        {
+          "marker": "sc",
+          "count": 1,
+          "firstIndex": 90
+        },
+        {
+          "marker": "content",
+          "count": 1,
+          "firstIndex": 254
+        }
+      ],
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "sdk",
+      "sentResult": {
+        "_meta": {
+          "probe/trace": "trace MARK_META_4d2e",
+          "probe/source": "fixture"
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 3 open issues MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": {
+          "issues": [
+            {
+              "id": 101,
+              "title": "Login button unresponsive MARK_SC_91be",
+              "state": "open"
+            },
+            {
+              "id": 102,
+              "title": "Dark mode flickers on load",
+              "state": "open"
+            },
+            {
+              "id": 103,
+              "title": "Export CSV drops header row",
+              "state": "open"
+            }
+          ]
+        }
+      },
+      "sentUnchanged": true,
+      "notes": [],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 19119,
+    "transport": "stdio",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

@@ -1,0 +1,2 @@
+{"t":"2026-12-22T15:14:23.417Z","transport":"stdio","mode":"raw","dir":"in","message":{"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{"roots":{}},"clientInfo":{"name":"kilo","version":"7.10.0"}},"jsonrpc":"2.0","id":0}}
+{"t":"2026-12-22T15:14:23.418Z","transport":"stdio","mode":"raw","dir":"out","message":{"jsonrpc":"2.0","id":0,"result":{"protocolVersion":"2026-07-28","capabilities":{"tools":{}},"serverInfo":{"name":"canimcp-probe-fixture","version":"0.1.0"}}},"revision":"2026-07-28"}

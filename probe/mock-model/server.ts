@@ -11,6 +11,7 @@
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { Capture, arg } from '../lib/capture.js';
+import { restoreCallId } from '../lib/call-ids.js';
 import { decide, type Decision, type ScriptContext, type Script } from './script.js';
 import { chatResponse, responsesResponse, anthropicResponse, geminiResponse } from './apis.js';
 
@@ -18,6 +19,8 @@ const port = Number(arg('port'));
 const captureDir = arg('capture');
 const fixtureTool = arg('tool');
 const scriptPath = arg('script', '');
+// Hold the first tool call this long, so that an event the server sends meanwhile can make the next request.
+const holdMs = Number(arg('hold', '0'));
 const toolArgs = JSON.parse(arg('args', '{}')) as Record<string, unknown>;
 const capture = new Capture(`${captureDir}/model.jsonl`);
 
@@ -55,6 +58,8 @@ export interface OfferedTool {
 
 export interface ToolResultSeen {
   callId?: string;
+  /** The id as the client sent it, when it is not the one the mock issued. */
+  sentCallId?: string;
   /** The tool result payload exactly as the client put it in the request. */
   payload: unknown;
   /** Where in the request body it sat. */
@@ -142,6 +147,7 @@ function pickHeaders(req: IncomingMessage): Record<string, string> {
 }
 
 let requestCounter = 0;
+const issuedCallIds: string[] = [];
 
 const server = createServer(async (req: IncomingMessage, res: ServerResponse) => {
   const url = req.url ?? '/';
@@ -174,7 +180,10 @@ const server = createServer(async (req: IncomingMessage, res: ServerResponse) =>
   }
 
   const offered = offeredTools(api, body);
-  const results = toolResults(api, body);
+  const results = toolResults(api, body).map((r) => {
+    const callId = restoreCallId(r.callId, issuedCallIds);
+    return callId === r.callId ? r : { ...r, callId, sentCallId: r.callId };
+  });
   const stream = api === 'gemini' ? /streamGenerateContent/.test(url) : body.stream === true;
   capture.write({
     seq,
@@ -195,6 +204,10 @@ const server = createServer(async (req: IncomingMessage, res: ServerResponse) =>
     decision = decide(ctx, script);
   } catch (e) {
     decision = { type: 'text', text: `script error: ${String(e)}` };
+  }
+  if (decision.type === 'call') {
+    if (holdMs && issuedCallIds.length === 0) decision = { ...decision, delayMs: Math.max(decision.delayMs ?? 0, holdMs) };
+    issuedCallIds.push(decision.callId);
   }
   capture.write({ seq, kind: 'decision', decision });
   // A script may hold the reply, for clients that start the turn before their MCP servers are ready.

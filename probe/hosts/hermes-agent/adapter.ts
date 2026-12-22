@@ -132,6 +132,8 @@ const adapter: HostAdapter = {
     const env: NodeJS.ProcessEnv = {
       ...process.env,
       HERMES_HOME: home,
+      // From v1.0 a host runs one gateway, whatever its HERMES_HOME; the lock directory makes this run its own host.
+      HERMES_GATEWAY_LOCK_DIR: ensureDir(resolve(home, 'gateway-locks')),
       OPENAI_API_KEY: 'probe',
       NO_COLOR: '1',
       PYTHONIOENCODING: 'utf-8',

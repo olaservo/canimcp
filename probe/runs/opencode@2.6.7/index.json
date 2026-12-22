@@ -1,0 +1,672 @@
+[
+  {
+    "client": "opencode",
+    "capability": "tasks",
+    "scenario": "tasks.working_then_completed",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "tasks.working_then_completed",
+      "clientVersion": "2.6.7",
+      "config": "flags-all",
+      "configKind": "setting",
+      "build": {
+        "flags": "all"
+      },
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/flags-all/both-stdio/tasks.working_then_completed",
+      "note": "not declared; client sent no tasks method; the server answered the call without a task",
+      "observation": {
+        "type": "extension",
+        "target": "tasks",
+        "extension": "io.modelcontextprotocol/tasks",
+        "declared": false,
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": [
+          "the call was answered with an ordinary result, since the client did not declare tasks on it"
+        ]
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 3719,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "events.push",
+    "scenario": "events.push.one_event",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "events.push.one_event",
+      "clientVersion": "2.6.7",
+      "config": "flags-all",
+      "configKind": "setting",
+      "build": {
+        "flags": "all"
+      },
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/flags-all/both-stdio/events.push.one_event",
+      "note": "declared; client sent no events method; the server sent no event",
+      "observation": {
+        "type": "extension",
+        "target": "events-push",
+        "extension": "io.modelcontextprotocol/events",
+        "declared": true,
+        "declaredSettings": {},
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 6329,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "events.poll",
+    "scenario": "events.poll.one_event",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "events.poll.one_event",
+      "clientVersion": "2.6.7",
+      "config": "flags-all",
+      "configKind": "setting",
+      "build": {
+        "flags": "all"
+      },
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/flags-all/both-stdio/events.poll.one_event",
+      "note": "declared; client sent no events method; the server sent no event",
+      "observation": {
+        "type": "extension",
+        "target": "events-poll",
+        "extension": "io.modelcontextprotocol/events",
+        "declared": true,
+        "declaredSettings": {},
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 6210,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "apps",
+    "scenario": "apps.view_tool",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "apps.view_tool",
+      "clientVersion": "2.6.7",
+      "config": "flags-all",
+      "configKind": "setting",
+      "build": {
+        "flags": "all"
+      },
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/flags-all/both-stdio/apps.view_tool",
+      "note": "declared; tool called; view not read",
+      "observation": {
+        "type": "extension",
+        "target": "apps",
+        "extension": "io.modelcontextprotocol/ui",
+        "declared": true,
+        "declaredSettings": {
+          "mimeTypes": [
+            "text/html;profile=mcp-app"
+          ]
+        },
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 3327,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "tasks",
+    "scenario": "tasks.working_then_completed",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "tasks.working_then_completed",
+      "clientVersion": "2.6.7",
+      "config": "flags-all",
+      "configKind": "setting",
+      "build": {
+        "flags": "all"
+      },
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/flags-all/both-http/tasks.working_then_completed",
+      "note": "not declared; client sent no tasks method; the server answered the call without a task",
+      "observation": {
+        "type": "extension",
+        "target": "tasks",
+        "extension": "io.modelcontextprotocol/tasks",
+        "declared": false,
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": [
+          "the call was answered with an ordinary result, since the client did not declare tasks on it"
+        ]
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 3199,
+      "transport": "http",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "events.push",
+    "scenario": "events.push.one_event",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "events.push.one_event",
+      "clientVersion": "2.6.7",
+      "config": "flags-all",
+      "configKind": "setting",
+      "build": {
+        "flags": "all"
+      },
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/flags-all/both-http/events.push.one_event",
+      "note": "declared; client sent no events method; the server sent no event",
+      "observation": {
+        "type": "extension",
+        "target": "events-push",
+        "extension": "io.modelcontextprotocol/events",
+        "declared": true,
+        "declaredSettings": {},
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 6367,
+      "transport": "http",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "events.poll",
+    "scenario": "events.poll.one_event",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "events.poll.one_event",
+      "clientVersion": "2.6.7",
+      "config": "flags-all",
+      "configKind": "setting",
+      "build": {
+        "flags": "all"
+      },
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/flags-all/both-http/events.poll.one_event",
+      "note": "declared; client sent no events method; the server sent no event",
+      "observation": {
+        "type": "extension",
+        "target": "events-poll",
+        "extension": "io.modelcontextprotocol/events",
+        "declared": true,
+        "declaredSettings": {},
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 7045,
+      "transport": "http",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "apps",
+    "scenario": "apps.view_tool",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "apps.view_tool",
+      "clientVersion": "2.6.7",
+      "config": "flags-all",
+      "configKind": "setting",
+      "build": {
+        "flags": "all"
+      },
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/flags-all/both-http/apps.view_tool",
+      "note": "declared; tool called; view not read",
+      "observation": {
+        "type": "extension",
+        "target": "apps",
+        "extension": "io.modelcontextprotocol/ui",
+        "declared": true,
+        "declaredSettings": {
+          "mimeTypes": [
+            "text/html;profile=mcp-app"
+          ]
+        },
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 2987,
+      "transport": "http",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "tasks",
+    "scenario": "tasks.working_then_completed",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "tasks.working_then_completed",
+      "clientVersion": "2.6.7",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/tasks.working_then_completed",
+      "note": "not declared; client sent no tasks method; the server answered the call without a task",
+      "observation": {
+        "type": "extension",
+        "target": "tasks",
+        "extension": "io.modelcontextprotocol/tasks",
+        "declared": false,
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": [
+          "the call was answered with an ordinary result, since the client did not declare tasks on it"
+        ]
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 3405,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "events.push",
+    "scenario": "events.push.one_event",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "events.push.one_event",
+      "clientVersion": "2.6.7",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/events.push.one_event",
+      "note": "declared; client sent no events method; the server sent no event",
+      "observation": {
+        "type": "extension",
+        "target": "events-push",
+        "extension": "io.modelcontextprotocol/events",
+        "declared": true,
+        "declaredSettings": {},
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 5065,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "events.poll",
+    "scenario": "events.poll.one_event",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "events.poll.one_event",
+      "clientVersion": "2.6.7",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/events.poll.one_event",
+      "note": "declared; client sent no events method; the server sent no event",
+      "observation": {
+        "type": "extension",
+        "target": "events-poll",
+        "extension": "io.modelcontextprotocol/events",
+        "declared": true,
+        "declaredSettings": {},
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 7102,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "apps",
+    "scenario": "apps.view_tool",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "apps.view_tool",
+      "clientVersion": "2.6.7",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/apps.view_tool",
+      "note": "not declared; tool called; view not read",
+      "observation": {
+        "type": "extension",
+        "target": "apps",
+        "extension": "io.modelcontextprotocol/ui",
+        "declared": false,
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 3436,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "tasks",
+    "scenario": "tasks.working_then_completed",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "tasks.working_then_completed",
+      "clientVersion": "2.6.7",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/default/both-http/tasks.working_then_completed",
+      "note": "not declared; client sent no tasks method; the server answered the call without a task",
+      "observation": {
+        "type": "extension",
+        "target": "tasks",
+        "extension": "io.modelcontextprotocol/tasks",
+        "declared": false,
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": [
+          "the call was answered with an ordinary result, since the client did not declare tasks on it"
+        ]
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 2987,
+      "transport": "http",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "events.push",
+    "scenario": "events.push.one_event",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "events.push.one_event",
+      "clientVersion": "2.6.7",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/default/both-http/events.push.one_event",
+      "note": "declared; client sent no events method; the server sent no event",
+      "observation": {
+        "type": "extension",
+        "target": "events-push",
+        "extension": "io.modelcontextprotocol/events",
+        "declared": true,
+        "declaredSettings": {},
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 5029,
+      "transport": "http",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "events.poll",
+    "scenario": "events.poll.one_event",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "events.poll.one_event",
+      "clientVersion": "2.6.7",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/default/both-http/events.poll.one_event",
+      "note": "declared; client sent no events method; the server sent no event",
+      "observation": {
+        "type": "extension",
+        "target": "events-poll",
+        "extension": "io.modelcontextprotocol/events",
+        "declared": true,
+        "declaredSettings": {},
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "payloadReachedModel": false,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 6721,
+      "transport": "http",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "opencode",
+    "capability": "apps",
+    "scenario": "apps.view_tool",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-22",
+      "scenario": "apps.view_tool",
+      "clientVersion": "2.6.7",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/opencode@2.6.7/default/both-http/apps.view_tool",
+      "note": "not declared; tool called; view not read",
+      "observation": {
+        "type": "extension",
+        "target": "apps",
+        "extension": "io.modelcontextprotocol/ui",
+        "declared": false,
+        "methods": {},
+        "received": {},
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 2468,
+      "transport": "http",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  }
+]

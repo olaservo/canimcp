@@ -8,6 +8,7 @@ import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { classify, verdict } from '../classify/classify.js';
 import { classifyNegotiation, negotiationVerdict } from '../classify/negotiation.js';
+import { classifyExtension, extensionVerdict, type ExtensionTarget } from '../classify/extension.js';
 import { arg } from '../lib/capture.js';
 import type { HostAdapter } from '../lib/hosts.js';
 
@@ -39,15 +40,15 @@ for (const file of recordFiles(runsRoot)) {
   const record = JSON.parse(readFileSync(file, 'utf8')) as {
     client: string;
     scenario: string;
-    evidence: { config: string; observation: { type: string; fixture: string; serverMode: 'sdk' | 'mcpserver' | 'raw'; finalText?: string; forcedReply?: string }; note: string; at?: string; artifact: string };
+    evidence: { config: string; observation: { type: string; fixture: string; serverMode: 'sdk' | 'mcpserver' | 'raw'; finalText?: string; forcedReply?: string; target?: ExtensionTarget }; note: string; at?: string; artifact: string };
     run: { eraPolicy: string; transport: string };
   };
   const runDir = dirname(file);
   record.evidence.artifact = relative(resolve(probeRoot, '..'), runDir).replace(/\\/g, '/');
   const previous = record.evidence.observation;
-  const observation = previous.type === 'protocol.negotiation' ? classifyNegotiation(runDir, previous.forcedReply) : classify(runDir, previous.fixture, previous.serverMode, previous.finalText, await bridgeToolsOf(record.client));
+  const observation = previous.type === 'extension' ? classifyExtension(runDir, previous.target as ExtensionTarget) : previous.type === 'protocol.negotiation' ? classifyNegotiation(runDir, previous.forcedReply) : classify(runDir, previous.fixture, previous.serverMode, previous.finalText, await bridgeToolsOf(record.client));
   record.evidence.observation = observation as unknown as typeof record.evidence.observation;
-  record.evidence.note = observation.type === 'protocol.negotiation' ? negotiationVerdict(observation) : verdict(observation);
+  record.evidence.note = observation.type === 'extension' ? extensionVerdict(observation) : observation.type === 'protocol.negotiation' ? negotiationVerdict(observation) : verdict(observation);
   const at = observation.negotiatedRevision && !observation.negotiatedRevision.startsWith('requested:') ? observation.negotiatedRevision : undefined;
   if (at) record.evidence.at = at;
   else delete record.evidence.at;

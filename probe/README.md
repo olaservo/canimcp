@@ -13,10 +13,12 @@ probe/
   fixtures/tool-results.ts     the fixtures: one tool per fixture, one fixed CallToolResult each, marker strings in every field
   server/fixture-server.ts     the instrumented MCP server: stdio and Streamable HTTP, 2025 handshake and 2026-07-28 stateless
   server/raw-jsonrpc.ts        the hand-written JSON-RPC path for results the SDK will not send unchanged
+  server/extensions.ts         tasks and events for the extension scenarios, on the raw path
   mock-model/server.ts         the mock model: Chat Completions, Responses, Anthropic Messages; logs every request body
   mock-model/script.ts         the scripted turn: call the fixture tool, then end with text; adapters can supply their own script
   classify/classify.ts         captures in, observation out
   classify/negotiation.ts      the negotiation family's classifier: wire capture in, handshake observation out
+  classify/extension.ts        the extension family's classifier: wire and model captures in, extension observation out
   classify/guard.ts            says when a run's captures are too thin for a record
   registry/scenarios.json      scenario registry: capability id, revisions, fixture, capture, observation type
   registry/clients.json        every client the probe knows about: hosts, harnesses, frameworks, how each is driven
@@ -57,6 +59,7 @@ Everything here was learned on a Windows 11 machine with the repo under OneDrive
 - **Clients must not see the operator's machine.** codex, goose, opencode and fx each search upward from their working directory for skills and instruction files, and a working directory under the operator's home reaches `~/.claude/skills` and the like. The runner therefore puts each run's scratch directory (the client's cwd, HOME and config) outside the home tree: `C:\canimcp-probe` on Windows, `$TMPDIR/canimcp-probe` elsewhere, or `PROBE_TMP`. After a run it searches the captures for text from the operator's skills and global instruction files, read locally from `lib/operator-guard.ts`'s list, and exits non-zero naming the files if any turns up. The repo's pre-commit hook runs the same search over staged files. On Windows that is not enough for codex, goose and opencode, which find the user profile through the OS and list the skills in it whatever HOME says. Their captures for codex 0.169.0-alpha.3, goose 1.58.0 and opencode a98e3fa and 2.2.6 were made that way, and `scripts/strip-operator-skills.js` replaced each of the operator's skill entries with one `[canimcp removed N skills found on the operator's machine]` line, leaving the client's bundled skills. Verdicts were the same before and after. Re-runs in a container will replace them.
 
 - **codex, goose and opencode run in Docker.** `docker/Dockerfile` builds goose and opencode from source (`GOOSE_COMMIT` defaulting to the v1.62.0 tag at `12226d47`, and `OPENCODE_COMMIT`, `OPENCODE_VERSION` and `OPENCODE_CHANNEL` defaulting to the v2.4.5 tag `891bb1b`, `2.4.5` and the release channel `latest`), installs codex from the host manifest with `CODEX_VERSION` (default 0.174.0-alpha.7) over it, installs the opencode npm release, and builds the probe. Goose source builds keep their captures, scratch space and index in a directory named `goose@<version>+source.<commit>`. The official release uses `goose@<version>` and a Goose binary without build metadata uses `goose@<version>+unidentified`. Each record keeps the client version reported by the binary. The codex defaults produced the records of 2026-11-26 and the opencode defaults those of 2026-12-07. Its entrypoint is the runner. `docker compose -f probe/docker/compose.yaml build`, then `docker compose -f probe/docker/compose.yaml run --rm probe --client goose --set core`. The container has no network beyond loopback, and `runs/` is mounted from the host, so records land where a Windows run puts them. Set the build args for other versions, and `-e PROBE_OPENCODE_BIN=/canimcp/probe/hosts/opencode/node_modules/@opencode/cli/bin/opencode` on `run` for the npm opencode. The image holds none of the operator's files, so there is nothing for a client to find and nothing for the operator guard to match. Records from the container describe Linux builds.
+- **Clients with a published release run in a second image, which compiles nothing.** `docker/Dockerfile.releases` installs Kilo Code 7.10.0, OpenClaw 2026.12.17 and opencode 2.6.7 from npm, fast-agent 0.11.0 from PyPI, and Hermes Agent at tag v1.0.8 with its own `uv.lock`. The compose service is `releases`. On Windows `kilo run` puts `os.tmpdir()`, which carries the operator's home path, into the system prompt, and OpenClaw reads the account home from the OS as well as `HOME`, so both belong in a container.
 - **fx and libfx run only on Linux and macOS.** On Windows run the runner from WSL Ubuntu: `wsl -d Ubuntu -e bash -lc 'cd /mnt/c/.../canimcp/probe && export PATH=$HOME/node/current/bin:$HOME/zig:$PATH && node dist/runner.js --client fx ...'`. That WSL has Node 24 at `~/node/current/bin/node` and Zig 0.17.0 at `~/zig`; the fx source checkout and build live at `~/fx-src`, the packaged libfx at `~/libfx-pkg`. WSL cannot reach ports on the Windows side (firewall), so for those hosts the whole stack runs inside WSL. fx ignores `settings.json` on a world-writable path, which every `/mnt/c` path is, so the adapter puts `FX_HOME` under Linux `/tmp`.
 - **goose is built from source** when no release contains the pin: `cargo build --release -p goose-cli --bin goose` took 33 minutes; the binary goes to `hosts/goose/bin/` (gitignored) and the cargo target dir was `%LOCALAPPDATA%\canimcp-build\goose-target`, which can be deleted once the build is no longer needed.
 - **hermes-agent** is an editable install of a detached git worktree at `%LOCALAPPDATA%\canimcp-build\hermes-agent`; `hosts/hermes-agent/requirements.txt` has the recipe. Deleting that worktree breaks the venv.
@@ -127,6 +130,21 @@ node dist/runner.js --client codex --scenarios $E --config mcp-2026-07-28 --tran
 ```
 
 On Windows, run `node scripts/strip-operator-skills.js <run-dir>...` and `node scripts/check-private.js --fix` from the repo root before collecting, as for any Codex capture.
+
+## Extension scenarios
+
+The `extension` family (`--set extensions`) records whether a client declares an MCP extension, which of its methods it sends, and whether what only the extension delivers gets through. The scenarios run on the raw server path. Tasks and events are served on 2026-07-28 requests only.
+
+| Scenario | The server |
+|---|---|
+| `tasks.working_then_completed` | answers `tools/call` with a task when the call declares `io.modelcontextprotocol/tasks`, then `tasks/get` with `working` once and `completed` after that. A call that does not declare the extension gets the ordinary result |
+| `events.push.one_event` | lists one event type that offers push alone, and sends one event 300 ms after `events/stream` opens |
+| `events.poll.one_event` | lists one event type that offers poll alone, and returns one event on the first `events/poll` that carries a cursor |
+| `apps.view_tool` | offers a tool with a `ui://` view, visible to the model and the app |
+
+The event scenarios hold the mock model's first tool call for a few seconds (`holdMs`), so an event can arrive before the next model request. An event type has to be subscribed to: fast-agent does it from its config (the `events` config), the TypeScript SDK client from its host code (the `extensions` config). A client whose subscriptions start somewhere a one-shot run does not reach, such as opencode's automations, shows the declaration and no events method. The Apps scenario reads the wire, so it shows the declaration and any read of the view, and says nothing about rendering.
+
+A client library with no model is judged on what it returned to its host, in `payloadReachedHost`.
 
 ## Builds and experimental flags
 

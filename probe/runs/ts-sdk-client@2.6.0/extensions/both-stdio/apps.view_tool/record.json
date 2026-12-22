@@ -1,0 +1,38 @@
+{
+  "client": "ts-sdk-client",
+  "capability": "apps",
+  "scenario": "apps.view_tool",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "apps.view_tool",
+    "clientVersion": "2.6.0",
+    "config": "extensions",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/ts-sdk-client@2.6.0/extensions/both-stdio/apps.view_tool",
+    "note": "not declared; tool called; view not read",
+    "observation": {
+      "type": "extension",
+      "target": "apps",
+      "extension": "io.modelcontextprotocol/ui",
+      "declared": false,
+      "methods": {},
+      "received": {},
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 866,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

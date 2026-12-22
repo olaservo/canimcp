@@ -18,6 +18,7 @@ import { join } from 'path';
 import { evidenceUrl, observedSourceLabel } from './lib/data-sources.js';
 import { KIND_MEANING, kindOf } from './lib/kinds.js';
 import { capabilityNodes, newestRevision, recordedPerRevision } from './lib/capabilities.js';
+import { splitSuperseded } from './lib/superseded.js';
 
 const REGISTRY = 'data/clients.json';
 const RESEARCH_DIR = 'research';
@@ -599,17 +600,23 @@ function renderCard(id, entry, notes, verified, observed) {
   }
 
   if (verified) {
-    const rows = verifiedRows(verified);
+    const { current: rows, superseded } = splitSuperseded(verifiedRows(verified));
+    const versions = verified.versions.filter((v) => rows.some((r) => r.clientVersion === v));
     L.push('## Verified by the probe');
     L.push('');
     L.push(
-      `${rows.length} records from the live probe (\`probe/\`), client version${verified.versions.length > 1 ? 's' : ''} ${verified.versions
+      `${rows.length} records from the live probe (\`probe/\`), client version${versions.length > 1 ? 's' : ''} ${versions
         .map((v) => `\`${v}\``)
         .join(', ')}. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: \`[…]\` content, \`{…}\` structuredContent, \`⟨…⟩\` the whole envelope, \`"…"\` a placeholder. Rows whose scenario starts with \`conformance/\` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: \`setting\` is a switch the client documents, \`harness\` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: \`${VERIFIED_DIR}/${verified.file}\`.`,
     );
     L.push('');
     L.push(...verifiedTable(rows, { withCapability: true }));
     L.push('');
+    if (superseded.length) {
+      const older = [...new Set(superseded.map((r) => `\`${r.clientVersion}\``))].join(', ');
+      L.push(`A run repeated on a newer version is listed at the newer version only. The earlier records, from ${older}, are in [the overlay](../${VERIFIED_DIR}/${verified.file}), and the tool-result ones are also in [the matrix](${MATRIX}).`);
+      L.push('');
+    }
   }
 
   if (observed?.length) L.push(...observedSection(entry, observed));

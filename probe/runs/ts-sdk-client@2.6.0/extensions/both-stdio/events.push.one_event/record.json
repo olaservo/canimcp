@@ -1,0 +1,46 @@
+{
+  "client": "ts-sdk-client",
+  "capability": "events.push",
+  "scenario": "events.push.one_event",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "events.push.one_event",
+    "clientVersion": "2.6.0",
+    "config": "extensions",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/ts-sdk-client@2.6.0/extensions/both-stdio/events.push.one_event",
+    "note": "declared; client sent events/list, events/stream; server sent notifications/events/active, notifications/events/event; the event was returned to the host",
+    "observation": {
+      "type": "extension",
+      "target": "events-push",
+      "extension": "io.modelcontextprotocol/events",
+      "declared": true,
+      "declaredSettings": {},
+      "methods": {
+        "events/list": 1,
+        "events/stream": 1
+      },
+      "received": {
+        "notifications/events/active": 1,
+        "notifications/events/event": 1
+      },
+      "toolCalled": true,
+      "payloadReachedHost": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1132,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

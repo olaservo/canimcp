@@ -1,0 +1,47 @@
+{
+  "client": "fast-agent",
+  "capability": "events.push",
+  "scenario": "events.push.one_event",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "events.push.one_event",
+    "clientVersion": "0.11.0",
+    "config": "events",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/fast-agent@0.11.0/events/both-http/events.push.one_event",
+    "note": "declared; client sent events/list, events/stream; server sent notifications/events/active, notifications/events/event; the event reached the model in a message",
+    "observation": {
+      "type": "extension",
+      "target": "events-push",
+      "extension": "io.modelcontextprotocol/events",
+      "declared": true,
+      "declaredSettings": {},
+      "methods": {
+        "events/list": 1,
+        "events/stream": 1
+      },
+      "received": {
+        "notifications/events/active": 1,
+        "notifications/events/event": 1
+      },
+      "toolCalled": true,
+      "payloadReachedModel": true,
+      "payloadAs": "message",
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 7545,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

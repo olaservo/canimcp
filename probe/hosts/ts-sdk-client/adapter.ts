@@ -14,6 +14,7 @@ const adapter: HostAdapter = {
   configs: [
     { name: 'auto', kind: 'setting', description: 'versionNegotiation mode auto: server/discover first, initialize fallback. The SDK default is legacy.', modelApi: 'chat' },
     { name: 'legacy', kind: 'default', description: 'versionNegotiation mode legacy: the initialize handshake only.', modelApi: 'chat' },
+    { name: 'extensions', kind: 'setting', description: 'auto plus the opt-in TasksClientExtension and EventsClientExtension: the host waits for a task it is handed, and takes one event from the first event type the server lists.', modelApi: 'chat' },
   ],
   async version() {
     const pkg = JSON.parse(readFileSync(resolve(here, '../../../node_modules/@modelcontextprotocol/client/package.json'), 'utf8')) as { version: string };

@@ -1,0 +1,48 @@
+{
+  "client": "kilocode",
+  "capability": "protocol.initializeHandshake",
+  "scenario": "protocol.initializeHandshake.reply_2026_07_28",
+  "evidence": {
+    "tier": "verified",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "protocol.initializeHandshake.reply_2026_07_28",
+    "clientVersion": "7.10.0",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/kilocode@7.10.0/default/both-stdio/protocol.initializeHandshake.reply_2026_07_28",
+    "note": "initialize at 2025-11-25 → 2026-07-28; client sent nothing further",
+    "observation": {
+      "type": "protocol.negotiation",
+      "forcedReply": "2026-07-28",
+      "handshake": [
+        {
+          "dir": "in",
+          "method": "initialize",
+          "version": "2025-11-25"
+        },
+        {
+          "dir": "out",
+          "method": "initialize",
+          "version": "2026-07-28"
+        }
+      ],
+      "initializedSent": false,
+      "followUps": [],
+      "requestMetaVersions": [],
+      "headerVersions": [],
+      "toolCalled": false,
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 17010,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

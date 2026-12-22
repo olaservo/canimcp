@@ -1,0 +1,9 @@
+{
+  "name": "canimcp-probe-host-openclaw",
+  "private": true,
+  "type": "module",
+  "description": "OpenClaw from npm. The adapter runs node node_modules/openclaw/openclaw.mjs agent exec. 2026.12.17 is tag v2026.12.17 (db01929d). PROBE_OPENCLAW_DIR points the adapter at another install or checkout; a source checkout with a .canimcp-commit file carries that commit in its version.",
+  "dependencies": {
+    "openclaw": "2026.12.17"
+  }
+}

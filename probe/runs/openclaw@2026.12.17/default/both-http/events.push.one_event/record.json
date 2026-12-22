@@ -1,0 +1,39 @@
+{
+  "client": "openclaw",
+  "capability": "events.push",
+  "scenario": "events.push.one_event",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "events.push.one_event",
+    "clientVersion": "2026.12.17",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/openclaw@2026.12.17/default/both-http/events.push.one_event",
+    "note": "not declared; client sent no events method; the server sent no event",
+    "observation": {
+      "type": "extension",
+      "target": "events-push",
+      "extension": "io.modelcontextprotocol/events",
+      "declared": false,
+      "methods": {},
+      "received": {},
+      "toolCalled": true,
+      "payloadReachedModel": false,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 25326,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

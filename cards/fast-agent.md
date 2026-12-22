@@ -21,7 +21,7 @@ Python framework and CLI for building and running agents, from the maintainer of
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 | Source last updated | 2026-12-06 |
 | Last read | 2026-12-06 |
-| Probed | `0.10.53` (see below) |
+| Probed | `0.10.53`, `0.11.0` (see below) |
 | In traffic | evalstate/mcp-clients, window ending 2026-12-09 (see below) |
 
 ## Capabilities
@@ -149,10 +149,15 @@ When a server's newest revision is `2025-11-25`, fast-agent negotiates it and th
 
 ## Verified by the probe
 
-153 records from the live probe (`probe/`), client version `0.10.53`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/fast-agent.json`.
+169 records from the live probe (`probe/`), client versions `0.10.53`, `0.11.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/fast-agent.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
+| **apps** | | | | | | |
+| [apps.view_tool](../probe/runs/fast-agent@0.11.0/default/both-http/apps.view_tool/record.json) | default | http | `2026-07-28` | 0.11.0 | Linux | not declared; tool called; view read from the server |
+| [apps.view_tool](../probe/runs/fast-agent@0.11.0/default/both-stdio/apps.view_tool/record.json) | default | stdio | `2026-07-28` | 0.11.0 | Linux | not declared; tool called; view read from the server |
+| [apps.view_tool](../probe/runs/fast-agent@0.11.0/events/both-http/apps.view_tool/record.json) | events (setting) | http | `2026-07-28` | 0.11.0 | Linux | not declared; tool called; view read from the server |
+| [apps.view_tool](../probe/runs/fast-agent@0.11.0/events/both-stdio/apps.view_tool/record.json) | events (setting) | stdio | `2026-07-28` | 0.11.0 | Linux | not declared; tool called; view read from the server |
 | **apps.visibility** | | | | | | |
 | [app_only](../probe/runs/fast-agent@0.10.53/default/both-http/tools.result.app_only/record.json) | default | http | `2026-07-28` | 0.10.53 | Windows | tool not offered to the model |
 | [app_only](../probe/runs/fast-agent@0.10.53/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2026-07-28` | 0.10.53 | Windows | tool not offered to the model |
@@ -174,6 +179,16 @@ When a server's newest revision is `2025-11-25`, fast-agent negotiates it and th
 | **elicitation.form** | | | | | | |
 | [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/fast-agent.json) | default | http | `2025-11-25` | 0.10.53 | Windows | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
 | [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/fast-agent-answer.json) | answer (harness) | http | `2025-11-25` | 0.10.53 | Windows | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/5 checks pass; failed client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
+| **events.poll** | | | | | | |
+| [events.poll.one_event](../probe/runs/fast-agent@0.11.0/default/both-http/events.poll.one_event/record.json) | default | http | `2026-07-28` | 0.11.0 | Linux | declared; client sent no events method; the server sent no event |
+| [events.poll.one_event](../probe/runs/fast-agent@0.11.0/default/both-stdio/events.poll.one_event/record.json) | default | stdio | `2026-07-28` | 0.11.0 | Linux | declared; client sent no events method; the server sent no event |
+| [events.poll.one_event](../probe/runs/fast-agent@0.11.0/events/both-http/events.poll.one_event/record.json) | events (setting) | http | `2026-07-28` | 0.11.0 | Linux | declared; client sent events/list, events/poll ×5; server sent event in events/poll result; the event reached the model in a message |
+| [events.poll.one_event](../probe/runs/fast-agent@0.11.0/events/both-stdio/events.poll.one_event/record.json) | events (setting) | stdio | `2026-07-28` | 0.11.0 | Linux | declared; client sent events/list, events/poll ×5; server sent event in events/poll result; the event reached the model in a message |
+| **events.push** | | | | | | |
+| [events.push.one_event](../probe/runs/fast-agent@0.11.0/default/both-http/events.push.one_event/record.json) | default | http | `2026-07-28` | 0.11.0 | Linux | declared; client sent no events method; the server sent no event |
+| [events.push.one_event](../probe/runs/fast-agent@0.11.0/default/both-stdio/events.push.one_event/record.json) | default | stdio | `2026-07-28` | 0.11.0 | Linux | declared; client sent no events method; the server sent no event |
+| [events.push.one_event](../probe/runs/fast-agent@0.11.0/events/both-http/events.push.one_event/record.json) | events (setting) | http | `2026-07-28` | 0.11.0 | Linux | declared; client sent events/list, events/stream; server sent notifications/events/active, notifications/events/event; the event reached the model in a message |
+| [events.push.one_event](../probe/runs/fast-agent@0.11.0/events/both-stdio/events.push.one_event/record.json) | events (setting) | stdio | `2026-07-28` | 0.11.0 | Linux | declared; client sent events/list, events/stream; server sent notifications/events/active, notifications/events/event; the event reached the model in a message |
 | **protocol.initializeHandshake** | | | | | | |
 | [conformance/initialize](../probe/conformance/summary/fast-agent.json) | default | http | `2025-06-18` | 0.10.53 | Windows | conformance initialize at 2025-06-18: 1/1 checks pass |
 | [conformance/initialize](../probe/conformance/summary/fast-agent.json) | default | http | `2025-11-25` | 0.10.53 | Windows | conformance initialize at 2025-11-25: 1/1 checks pass |
@@ -234,6 +249,11 @@ When a server's newest revision is `2025-11-25`, fast-agent negotiates it and th
 | **skills** | | | | | | |
 | [conformance/sep-2640-client-no-prefetch](../probe/conformance/summary/fast-agent-answer.json) | answer (harness) | http | `2025-11-25` | 0.10.53 | Windows | conformance sep-2640-client-no-prefetch at 2025-11-25 (forced): 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes |
 | [conformance/sep-2640-client-no-prefetch](../probe/conformance/summary/fast-agent-answer.json) | answer (harness) | http | `2026-07-28` | 0.10.53 | Windows | conformance sep-2640-client-no-prefetch at 2026-07-28 (forced): 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes |
+| **tasks** | | | | | | |
+| [tasks.working_then_completed](../probe/runs/fast-agent@0.11.0/default/both-http/tasks.working_then_completed/record.json) | default | http | `2026-07-28` | 0.11.0 | Linux | declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result |
+| [tasks.working_then_completed](../probe/runs/fast-agent@0.11.0/default/both-stdio/tasks.working_then_completed/record.json) | default | stdio | `2026-07-28` | 0.11.0 | Linux | declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result |
+| [tasks.working_then_completed](../probe/runs/fast-agent@0.11.0/events/both-http/tasks.working_then_completed/record.json) | events (setting) | http | `2026-07-28` | 0.11.0 | Linux | declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result |
+| [tasks.working_then_completed](../probe/runs/fast-agent@0.11.0/events/both-stdio/tasks.working_then_completed/record.json) | events (setting) | stdio | `2026-07-28` | 0.11.0 | Linux | declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result |
 | **tools** | | | | | | |
 | [conformance/tools_call](../probe/conformance/summary/fast-agent.json) | default | http | `2025-06-18` | 0.10.53 | Windows | conformance tools_call at 2025-06-18: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/fast-agent.json) | default | http | `2025-11-25` | 0.10.53 | Windows | conformance tools_call at 2025-11-25: 1/1 checks pass |

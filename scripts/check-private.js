@@ -35,7 +35,8 @@ const HOME = [
 const AGENT_CONFIG = /~[\\/]+\.(?:claude|codex|cursor|gemini|copilot|continue|fx)[\\/]/g;
 const CAPTURE = /^(?:probe\/runs\/|data\/verified\/)/;
 const EMAIL = /\b[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b/g;
-const EMAIL_OK = /^(?:noreply@|.*@example\.(?:com|org|net)$|.*@users\.noreply\.github\.com$)/i;
+// git@github.com is the SSH user in a clone URL.
+const EMAIL_OK = /^(?:noreply@|git@github\.com$|.*@example\.(?:com|org|net)$|.*@users\.noreply\.github\.com$)/i;
 // This file names the patterns it looks for.
 const SKIP = new Set(['scripts/check-private.js']);
 

@@ -1,0 +1,48 @@
+{
+  "client": "openclaw",
+  "capability": "apps.visibility",
+  "scenario": "tools.result.app_only",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-22",
+    "scenario": "tools.result.app_only",
+    "clientVersion": "2026.12.17",
+    "config": "apps-enabled",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/openclaw@2026.12.17/apps-enabled/both-stdio/tools.result.app_only",
+    "note": "tool offered but never called; called through dispatch_action, the client did not name the tool to the model and the mock supplied the name",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "app_only",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "dispatch_action (indirect: probe_app_only)",
+      "toolNamedBy": "mock",
+      "toolCalled": false,
+      "resultSentToModel": true,
+      "payloadExcerpt": "{\"status\":\"error\",\"tool\":\"dispatch_action\",\"error\":\"Unknown tool id: mcp:probe:probe__probe_app_only. Did you mean: automations, portal, probe__resources_list? Use tool_search to find a tool, then dispatch_action with the exact id or name.\"}",
+      "payloadBytes": 241,
+      "form": "json",
+      "markers": [],
+      "placeholder": "{\"status\":\"error\",\"tool\":\"dispatch_action\",\"error\":\"Unknown tool id: mcp:probe:probe__probe_app_only. Did you mean: automations, portal, probe__resources_list? Use tool_search to find a tool, then dispatch_action with the exact id or name.\"}",
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "sdk",
+      "notes": [
+        "fixture tool reached through another tool, not offered to the model by name"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 18952,
+    "transport": "stdio",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

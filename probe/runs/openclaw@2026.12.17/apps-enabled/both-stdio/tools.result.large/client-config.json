@@ -1,0 +1,54 @@
+{
+  "models": {
+    "providers": {
+      "probe": {
+        "baseUrl": "http://127.0.0.1:37087/v1",
+        "api": "openai-completions",
+        "apiKey": "probe",
+        "models": [
+          {
+            "id": "gpt-probe",
+            "name": "gpt-probe",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 16384
+          }
+        ]
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "probe": {
+        "command": "/usr/local/bin/node",
+        "args": [
+          "/canimcp/probe/dist/server/fixture-server.js",
+          "--fixture",
+          "large",
+          "--mode",
+          "sdk",
+          "--era",
+          "both",
+          "--capture",
+          "/canimcp/probe/runs/openclaw@2026.12.17/apps-enabled/both-stdio/tools.result.large",
+          "--transport",
+          "stdio"
+        ],
+        "connectionTimeoutMs": 60000
+      }
+    },
+    "apps": {
+      "enabled": true
+    }
+  }
+}
