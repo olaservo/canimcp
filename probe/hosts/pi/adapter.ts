@@ -3,7 +3,7 @@
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, writeFileSync, readFileSync } from 'node:fs';
-import { runCommand, ensureDir, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
+import { runCommand, binaryVersion, ensureDir, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const hostDir = resolve(here, '../../../hosts/pi');
@@ -49,10 +49,12 @@ const adapter: HostAdapter = {
     },
   ],
   async version() {
-    if (!existsSync(cli)) return { missing: `${cli} not found; run npm install in probe/hosts/pi` };
+    if (!existsSync(bin)) return { missing: `${bin} not found; run npm install in probe/hosts/pi` };
+    const env = { ...process.env, PI_OFFLINE: '1', PI_SKIP_VERSION_CHECK: '1' };
+    if (bin !== cli) return binaryVersion('PROBE_PI_BIN', bin, env);
     const pkg = JSON.parse(readFileSync(resolve(pkgDir, 'package.json'), 'utf8')) as { version: string };
     const v = invoke(['--version']);
-    const r = await runCommand(v.command, v.args, { timeoutMs: 30000, env: { ...process.env, PI_OFFLINE: '1', PI_SKIP_VERSION_CHECK: '1' } });
+    const r = await runCommand(v.command, v.args, { timeoutMs: 30000, env });
     return { version: pkg.version, detail: r.stdout.trim() };
   },
   async run(ctx: RunContext): Promise<RunResult> {

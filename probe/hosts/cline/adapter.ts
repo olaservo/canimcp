@@ -3,7 +3,7 @@
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, writeFileSync, readFileSync } from 'node:fs';
-import { runCommand, ensureDir, slash, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
+import { runCommand, binaryVersion, ensureDir, slash, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const hostDir = resolve(here, '../../../hosts/cline');
@@ -27,8 +27,10 @@ const adapter: HostAdapter = {
   ],
   async version() {
     if (!existsSync(bin)) return { missing: `${bin} not found; run npm install in probe/hosts/cline` };
+    const env = { ...process.env, CLINE_NO_AUTO_UPDATE: '1' };
+    if (process.env.PROBE_CLINE_BIN) return binaryVersion('PROBE_CLINE_BIN', bin, env);
     const pkg = JSON.parse(readFileSync(resolve(hostDir, 'node_modules/cline/package.json'), 'utf8')) as { version: string };
-    const r = await runCommand(bin, ['--version'], { timeoutMs: 30000, env: { ...process.env, CLINE_NO_AUTO_UPDATE: '1' } });
+    const r = await runCommand(bin, ['--version'], { timeoutMs: 30000, env });
     return { version: pkg.version, detail: (r.stdout.trim() || r.stderr.trim()).split('\n')[0] };
   },
   async run(ctx: RunContext): Promise<RunResult> {

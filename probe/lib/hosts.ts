@@ -132,6 +132,19 @@ export function runCommand(
   });
 }
 
+/** The version in a `--version` line: `codex-cli 0.174.0-alpha.7`, `opencode v2.4.5`, `1.8.0`. */
+export function versionIn(text: string): string | undefined {
+  return /(?:^|[\sv@])(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]*[0-9A-Za-z])?)(?=$|[\s,)])/m.exec(text)?.[1];
+}
+
+/** The version of a binary a PROBE_*_BIN variable names, read from the binary: the npm manifest describes another build. */
+export async function binaryVersion(envVar: string, bin: string, env?: NodeJS.ProcessEnv): Promise<{ version: string; detail: string } | { missing: string }> {
+  const r = await runCommand(bin, ['--version'], { timeoutMs: 30000, env });
+  const out = r.stdout.trim() || r.stderr.trim();
+  const version = versionIn(out);
+  return version ? { version, detail: out } : { missing: `${envVar}=${bin} printed no version for --version (exit ${r.exitCode}): ${out.slice(0, 200) || 'no output'}` };
+}
+
 export function killTree(child: ChildProcess): void {
   if (child.pid === undefined) return;
   if (process.platform === 'win32') {

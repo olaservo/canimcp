@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc",
     "run": "node dist/runner.js",
-    "test": "node --test \"classify/*.test.mjs\" \"conformance/*.test.mjs\" \"observations/**/*.test.mjs\""
+    "test": "node --test \"classify/*.test.mjs\" \"lib/*.test.mjs\" \"conformance/*.test.mjs\" \"observations/**/*.test.mjs\""
   },
   "dependencies": {
     "@modelcontextprotocol/client": "2.4.0",
