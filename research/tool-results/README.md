@@ -4,26 +4,26 @@ These notes trace how clients handle one MCP tool response containing `content` 
 
 | Client source note | Upstream commit |
 |---|---|
-| [adk-python](adk-python-tool-result-handling.md) | [`2459a46`](https://github.com/google/adk-python/commit/2459a46) |
-| [agent-framework](agent-framework-tool-result-handling.md) | [`5f42285`](https://github.com/microsoft/agent-framework/commit/5f42285) |
-| [cline](cline-tool-result-handling.md) | [`df56020`](https://github.com/cline/cline/commit/df56020) |
-| [codex](codex-tool-result-handling.md) | [`5158940`](https://github.com/openai/codex/commit/5158940) |
-| [crewai](crewai-tool-result-handling.md) | [`94f1c7c`](https://github.com/crewAIInc/crewAI/commit/94f1c7c) |
-| [deepagents](deepagents-tool-result-handling.md) | [`8f0497d`](https://github.com/langchain-ai/deepagents/commit/8f0497d) |
-| [eve](eve-tool-result-handling.md) | [`6a2434e`](https://github.com/vercel/eve/commit/6a2434e) |
-| [fast-agent](fast-agent-tool-result-handling.md) | [`9221a95`](https://github.com/evalstate/fast-agent/commit/9221a95) |
-| [fx](fx-tool-result-handling.md) | [`8963481`](https://github.com/vercel-labs/fx/commit/8963481) |
-| [goose](goose-tool-result-handling.md) | [`aef2817`](https://github.com/aaif-goose/goose/commit/aef2817) |
-| [hermes-agent](hermes-agent-tool-result-handling.md) | [`4ff69a6e`](https://github.com/NousResearch/hermes-agent/commit/4ff69a6e) |
-| [kilocode](kilocode-tool-result-handling.md) | [`db3eb8a`](https://github.com/Kilo-Org/kilocode/commit/db3eb8a) |
-| [librechat](librechat-tool-result-handling.md) | [`b370119`](https://github.com/LibreChat-AI/LibreChat/commit/b370119) |
-| [mastra](mastra-tool-result-handling.md) | [`b0c3d466`](https://github.com/mastra-ai/mastra/commit/b0c3d466) |
-| [opencode](opencode-tool-result-handling.md) | [`839093d5`](https://github.com/anomalyco/opencode/commit/839093d5) |
-| [pi-mono](pi-mono-tool-result-handling.md) | [`b450987`](https://github.com/earendil-works/pi/commit/b450987) |
-| [strands](strands-tool-result-handling.md) | [`fadc816`](https://github.com/strands-agents/harness-sdk/commit/fadc816) |
-| [vscode](vscode-tool-result-handling.md) | [`26ed3bf3`](https://github.com/microsoft/vscode/commit/26ed3bf3) |
-| [warp](warp-tool-result-handling.md) | [`6d363ca2`](https://github.com/warpdotdev/warp/commit/6d363ca2) |
-| [zed](zed-tool-result-handling.md) | [`94963a0`](https://github.com/zed-industries/zed/commit/94963a0) |
+| [adk-python](adk-python-tool-result-handling.md) | [`0a39bd4`](https://github.com/google/adk-python/commit/0a39bd4) |
+| [agent-framework](agent-framework-tool-result-handling.md) | [`4374a94`](https://github.com/microsoft/agent-framework/commit/4374a94) |
+| [cline](cline-tool-result-handling.md) | [`9989d14`](https://github.com/cline/cline/commit/9989d14) |
+| [codex](codex-tool-result-handling.md) | [`8aedba0`](https://github.com/openai/codex/commit/8aedba0) |
+| [crewai](crewai-tool-result-handling.md) | [`a991e3c`](https://github.com/crewAIInc/crewAI/commit/a991e3c) |
+| [deepagents](deepagents-tool-result-handling.md) | [`144c2f3`](https://github.com/langchain-ai/deepagents/commit/144c2f3) |
+| [eve](eve-tool-result-handling.md) | [`4075e91`](https://github.com/vercel/eve/commit/4075e91) |
+| [fast-agent](fast-agent-tool-result-handling.md) | [`9bcfd21`](https://github.com/evalstate/fast-agent/commit/9bcfd21) |
+| [fx](fx-tool-result-handling.md) | [`a34b7c7`](https://github.com/vercel-labs/fx/commit/a34b7c7) |
+| [goose](goose-tool-result-handling.md) | [`d7dcf76`](https://github.com/aaif-goose/goose/commit/d7dcf76) |
+| [hermes-agent](hermes-agent-tool-result-handling.md) | [`7644a7bb`](https://github.com/NousResearch/hermes-agent/commit/7644a7bb) |
+| [kilocode](kilocode-tool-result-handling.md) | [`e7f6a3b`](https://github.com/Kilo-Org/kilocode/commit/e7f6a3b) |
+| [librechat](librechat-tool-result-handling.md) | [`f445c04`](https://github.com/LibreChat-AI/LibreChat/commit/f445c04) |
+| [mastra](mastra-tool-result-handling.md) | [`4fb41bc3`](https://github.com/mastra-ai/mastra/commit/4fb41bc3) |
+| [opencode](opencode-tool-result-handling.md) | [`8fc3c8b9`](https://github.com/anomalyco/opencode/commit/8fc3c8b9) |
+| [pi-mono](pi-mono-tool-result-handling.md) | [`c7b3788`](https://github.com/earendil-works/pi/commit/c7b3788) |
+| [strands](strands-tool-result-handling.md) | [`e47744c`](https://github.com/strands-agents/harness-sdk/commit/e47744c) |
+| [vscode](vscode-tool-result-handling.md) | [`efda38e7`](https://github.com/microsoft/vscode/commit/efda38e7) |
+| [warp](warp-tool-result-handling.md) | [`ba966749`](https://github.com/warpdotdev/warp/commit/ba966749) |
+| [zed](zed-tool-result-handling.md) | [`ea378e1`](https://github.com/zed-industries/zed/commit/ea378e1) |
 
 [Claude client issue reports](claude-tool-result-issues.md) cover reported behavior. [Source-read checklist](CHECKLIST.md) · [Imported refresh history](refresh-history.md)
 

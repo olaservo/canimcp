@@ -10,7 +10,7 @@ One result can have several consumers: the model's context, a script the model w
 
 The twenty-one implementations come from twenty open source repositories, and the tables use three example results. Each client links to its note, which has the file paths, the quoted source and the commit it was read at.
 
-Every row describes a default installation at the commit its note names, read from source against [a fixed checklist](CHECKLIST.md) and not run. Opt-in routes are marked. The cells were last reconciled with the notes at their 2026-12-12 commits. What built clients sent to a model for the same kinds of result is on [Tool result handling, verified](../../cards/tool-results.md).
+Every row describes a default installation at the commit its note names, read from source against [a fixed checklist](CHECKLIST.md) and not run. Opt-in routes are marked. The cells were last reconciled with the notes at their 2026-12-19 commits. What built clients sent to a model for the same kinds of result is on [Tool result handling, verified](../../cards/tool-results.md).
 
 ### Notation
 
@@ -105,10 +105,9 @@ Seven clients render `outputSchema` as a return type the model sees before it wr
 
 | | Clients |
 |---|---|
-| the view receives `structuredContent` | goose, LibreChat°, VS Code, mastra (Studio) |
+| the view receives `structuredContent` | goose, LibreChat°, VS Code, mastra (Studio), opencode° (desktop app; the `mcp_apps` flag is off in release builds) |
 | the view receives the call, not the result | adk-python |
 | both fields passed on to app-server clients, no view of its own | codex |
-| the server side sits behind a flag that is off in release builds, and no view is in the tree | opencode |
 | a route exists but nothing turns it on | kilocode, cline |
 | no MCP Apps route | zed, strands, crewAI, deepagents, pi, fast-agent, agent-framework, eve, hermes-agent, fx, warp |
 
@@ -125,7 +124,7 @@ The field the model reads is set in different places in different clients.
 | server | a private `_meta` key | codex (`codex/encryptedContent`), agent-framework .NET (any result `_meta` key forces the envelope) |
 | server | `audience: ["user"]` on a block | goose, VS Code |
 | server | a `url_citation` annotation on the result | agent-framework Python (with any non-empty text block, the model gets the `content` items followed by the data) |
-| server | the size of the result | fx (an envelope over 16 KiB, or a lower `max_tool_result_bytes`, reaches the model as a head-and-tail preview, with a handle when the session saves, so a long text mirror fills the head and the tail of `structuredContent` shows at the end), VS Code (a text part over 8 KiB goes to disk and the model gets a pointer string), codex (a token budget truncates whichever payload was chosen), hermes-agent (over 50,000 characters the result goes to disk and the model gets a 1,500-character preview, in which `structuredContent` comes after the text) |
+| server | the size of the result | fx (an envelope over 16 KiB, or a lower `max_tool_result_bytes`, reaches the model as a head-and-tail preview, with a handle when the session saves, so a long text mirror fills the head and the tail of `structuredContent` shows at the end), VS Code (a text part over 8 KiB goes to disk and the model gets a pointer string), codex (a token budget truncates whichever payload was chosen), hermes-agent (over 50,000 characters the result goes to disk and the model gets a 1,500-character preview, in which `structuredContent` comes after the text), opencode (past 2,000 lines or 50 KiB the output goes to a file and the model gets the head and the tail with a note on the cut lines between them) |
 | host | a constructor option | agent-framework Python (`tool_result_content`: five modes) |
 | host | an off-by-default feature flag | codex (`mcp_direct_call_mixed_output`, under development: the data first, then the `content` blocks, minus a bare text copy of the same JSON) |
 | host | a per-connection output function | eve (`toolCall.toModelOutput`) |
@@ -153,7 +152,7 @@ The model columns show the default.
 | [deepagents](deepagents-tool-result-handling.md) | `[…]` | empty | `[…]`° | — |
 | [LibreChat](librechat-tool-result-handling.md) | `[…]` | `{…}` | text to parse? | `⟨…⟩`° |
 | [kilocode](kilocode-tool-result-handling.md) | `[…]` | `{…}` | `{…}`° typed | dormant |
-| [opencode](opencode-tool-result-handling.md) | script output; `[…]` on the direct path | `{…}` on the direct path | `{…}` typed | dormant |
+| [opencode](opencode-tool-result-handling.md) | script output; `[…]` on the direct path | `{…}` on the direct path | `{…}` typed | `{…}`° |
 | [pi](pi-mono-tool-result-handling.md) | `[…]` | `{…}` | `⟨…⟩`? typed | — |
 | [mastra](mastra-tool-result-handling.md) | `[…]` with `outputSchema`, `{…}` without | `{…}` | `{…}`° typed | `{…}` |
 | [codex](codex-tool-result-handling.md) | `{…}` | `{…}` | `⟨…⟩`? typed | passes `[…]{…}` on |
