@@ -25,6 +25,7 @@ import type { Transport, JSONRPCMessage, CallToolResult } from '@modelcontextpro
 import { Capture, arg, flag } from '../lib/capture.js';
 import { fixtureById, APP_RESOURCE, type Fixture } from '../fixtures/tool-results.js';
 import { RawServer, fixtureCapabilities, fixtureToolDefinition, type EraPolicy } from './raw-jsonrpc.js';
+import type { ExtensionMode } from './extensions.js';
 
 const SERVER_INFO = { name: 'canimcp-probe-fixture', version: '0.1.0' };
 
@@ -38,8 +39,10 @@ const era = arg('era', 'both') as EraPolicy;
 const initReply = arg('init-reply', '') || undefined;
 // Answer server/discover with -32601, as a server from before 2026-07-28 does. Raw mode only.
 const discoverNotFound = flag('discover-not-found');
-if ((initReply || discoverNotFound) && mode !== 'raw') {
-  process.stderr.write('--init-reply and --discover-not-found need --mode raw\n');
+// Serve an extension beside the fixture tool, for the extension scenarios. Raw mode only.
+const extension = (arg('extension', '') || undefined) as ExtensionMode | undefined;
+if ((initReply || discoverNotFound || extension) && mode !== 'raw') {
+  process.stderr.write('--init-reply, --discover-not-found and --extension need --mode raw\n');
   process.exit(2);
 }
 const captureDir = arg('capture');
@@ -180,7 +183,7 @@ function parseSseOrJson(text: string, contentType: string): unknown {
 }
 
 async function serveHttp(port: number): Promise<void> {
-  const raw = mode === 'raw' ? new RawServer({ fixture, era, serverInfo: SERVER_INFO, initReply, discoverNotFound }) : undefined;
+  const raw = mode === 'raw' ? new RawServer({ fixture, era, serverInfo: SERVER_INFO, initReply, discoverNotFound, extension }) : undefined;
   const handler = raw
     ? undefined
     : createMcpHandler(sdkFactory(fixture), { legacy: era === 'modern' ? 'reject' : 'stateless', onerror: (e) => log({ dir: 'error', error: String(e) }) });
@@ -214,6 +217,17 @@ async function serveHttp(port: number): Promise<void> {
       const headerVersion = typeof req.headers['mcp-protocol-version'] === 'string' ? req.headers['mcp-protocol-version'] : undefined;
       const messages = Array.isArray(inbound) ? inbound : [inbound];
       const replies = messages.map((m) => raw.handle((m ?? {}) as Record<string, unknown>, headerVersion));
+      const stream = replies.length === 1 ? replies[0].stream : undefined;
+      if (stream) {
+        const sse = { 'content-type': 'text/event-stream', 'cache-control': 'no-cache' };
+        res.writeHead(200, sse);
+        const stop = stream((message) => {
+          log({ dir: 'out', http: { status: 200, headers: sse }, message, revision: replies[0].revision });
+          res.write(`event: message\ndata: ${JSON.stringify(message)}\n\n`);
+        });
+        res.on('close', stop);
+        return;
+      }
       const responses = replies.map((r) => r.response).filter((r) => r !== undefined);
       const status = responses.length === 0 ? 202 : Math.max(...replies.map((r) => r.status));
       const payload = responses.length === 0 ? '' : responses.length === 1 && !Array.isArray(inbound) ? JSON.stringify(responses[0]) : JSON.stringify(responses);
@@ -282,7 +296,9 @@ async function serveHttp(port: number): Promise<void> {
 // -------------------------------------------------------------- stdio side
 
 function serveStdioRaw(): void {
-  const raw = new RawServer({ fixture, era, serverInfo: SERVER_INFO, initReply, discoverNotFound });
+  const raw = new RawServer({ fixture, era, serverInfo: SERVER_INFO, initReply, discoverNotFound, extension });
+  // Open notification streams by request id. The client ends one with notifications/cancelled.
+  const streams = new Map<string, () => void>();
   const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });
   rl.on('line', (line) => {
     if (!line.trim()) return;
@@ -294,7 +310,19 @@ function serveStdioRaw(): void {
       return;
     }
     log({ dir: 'in', message });
+    if (message.method === 'notifications/cancelled') {
+      const key = String((message.params as { requestId?: unknown } | undefined)?.requestId);
+      streams.get(key)?.();
+      streams.delete(key);
+    }
     const reply = raw.handle(message);
+    if (reply.stream) {
+      const stop = reply.stream((m) => {
+        log({ dir: 'out', message: m, revision: reply.revision });
+        process.stdout.write(JSON.stringify(m) + '\n');
+      });
+      streams.set(String(message.id), stop);
+    }
     if (reply.response) {
       log({ dir: 'out', message: reply.response, revision: reply.revision });
       process.stdout.write(JSON.stringify(reply.response) + '\n');

@@ -10,6 +10,7 @@ export const MARK = {
   largeStart: 'MARK_LARGE_START_e2c4',
   largeEnd: 'MARK_LARGE_END_e2c4',
   meta: 'MARK_META_4d2e',
+  event: 'MARK_EVENT_c62b',
 } as const;
 
 export interface Fixture {
@@ -165,6 +166,14 @@ export const FIXTURES: Fixture[] = [
     tool: 'probe_app_only',
     description: 'Shows the issue dashboard. Visible to the app only.',
     toolMeta: { ui: { resourceUri: 'ui://probe/dashboard', visibility: ['app'] } },
+    appResource: true,
+    result: { content: [{ type: 'text', text: summary }], structuredContent: sc },
+  },
+  {
+    id: 'app_view',
+    tool: 'probe_app_view',
+    description: 'Shows the issue dashboard, with a view for the user.',
+    toolMeta: { ui: { resourceUri: 'ui://probe/dashboard', visibility: ['model', 'app'] } },
     appResource: true,
     result: { content: [{ type: 'text', text: summary }], structuredContent: sc },
   },

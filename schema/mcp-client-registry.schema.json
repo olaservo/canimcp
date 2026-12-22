@@ -223,8 +223,30 @@
       "description": "A typed observation from the probe. One shape per scenario family, discriminated by `type`, so new families (initialize capabilities, roots, elicitation replies) add a member here without touching Evidence.",
       "oneOf": [
         { "$ref": "#/$defs/ToolResultObservation" },
-        { "$ref": "#/$defs/NegotiationObservation" }
+        { "$ref": "#/$defs/NegotiationObservation" },
+        { "$ref": "#/$defs/ExtensionObservation" }
       ]
+    },
+    "ExtensionObservation": {
+      "type": "object",
+      "description": "Whether the client declared an MCP extension, which of its methods it sent, what the fixture server sent back, and whether the payload that only the extension delivers got through. Produced by probe/classify/extension.ts from the wire and model captures.",
+      "required": ["type", "target", "extension", "declared", "methods", "received", "toolCalled", "notes"],
+      "properties": {
+        "type": { "const": "extension" },
+        "target": { "type": "string", "enum": ["tasks", "events-push", "events-poll", "apps"], "description": "What the scenario tests. The events targets name the one delivery mode the server offered." },
+        "extension": { "type": "string", "description": "The extension id." },
+        "declared": { "type": "boolean", "description": "The client named the extension in its capabilities, in initialize or on a request." },
+        "declaredSettings": { "type": "object", "description": "The settings object it declared." },
+        "methods": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "The extension's methods the client sent, with counts. apps: resources/read of the tool's ui:// view." },
+        "received": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "What the server sent under the extension, with counts: task handles, and events by the message that carried them." },
+        "toolCalled": { "type": "boolean", "description": "tools/call was seen on the wire." },
+        "payloadReachedModel": { "type": "boolean", "description": "The payload that only the extension delivers was in a model request. Absent for apps and for a host with no model." },
+        "payloadAs": { "type": "string", "enum": ["tool", "message"], "description": "tool: it was in a tool result. message: elsewhere in the request." },
+        "payloadReachedHost": { "type": "boolean", "description": "Hosts with no model only: the client library returned the payload to the host." },
+        "negotiatedRevision": { "type": "string", "description": "The revision the client used after the handshake, as in NegotiationObservation." },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
     },
     "NegotiationObservation": {
       "type": "object",

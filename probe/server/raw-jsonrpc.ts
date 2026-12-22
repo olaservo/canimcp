@@ -3,6 +3,7 @@
 // envelope. tools/call returns the fixture's result value byte for byte.
 import type { Fixture } from '../fixtures/tool-results.js';
 import { APP_RESOURCE } from '../fixtures/tool-results.js';
+import { ExtensionServer, type ExtensionMode, type Stream } from './extensions.js';
 
 export const LEGACY_VERSIONS = ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'];
 export const MODERN_VERSIONS = ['2026-07-28'];
@@ -20,6 +21,8 @@ export interface RawServerOptions {
   initReply?: string;
   /** Answer server/discover with -32601, as a server from before 2026-07-28 does, envelope or not. */
   discoverNotFound?: boolean;
+  /** Advertise and serve an extension on 2026-07-28 requests. */
+  extension?: ExtensionMode;
 }
 
 type Json = Record<string, unknown>;
@@ -27,6 +30,8 @@ type Json = Record<string, unknown>;
 export interface RawReply {
   /** JSON-RPC response to send, or undefined for notifications. */
   response?: Json;
+  /** Notifications to send on this request until the client ends it. The request gets no response. */
+  stream?: Stream;
   /** HTTP status to use when the transport is HTTP. */
   status: number;
   /** The negotiated or claimed protocol revision for this message, when known. */
@@ -51,7 +56,11 @@ export function fixtureToolDefinition(fixture: Fixture): Json {
 }
 
 export class RawServer {
-  constructor(private readonly opts: RawServerOptions) {}
+  private readonly extension?: ExtensionServer;
+
+  constructor(private readonly opts: RawServerOptions) {
+    if (opts.extension) this.extension = new ExtensionServer(opts.extension, opts.fixture.result);
+  }
 
   /** Handle one JSON-RPC message. `headerVersion` is the MCP-Protocol-Version header on HTTP. */
   handle(message: Json, headerVersion?: string): RawReply {
@@ -90,18 +99,25 @@ export class RawServer {
       };
       switch (method) {
         case 'server/discover':
-          return ok(stamp({ supportedVersions: MODERN_VERSIONS, capabilities: fixtureCapabilities(this.opts.fixture) }, true), claimed);
+          return ok(stamp({ supportedVersions: MODERN_VERSIONS, capabilities: { ...fixtureCapabilities(this.opts.fixture), ...(this.extension ? { extensions: this.extension.capabilities() } : {}) } }, true), claimed);
         case 'tools/list':
           return ok(stamp({ tools: [fixtureToolDefinition(this.opts.fixture)] }, true), claimed);
-        case 'tools/call':
-          return this.call(params, id, claimed, true);
+        case 'tools/call': {
+          const task = params.name === this.opts.fixture.tool ? this.extension?.createTask(params) : undefined;
+          return task ? ok(task, claimed) : this.call(params, id, claimed, true);
+        }
         case 'resources/list':
           return ok(stamp({ resources: this.resources() }, true), claimed);
         case 'resources/read':
           return ok(stamp({ contents: [{ uri: APP_RESOURCE.uri, mimeType: APP_RESOURCE.mimeType, text: APP_RESOURCE.text }] }, true), claimed);
-        default:
+        default: {
           if (id === undefined) return { status: 202, revision: claimed };
+          const reply = this.extension?.handle(method, params, id);
+          if (reply && 'stream' in reply) return { status: 200, revision: claimed, stream: reply.stream };
+          if (reply && 'error' in reply) return err(reply.error.code, reply.error.message);
+          if (reply) return ok(stamp(reply.result, false), claimed);
           return err(-32601, `Method not found: ${method}`, 404);
+        }
       }
     }
 

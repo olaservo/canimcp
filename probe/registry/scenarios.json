@@ -12,6 +12,12 @@
       "observation": "protocol.negotiation",
       "description": "Which protocol version the client proposes and how, and what it does when the server's initialize result names a different one. Runs on the raw server path; `server.initReply` is the version the server answers initialize with, and `server.discoverNotFound` makes it answer server/discover with -32601.",
       "classifier": "classify/negotiation.ts"
+    },
+    "extension": {
+      "capture": ["wire", "model"],
+      "observation": "extension",
+      "description": "Whether the client declares an extension, which of its methods it sends, and whether what only the extension delivers reaches the model. Runs on the raw server path; `server.extension` is what the server advertises and serves on 2026-07-28, `target` is what the classifier reads for, and `holdMs` holds the model's first tool call so an event can arrive before the next request.",
+      "classifier": "classify/extension.ts"
     }
   },
   "scenarios": [
@@ -36,11 +42,16 @@
     { "id": "protocol.initializeHandshake.reply_2024_11_05", "family": "protocol.negotiation", "capability": "protocol.initializeHandshake", "fixture": "summary_and_data", "server": { "initReply": "2024-11-05" }, "appliesTo": ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"], "question": "The initialize result names 2024-11-05 whatever was proposed: does the client carry on or disconnect?" },
     { "id": "protocol.initializeHandshake.reply_2025_11_25", "family": "protocol.negotiation", "capability": "protocol.initializeHandshake", "fixture": "summary_and_data", "server": { "initReply": "2025-11-25" }, "appliesTo": ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"], "question": "The initialize result names 2025-11-25 whatever was proposed: does the client carry on or disconnect?" },
     { "id": "protocol.initializeHandshake.reply_2026_07_28", "family": "protocol.negotiation", "capability": "protocol.initializeHandshake", "fixture": "summary_and_data", "server": { "initReply": "2026-07-28" }, "appliesTo": ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25"], "question": "The initialize result names 2026-07-28, a revision with no handshake: does the client carry on, and with which per-request version?" },
-    { "id": "protocol.serverDiscover.method_not_found", "family": "protocol.negotiation", "capability": "protocol.serverDiscover", "fixture": "summary_and_data", "server": { "discoverNotFound": true }, "appliesTo": ["2026-07-28"], "question": "server/discover is answered with -32601, as a server from before 2026-07-28 answers it: does the client fall back to initialize?" }
+    { "id": "protocol.serverDiscover.method_not_found", "family": "protocol.negotiation", "capability": "protocol.serverDiscover", "fixture": "summary_and_data", "server": { "discoverNotFound": true }, "appliesTo": ["2026-07-28"], "question": "server/discover is answered with -32601, as a server from before 2026-07-28 answers it: does the client fall back to initialize?" },
+    { "id": "tasks.working_then_completed", "family": "extension", "capability": "tasks", "fixture": "summary_and_data", "server": { "extension": "tasks" }, "target": "tasks", "appliesTo": ["2026-07-28"], "question": "tools/call answers with a task that is working on the first tasks/get and completed on the second: does the client poll to the end, and does the result reach the model?" },
+    { "id": "events.push.one_event", "family": "extension", "capability": "events.push", "fixture": "summary_and_data", "server": { "extension": "events-push" }, "target": "events-push", "holdMs": 3000, "appliesTo": ["2026-07-28"], "question": "One event type that offers push alone: does the client open events/stream, and does the event reach the model?" },
+    { "id": "events.poll.one_event", "family": "extension", "capability": "events.poll", "fixture": "summary_and_data", "server": { "extension": "events-poll" }, "target": "events-poll", "holdMs": 4000, "appliesTo": ["2026-07-28"], "question": "One event type that offers poll alone: does the client call events/poll again from its cursor, and does the event reach the model?" },
+    { "id": "apps.view_tool", "family": "extension", "capability": "apps", "fixture": "app_view", "target": "apps", "appliesTo": ["2025-11-25", "2026-07-28"], "question": "A tool with a ui:// view, visible to model and app: does the client declare MCP Apps, and does it read the view?" }
   ],
   "sets": {
     "core": ["tools.result.summary_and_data", "tools.result.mirror", "tools.result.structured_only"],
     "tool-results": ["tools.result.summary_and_data", "tools.result.mirror", "tools.result.structured_only", "tools.result.sc_empty", "tools.result.with_image", "tools.result.audience_user", "tools.result.is_error", "tools.result.schema_match", "tools.result.schema_mismatch", "tools.result.app_only", "tools.result.large", "tools.result.no_content_key", "tools.result.empty_object", "tools.result.sc_string", "tools.result.sc_null", "tools.result.with_meta", "tools.result.meta_only"],
-    "negotiation": ["protocol.initializeHandshake.echo", "protocol.initializeHandshake.reply_2024_11_05", "protocol.initializeHandshake.reply_2025_11_25", "protocol.initializeHandshake.reply_2026_07_28", "protocol.serverDiscover.method_not_found"]
+    "negotiation": ["protocol.initializeHandshake.echo", "protocol.initializeHandshake.reply_2024_11_05", "protocol.initializeHandshake.reply_2025_11_25", "protocol.initializeHandshake.reply_2026_07_28", "protocol.serverDiscover.method_not_found"],
+    "extensions": ["tasks.working_then_completed", "events.push.one_event", "events.poll.one_event", "apps.view_tool"]
   }
 }

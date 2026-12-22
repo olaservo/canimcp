@@ -2,6 +2,7 @@
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, rmSync, writeFileSync } from 'node:fs';
+import { EVENT_NAME } from '../../server/extensions.js';
 import { runCommand, ensureDir, slash, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -20,6 +21,7 @@ const adapter: HostAdapter = {
     { name: 'legacy', kind: 'setting', description: 'mcp.defaults.protocol_mode: legacy, the initialize handshake only.', modelApi: 'chat' },
     { name: 'modern', kind: 'setting', description: 'mcp.defaults.protocol_mode: modern, server/discover only, fails if the server declines.', modelApi: 'chat' },
     { name: 'ptc', kind: 'setting', description: 'ptc.enabled: true and --ptc: tools reached from model-written Python through exec_sandbox. Local POSIX only at this version.', modelApi: 'chat' },
+    { name: 'events', kind: 'setting', description: 'mcp.servers.probe.events declares a subscription to the probe event type, with delivery left to fast-agent.', modelApi: 'chat' },
     { name: 'anthropic', kind: 'setting', description: 'anthropic provider: the Messages API converter.', modelApi: 'anthropic' },
   ],
   async version() {
@@ -68,6 +70,7 @@ const adapter: HostAdapter = {
       '    probe:',
       ...server,
       '      read_timeout_seconds: 60',
+      ...(ctx.config.name === 'events' ? ['      events:', `        - name: ${EVENT_NAME}`] : []),
       '',
     ].join('\n');
     const configPath = resolve(ctx.tmpDir, 'fastagent.config.yaml');

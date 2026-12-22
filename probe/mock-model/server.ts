@@ -19,6 +19,8 @@ const port = Number(arg('port'));
 const captureDir = arg('capture');
 const fixtureTool = arg('tool');
 const scriptPath = arg('script', '');
+// Hold the first tool call this long, so that an event the server sends meanwhile can make the next request.
+const holdMs = Number(arg('hold', '0'));
 const toolArgs = JSON.parse(arg('args', '{}')) as Record<string, unknown>;
 const capture = new Capture(`${captureDir}/model.jsonl`);
 
@@ -203,7 +205,10 @@ const server = createServer(async (req: IncomingMessage, res: ServerResponse) =>
   } catch (e) {
     decision = { type: 'text', text: `script error: ${String(e)}` };
   }
-  if (decision.type === 'call') issuedCallIds.push(decision.callId);
+  if (decision.type === 'call') {
+    if (holdMs && issuedCallIds.length === 0) decision = { ...decision, delayMs: Math.max(decision.delayMs ?? 0, holdMs) };
+    issuedCallIds.push(decision.callId);
+  }
   capture.write({ seq, kind: 'decision', decision });
   // A script may hold the reply, for clients that start the turn before their MCP servers are ready.
   if (decision.delayMs) await new Promise((r) => setTimeout(r, decision.delayMs));
