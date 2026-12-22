@@ -26,7 +26,7 @@ const adapter: HostAdapter = {
     if (!existsSync(bin)) return { missing: `${bin} not found; run uv venv .venv && uv pip install -r requirements.txt in probe/hosts/fast-agent` };
     const r = await runCommand(bin, ['--version'], { timeoutMs: 60000, env: { ...process.env, NO_COLOR: '1' } });
     const m = (r.stdout + r.stderr).match(/v?(\d+\.\d+\.\d+\S*)/);
-    return { version: m ? m[1] : (r.stdout.trim() || r.stderr.trim()), detail: 'PyPI fast-agent-mcp, tag v0.10.53 = b8a36d2' };
+    return { version: m ? m[1] : (r.stdout.trim() || r.stderr.trim()), detail: 'PyPI fast-agent-mcp' };
   },
   async run(ctx: RunContext): Promise<RunResult> {
     const home = ensureDir(resolve(ctx.tmpDir, 'fast-agent-home'));

@@ -12,7 +12,9 @@ const hostDir = resolve(here, '../../../hosts/opencode');
 // Either way the adapter runs a native binary, which keeps the prompt as one argument.
 const exe = process.platform === 'win32' ? 'opencode.exe' : 'opencode';
 const builtBin = resolve(hostDir, 'bin', exe);
-const npmBin = resolve(hostDir, 'node_modules/@opencode/cli/bin', exe);
+// By 2.6.7 the package names its binary opencode.exe on every platform.
+const npmBins = [exe, 'opencode.exe'].map((n) => resolve(hostDir, 'node_modules/@opencode/cli/bin', n));
+const npmBin = npmBins.find((p) => existsSync(p)) ?? npmBins[0]!;
 const bin = process.env.PROBE_OPENCODE_BIN ?? (existsSync(builtBin) ? builtBin : npmBin);
 const fromSource = bin === builtBin;
 
