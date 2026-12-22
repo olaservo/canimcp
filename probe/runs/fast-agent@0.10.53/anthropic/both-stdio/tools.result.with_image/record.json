@@ -11,7 +11,7 @@
     "clientVersion": "0.10.53",
     "config": "anthropic",
     "artifact": "probe/runs/fast-agent@0.10.53/anthropic/both-stdio/tools.result.with_image",
-    "note": "{…} structuredContent only (1x, as blocks)",
+    "note": "{…} structuredContent only (1x, as blocks); image reached the model as an image part",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

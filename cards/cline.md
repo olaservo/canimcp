@@ -146,21 +146,21 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | [with_meta](../probe/runs/cline@3.0.74/default/both-http/tools.result.with_meta/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta reached the model) |
 | [with_meta](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta reached the model) |
 | **tools.result.audience** | | | | | | |
-| [audience_user](../probe/runs/cline@3.0.74/default/both-http/tools.result.audience_user/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [audience_user](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [audience_user](../probe/runs/cline@3.0.74/default/both-http/tools.result.audience_user/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model |
+| [audience_user](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model |
 | **tools.result.content** | | | | | | |
 | [empty_object](../probe/runs/cline@3.0.74/default/both-http/tools.result.empty_object/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 0x) |
 | [empty_object](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | "…" no marker reached the model; payload: "{}" |
-| [large](../probe/runs/cline@3.0.74/default/both-http/tools.result.large/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | […] content only (1x, as json) |
-| [large](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.large/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | […] content only (1x, as json) |
+| [large](../probe/runs/cline@3.0.74/default/both-http/tools.result.large/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | […] content only (1x, as json); large result cut in the middle: 8760 bytes reached the model (the fixture's content text is 40996 bytes) |
+| [large](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.large/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | […] content only (1x, as json); large result cut in the middle: 8760 bytes reached the model (the fixture's content text is 40996 bytes) |
 | [no_content_key](../probe/runs/cline@3.0.74/default/both-http/tools.result.no_content_key/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
 | [no_content_key](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 1x) |
 | **tools.result.isError** | | | | | | |
 | [is_error](../probe/runs/cline@3.0.74/default/both-http/tools.result.is_error/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [is_error](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | **tools.result.media** | | | | | | |
-| [with_image](../probe/runs/cline@3.0.74/default/both-http/tools.result.with_image/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [with_image](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [with_image](../probe/runs/cline@3.0.74/default/both-http/tools.result.with_image/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text |
+| [with_image](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text |
 | **tools.result.outputSchema** | | | | | | |
 | [schema_match](../probe/runs/cline@3.0.74/default/both-http/tools.result.schema_match/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [schema_match](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x) |

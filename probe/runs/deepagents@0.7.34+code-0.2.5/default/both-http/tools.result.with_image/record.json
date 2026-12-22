@@ -11,7 +11,7 @@
     "clientVersion": "0.7.34+code-0.2.5",
     "config": "default",
     "artifact": "probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.with_image",
-    "note": "[…] content only (1x, as blocks)",
+    "note": "[…] content only (1x, as blocks); image reached the model as an image part",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

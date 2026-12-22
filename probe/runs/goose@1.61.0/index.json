@@ -562,7 +562,7 @@
       "clientVersion": "1.61.0",
       "config": "default",
       "artifact": "probe/runs/goose@1.61.0/default/both-stdio/tools.result.with_image",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); image replaced by a notice",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -582,6 +582,7 @@
           }
         ],
         "image": "absent",
+        "imageNotice": "Found 3 open issues MARK_CONTENT_7f3a This tool result included an image that was omitted as the model does not support vision.",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
         "sentResult": {
@@ -652,7 +653,7 @@
       "clientVersion": "1.61.0",
       "config": "default",
       "artifact": "probe/runs/goose@1.61.0/default/both-stdio/tools.result.audience_user",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -1006,7 +1007,7 @@
       "clientVersion": "1.61.0",
       "config": "default",
       "artifact": "probe/runs/goose@1.61.0/default/both-stdio/tools.result.large",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -1521,7 +1522,7 @@
       "clientVersion": "1.61.0",
       "config": "anthropic",
       "artifact": "probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.with_image",
-      "note": "[…] content only (1x, as blocks)",
+      "note": "[…] content only (1x, as blocks); image reached the model as an image part",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -1616,7 +1617,7 @@
       "clientVersion": "1.61.0",
       "config": "anthropic",
       "artifact": "probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.audience_user",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -1970,7 +1971,7 @@
       "clientVersion": "1.61.0",
       "config": "anthropic",
       "artifact": "probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.large",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -3011,7 +3012,7 @@
       "clientVersion": "1.61.0",
       "config": "default",
       "artifact": "probe/runs/goose@1.61.0/default/both-http/tools.result.with_image",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); image replaced by a notice",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -3031,6 +3032,7 @@
           }
         ],
         "image": "absent",
+        "imageNotice": "Found 3 open issues MARK_CONTENT_7f3a This tool result included an image that was omitted as the model does not support vision.",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
         "sentResult": {
@@ -3101,7 +3103,7 @@
       "clientVersion": "1.61.0",
       "config": "default",
       "artifact": "probe/runs/goose@1.61.0/default/both-http/tools.result.audience_user",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -3455,7 +3457,7 @@
       "clientVersion": "1.61.0",
       "config": "default",
       "artifact": "probe/runs/goose@1.61.0/default/both-http/tools.result.large",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -4212,7 +4214,7 @@
       "clientVersion": "1.61.0",
       "config": "anthropic",
       "artifact": "probe/runs/goose@1.61.0/anthropic/both-http/tools.result.with_image",
-      "note": "[…] content only (1x, as blocks)",
+      "note": "[…] content only (1x, as blocks); image reached the model as an image part",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -4307,7 +4309,7 @@
       "clientVersion": "1.61.0",
       "config": "anthropic",
       "artifact": "probe/runs/goose@1.61.0/anthropic/both-http/tools.result.audience_user",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -4661,7 +4663,7 @@
       "clientVersion": "1.61.0",
       "config": "anthropic",
       "artifact": "probe/runs/goose@1.61.0/anthropic/both-http/tools.result.large",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",

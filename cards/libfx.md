@@ -154,7 +154,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | [meta_only](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json, _meta did not reach the model) |
 | **tools.result.audience** | | | | | | |
-| [audience_user](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
+| [audience_user](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json); user-only block reached the model |
 | **tools.result.content** | | | | | | |
 | [empty_object](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | "…" no marker reached the model; payload: "" |
 | [large](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.large/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | "…" no marker reached the model; payload: "Host tool result exceeded the configured limit" |
@@ -162,7 +162,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | **tools.result.isError** | | | | | | |
 | [is_error](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
 | **tools.result.media** | | | | | | |
-| [with_image](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
+| [with_image](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json); image replaced by a notice |
 | **tools.result.outputSchema** | | | | | | |
 | [schema_match](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
 | [schema_mismatch](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | "…" client error text, no fixture field: "Structured content does not match the tool's output schema: data must have requi" |

@@ -11,7 +11,7 @@
     "clientVersion": "0.23.0+689.ga9ff979",
     "config": "tool-search-off",
     "artifact": "probe/runs/hermes-agent@0.23.0+689.ga9ff979/tool-search-off/both-stdio/tools.result.audience_user",
-    "note": "[…] and {…} (content 1x, structuredContent 1x, as text)",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as text); user-only block reached the model",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

@@ -328,7 +328,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "default",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/default/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -420,7 +420,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "default",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/default/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -782,7 +782,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "default",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/default/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result cut in the middle: 12024 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -1564,7 +1564,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -1656,7 +1656,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -2018,7 +2018,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result cut in the middle: 12024 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -2800,7 +2800,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28-stdio-opt-in",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28-stdio-opt-in/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -2892,7 +2892,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28-stdio-opt-in",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28-stdio-opt-in/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -3254,7 +3254,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28-stdio-opt-in",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28-stdio-opt-in/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result cut in the middle: 12024 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -4036,7 +4036,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "stdio-opt-in-no-flag",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/stdio-opt-in-no-flag/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -4128,7 +4128,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "stdio-opt-in-no-flag",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/stdio-opt-in-no-flag/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -4490,7 +4490,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "stdio-opt-in-no-flag",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/stdio-opt-in-no-flag/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result cut in the middle: 12024 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -5528,7 +5528,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "default",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/default/both-http/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -5613,7 +5613,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "default",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/default/both-http/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -5947,7 +5947,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "default",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/default/both-http/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result cut in the middle: 12024 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -6714,7 +6714,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28/both-http/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -6806,7 +6806,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28/both-http/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -7168,7 +7168,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28/both-http/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result cut in the middle: 12024 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -7950,7 +7950,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28-stdio-opt-in",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28-stdio-opt-in/both-http/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -8042,7 +8042,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28-stdio-opt-in",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28-stdio-opt-in/both-http/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -8404,7 +8404,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "mcp-2026-07-28-stdio-opt-in",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28-stdio-opt-in/both-http/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result cut in the middle: 12024 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -9158,7 +9158,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "stdio-opt-in-no-flag",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/stdio-opt-in-no-flag/both-http/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -9243,7 +9243,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "stdio-opt-in-no-flag",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/stdio-opt-in-no-flag/both-http/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -9577,7 +9577,7 @@
       "clientVersion": "0.174.0-alpha.7",
       "config": "stdio-opt-in-no-flag",
       "artifact": "probe/runs/codex@0.174.0-alpha.7/stdio-opt-in-no-flag/both-http/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result cut in the middle: 12024 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",

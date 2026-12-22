@@ -11,7 +11,7 @@
     "clientVersion": "0.174.0-alpha.7",
     "config": "mcp-2026-07-28-stdio-opt-in",
     "artifact": "probe/runs/codex@0.174.0-alpha.7/mcp-2026-07-28-stdio-opt-in/both-http/tools.result.with_image",
-    "note": "{…} structuredContent only (1x, as json)",
+    "note": "{…} structuredContent only (1x, as json); image dropped",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

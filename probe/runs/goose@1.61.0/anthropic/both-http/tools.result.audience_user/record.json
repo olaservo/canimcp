@@ -11,7 +11,7 @@
     "clientVersion": "1.61.0",
     "config": "anthropic",
     "artifact": "probe/runs/goose@1.61.0/anthropic/both-http/tools.result.audience_user",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); user-only block did not reach the model",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

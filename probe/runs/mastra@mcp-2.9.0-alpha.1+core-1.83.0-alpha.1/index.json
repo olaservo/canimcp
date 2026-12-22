@@ -299,7 +299,7 @@
       "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
       "config": "default",
       "artifact": "probe/runs/mastra@mcp-2.9.0-alpha.1+core-1.83.0-alpha.1/default/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -512,7 +512,7 @@
       "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
       "config": "default",
       "artifact": "probe/runs/mastra@mcp-2.9.0-alpha.1+core-1.83.0-alpha.1/default/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result intact: 58543 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -1286,7 +1286,7 @@
       "clientVersion": "mcp-2.9.0-alpha.1+core-1.83.0-alpha.1",
       "config": "default",
       "artifact": "probe/runs/mastra@mcp-2.9.0-alpha.1+core-1.83.0-alpha.1/default/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",

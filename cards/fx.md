@@ -177,15 +177,15 @@ When a server's newest revision is `2025-11-25`, fx (native engine) negotiates i
 | [meta_only](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta did not reach the model) |
 | [with_meta](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta did not reach the model) |
 | **tools.result.audience** | | | | | | |
-| [audience_user](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [audience_user](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model |
 | **tools.result.content** | | | | | | |
 | [empty_object](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | "…" no marker reached the model; payload: "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool" |
-| [large](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.large/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 0x) |
+| [large](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.large/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 0x); large result intact: 41152 bytes reached the model (the fixture's content text is 40996 bytes) |
 | [no_content_key](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | "…" no marker reached the model; payload: "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool" |
 | **tools.result.isError** | | | | | | |
 | [is_error](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | **tools.result.media** | | | | | | |
-| [with_image](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
+| [with_image](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x); image replaced by a notice |
 | **tools.result.outputSchema** | | | | | | |
 | [schema_match](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [schema_mismatch](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |

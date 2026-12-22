@@ -11,7 +11,7 @@
     "clientVersion": "1.15.37",
     "config": "crewai-tools",
     "artifact": "probe/runs/crewai@1.15.37/crewai-tools/both-stdio/tools.result.with_image",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); image dropped",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

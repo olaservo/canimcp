@@ -11,7 +11,7 @@
     "clientVersion": "0.0.16",
     "config": "default",
     "artifact": "probe/runs/fx@0.0.16/default/both-stdio/tools.result.large",
-    "note": "⟨…⟩ envelope (content 1x, structuredContent 0x)",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent 0x); large result intact: 41152 bytes reached the model (the fixture's content text is 40996 bytes)",
     "observation": {
       "type": "tools.result",
       "fixture": "large",

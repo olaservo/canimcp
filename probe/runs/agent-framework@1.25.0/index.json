@@ -98,7 +98,7 @@
       "clientVersion": "1.25.0",
       "config": "anthropic",
       "artifact": "probe/runs/agent-framework@1.25.0/anthropic/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -309,7 +309,7 @@
       "clientVersion": "1.25.0",
       "config": "anthropic",
       "artifact": "probe/runs/agent-framework@1.25.0/anthropic/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result intact: 69504 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -1101,7 +1101,7 @@
       "clientVersion": "1.25.0",
       "config": "anthropic",
       "artifact": "probe/runs/agent-framework@1.25.0/anthropic/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -1372,7 +1372,7 @@
       "clientVersion": "1.25.0",
       "config": "both",
       "artifact": "probe/runs/agent-framework@1.25.0/both/both-stdio/tools.result.audience_user",
-      "note": "[…] and {…} (content 1x, structuredContent 1x, as json)",
+      "note": "[…] and {…} (content 1x, structuredContent 1x, as json); user-only block reached the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -1589,7 +1589,7 @@
       "clientVersion": "1.25.0",
       "config": "both",
       "artifact": "probe/runs/agent-framework@1.25.0/both/both-stdio/tools.result.large",
-      "note": "[…] and {…} (content 1x, structuredContent 1x, as text)",
+      "note": "[…] and {…} (content 1x, structuredContent 1x, as text); large result intact: 103640 bytes reached the model (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -2392,7 +2392,7 @@
       "clientVersion": "1.25.0",
       "config": "both",
       "artifact": "probe/runs/agent-framework@1.25.0/both/both-stdio/tools.result.with_image",
-      "note": "[…] and {…} (content 1x, structuredContent 1x, as json)",
+      "note": "[…] and {…} (content 1x, structuredContent 1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -2666,7 +2666,7 @@
       "clientVersion": "1.25.0",
       "config": "content-first",
       "artifact": "probe/runs/agent-framework@1.25.0/content-first/both-stdio/tools.result.audience_user",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); user-only block reached the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -2876,7 +2876,7 @@
       "clientVersion": "1.25.0",
       "config": "content-first",
       "artifact": "probe/runs/agent-framework@1.25.0/content-first/both-stdio/tools.result.large",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -3651,7 +3651,7 @@
       "clientVersion": "1.25.0",
       "config": "content-first",
       "artifact": "probe/runs/agent-framework@1.25.0/content-first/both-stdio/tools.result.with_image",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -3911,7 +3911,7 @@
       "clientVersion": "1.25.0",
       "config": "content-only",
       "artifact": "probe/runs/agent-framework@1.25.0/content-only/both-stdio/tools.result.audience_user",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); user-only block reached the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -4121,7 +4121,7 @@
       "clientVersion": "1.25.0",
       "config": "content-only",
       "artifact": "probe/runs/agent-framework@1.25.0/content-only/both-stdio/tools.result.large",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -4891,7 +4891,7 @@
       "clientVersion": "1.25.0",
       "config": "content-only",
       "artifact": "probe/runs/agent-framework@1.25.0/content-only/both-stdio/tools.result.with_image",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] content only (1x, as text); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -5151,7 +5151,7 @@
       "clientVersion": "1.25.0",
       "config": "default",
       "artifact": "probe/runs/agent-framework@1.25.0/default/both-http/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -5356,7 +5356,7 @@
       "clientVersion": "1.25.0",
       "config": "default",
       "artifact": "probe/runs/agent-framework@1.25.0/default/both-http/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result intact: 62643 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -6126,7 +6126,7 @@
       "clientVersion": "1.25.0",
       "config": "default",
       "artifact": "probe/runs/agent-framework@1.25.0/default/both-http/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -6386,7 +6386,7 @@
       "clientVersion": "1.25.0",
       "config": "default",
       "artifact": "probe/runs/agent-framework@1.25.0/default/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -6591,7 +6591,7 @@
       "clientVersion": "1.25.0",
       "config": "default",
       "artifact": "probe/runs/agent-framework@1.25.0/default/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result intact: 62643 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -7361,7 +7361,7 @@
       "clientVersion": "1.25.0",
       "config": "default",
       "artifact": "probe/runs/agent-framework@1.25.0/default/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -7621,7 +7621,7 @@
       "clientVersion": "1.25.0",
       "config": "responses",
       "artifact": "probe/runs/agent-framework@1.25.0/responses/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -7826,7 +7826,7 @@
       "clientVersion": "1.25.0",
       "config": "responses",
       "artifact": "probe/runs/agent-framework@1.25.0/responses/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result intact: 62643 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -8596,7 +8596,7 @@
       "clientVersion": "1.25.0",
       "config": "responses",
       "artifact": "probe/runs/agent-framework@1.25.0/responses/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -8856,7 +8856,7 @@
       "clientVersion": "1.25.0",
       "config": "structured-only",
       "artifact": "probe/runs/agent-framework@1.25.0/structured-only/both-stdio/tools.result.audience_user",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -9061,7 +9061,7 @@
       "clientVersion": "1.25.0",
       "config": "structured-only",
       "artifact": "probe/runs/agent-framework@1.25.0/structured-only/both-stdio/tools.result.large",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); large result intact: 62643 bytes reached the model (the fixture's structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -9821,7 +9821,7 @@
       "clientVersion": "1.25.0",
       "config": "structured-only",
       "artifact": "probe/runs/agent-framework@1.25.0/structured-only/both-stdio/tools.result.with_image",
-      "note": "{…} structuredContent only (1x, as json)",
+      "note": "{…} structuredContent only (1x, as json); image dropped",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",

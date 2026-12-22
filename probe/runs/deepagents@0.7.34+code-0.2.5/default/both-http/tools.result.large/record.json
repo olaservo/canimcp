@@ -11,7 +11,7 @@
     "clientVersion": "0.7.34+code-0.2.5",
     "config": "default",
     "artifact": "probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.large",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); large result intact: 41023 bytes reached the model (the fixture's content text is 40996 bytes)",
     "observation": {
       "type": "tools.result",
       "fixture": "large",

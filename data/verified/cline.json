@@ -94,7 +94,7 @@
           "clientVersion": "3.0.74",
           "config": "default",
           "artifact": "probe/runs/cline@3.0.74/default/both-http/tools.result.audience_user",
-          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -186,7 +186,7 @@
           "clientVersion": "3.0.74",
           "config": "default",
           "artifact": "probe/runs/cline@3.0.74/default/both-stdio/tools.result.audience_user",
-          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the model",
           "observation": {
             "type": "tools.result",
             "fixture": "audience_user",
@@ -366,7 +366,7 @@
           "clientVersion": "3.0.74",
           "config": "default",
           "artifact": "probe/runs/cline@3.0.74/default/both-http/tools.result.large",
-          "note": "[…] content only (1x, as json)",
+          "note": "[…] content only (1x, as json); large result cut in the middle: 8760 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -423,7 +423,7 @@
           "clientVersion": "3.0.74",
           "config": "default",
           "artifact": "probe/runs/cline@3.0.74/default/both-stdio/tools.result.large",
-          "note": "[…] content only (1x, as json)",
+          "note": "[…] content only (1x, as json); large result cut in the middle: 8760 bytes reached the model (the fixture's content text is 40996 bytes)",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -2096,7 +2096,7 @@
           "clientVersion": "3.0.74",
           "config": "default",
           "artifact": "probe/runs/cline@3.0.74/default/both-http/tools.result.with_image",
-          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",
@@ -2185,7 +2185,7 @@
           "clientVersion": "3.0.74",
           "config": "default",
           "artifact": "probe/runs/cline@3.0.74/default/both-stdio/tools.result.with_image",
-          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+          "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image reached the model as base64 text",
           "observation": {
             "type": "tools.result",
             "fixture": "with_image",

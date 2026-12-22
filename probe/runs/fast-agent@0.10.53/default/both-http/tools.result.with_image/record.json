@@ -11,7 +11,7 @@
     "clientVersion": "0.10.53",
     "config": "default",
     "artifact": "probe/runs/fast-agent@0.10.53/default/both-http/tools.result.with_image",
-    "note": "{…} structuredContent only (1x, as json)",
+    "note": "{…} structuredContent only (1x, as json); image dropped",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

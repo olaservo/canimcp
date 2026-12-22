@@ -520,7 +520,7 @@
       "clientVersion": "2.4.0",
       "config": "legacy",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/legacy/both-stdio/tools.result.audience_user",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the host",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -732,7 +732,7 @@
       "clientVersion": "2.4.0",
       "config": "legacy",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/legacy/both-stdio/tools.result.large",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); large result intact: 99599 bytes returned to the host (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -1480,7 +1480,7 @@
       "clientVersion": "2.4.0",
       "config": "legacy",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/legacy/both-stdio/tools.result.with_image",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image in the result as base64",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -1733,7 +1733,7 @@
       "clientVersion": "2.4.0",
       "config": "auto",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/auto/both-stdio/tools.result.with_image",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image in the result as base64",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -1834,7 +1834,7 @@
       "clientVersion": "2.4.0",
       "config": "auto",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/auto/both-stdio/tools.result.audience_user",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the host",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -2256,7 +2256,7 @@
       "clientVersion": "2.4.0",
       "config": "auto",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/auto/both-stdio/tools.result.large",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); large result intact: 99697 bytes returned to the host (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -2887,7 +2887,7 @@
       "clientVersion": "2.4.0",
       "config": "auto",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/auto/both-http/tools.result.with_image",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image in the result as base64",
       "observation": {
         "type": "tools.result",
         "fixture": "with_image",
@@ -2988,7 +2988,7 @@
       "clientVersion": "2.4.0",
       "config": "auto",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/auto/both-http/tools.result.audience_user",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); user-only block reached the host",
       "observation": {
         "type": "tools.result",
         "fixture": "audience_user",
@@ -3410,7 +3410,7 @@
       "clientVersion": "2.4.0",
       "config": "auto",
       "artifact": "probe/runs/ts-sdk-client@2.4.0/auto/both-http/tools.result.large",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); large result intact: 99697 bytes returned to the host (the fixture's content text is 40996 bytes, structuredContent is 58543 bytes)",
       "observation": {
         "type": "tools.result",
         "fixture": "large",

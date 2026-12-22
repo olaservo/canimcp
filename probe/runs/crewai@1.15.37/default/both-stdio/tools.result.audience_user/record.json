@@ -11,7 +11,7 @@
     "clientVersion": "1.15.37",
     "config": "default",
     "artifact": "probe/runs/crewai@1.15.37/default/both-stdio/tools.result.audience_user",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); user-only block reached the model",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

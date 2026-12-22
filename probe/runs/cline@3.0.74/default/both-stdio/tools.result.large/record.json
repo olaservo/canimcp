@@ -11,7 +11,7 @@
     "clientVersion": "3.0.74",
     "config": "default",
     "artifact": "probe/runs/cline@3.0.74/default/both-stdio/tools.result.large",
-    "note": "[…] content only (1x, as json)",
+    "note": "[…] content only (1x, as json); large result cut in the middle: 8760 bytes reached the model (the fixture's content text is 40996 bytes)",
     "observation": {
       "type": "tools.result",
       "fixture": "large",

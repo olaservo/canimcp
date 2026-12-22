@@ -11,7 +11,7 @@
     "clientVersion": "1.25.0",
     "config": "default",
     "artifact": "probe/runs/agent-framework@1.25.0/default/both-http/tools.result.with_image",
-    "note": "{…} structuredContent only (1x, as json)",
+    "note": "{…} structuredContent only (1x, as json); image dropped",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",

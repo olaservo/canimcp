@@ -11,7 +11,7 @@
     "clientVersion": "0.0.16",
     "config": "default",
     "artifact": "probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_image",
-    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x); image replaced by a notice",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",
@@ -36,6 +36,7 @@
         }
       ],
       "image": "absent",
+      "imageNotice": "Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. Ask the user to attach the image directly or switch to a vision-capable model.",
       "negotiatedRevision": "2026-07-28",
       "serverMode": "sdk",
       "sentResult": {

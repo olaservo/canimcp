@@ -11,7 +11,7 @@
     "clientVersion": "1.25.0",
     "config": "both",
     "artifact": "probe/runs/agent-framework@1.25.0/both/both-stdio/tools.result.audience_user",
-    "note": "[…] and {…} (content 1x, structuredContent 1x, as json)",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as json); user-only block reached the model",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

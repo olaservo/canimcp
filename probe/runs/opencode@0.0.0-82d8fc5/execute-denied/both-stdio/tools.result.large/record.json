@@ -11,7 +11,7 @@
     "clientVersion": "0.0.0-82d8fc5",
     "config": "execute-denied",
     "artifact": "probe/runs/opencode@0.0.0-82d8fc5/execute-denied/both-stdio/tools.result.large",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); large result intact: 40996 bytes reached the model (the fixture's content text is 40996 bytes)",
     "observation": {
       "type": "tools.result",
       "fixture": "large",

@@ -11,7 +11,7 @@
     "clientVersion": "0.174.0-alpha.7",
     "config": "default",
     "artifact": "probe/runs/codex@0.174.0-alpha.7/default/both-http/tools.result.audience_user",
-    "note": "{…} structuredContent only (1x, as json)",
+    "note": "{…} structuredContent only (1x, as json); user-only block did not reach the model",
     "observation": {
       "type": "tools.result",
       "fixture": "audience_user",

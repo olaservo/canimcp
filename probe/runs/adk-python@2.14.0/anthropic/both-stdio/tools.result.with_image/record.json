@@ -11,7 +11,7 @@
     "clientVersion": "2.14.0",
     "config": "anthropic",
     "artifact": "probe/runs/adk-python@2.14.0/anthropic/both-stdio/tools.result.with_image",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] content only (1x, as text); image reached the model as base64 text",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",
