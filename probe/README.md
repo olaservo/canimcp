@@ -17,6 +17,7 @@ probe/
   mock-model/script.ts         the scripted turn: call the fixture tool, then end with text; adapters can supply their own script
   classify/classify.ts         captures in, observation out
   classify/negotiation.ts      the negotiation family's classifier: wire capture in, handshake observation out
+  classify/guard.ts            says when a run's captures are too thin for a record
   registry/scenarios.json      scenario registry: capability id, revisions, fixture, capture, observation type
   registry/clients.json        every client the probe knows about: hosts, harnesses, frameworks, how each is driven
   registry/sdks.json           the MCP SDKs, and which clients sit on which
@@ -44,6 +45,8 @@ cd .. && npm run validate
 ```
 
 Runner options: `--mode sdk|mcpserver|raw|auto` (default `auto`: the raw path only where `sdk-compat.json` says the SDK changes the fixture), `--era both|legacy|modern` (default `both`: the server answers either and the client chooses; `legacy` hides `server/discover`, `modern` rejects the handshake), `--transport stdio|http`, `--config <name>` (default: every config the adapter declares), `--timeout <ms>`, `--keep-tmp`.
+
+The runner writes no record for a run in which the client sent the fixture server nothing or, outside the negotiation family, made no model request. It names those runs at the end and exits non-zero.
 
 Each run directory holds `wire.jsonl` (every JSON-RPC message in and out, captured before validation), `model.jsonl` (every model request body, the mock's decision, and its reply), the client's stdout and stderr, the config the adapter wrote, and `record.json`. `index.json` under the client directory lists the client's records.
 
@@ -139,7 +142,7 @@ These apply to every client the probe runs.
 1. Add the client to `registry/clients.json`: title, kind (`host`, `harness`, `framework`), repo, `source` (its `_clients/repos.tsv` name), language, SDK, and `drive` (`cli`, `script`, or `gui`).
 2. Create `hosts/<client>/`. Pin the install there: a `package.json` for npm clients, a `requirements.txt` plus a `uv venv` at `hosts/<client>/.venv` for Python clients (the adapter runs the venv interpreter directly, and `python -m compileall` over site-packages cuts the first import from tens of seconds to a few), a note on the build for compiled ones (the goose adapter expects `bin/goose` built at the pin; the fx adapter expects `bin/fx`). Everything but the manifest is gitignored.
 3. Write `hosts/<client>/adapter.ts` exporting a `HostAdapter` (`lib/hosts.ts`): `id`, `configs` (`default` first, then one per switch the client's research note names, each with a `kind`: `default` for the stock setup, `setting` for a documented switch, `harness` for probe-written code that uses an API the client leaves to the application), `version()`, and `run(ctx)`. `run` writes the client's config into `ctx.tmpDir`, points its model provider at `ctx.mockUrl` and its MCP server at `ctx.serverCommand` or `ctx.serverUrl`, runs the client once with `ctx.prompt`, and returns stdout, stderr and exit code. Set `platforms` when the client does not run everywhere; the fx adapters run from WSL on Windows. Set `transports` when the client lacks one; eve has no stdio MCP client, and the runner then refuses that transport instead of writing failed records.
-4. If the client needs the model to do something before the tool is reachable (tool search, deferred loading, a warm-up round trip, or a script tool such as pi's `codemode`, opencode's `execute`, eve's `eve__tool` or deepagents' `js_eval`), add `hosts/<client>/mock-script.ts` and name it in the adapter's `mockScript`. The classifier treats a call whose arguments name the fixture tool, or whose call id starts with `call_probe_fixture`, as the fixture tool reached indirectly. The script sees every request's offered tools and tool results and returns a decision; returning `undefined` falls through to the default.
+4. If the client needs the model to do something before the tool is reachable (tool search, deferred loading, a warm-up round trip, or a script tool such as pi's `codemode`, opencode's `execute`, eve's `eve__tool` or deepagents' `js_eval`), add `hosts/<client>/mock-script.ts` and name it in the adapter's `mockScript`. If the script reaches the fixture tool through a script or bridge tool, list that tool in the adapter's `bridgeTools`. The classifier treats a call to a listed tool whose arguments name the fixture tool, or whose call id starts with `call_probe_fixture`, as the fixture tool reached indirectly. A call to any other tool does not count, whatever its arguments say. The script sees every request's offered tools and tool results and returns a decision; returning `undefined` falls through to the default.
 5. `npm run build`, then `node dist/runner.js --client <client> --set core`. Read `model.jsonl` for the first run: the tool names and the shape the client uses tell you whether the default matcher finds the tool.
 
 ## Adding a scenario
@@ -151,7 +154,7 @@ These apply to every client the probe runs.
 
 ## Records
 
-Each `record.json` carries a canimcp `Evidence` object: `tier: verified`, `at` (the revision seen on the wire), `source: canimcp-probe`, `date`, `scenario`, `clientVersion`, `config`, `configKind`, `platform` (`linux`, `macos` or `windows`, the system the client ran on; Docker and WSL runs are `linux`), `artifact` (the run directory), `note` (a one-line verdict in the clients page glyphs), and `observation`, the typed detail. `scripts/collect.ts` writes them per client into `data/verified/<client>.json`, validated by `schema/verified-evidence.schema.json`. `npm run build:cards` at the repo root renders the overlay into each client card (a *Verified by the probe* section) and into `cards/tool-results.md`, the cross-client matrix.
+Each `record.json` carries a canimcp `Evidence` object: `tier: verified`, `at` (the revision seen on the wire, left out when the client never acted on one), `source: canimcp-probe`, `date`, `scenario`, `clientVersion`, `config`, `configKind`, `platform` (`linux`, `macos` or `windows`, the system the client ran on; Docker and WSL runs are `linux`), `artifact` (the run directory), `note` (a one-line verdict in the clients page glyphs), and `observation`, the typed detail. `scripts/collect.ts` writes them per client into `data/verified/<client>.json`, validated by `schema/verified-evidence.schema.json`. `npm run build:cards` at the repo root renders the overlay into each client card (a *Verified by the probe* section) and into `cards/tool-results.md`, the cross-client matrix.
 
 ## Related work
 
