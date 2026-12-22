@@ -40,6 +40,12 @@ test('tasks: an ordinary result to a client that did not declare tasks is not a 
   assert.equal(o.notes.length, 1);
 });
 
+test('tasks: a client that forwards only structuredContent still delivered the result', () => {
+  const o = classify('tasks', [inn('tools/call', {}, TASKS), inn('tasks/get', {}, TASKS), out(DONE)], [{ toolResults: [{ payload: '{"issues":[{"title":"MARK_SC_91be"}]}' }], body: {} }]);
+  assert.equal(o.payloadReachedModel, true);
+  assert.equal(o.payloadAs, 'tool');
+});
+
 test('events push: the event in a user message', () => {
   const o = classify('events-push', [inn('events/list', {}, EVENTS), inn('events/stream', {}, EVENTS), out({ method: 'notifications/events/active', params: {} }), out({ method: 'notifications/events/event', params: {} })], [{ toolResults: [], body: { messages: [{ role: 'user', content: 'MARK_EVENT_c62b' }] } }]);
   assert.deepEqual(o.methods, { 'events/list': 1, 'events/stream': 1 });

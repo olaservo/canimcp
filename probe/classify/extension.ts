@@ -87,12 +87,14 @@ export function classifyExtension(runDir: string, target: ExtensionTarget): Exte
   let payloadAs: 'tool' | 'message' | undefined;
   let payloadReachedHost: boolean | undefined;
   if (target !== 'apps') {
-    const marker = target === 'tasks' ? MARK.content : MARK.event;
+    // Clients forward a tool result's text, its structuredContent, or both.
+    const markers = target === 'tasks' ? [MARK.content, MARK.sc] : [MARK.event];
+    const hasMarker = (s: string) => markers.some((m) => s.includes(m));
     const requests = readJsonl(`${runDir}/model.jsonl`).filter((l) => l.kind === 'request');
     const hostPath = `${runDir}/host-result.json`;
-    const hostHas = requests.length === 0 && existsSync(hostPath) ? readFileSync(hostPath, 'utf8').includes(marker) : undefined;
-    const inTool = requests.some((r) => JSON.stringify(r.toolResults ?? []).includes(marker));
-    const anywhere = inTool || requests.some((r) => JSON.stringify(r.body ?? {}).includes(marker));
+    const hostHas = requests.length === 0 && existsSync(hostPath) ? hasMarker(readFileSync(hostPath, 'utf8')) : undefined;
+    const inTool = requests.some((r) => hasMarker(JSON.stringify(r.toolResults ?? [])));
+    const anywhere = inTool || requests.some((r) => hasMarker(JSON.stringify(r.body ?? {})));
     const viaExtension = target !== 'tasks' || taskCompleted;
     if (hostHas !== undefined) payloadReachedHost = hostHas && viaExtension;
     else payloadReachedModel = anywhere && viaExtension;
