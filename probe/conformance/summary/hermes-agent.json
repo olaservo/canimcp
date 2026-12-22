@@ -157,9 +157,12 @@
       "verdict": "fail",
       "clientExitCode": 0,
       "passed": 5,
-      "failed": 2,
+      "failed": 1,
       "failedChecks": [
-        "sep-2575-client-populates-meta",
+        "sep-2575-client-populates-meta"
+      ],
+      "warned": 1,
+      "warnedChecks": [
         "sep-2575-client-sends-client-info"
       ],
       "capabilities": [

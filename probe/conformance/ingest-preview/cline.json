@@ -501,7 +501,7 @@
           "configKind": "default",
           "platform": "windows",
           "artifact": "probe/conformance/summary/cline.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/2 checks pass; failed sep-2575-client-populates-meta, sep-2575-client-sends-client-info",
+          "note": "conformance request-metadata at 2026-07-28: 0/2 checks pass; failed sep-2575-client-populates-meta; warned sep-2575-client-sends-client-info",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -542,7 +542,7 @@
           "configKind": "default",
           "platform": "windows",
           "artifact": "probe/conformance/summary/cline.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version",
+          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",

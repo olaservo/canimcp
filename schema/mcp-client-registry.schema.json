@@ -254,7 +254,7 @@
         "requestMetaVersions": { "type": "array", "items": { "type": "string" }, "description": "Distinct per-request _meta protocol versions on those messages." },
         "headerVersions": { "type": "array", "items": { "type": "string" }, "description": "Distinct MCP-Protocol-Version header values on those messages (HTTP)." },
         "toolCalled": { "type": "boolean", "description": "tools/call was seen on the wire." },
-        "negotiatedRevision": { "type": "string", "description": "The revision the client used after the handshake: the per-request _meta version if it sent one, else the last initialize result." },
+        "negotiatedRevision": { "type": "string", "description": "The revision the client used after the handshake: the per-request _meta version if it sent one, else the last initialize result if the client sent anything after it." },
         "notes": { "type": "array", "items": { "type": "string" } }
       },
       "additionalProperties": false
@@ -271,6 +271,7 @@
         "offeredAs": { "type": "string", "description": "The tool name as the client presented it to the model, with any prefix or namespace." },
         "toolCalled": { "type": "boolean", "description": "tools/call for the fixture tool was seen on the wire." },
         "resultSentToModel": { "type": "boolean", "description": "A tool result for the call appeared in a later model request." },
+        "uncorrelated": { "type": "boolean", "description": "Tool results reached the model but none carries the id of the fixture call, so no payload was classified." },
         "payloadExcerpt": { "type": "string", "description": "The tool result payload as the client put it in the model request, serialized, truncated past 4000 chars." },
         "payloadBytes": { "type": "integer" },
         "form": { "type": "string", "enum": ["text", "json", "envelope", "blocks", "empty", "unknown"], "description": "text: a plain string; json: the structuredContent value or its JSON text; envelope: the whole CallToolResult (or a wrapper around it) serialized; blocks: a provider block array that is not all text; empty: nothing." },

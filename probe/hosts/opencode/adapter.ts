@@ -20,6 +20,7 @@ const adapter: HostAdapter = {
   id: 'opencode',
   title: 'opencode',
   mockScript: 'mock-script.js',
+  bridgeTools: ['execute'],
   configs: [
     { name: 'default', kind: 'default', description: 'Stock settings: Code Mode on, so MCP tools are reached through the execute script tool; protocol unset, which is auto from 82d8fc5 (server/discover first).', modelApi: 'chat' },
     { name: 'codemode-off', kind: 'setting', description: 'mcp.servers.probe.codemode = false: the server\'s tools are direct model tools.', modelApi: 'chat' },

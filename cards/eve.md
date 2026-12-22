@@ -166,9 +166,9 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 | **protocol.resultType** | | | | | | |
 | [conformance/sep-2322-client-request-state](../probe/conformance/summary/eve.json) | default | http | `2026-07-28` | 1.0.0-rc.6 | Windows | conformance sep-2322-client-request-state at 2026-07-28: 1/1 checks pass; only absence checks passed, which a client that ignores the feature also passes |
 | **protocol.serverDiscover** | | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/eve.json) | default | http | `2026-07-28` | 1.0.0-rc.6 | Windows | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version |
+| [conformance/request-metadata](../probe/conformance/summary/eve.json) | default | http | `2026-07-28` | 1.0.0-rc.6 | Windows | conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version |
 | **protocol.sseResumability** | | | | | | |
-| [conformance/sse-retry](../probe/conformance/summary/eve.json) | default | http | `2025-11-25` | 1.0.0-rc.6 | Windows | conformance sse-retry at 2025-11-25: 1/3 checks pass; failed client-sse-retry-timing, client-sse-last-event-id; client exited 124 |
+| [conformance/sse-retry](../probe/conformance/summary/eve.json) | default | http | `2025-11-25` | 1.0.0-rc.6 | Windows | conformance sse-retry at 2025-11-25: 1/3 checks pass; failed client-sse-retry-timing; warned client-sse-last-event-id; client exited 124 |
 | **protocol.standardRequestHeaders** | | | | | | |
 | [conformance/http-custom-headers](../probe/conformance/summary/eve.json) | default | http | `2026-07-28` | 1.0.0-rc.6 | Windows | conformance http-custom-headers at 2026-07-28: 17/18 checks pass; failed sep-2243-client-omit-null |
 | [conformance/http-invalid-tool-headers](../probe/conformance/summary/eve.json) | default | http | `2026-07-28` | 1.0.0-rc.6 | Windows | conformance http-invalid-tool-headers at 2026-07-28: 12/12 checks pass |

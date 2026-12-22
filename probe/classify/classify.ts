@@ -27,8 +27,10 @@ export interface ToolResultObservation {
   offeredAs?: string;
   /** Did the client call the tool on the wire? */
   toolCalled: boolean;
-  /** Did a tool result reach the model at all? */
+  /** Did a result of the fixture call reach the model? */
   resultSentToModel: boolean;
+  /** Tool results reached the model but none carries the fixture call's id, so no payload was classified. */
+  uncorrelated?: boolean;
   /** The tool result payload as the client put it in the model request, serialized. Truncated past 4000 chars. */
   payloadExcerpt?: string;
   payloadBytes?: number;
@@ -185,22 +187,32 @@ function countMarkers(text: string): MarkerHit[] {
   return hits.sort((a, b) => a.firstIndex - b.firstIndex);
 }
 
-function imageDelivery(api: ModelLine['api'], body: Record<string, unknown> | undefined, serialized: string, payload: unknown): ToolResultObservation['image'] {
-  const whole = JSON.stringify(body ?? {});
-  // A provider image block inside the tool result payload (Anthropic tool_result content, chat image_url parts).
-  const isImagePart = (v: unknown): boolean =>
-    Array.isArray(v) ? v.some(isImagePart) : !!v && typeof v === 'object' && /^(image|image_url|input_image)$/.test(String((v as { type?: unknown }).type)) && JSON.stringify(v).includes(MARK.image);
-  if (isImagePart(payload)) return 'image-part';
-  if (serialized.includes(MARK.image)) return 'base64-text';
-  if (!whole.includes(MARK.image)) return 'absent';
-  // The data appears somewhere other than the tool result payload text: an image part.
-  if (api === 'chat' && /"type":"image_url"/.test(whole)) return 'image-part';
-  if (api === 'responses' && /"type":"input_image"/.test(whole)) return 'image-part';
-  if (api === 'anthropic' && /"type":"image"/.test(whole)) return 'image-part';
-  return 'image-part';
+/** A provider image part that holds the fixture image: Anthropic image, chat image_url, Responses input_image, Gemini inlineData. */
+function isImagePart(v: unknown): boolean {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+  const o = v as Record<string, unknown>;
+  const typed = /^(image|image_url|input_image)$/.test(String(o.type));
+  const inline = o.inlineData ?? o.inline_data;
+  return (typed && JSON.stringify(o).includes(MARK.image)) || (!!inline && JSON.stringify(inline).includes(MARK.image));
 }
 
-export function classify(runDir: string, fixtureId: string, serverMode: ToolResultObservation['serverMode'], finalText?: string): ToolResultObservation {
+function hasImagePart(v: unknown): boolean {
+  if (Array.isArray(v)) return v.some(hasImagePart);
+  if (!v || typeof v !== 'object') return false;
+  return isImagePart(v) || Object.values(v as Record<string, unknown>).some(hasImagePart);
+}
+
+function imageDelivery(body: Record<string, unknown> | undefined, serialized: string, payload: unknown): ToolResultObservation['image'] {
+  // A provider image block inside the tool result payload (Anthropic tool_result content, chat image_url parts).
+  if (Array.isArray(payload) ? payload.some(isImagePart) : isImagePart(payload)) return 'image-part';
+  if (serialized.includes(MARK.image)) return 'base64-text';
+  if (!JSON.stringify(body ?? {}).includes(MARK.image)) return 'absent';
+  // The data is elsewhere in the request: an image part if a provider image block holds it, text otherwise.
+  return hasImagePart(body) ? 'image-part' : 'base64-text';
+}
+
+/** `bridgeTools` are the adapter's declared bridge tools: the only tools through which a mock call counts as reaching the fixture tool indirectly. */
+export function classify(runDir: string, fixtureId: string, serverMode: ToolResultObservation['serverMode'], finalText?: string, bridgeTools: string[] = []): ToolResultObservation {
   const fixture = fixtureById(fixtureId);
   const wire = readJsonl<WireLine>(`${runDir}/wire.jsonl`);
   const model = readJsonl<ModelLine>(`${runDir}/model.jsonl`);
@@ -210,6 +222,8 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
   let toolCalled = false;
   let negotiatedRevision: string | undefined;
   let sentResult: unknown;
+  // Requests awaiting a reply, by JSON-RPC id. A later session reuses ids, so the latest request owns the id.
+  const pending = new Map<string, unknown>();
   for (const line of wire) {
     // HTTP captures hold batches and SSE frames as arrays; stdio captures hold one message.
     const messages = Array.isArray(line.message) ? (line.message as unknown[]) : [line.message];
@@ -217,6 +231,12 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
       const m = msg as Record<string, unknown> | undefined;
       if (!m || typeof m !== 'object') continue;
       if (line.dir === 'in' && m.method === 'tools/call') toolCalled = true;
+      if (line.dir === 'in' && typeof m.method === 'string' && m.id !== undefined) pending.set(String(m.id), m.method);
+      // The result the server sent for the fixture tool: the reply to a tools/call.
+      if (line.dir === 'out' && m.method === undefined && m.id !== undefined && pending.has(String(m.id))) {
+        if (pending.get(String(m.id)) === 'tools/call' && 'result' in m) sentResult = m.result;
+        pending.delete(String(m.id));
+      }
       if (line.dir === 'in' && m.method === 'initialize') {
         const p = (m.params ?? {}) as Record<string, unknown>;
         if (typeof p.protocolVersion === 'string') negotiatedRevision = negotiatedRevision ?? `requested:${p.protocolVersion}`;
@@ -230,19 +250,6 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
       }
     }
     if (line.dir === 'out' && line.revision && !negotiatedRevision) negotiatedRevision = line.revision;
-  }
-  // The result the server sent for the fixture tool: the out message whose id matches a tools/call in.
-  const callIds = new Set<string>();
-  for (const line of wire) {
-    const m = line.message as Record<string, unknown> | undefined;
-    if (line.dir === 'in' && m && m.method === 'tools/call' && m.id !== undefined) callIds.add(String(m.id));
-  }
-  for (const line of wire) {
-    const messages = Array.isArray(line.message) ? (line.message as unknown[]) : [line.message];
-    for (const msg of messages) {
-      const m = msg as Record<string, unknown> | undefined;
-      if (line.dir === 'out' && m && m.id !== undefined && callIds.has(String(m.id)) && 'result' in m) sentResult = m.result;
-    }
   }
   let sentUnchanged: boolean | undefined;
   if (sentResult !== undefined) {
@@ -276,22 +283,40 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
   // script or bridge tool (pi codemode, opencode execute, eve__tool, deepagents js_eval), or the
   // client hashes the name (crewAI). The mock's decision line records what it called and with what.
   const calls = model.filter((l) => l.kind === 'decision' && l.decision?.type === 'call' && l.decision.tool);
-  const indirect = calls.find((l) => {
+  const isFixtureCall = (l: ModelLine) => (l.decision!.callId ?? '').startsWith('call_probe_fixture');
+  // Only a call to one of the adapter's bridge tools counts. Other calls quote the fixture name too: a search, cline's closing summary.
+  const named = calls.filter((l) => {
     const d = l.decision!;
-    if (matchesFixtureTool(d.tool as string, fixture.tool)) return false;
-    return JSON.stringify(d.args ?? {}).includes(fixture.tool) || (d.callId ?? '').startsWith('call_probe_fixture');
+    if (matchesFixtureTool(d.tool as string, fixture.tool) || !bridgeTools.includes(d.tool as string)) return false;
+    return JSON.stringify(d.args ?? {}).includes(fixture.tool) || isFixtureCall(l);
   });
-  if (!toolOffered && indirect) {
+  // A bridge that also searches (fx toolbox) names the fixture in both calls; the script marks the one that runs it.
+  const bridged = named.some(isFixtureCall) ? named.filter(isFixtureCall) : named;
+  let renamed: ModelLine | undefined;
+  if (!toolOffered && bridged.length > 0) {
     toolOffered = true;
-    offeredAs = `${indirect.decision!.tool} (indirect: ${fixture.tool})`;
+    offeredAs = `${bridged[0].decision!.tool} (indirect: ${fixture.tool})`;
     notes.push('fixture tool reached through another tool, not offered to the model by name');
-  } else if (!toolOffered && toolCalled && calls.length > 0 && requests.some((r) => (r.toolResults ?? []).length > 0)) {
+  } else if (!toolOffered && toolCalled && calls.length > 0) {
+    // The call reached the server, so the model had a way to it even if the client died before the result came back.
     toolOffered = true;
-    offeredAs = `${calls[calls.length - 1].decision!.tool} (renamed)`;
-    notes.push('tool offered under a name the matcher did not recognise; the mock called it and a result came back');
+    renamed = calls[calls.length - 1];
+    offeredAs = `${renamed.decision!.tool} (renamed)`;
+    const cameBack = requests.some((r) => (r.toolResults ?? []).length > 0);
+    notes.push(`tool offered under a name the matcher did not recognise; the mock called it and ${cameBack ? 'a result came back' : 'the call reached the server'}`);
   }
-  const withResults = requests.filter((r) => (r.toolResults ?? []).length > 0);
+  // The calls the mock issued for the fixture tool. Warm-up and search calls are not evidence.
+  const fixtureCallIds = new Set(
+    calls
+      .filter((l) => l.decision!.callId && (matchesFixtureTool(l.decision!.tool as string, fixture.tool) || bridged.includes(l) || l === renamed))
+      .map((l) => l.decision!.callId as string)
+  );
+  const ofFixture = (r: ModelLine) => (r.toolResults ?? []).filter((t) => t.callId && fixtureCallIds.has(t.callId));
+  // A later request (a title or compaction turn) may carry other results, so take the last one that holds the fixture call's.
+  const withResults = requests.filter((r) => ofFixture(r).length > 0);
   let last = withResults[withResults.length - 1];
+  const uncorrelated = withResults.length === 0 && fixtureCallIds.size > 0 && requests.some((r) => (r.toolResults ?? []).length > 0);
+  if (uncorrelated) notes.push('tool results reached the model but none carries the id of the fixture call; no payload classified');
   // Hosts without a model (the SDK reference clients) write what callTool returned instead.
   if (requests.length === 0 && existsSync(`${runDir}/host-result.json`)) {
     const host = JSON.parse(readFileSync(`${runDir}/host-result.json`, 'utf8')) as Record<string, unknown>;
@@ -306,7 +331,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
       withResults.push(last);
     }
   } else if (requests.length === 0) notes.push('no model request was captured');
-  if (withResults.length === 0 && toolCalled) notes.push('tool was called on the wire but no tool result reached the model');
+  if (withResults.length === 0 && toolCalled && !uncorrelated) notes.push('tool was called on the wire but no tool result reached the model');
 
   let form: PayloadForm = 'unknown';
   let markers: MarkerHit[] = [];
@@ -316,16 +341,8 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
   let clientError: boolean | undefined;
   let image: ToolResultObservation['image'];
   if (last) {
-    // Keep only the results of the fixture tool call(s) the mock issued; warm-up calls to other tools are not evidence.
-    const fixtureCallIds = new Set(
-      model
-        .filter((l) => l.kind === 'decision' && l.decision?.type === 'call' && l.decision.tool && l.decision.callId && (matchesFixtureTool(l.decision.tool, fixture.tool) || l === indirect))
-        .map((l) => l.decision!.callId as string)
-    );
-    let results = last.toolResults ?? [];
-    const ofFixture = results.filter((r) => r.callId && fixtureCallIds.has(r.callId));
-    if (ofFixture.length > 0) results = ofFixture;
-    else if (fixtureCallIds.size > 0 && results.length > 1) notes.push('tool result call ids do not match the mock call ids; classified every tool result in the request');
+    // The host-level result has no call id; every model request here was picked for holding the fixture call's results.
+    const results = ofFixture(last).length > 0 ? ofFixture(last) : (last.toolResults ?? []);
     const payloads = results.map((t) => t.payload);
     const payload = payloads.length === 1 ? payloads[0] : payloads;
     const serialized = serialize(payload);
@@ -353,7 +370,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
       if (markers.length) notes.push('markers appear inside an error message that echoes the rejected value; the field itself did not reach the model');
     }
     if (markers.length === 0) placeholder = serialized.slice(0, 500);
-    if (fixture.id === 'with_image') image = imageDelivery(last.api, last.body, serialized, payload);
+    if (fixture.id === 'with_image') image = imageDelivery(last.body, serialized, payload);
     if (payloads.length > 1) notes.push(`${payloads.length} tool results in one request`);
   }
 
@@ -365,6 +382,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
     offeredAs,
     toolCalled,
     resultSentToModel: withResults.length > 0,
+    ...(uncorrelated ? { uncorrelated } : {}),
     payloadExcerpt,
     payloadBytes,
     form,
@@ -383,8 +401,8 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
 
 /** A one-line reading of the observation, in the glyphs the clients page uses. */
 export function verdict(o: ToolResultObservation): string {
-  if (!o.toolOffered) return 'tool not offered to the model';
-  if (!o.toolCalled) return 'tool offered but never called';
+  if (!o.toolCalled) return o.toolOffered ? 'tool offered but never called' : 'tool not offered to the model';
+  if (o.uncorrelated) return 'inconclusive: tool results reached the model but none could be matched to the fixture call';
   if (!o.resultSentToModel) return 'result never sent to the model';
   if (o.clientError) return `"…" client error text, no fixture field: ${JSON.stringify((o.placeholder ?? '').slice(0, 80))}`;
   const has = (k: MarkerKey) => o.markers.some((m) => m.marker === k);

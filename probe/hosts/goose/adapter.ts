@@ -14,7 +14,7 @@ const adapter: HostAdapter = {
   configs: [
     { name: 'default', kind: 'default', description: 'openai provider, Chat Completions, stock settings.', modelApi: 'chat' },
     { name: 'anthropic', kind: 'setting', description: 'anthropic provider: the Messages API formatter.', modelApi: 'anthropic' },
-    { name: 'code-mode', kind: 'setting', description: 'The code_execution builtin on: MCP tools reached through the sandbox.', modelApi: 'chat' },
+    // No code-mode config: the mock has no script for the code_execution sandbox, so every run read "tool not offered".
   ],
   async version() {
     if (!existsSync(bin)) return { missing: `${bin} not found; build goose-cli at the pin and copy the binary to probe/hosts/goose/bin` };
@@ -56,7 +56,6 @@ const adapter: HostAdapter = {
     } else {
       args.push('--with-extension', `probe:${ctx.serverCommand.command} ${ctx.serverCommand.args.join(' ')}`);
     }
-    if (ctx.config.name === 'code-mode') args.push('--with-builtin', 'code_execution');
     const r = await runCommand(bin, args, { cwd, env, timeoutMs: ctx.timeoutMs });
     return { ...r, finalText: findFinalText(r.stdout) ?? findFinalText(r.stderr) };
   },

@@ -4826,14 +4826,14 @@
         "offeredAs": "mcp__probe__probe_app_only",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_app_only: Shows the issue dashboard. Visible to the app only.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 181,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 162
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -4866,10 +4866,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -4906,19 +4903,19 @@
         "offeredAs": "mcp__probe__probe_audience_user",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_audience_user: Lists open issues. One text block is addressed to the user only.\",\"Shown to the user only MARK_USER_5a1d\\nFound 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 238,
+        "payloadExcerpt": "Shown to the user only MARK_USER_5a1d\nFound 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 75,
         "form": "text",
         "markers": [
           {
             "marker": "user",
             "count": 1,
-            "firstIndex": 183
+            "firstIndex": 23
           },
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 219
+            "firstIndex": 58
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -4960,10 +4957,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -4991,7 +4985,7 @@
       "clientVersion": "1.5.0",
       "config": "deferred",
       "artifact": "probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.empty_object",
-      "note": "\"…\" no marker reached the model; payload: \"[\\\"Loaded 1 tool. They are available from your next call:\\\\n- mcp__probe__probe_em\"",
+      "note": "\"…\" no marker reached the model; payload: \"(no tool output)\"",
       "observation": {
         "type": "tools.result",
         "fixture": "empty_object",
@@ -5000,19 +4994,16 @@
         "offeredAs": "mcp__probe__probe_empty_object",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_empty_object: Lists open issues. The result is an empty object.\",\"(no tool output)\"]",
-        "payloadBytes": 162,
+        "payloadExcerpt": "(no tool output)",
+        "payloadBytes": 16,
         "form": "text",
         "markers": [],
-        "placeholder": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_empty_object: Lists open issues. The result is an empty object.\",\"(no tool output)\"]",
+        "placeholder": "(no tool output)",
         "negotiatedRevision": "2025-11-25",
         "serverMode": "raw",
         "sentResult": {},
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5049,14 +5040,14 @@
         "offeredAs": "mcp__probe__probe_is_error",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_is_error: Lists open issues. Always fails.\",\"Lookup failed MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 156,
+        "payloadExcerpt": "Lookup failed MARK_CONTENT_7f3a",
+        "payloadBytes": 31,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 137
+            "firstIndex": 14
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5074,10 +5065,7 @@
           "isError": true
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5114,34 +5102,31 @@
         "offeredAs": "mcp__probe__probe_large",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_large: Lists every issue. The result is over 64 KiB.\",\"Warning: truncated output (original token count: 10249)\\nTotal output lines: 1\\n\\nMARK_LARGE_START_e2c4 MARK_CONTENT_7f3a Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the resul ... [16819 chars omitted] ... xt to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap.  MARK_LARGE_END_e2c4\\n\\n[Full output: ~\\\\AppData\\\\Local\\\\Temp\\\\pi-mcp-a1f07ee243b81cdc.txt (read it with offset/limit)]\"]",
-        "payloadBytes": 20823,
+        "payloadExcerpt": "Warning: truncated output (original token count: 10249)\nTotal output lines: 1\n\nMARK_LARGE_START_e2c4 MARK_CONTENT_7f3a Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the resul ... [16675 chars omitted] ... iller text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap. Issue line with filler text to push the result past the inline cap.  MARK_LARGE_END_e2c4\n\n[Full output: ~\\AppData\\Local\\Temp\\pi-mcp-a1f07ee243b81cdc.txt (read it with offset/limit)]",
+        "payloadBytes": 20679,
         "form": "text",
         "markers": [
           {
             "marker": "largeStart",
             "count": 1,
-            "firstIndex": 215
+            "firstIndex": 79
           },
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 237
+            "firstIndex": 101
           },
           {
             "marker": "largeEnd",
             "count": 1,
-            "firstIndex": 20699
+            "firstIndex": 20563
           }
         ],
         "negotiatedRevision": "2025-11-25",
         "serverMode": "sdk",
         "sentResult": "<large; see wire.jsonl>",
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5178,14 +5163,14 @@
         "offeredAs": "mcp__probe__probe_meta_only",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_meta_only: Lists open issues. The result carries _meta and content, no structuredContent.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 209,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 190
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5203,10 +5188,7 @@
           ]
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5243,14 +5225,14 @@
         "offeredAs": "mcp__probe__probe_mirror",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_mirror: Lists open issues. The text block is an exact JSON copy of structuredContent.\",\"{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]}\"]",
-        "payloadBytes": 414,
+        "payloadExcerpt": "{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]}",
+        "payloadBytes": 214,
         "form": "json",
         "markers": [
           {
             "marker": "sc",
             "count": 1,
-            "firstIndex": 229
+            "firstIndex": 56
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5283,11 +5265,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_mirror: Lists open issues. The text block is \"",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5324,14 +5302,14 @@
         "offeredAs": "mcp__probe__probe_no_content_key",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_no_content_key: Lists open issues. The result has no content key.\",\"{\\n  \\\"issues\\\": [\\n    {\\n      \\\"id\\\": 101,\\n      \\\"title\\\": \\\"Login button unresponsive MARK_SC_91be\\\",\\n      \\\"state\\\": \\\"open\\\"\\n    },\\n    {\\n      \\\"id\\\": 102,\\n      \\\"title\\\": \\\"Dark mode flickers on load\\\",\\n      \\\"state\\\": \\\"open\\\"\\n    },\\n    {\\n      \\\"id\\\": 103,\\n      \\\"title\\\": \\\"Export CSV drops header row\\\",\\n      \\\"state\\\": \\\"open\\\"\\n    }\\n  ]\\n}\"]",
-        "payloadBytes": 522,
+        "payloadExcerpt": "{\n  \"issues\": [\n    {\n      \"id\": 101,\n      \"title\": \"Login button unresponsive MARK_SC_91be\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 102,\n      \"title\": \"Dark mode flickers on load\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 103,\n      \"title\": \"Export CSV drops header row\",\n      \"state\": \"open\"\n    }\n  ]\n}",
+        "payloadBytes": 324,
         "form": "json",
         "markers": [
           {
             "marker": "sc",
             "count": 1,
-            "firstIndex": 238
+            "firstIndex": 81
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5358,11 +5336,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_no_content_key: Lists open issues. The result\"",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5399,14 +5373,14 @@
         "offeredAs": "mcp__probe__probe_schema_match",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_schema_match: Lists open issues. Declares an outputSchema the result matches.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 197,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 178
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5439,10 +5413,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5479,14 +5450,14 @@
         "offeredAs": "mcp__probe__probe_schema_mismatch",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_schema_mismatch: Lists open issues. Declares an outputSchema the result does not match.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 207,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 188
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5503,10 +5474,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5543,14 +5511,14 @@
         "offeredAs": "mcp__probe__probe_sc_empty",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_sc_empty: Lists open issues. structuredContent is an empty object.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 186,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 167
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5565,10 +5533,7 @@
           "structuredContent": {}
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5605,14 +5570,14 @@
         "offeredAs": "mcp__probe__probe_sc_null",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_sc_null: Lists open issues. structuredContent is null.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 174,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 155
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5627,10 +5592,7 @@
           "structuredContent": null
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5667,14 +5629,14 @@
         "offeredAs": "mcp__probe__probe_sc_string",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_sc_string: Lists open issues. structuredContent is a string.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 180,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 161
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5689,10 +5651,7 @@
           "structuredContent": "three issues MARK_SC_91be"
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5729,14 +5688,14 @@
         "offeredAs": "mcp__probe__probe_structured_only",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_structured_only: Lists open issues. Returns structuredContent and an empty content array.\",\"{\\n  \\\"issues\\\": [\\n    {\\n      \\\"id\\\": 101,\\n      \\\"title\\\": \\\"Login button unresponsive MARK_SC_91be\\\",\\n      \\\"state\\\": \\\"open\\\"\\n    },\\n    {\\n      \\\"id\\\": 102,\\n      \\\"title\\\": \\\"Dark mode flickers on load\\\",\\n      \\\"state\\\": \\\"open\\\"\\n    },\\n    {\\n      \\\"id\\\": 103,\\n      \\\"title\\\": \\\"Export CSV drops header row\\\",\\n      \\\"state\\\": \\\"open\\\"\\n    }\\n  ]\\n}\"]",
-        "payloadBytes": 546,
+        "payloadExcerpt": "{\n  \"issues\": [\n    {\n      \"id\": 101,\n      \"title\": \"Login button unresponsive MARK_SC_91be\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 102,\n      \"title\": \"Dark mode flickers on load\",\n      \"state\": \"open\"\n    },\n    {\n      \"id\": 103,\n      \"title\": \"Export CSV drops header row\",\n      \"state\": \"open\"\n    }\n  ]\n}",
+        "payloadBytes": 324,
         "form": "json",
         "markers": [
           {
             "marker": "sc",
             "count": 1,
-            "firstIndex": 262
+            "firstIndex": 81
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5764,11 +5723,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_structured_only: Lists open issues. Returns s\"",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5805,14 +5760,14 @@
         "offeredAs": "mcp__probe__probe_summary_and_data",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_summary_and_data: Lists open issues. Returns a short summary and the full data.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 199,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 180
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -5845,10 +5800,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5885,14 +5837,14 @@
         "offeredAs": "mcp__probe__probe_with_image",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_with_image: Lists open issues with a chart image.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 169,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 150
+            "firstIndex": 20
           }
         ],
         "image": "image-part",
@@ -5931,10 +5883,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"
@@ -5971,14 +5920,14 @@
         "offeredAs": "mcp__probe__probe_with_meta",
         "toolCalled": true,
         "resultSentToModel": true,
-        "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_with_meta: Lists open issues. The result carries application keys in _meta.\",\"Found 3 open issues MARK_CONTENT_7f3a\"]",
-        "payloadBytes": 195,
+        "payloadExcerpt": "Found 3 open issues MARK_CONTENT_7f3a",
+        "payloadBytes": 37,
         "form": "text",
         "markers": [
           {
             "marker": "content",
             "count": 1,
-            "firstIndex": 176
+            "firstIndex": 20
           }
         ],
         "negotiatedRevision": "2025-11-25",
@@ -6015,10 +5964,7 @@
           }
         },
         "sentUnchanged": true,
-        "notes": [
-          "2 text block(s) joined for classification",
-          "2 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_DONE: the tool has been called and its result has been read."
       },
       "platform": "windows"

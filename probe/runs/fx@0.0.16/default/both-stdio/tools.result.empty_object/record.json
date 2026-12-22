@@ -11,7 +11,7 @@
     "clientVersion": "0.0.16",
     "config": "default",
     "artifact": "probe/runs/fx@0.0.16/default/both-stdio/tools.result.empty_object",
-    "note": "\"…\" no marker reached the model; payload: \"[\\\"{\\\\\\\"skills\\\\\\\":[],\\\\\\\"mcp_tools\\\\\\\":[{\\\\\\\"name\\\\\\\":\\\\\\\"mcp_probe_probe_empty_object\\\\\\\",\\\\\\\"ser\"",
+    "note": "\"…\" no marker reached the model; payload: \"[\\\"MCP server 'probe' ended the call: the server's answer was malformed. The tool\"",
     "observation": {
       "type": "tools.result",
       "fixture": "empty_object",
@@ -20,11 +20,11 @@
       "offeredAs": "mcp_probe_probe_empty_object",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_empty_object\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The result is an empty object.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_empty_object\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
-      "payloadBytes": 635,
+      "payloadExcerpt": "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
+      "payloadBytes": 299,
       "form": "text",
       "markers": [],
-      "placeholder": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_empty_object\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. The result is an empty object.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_empty_object\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malforme",
+      "placeholder": "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\",\"MCP server 'probe' ended the call: the server's answer was malformed. The tool may have run.\\n\\nThis exact call has already failed 2 times this turn with the same arguments. Do not retry it unchanged.\"]",
       "negotiatedRevision": "2026-07-28",
       "serverMode": "raw",
       "sentResult": {
@@ -32,8 +32,8 @@
       },
       "sentUnchanged": true,
       "notes": [
-        "3 text block(s) joined for classification",
-        "3 tool results in one request"
+        "2 text block(s) joined for classification",
+        "2 tool results in one request"
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },

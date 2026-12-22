@@ -165,10 +165,13 @@
       "verdict": "fail",
       "clientExitCode": 1,
       "passed": 0,
-      "failed": 4,
+      "failed": 2,
       "failedChecks": [
         "sep-2575-http-client-sends-version-header",
-        "sep-2575-client-populates-meta",
+        "sep-2575-client-populates-meta"
+      ],
+      "warned": 2,
+      "warnedChecks": [
         "sep-2575-client-sends-client-info",
         "sep-2575-client-retry-supported-version"
       ],

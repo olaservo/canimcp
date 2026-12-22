@@ -749,19 +749,12 @@
         "api": "responses",
         "toolOffered": false,
         "toolCalled": false,
-        "resultSentToModel": true,
-        "payloadExcerpt": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
-        "payloadBytes": 427,
-        "form": "json",
+        "resultSentToModel": false,
+        "form": "unknown",
         "markers": [],
-        "placeholder": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
-        "notes": [
-          "3 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]\"",
-          "3 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
       },
       "platform": "linux"
@@ -1992,19 +1985,12 @@
         "api": "responses",
         "toolOffered": false,
         "toolCalled": false,
-        "resultSentToModel": true,
-        "payloadExcerpt": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
-        "payloadBytes": 427,
-        "form": "json",
+        "resultSentToModel": false,
+        "form": "unknown",
         "markers": [],
-        "placeholder": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
-        "notes": [
-          "3 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]\"",
-          "3 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
       },
       "platform": "linux"
@@ -3235,19 +3221,12 @@
         "api": "responses",
         "toolOffered": false,
         "toolCalled": false,
-        "resultSentToModel": true,
-        "payloadExcerpt": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
-        "payloadBytes": 427,
-        "form": "json",
+        "resultSentToModel": false,
+        "form": "unknown",
         "markers": [],
-        "placeholder": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
-        "notes": [
-          "3 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]\"",
-          "3 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
       },
       "platform": "linux"
@@ -4478,19 +4457,12 @@
         "api": "responses",
         "toolOffered": false,
         "toolCalled": false,
-        "resultSentToModel": true,
-        "payloadExcerpt": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
-        "payloadBytes": 427,
-        "form": "json",
+        "resultSentToModel": false,
+        "form": "unknown",
         "markers": [],
-        "placeholder": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
-        "notes": [
-          "3 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]\"",
-          "3 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
       },
       "platform": "linux"
@@ -5942,19 +5914,12 @@
         "api": "responses",
         "toolOffered": false,
         "toolCalled": false,
-        "resultSentToModel": true,
-        "payloadExcerpt": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
-        "payloadBytes": 427,
-        "form": "json",
+        "resultSentToModel": false,
+        "form": "unknown",
         "markers": [],
-        "placeholder": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
         "negotiatedRevision": "2025-06-18",
         "serverMode": "sdk",
-        "notes": [
-          "3 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]\"",
-          "3 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
       },
       "platform": "linux"
@@ -7170,19 +7135,12 @@
         "api": "responses",
         "toolOffered": false,
         "toolCalled": false,
-        "resultSentToModel": true,
-        "payloadExcerpt": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
-        "payloadBytes": 427,
-        "form": "json",
+        "resultSentToModel": false,
+        "form": "unknown",
         "markers": [],
-        "placeholder": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
-        "notes": [
-          "3 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]\"",
-          "3 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
       },
       "platform": "linux"
@@ -8413,19 +8371,12 @@
         "api": "responses",
         "toolOffered": false,
         "toolCalled": false,
-        "resultSentToModel": true,
-        "payloadExcerpt": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
-        "payloadBytes": 427,
-        "form": "json",
+        "resultSentToModel": false,
+        "form": "unknown",
         "markers": [],
-        "placeholder": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
-        "notes": [
-          "3 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]\"",
-          "3 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
       },
       "platform": "linux"
@@ -9593,19 +9544,12 @@
         "api": "responses",
         "toolOffered": false,
         "toolCalled": false,
-        "resultSentToModel": true,
-        "payloadExcerpt": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
-        "payloadBytes": 427,
-        "form": "json",
+        "resultSentToModel": false,
+        "form": "unknown",
         "markers": [],
-        "placeholder": "[\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\",\"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]}\"]",
         "negotiatedRevision": "2025-06-18",
         "serverMode": "sdk",
-        "notes": [
-          "3 text block(s) joined for classification",
-          "client prefixed the payload with a header: \"{\\\"resources\\\":[{\\\"server\\\":\\\"probe\\\",\\\"uri\\\":\\\"ui://probe/dashboard\\\",\\\"name\\\":\\\"dashboard\\\",\\\"mimeType\\\":\\\"text/html;profile=mcp-app\\\"}]\"",
-          "3 tool results in one request"
-        ],
+        "notes": [],
         "finalText": "PROBE_TOOL_NOT_OFFERED: after 3 warm-up calls no tool matching probe_app_only; offered: exec_command, write_stdin, list_mcp_resources, list_mcp_resource_templates, read_mcp_resource, request_user_input, view_image, close_agent, resume_agent, send_input, spawn_agent, wait_agent, get_goal, create_goal, update_goal, web_search"
       },
       "platform": "linux"

@@ -619,7 +619,7 @@
           "configKind": "default",
           "platform": "windows",
           "artifact": "probe/conformance/summary/eve.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version",
+          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -744,7 +744,7 @@
           "configKind": "default",
           "platform": "windows",
           "artifact": "probe/conformance/summary/eve.json",
-          "note": "conformance sse-retry at 2025-11-25: 1/3 checks pass; failed client-sse-retry-timing, client-sse-last-event-id; client exited 124",
+          "note": "conformance sse-retry at 2025-11-25: 1/3 checks pass; failed client-sse-retry-timing; warned client-sse-last-event-id; client exited 124",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",

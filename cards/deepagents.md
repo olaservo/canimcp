@@ -155,7 +155,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | **protocol.resultType** | | | | | | |
 | [conformance/sep-2322-client-request-state](../probe/conformance/summary/deepagents.json) | default | http | `2026-07-28` | 0.7.34+code-0.2.5 | Windows | conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete |
 | **protocol.serverDiscover** | | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/deepagents.json) | default | http | `2026-07-28` | 0.7.34+code-0.2.5 | Windows | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version |
+| [conformance/request-metadata](../probe/conformance/summary/deepagents.json) | default | http | `2026-07-28` | 0.7.34+code-0.2.5 | Windows | conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version |
 | **protocol.sseResumability** | | | | | | |
 | [conformance/sse-retry](../probe/conformance/summary/deepagents.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | conformance sse-retry at 2025-11-25: 3/3 checks pass |
 | **protocol.standardRequestHeaders** | | | | | | |
@@ -184,7 +184,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.empty_object/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.empty_object/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
-| [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.empty_object/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | tool not offered to the model |
+| [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.empty_object/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [large](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.large/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
 | [large](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.large/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
 | [large](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.large/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] and {…} (content 1x, structuredContent 1x, as text) |
@@ -192,7 +192,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.no_content_key/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.no_content_key/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
-| [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.no_content_key/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | tool not offered to the model |
+| [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.no_content_key/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | **tools.result.isError** | | | | | | |
 | [is_error](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.is_error/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
 | [is_error](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
@@ -211,7 +211,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.schema_mismatch/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.schema_mismatch/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
-| [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.schema_mismatch/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | tool not offered to the model |
+| [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.schema_mismatch/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | **tools.result.structuredContent** | | | | | | |
 | [mirror](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.mirror/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | payload once (as json) |
 | [mirror](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.mirror/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | payload once (as json) |
@@ -228,7 +228,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.sc_string/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.sc_string/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.sc_string/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
-| [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.sc_string/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | tool not offered to the model |
+| [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.sc_string/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [structured_only](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.structured_only/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | "…" no marker reached the model; payload: "[]" |
 | [structured_only](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.structured_only/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | "…" no marker reached the model; payload: "[]" |
 | [structured_only](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.structured_only/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | {…} structuredContent only (1x, as json) |

@@ -433,7 +433,7 @@
           "configKind": "setting",
           "platform": "windows",
           "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version",
+          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",

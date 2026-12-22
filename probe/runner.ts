@@ -18,6 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fixtureById } from './fixtures/tool-results.js';
 import { classify, verdict, type ToolResultObservation } from './classify/classify.js';
 import { classifyNegotiation, negotiationVerdict, type NegotiationObservation } from './classify/negotiation.js';
+import { captureGaps } from './classify/guard.js';
 import { freePort, startService, killTree, ensureDir, slash, type HostAdapter, type Era, type ServerMode, type RunContext } from './lib/hosts.js';
 import { arg, flag } from './lib/capture.js';
 import { scratchRoot, operatorMarkers, findOperatorText } from './lib/operator-guard.js';
@@ -130,6 +131,8 @@ function pickMode(fixtureId: string): ServerMode {
 
 const today = new Date().toISOString().slice(0, 10);
 const records: unknown[] = [];
+// Runs whose captures could not be classified, by index key. They get no record.
+const refused = new Map<string, string>();
 
 for (const config of configs) {
   for (const scenario of scenarios) {
@@ -190,7 +193,17 @@ for (const config of configs) {
     writeFileSync(resolve(runDir, 'client-stdout.txt'), result.stdout);
     writeFileSync(resolve(runDir, 'client-stderr.txt'), result.stderr);
 
-    const observation: ToolResultObservation | NegotiationObservation = negotiation ? classifyNegotiation(runDir, initReply) : classify(runDir, fixture.id, mode, result.finalText);
+    // A client that never reached the server or the model is a harness failure, not a verdict.
+    const gaps = captureGaps(runDir, negotiation);
+    if (gaps.length) {
+      refused.set(`${scenario.id}|${config.name}|${era}|${transport}`, gaps.join('; '));
+      process.stdout.write(`   no record written: ${gaps.join('; ')}\n   exit=${result.exitCode} timedOut=${result.timedOut} ${result.durationMs}ms\n`);
+      for (const { file, hits } of findOperatorText(runDir, markers)) leaks.push(`${relative(probeRoot, resolve(runDir, file))} (${hits} marker(s))`);
+      if (!keepTmp) rmSync(tmpDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
+      continue;
+    }
+
+    const observation: ToolResultObservation | NegotiationObservation = negotiation ? classifyNegotiation(runDir, initReply) : classify(runDir, fixture.id, mode, result.finalText, adapter.bridgeTools);
     const summary = observation.type === 'protocol.negotiation' ? negotiationVerdict(observation) : verdict(observation);
     const at = observation.negotiatedRevision && !observation.negotiatedRevision.startsWith('requested:') ? observation.negotiatedRevision : undefined;
     const record = {
@@ -241,9 +254,15 @@ const key = (r: unknown) => {
 const merged = new Map<string, unknown>();
 for (const r of existing) merged.set(key(r), r);
 for (const r of records) merged.set(key(r), r);
+// The captures behind an earlier record of a refused run were overwritten, so the record goes too.
+for (const k of refused.keys()) merged.delete(k);
 mkdirSync(dirname(indexPath), { recursive: true });
 writeFileSync(indexPath, JSON.stringify([...merged.values()], null, 2));
 process.stdout.write(`\nwrote ${records.length} records; index at ${relative(probeRoot, indexPath)}\n`);
+if (refused.size) {
+  console.error(`\nNO RECORD for ${refused.size} run(s): the client did not get far enough to classify.\n  ${[...refused].map(([k, why]) => `${k}: ${why}`).join('\n  ')}`);
+  process.exitCode = 1;
+}
 if (leaks.length) {
   console.error(`\nOPERATOR TEXT IN CAPTURES: these files hold text from the operator's own skills, instructions or home path.\nDo not commit them. Isolate the client from the operator's machine and re-run.\n  ${leaks.join('\n  ')}`);
   process.exitCode = 1;

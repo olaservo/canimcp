@@ -64,6 +64,8 @@ export interface HostAdapter {
   transports?: Array<'stdio' | 'http'>;
   /** Path to a mock-model script module, relative to the adapter directory, for clients that need extra turns. */
   mockScript?: string;
+  /** Tools the mock script reaches the fixture tool through when the client does not offer it by name. The classifier counts no other tool as an indirect route. */
+  bridgeTools?: string[];
   /** The installed client version, or a reason it is not installed. */
   version(): Promise<{
     version: string;

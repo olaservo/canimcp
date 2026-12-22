@@ -20,14 +20,14 @@
       "offeredAs": "mcp_probe_probe_sc_empty",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_sc_empty\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. structuredContent is an empty object.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_sc_empty\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_sc_empty\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{},\\\"isError\\\":false}}\"]",
-      "payloadBytes": 540,
+      "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_sc_empty\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{},\"isError\":false}}",
+      "payloadBytes": 177,
       "form": "envelope",
       "markers": [
         {
           "marker": "content",
           "count": 1,
-          "firstIndex": 472
+          "firstIndex": 116
         }
       ],
       "negotiatedRevision": "2026-07-28",
@@ -49,11 +49,7 @@
         }
       },
       "sentUnchanged": true,
-      "notes": [
-        "2 text block(s) joined for classification",
-        "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_sc_empty\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. structur\"",
-        "2 tool results in one request"
-      ],
+      "notes": [],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },
     "platform": "linux"

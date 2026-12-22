@@ -500,7 +500,7 @@
           "configKind": "default",
           "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/2 checks pass; failed sep-2575-client-populates-meta, sep-2575-client-sends-client-info; client exited 1",
+          "note": "conformance request-metadata at 2026-07-28: 0/2 checks pass; failed sep-2575-client-populates-meta; warned sep-2575-client-sends-client-info; client exited 1",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",
@@ -541,7 +541,7 @@
           "configKind": "default",
           "platform": "linux",
           "artifact": "probe/conformance/summary/libfx.json",
-          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-client-retry-supported-version; client exited 1",
+          "note": "conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version; client exited 1",
           "run": {
             "suite": "@modelcontextprotocol/conformance",
             "suiteVersion": "0.2.0-alpha.12",

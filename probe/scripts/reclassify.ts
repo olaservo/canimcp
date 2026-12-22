@@ -5,10 +5,11 @@
 //   node dist/scripts/reclassify.js [--runs runs]
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join, relative } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { classify, verdict } from '../classify/classify.js';
 import { classifyNegotiation, negotiationVerdict } from '../classify/negotiation.js';
 import { arg } from '../lib/capture.js';
+import type { HostAdapter } from '../lib/hosts.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const probeRoot = resolve(here, '../..');
@@ -20,6 +21,16 @@ function* recordFiles(dir: string): Generator<string> {
     if (d.isDirectory()) yield* recordFiles(p);
     else if (d.name === 'record.json') yield p;
   }
+}
+
+// The adapter declares the bridge tools the classifier accepts as an indirect route.
+const bridgeTools = new Map<string, string[] | undefined>();
+async function bridgeToolsOf(client: string): Promise<string[] | undefined> {
+  if (!bridgeTools.has(client)) {
+    const { default: adapter } = (await import(pathToFileURL(resolve(here, '../hosts', client, 'adapter.js')).href)) as { default: HostAdapter };
+    bridgeTools.set(client, adapter.bridgeTools);
+  }
+  return bridgeTools.get(client);
 }
 
 const byIndex = new Map<string, Map<string, unknown>>();
@@ -34,7 +45,7 @@ for (const file of recordFiles(runsRoot)) {
   const runDir = dirname(file);
   record.evidence.artifact = relative(resolve(probeRoot, '..'), runDir).replace(/\\/g, '/');
   const previous = record.evidence.observation;
-  const observation = previous.type === 'protocol.negotiation' ? classifyNegotiation(runDir, previous.forcedReply) : classify(runDir, previous.fixture, previous.serverMode, previous.finalText);
+  const observation = previous.type === 'protocol.negotiation' ? classifyNegotiation(runDir, previous.forcedReply) : classify(runDir, previous.fixture, previous.serverMode, previous.finalText, await bridgeToolsOf(record.client));
   record.evidence.observation = observation as unknown as typeof record.evidence.observation;
   record.evidence.note = observation.type === 'protocol.negotiation' ? negotiationVerdict(observation) : verdict(observation);
   const at = observation.negotiatedRevision && !observation.negotiatedRevision.startsWith('requested:') ? observation.negotiatedRevision : undefined;
@@ -52,10 +63,13 @@ for (const file of recordFiles(runsRoot)) {
 }
 for (const [indexPath, map] of byIndex) {
   const existing: Array<{ scenario: string; evidence: { config: string }; run: { eraPolicy: string; transport: string } }> = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : [];
+  // Keep the index's own order, so a rerun on another file system changes only the records that changed.
+  const ordered = new Map<string, unknown>();
   for (const r of existing) {
     const k = `${r.scenario}|${r.evidence.config}|${r.run.eraPolicy}|${r.run.transport}`;
-    if (!map.has(k)) map.set(k, r);
+    ordered.set(k, map.get(k) ?? r);
   }
-  writeFileSync(indexPath, JSON.stringify([...map.values()], null, 2));
+  for (const [k, r] of map) if (!ordered.has(k)) ordered.set(k, r);
+  writeFileSync(indexPath, JSON.stringify([...ordered.values()], null, 2));
 }
 console.log(`reclassified ${n} records`);

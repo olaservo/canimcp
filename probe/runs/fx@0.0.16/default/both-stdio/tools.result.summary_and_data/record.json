@@ -20,19 +20,19 @@
       "offeredAs": "mcp_probe_probe_summary_and_data",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_summary_and_data\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. Returns a short summary and the full data.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_summary_and_data\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_summary_and_data\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-      "payloadBytes": 813,
+      "payloadExcerpt": "{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_summary_and_data\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+      "payloadBytes": 397,
       "form": "envelope",
       "markers": [
         {
           "marker": "content",
           "count": 1,
-          "firstIndex": 501
+          "firstIndex": 124
         },
         {
           "marker": "sc",
           "count": 1,
-          "firstIndex": 608
+          "firstIndex": 221
         }
       ],
       "negotiatedRevision": "2026-07-28",
@@ -72,11 +72,7 @@
         }
       },
       "sentUnchanged": true,
-      "notes": [
-        "2 text block(s) joined for classification",
-        "client prefixed the payload with a header: \"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_summary_and_data\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues. \"",
-        "2 tool results in one request"
-      ],
+      "notes": [],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },
     "platform": "linux"

@@ -11,7 +11,7 @@
     "clientVersion": "0.0.16",
     "config": "default",
     "artifact": "probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_image",
-    "note": "[…] and {…} (content 1x, structuredContent 1x, as text)",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent 1x)",
     "observation": {
       "type": "tools.result",
       "fixture": "with_image",
@@ -20,19 +20,19 @@
       "offeredAs": "mcp_probe_probe_with_image",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_with_image\\\",\\\"server\\\":\\\"probe\\\",\\\"description\\\":\\\"Lists open issues with a chart image.\\\",\\\"usage\\\":[\\\"mcp\\\",\\\"probe\\\",\\\"probe_with_image\\\"],\\\"schema_loaded\\\":true}],\\\"counts\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1},\\\"total_matches\\\":{\\\"skills\\\":0,\\\"mcp_tools\\\":1}}\",\"[Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. Ask the user to attach the image directly or switch to a vision-capable model.]\\n{\\\"server\\\":\\\"probe\\\",\\\"tool\\\":\\\"mcp_probe_probe_with_image\\\",\\\"result\\\":{\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"Found 3 open issues MARK_CONTENT_7f3a\\\"},{\\\"type\\\":\\\"image\\\",\\\"mimeType\\\":\\\"image/png\\\",\\\"delivery\\\":\\\"image content\\\"}],\\\"structuredContent\\\":{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]},\\\"isError\\\":false}}\"]",
-      "payloadBytes": 1050,
-      "form": "text",
+      "payloadExcerpt": "[Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. Ask the user to attach the image directly or switch to a vision-capable model.]\n{\"server\":\"probe\",\"tool\":\"mcp_probe_probe_with_image\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"},{\"type\":\"image\",\"mimeType\":\"image/png\",\"delivery\":\"image content\"}],\"structuredContent\":{\"issues\":[{\"id\":101,\"title\":\"Login button unresponsive MARK_SC_91be\",\"state\":\"open\"},{\"id\":102,\"title\":\"Dark mode flickers on load\",\"state\":\"open\"},{\"id\":103,\"title\":\"Export CSV drops header row\",\"state\":\"open\"}]},\"isError\":false}}",
+      "payloadBytes": 657,
+      "form": "envelope",
       "markers": [
         {
           "marker": "content",
           "count": 1,
-          "firstIndex": 659
+          "firstIndex": 317
         },
         {
           "marker": "sc",
           "count": 1,
-          "firstIndex": 845
+          "firstIndex": 481
         }
       ],
       "image": "absent",
@@ -79,8 +79,7 @@
       },
       "sentUnchanged": true,
       "notes": [
-        "2 text block(s) joined for classification",
-        "2 tool results in one request"
+        "client prefixed the payload with a header: \"[Tool images were retained but not sent: this model does not accept inline images and no vision fallback is available. A\""
       ],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },

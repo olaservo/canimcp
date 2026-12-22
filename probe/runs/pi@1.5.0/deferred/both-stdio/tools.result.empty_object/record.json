@@ -11,7 +11,7 @@
     "clientVersion": "1.5.0",
     "config": "deferred",
     "artifact": "probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.empty_object",
-    "note": "\"…\" no marker reached the model; payload: \"[\\\"Loaded 1 tool. They are available from your next call:\\\\n- mcp__probe__probe_em\"",
+    "note": "\"…\" no marker reached the model; payload: \"(no tool output)\"",
     "observation": {
       "type": "tools.result",
       "fixture": "empty_object",
@@ -20,19 +20,16 @@
       "offeredAs": "mcp__probe__probe_empty_object",
       "toolCalled": true,
       "resultSentToModel": true,
-      "payloadExcerpt": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_empty_object: Lists open issues. The result is an empty object.\",\"(no tool output)\"]",
-      "payloadBytes": 162,
+      "payloadExcerpt": "(no tool output)",
+      "payloadBytes": 16,
       "form": "text",
       "markers": [],
-      "placeholder": "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_empty_object: Lists open issues. The result is an empty object.\",\"(no tool output)\"]",
+      "placeholder": "(no tool output)",
       "negotiatedRevision": "2025-11-25",
       "serverMode": "raw",
       "sentResult": {},
       "sentUnchanged": true,
-      "notes": [
-        "2 text block(s) joined for classification",
-        "2 tool results in one request"
-      ],
+      "notes": [],
       "finalText": "PROBE_DONE: the tool has been called and its result has been read."
     },
     "platform": "windows"

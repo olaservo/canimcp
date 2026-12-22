@@ -1,6 +1,6 @@
 # Tool result handling, verified
 
-What reached the model when each client called a fixture tool: 1503 probe records across 17 clients, generated from `data/verified/` by `scripts/build-cards.js`. Each cell is one run of the live probe (`probe/`) against the instrumented fixture server with the model mocked, so the verdict is read off the request the client sent to the model, not inferred from source. Rerun the probe to change a cell.
+What reached the model when each client called a fixture tool: 1435 probe records across 17 clients, generated from `data/verified/` by `scripts/build-cards.js`. Each cell is one run of the live probe (`probe/`) against the instrumented fixture server with the model mocked, so the verdict is read off the request the client sent to the model, not inferred from source. Rerun the probe to change a cell.
 
 `[…]` content reached the model · `{…}` structuredContent reached it · `[…]{…}` both · `⟨…⟩` the whole CallToolResult (or a wrapper around it) · `"…"` a placeholder or error text and no fixture payload · `≡` the mirror fixture, text and JSON identical, with the count · `×n` the payload arrived n times · `+_meta` the result `_meta` reached the model · `∅` tool hidden from the model · `↛` offered but never called · `✗` called but no result reached the model · blank: not run.
 
@@ -21,8 +21,8 @@ Columns are the probe scenarios (`probe/registry/scenarios.json`); drop the `too
 | [Microsoft Agent Framework](agent-framework.md) `1.25.0` Windows | content-only | stdio | `2026-07-28` | […] | ≡ | "…" | […] | […] | […] | "…" | […] | "…" | […] | […] | "…" | "…" | […] | […] | […] | […] |
 | [Microsoft Agent Framework](agent-framework.md) `1.25.0` Windows | responses | stdio | `2026-07-28` | {…} | ≡ | {…} | "…" | {…} | {…} | "…" | {…} | "…" | {…} | {…} | "…" | "…" | {…} | […] | {…} | […] |
 | [Microsoft Agent Framework](agent-framework.md) `1.25.0` Windows | structured-only | stdio | `2026-07-28` | {…} | ≡ | {…} | "…" | {…} | {…} | "…" | {…} | "…" | {…} | {…} | "…" | "…" | {…} | "…" | {…} | "…" |
-| [Cline](cline.md) `3.0.74` Windows | default | http | `2025-11-25` | ⟨…⟩ | ⟨…⟩×2 | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | "…" | ↛ | […] | ⟨…⟩ | ⟨…⟩ | "…" | "…" | ⟨…⟩+_meta | ⟨…⟩+_meta |
-| [Cline](cline.md) `3.0.74` Windows | default | stdio | `2024-11-05` | ⟨…⟩ | ⟨…⟩×2 | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ↛ | […] | ⟨…⟩ | "…" | ⟨…⟩ | ⟨…⟩ | ⟨…⟩+_meta | ⟨…⟩+_meta |
+| [Cline](cline.md) `3.0.74` Windows | default | http | `2025-11-25` | ⟨…⟩ | ⟨…⟩×2 | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | "…" | ∅ | […] | ⟨…⟩ | ⟨…⟩ | "…" | "…" | ⟨…⟩+_meta | ⟨…⟩+_meta |
+| [Cline](cline.md) `3.0.74` Windows | default | stdio | `2024-11-05` | ⟨…⟩ | ⟨…⟩×2 | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ∅ | […] | ⟨…⟩ | "…" | ⟨…⟩ | ⟨…⟩ | ⟨…⟩+_meta | ⟨…⟩+_meta |
 | [Codex CLI](openai-codex.md) `0.174.0-alpha.7` Linux | default | http | `2025-06-18` | {…} | ≡ | {…} | "…" | {…} | {…} | {…} | {…} | {…} | ∅ | {…} | {…} | "…" | {…} | […] | {…} | […] |
 | [Codex CLI](openai-codex.md) `0.174.0-alpha.7` Linux | default | stdio | `2026-07-28` | {…} | ≡ | {…} | "…" | {…} | {…} | {…} | {…} | {…} | ∅ | {…} | {…} | "…" | {…} | […] | {…} | […] |
 | [Codex CLI](openai-codex.md) `0.174.0-alpha.7` Linux | mcp-2026-07-28 | http | `2026-07-28` | {…} | ≡ | {…} | "…" | {…} | {…} | {…} | {…} | {…} | ∅ | {…} | {…} | "…" | {…} | […] | {…} | […] |
@@ -37,7 +37,7 @@ Columns are the probe scenarios (`probe/registry/scenarios.json`); drop the `too
 | [deepagents](deepagents.md) `0.7.34+code-0.2.5` Windows | default | http | `2025-11-25` | […] | ≡ | "…" | […] | […] | […] | […] | […] | ✗ | […] | […] | ✗ | ✗ | ✗ | […] | […] | […] |
 | [deepagents](deepagents.md) `0.7.34+code-0.2.5` Windows | default | stdio | `2025-11-25` | […] | ≡ | "…" | […] | […] | […] | […] | […] | ✗ | […] | […] | ✗ | ✗ | ✗ | […] | […] | […] |
 | [deepagents](deepagents.md) `0.7.34+code-0.2.5` Windows | hooks | stdio | `2025-11-25` | […]{…} | ≡×2 | {…} | […] | […]{…} | […]{…} | […] | […]{…} | ✗ | […]{…} | […]{…} | ✗ | ✗ | ✗ | […] | […]{…} | […] |
-| [deepagents](deepagents.md) `0.7.34+code-0.2.5` Windows | interpreter | stdio | `2025-11-25` | […] | ≡ | "…" | […] | […] | […] | […] | […] | ∅ | […] | […] | ∅ | ∅ | ∅ | […] | […] | […] |
+| [deepagents](deepagents.md) `0.7.34+code-0.2.5` Windows | interpreter | stdio | `2025-11-25` | […] | ≡ | "…" | […] | […] | […] | […] | […] | ✗ | […] | […] | ✗ | ✗ | ✗ | […] | […] | […] |
 | [eve](eve.md) `1.0.0-rc.6` Windows | default | http | `2026-07-28` | {…} | ≡ | {…} | "…" | […] | {…} | […] | {…} | {…} | {…} | {…} | {…} | "…" | {…} | "…" | {…} | […] |
 | [eve](eve.md) `1.0.0-rc.6` Windows | no-discovery | http | `2025-11-25` | {…} | ≡ | {…} | "…" | […] | {…} | […] | {…} | {…} | {…} | {…} | {…} | "…" | {…} | "…" | {…} | […] |
 | [fast-agent](fast-agent.md) `0.10.53` Windows | default | http | `2026-07-28` | {…} | ≡ | {…} | "…" | {…} | {…} | {…} | {…} | "…" | ∅ | {…} | "…" | "…" | {…} | […] | {…} | […] |
@@ -45,13 +45,11 @@ Columns are the probe scenarios (`probe/registry/scenarios.json`); drop the `too
 | [fast-agent](fast-agent.md) `0.10.53` Windows | anthropic | stdio | `2026-07-28` | {…} | ≡ | {…} | "…" | {…} | {…} | {…} | {…} | "…" | ∅ | {…} | "…" | "…" | {…} | […] | {…} | […] |
 | [fast-agent](fast-agent.md) `0.10.53` Windows | legacy | stdio | `2025-11-25` | {…} | ≡ | {…} | "…" | {…} | {…} | {…} | {…} | "…" | ∅ | {…} | "…" | "…" | "…" | […] | {…} | […] |
 | [fast-agent](fast-agent.md) `0.10.53` Windows | modern | stdio | `2026-07-28` | {…} | ≡ | {…} | "…" | {…} | {…} | {…} | {…} | "…" | ∅ | {…} | "…" | "…" | {…} | […] | {…} | […] |
-| [fx (native engine)](fx.md) `0.0.16` Linux | default | stdio | `2026-07-28` | ⟨…⟩ | ⟨…⟩×2 | ⟨…⟩ | ⟨…⟩ | […]{…} | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | "…" | "…" | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ |
+| [fx (native engine)](fx.md) `0.0.16` Linux | default | stdio | `2026-07-28` | ⟨…⟩ | ⟨…⟩×2 | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | "…" | "…" | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ | ⟨…⟩ |
 | [goose](goose.md) `1.61.0` Linux, `1.62.0` Linux | default | http | `2026-07-28` | […] / […] | ≡ / ≡ | "…" / "…" | […] / […] | […] / […] | […] / […] | […] / […] | […] / […] | […] / […] | ∅ / ∅ | […] / […] | "…" / "…" | "…" / "…" | […] / […] | […] / […] | […] / […] | […] / […] |
 | [goose](goose.md) `1.61.0` Linux, `1.62.0` Linux | default | stdio | `2026-07-28` | […] / […] | ≡ / ≡ | "…" / "…" | […] / […] | […] / […] | […] / […] | […] / […] | […] / […] | […] / […] | ∅ / ∅ | […] / […] | "…" / "…" | "…" / "…" | […] / […] | […] / […] | […] / […] | […] / […] |
 | [goose](goose.md) `1.61.0` Linux, `1.62.0` Linux | anthropic | http | `2026-07-28` | […] / […] | ≡ / ≡ | "…" / "…" | […] / […] | […] / […] | […] / […] | […] / […] | […] / […] | […] / […] | ∅ / ∅ | […] / […] | "…" / "…" | "…" / "…" | […] / […] | […] / […] | […] / […] | […] / […] |
 | [goose](goose.md) `1.61.0` Linux, `1.62.0` Linux | anthropic | stdio | `2026-07-28` | […] / […] | ≡ / ≡ | "…" / "…" | […] / […] | […] / […] | […] / […] | […] / […] | […] / […] | […] / […] | ∅ / ∅ | […] / […] | "…" / "…" | "…" / "…" | […] / […] | […] / […] | […] / […] | […] / […] |
-| [goose](goose.md) `1.61.0` Linux, `1.62.0` Linux | code-mode | http | `2026-07-28` | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ |
-| [goose](goose.md) `1.61.0` Linux, `1.62.0` Linux | code-mode | stdio | `2026-07-28` | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ | ∅ / ∅ |
 | [Hermes Agent](hermes-agent.md) `0.23.0+689.ga9ff979` Windows | default | http | `2025-11-25` | […]{…} | ≡ | {…} | […] | […]{…} | […]{…} | […] | […]{…} | "…" | […]{…} | […] | "…" | "…" | "…" | […] | […]{…}+_meta | […]+_meta |
 | [Hermes Agent](hermes-agent.md) `0.23.0+689.ga9ff979` Windows | default | stdio | `2025-11-25` | […]{…} | ≡ | {…} | […] | […]{…} | […]{…} | […] | […]{…} | "…" | […]{…} | […] | "…" | "…" | "…" | […] | […]{…}+_meta | […]+_meta |
 | [Hermes Agent](hermes-agent.md) `0.23.0+689.ga9ff979` Windows | legacy | stdio | `2025-11-25` | […]{…} | ≡ | {…} | […] | […]{…} | […]{…} | […] | […]{…} | "…" | […]{…} | […] | "…" | "…" | "…" | […] | […]{…}+_meta | […]+_meta |
@@ -356,8 +354,8 @@ The full verdict line per run, with a link to the record and its captures.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
-| [app_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.app_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | tool offered but never called |
-| [app_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | tool offered but never called |
+| [app_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.app_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | tool not offered to the model |
+| [app_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | tool not offered to the model |
 | [meta_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.meta_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta reached the model) |
 | [meta_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta reached the model) |
 | [with_meta](../probe/runs/cline@3.0.74/default/both-http/tools.result.with_meta/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta reached the model) |
@@ -617,7 +615,7 @@ The full verdict line per run, with a link to the record and its captures.
 | [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.empty_object/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.empty_object/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
-| [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.empty_object/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | tool not offered to the model |
+| [empty_object](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.empty_object/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [large](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.large/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
 | [large](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.large/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
 | [large](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.large/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] and {…} (content 1x, structuredContent 1x, as text) |
@@ -625,7 +623,7 @@ The full verdict line per run, with a link to the record and its captures.
 | [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.no_content_key/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.no_content_key/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
-| [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.no_content_key/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | tool not offered to the model |
+| [no_content_key](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.no_content_key/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [is_error](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.is_error/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
 | [is_error](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
 | [is_error](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.is_error/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | […] content only (1x, as text) |
@@ -641,7 +639,7 @@ The full verdict line per run, with a link to the record and its captures.
 | [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.schema_mismatch/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.schema_mismatch/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
-| [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.schema_mismatch/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | tool not offered to the model |
+| [schema_mismatch](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.schema_mismatch/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [mirror](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.mirror/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | payload once (as json) |
 | [mirror](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.mirror/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | payload once (as json) |
 | [mirror](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.mirror/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | payload 2x (as json) |
@@ -657,7 +655,7 @@ The full verdict line per run, with a link to the record and its captures.
 | [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.sc_string/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.sc_string/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.sc_string/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
-| [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.sc_string/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | tool not offered to the model |
+| [sc_string](../probe/runs/deepagents@0.7.34+code-0.2.5/interpreter/both-stdio/tools.result.sc_string/record.json) | interpreter (setting) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | result never sent to the model |
 | [structured_only](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-http/tools.result.structured_only/record.json) | default | http | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | "…" no marker reached the model; payload: "[]" |
 | [structured_only](../probe/runs/deepagents@0.7.34+code-0.2.5/default/both-stdio/tools.result.structured_only/record.json) | default | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | "…" no marker reached the model; payload: "[]" |
 | [structured_only](../probe/runs/deepagents@0.7.34+code-0.2.5/hooks/both-stdio/tools.result.structured_only/record.json) | hooks (harness) | stdio | `2025-11-25` | 0.7.34+code-0.2.5 | Windows | {…} structuredContent only (1x, as json) |
@@ -810,11 +808,11 @@ The full verdict line per run, with a link to the record and its captures.
 | [meta_only](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta did not reach the model) |
 | [with_meta](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta did not reach the model) |
 | [audience_user](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [empty_object](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | "…" no marker reached the model; payload: "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_empty_object\\\",\\\"ser" |
+| [empty_object](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | "…" no marker reached the model; payload: "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool" |
 | [large](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.large/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 0x) |
-| [no_content_key](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | "…" no marker reached the model; payload: "[\"{\\\"skills\\\":[],\\\"mcp_tools\\\":[{\\\"name\\\":\\\"mcp_probe_probe_no_content_key\\\",\\\"s" |
+| [no_content_key](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | "…" no marker reached the model; payload: "[\"MCP server 'probe' ended the call: the server's answer was malformed. The tool" |
 | [is_error](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
-| [with_image](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | […] and {…} (content 1x, structuredContent 1x, as text) |
+| [with_image](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [schema_match](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [schema_mismatch](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x) |
 | [mirror](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.mirror/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (payload 2x) |
@@ -826,7 +824,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### goose
 
-204 records, versions `1.61.0`, `1.62.0`, registry entry [goose](goose.md). Overlay `data/verified/goose.json`.
+136 records, versions `1.61.0`, `1.62.0`, registry entry [goose](goose.md). Overlay `data/verified/goose.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -838,10 +836,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [app_only](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.app_only/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [app_only](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.app_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
 | [app_only](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.app_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [app_only](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.app_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [app_only](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.app_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [app_only](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.app_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [app_only](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.app_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [meta_only](../probe/runs/goose@1.61.0/default/both-http/tools.result.meta_only/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/goose@1.62.0/default/both-http/tools.result.meta_only/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
@@ -850,10 +844,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [meta_only](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.meta_only/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.meta_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.meta_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
-| [meta_only](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.meta_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [meta_only](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.meta_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [meta_only](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.meta_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [meta_only](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.meta_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [with_meta](../probe/runs/goose@1.61.0/default/both-http/tools.result.with_meta/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/goose@1.62.0/default/both-http/tools.result.with_meta/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
@@ -862,10 +852,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [with_meta](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.with_meta/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.with_meta/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
 | [with_meta](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.with_meta/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text, _meta did not reach the model) |
-| [with_meta](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.with_meta/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [with_meta](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.with_meta/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [with_meta](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.with_meta/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [with_meta](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.with_meta/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [audience_user](../probe/runs/goose@1.61.0/default/both-http/tools.result.audience_user/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [audience_user](../probe/runs/goose@1.62.0/default/both-http/tools.result.audience_user/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [audience_user](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -874,10 +860,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [audience_user](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.audience_user/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [audience_user](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.audience_user/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [audience_user](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.audience_user/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [audience_user](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.audience_user/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [audience_user](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.audience_user/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [audience_user](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.audience_user/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [audience_user](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.audience_user/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [empty_object](../probe/runs/goose@1.61.0/default/both-http/tools.result.empty_object/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [empty_object](../probe/runs/goose@1.62.0/default/both-http/tools.result.empty_object/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [empty_object](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
@@ -886,10 +868,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [empty_object](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.empty_object/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [empty_object](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.empty_object/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [empty_object](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.empty_object/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
-| [empty_object](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.empty_object/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [empty_object](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.empty_object/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [empty_object](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.empty_object/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [empty_object](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.empty_object/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [large](../probe/runs/goose@1.61.0/default/both-http/tools.result.large/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [large](../probe/runs/goose@1.62.0/default/both-http/tools.result.large/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [large](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.large/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -898,10 +876,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [large](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.large/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [large](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.large/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [large](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.large/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [large](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.large/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [large](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.large/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [large](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.large/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [large](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.large/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [no_content_key](../probe/runs/goose@1.61.0/default/both-http/tools.result.no_content_key/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [no_content_key](../probe/runs/goose@1.62.0/default/both-http/tools.result.no_content_key/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [no_content_key](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
@@ -910,10 +884,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [no_content_key](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.no_content_key/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [no_content_key](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.no_content_key/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [no_content_key](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.no_content_key/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
-| [no_content_key](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.no_content_key/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [no_content_key](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.no_content_key/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [no_content_key](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.no_content_key/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [no_content_key](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.no_content_key/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [is_error](../probe/runs/goose@1.61.0/default/both-http/tools.result.is_error/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [is_error](../probe/runs/goose@1.62.0/default/both-http/tools.result.is_error/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [is_error](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -922,10 +892,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [is_error](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.is_error/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [is_error](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.is_error/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [is_error](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.is_error/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [is_error](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.is_error/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [is_error](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.is_error/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [is_error](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.is_error/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [is_error](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.is_error/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [with_image](../probe/runs/goose@1.61.0/default/both-http/tools.result.with_image/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [with_image](../probe/runs/goose@1.62.0/default/both-http/tools.result.with_image/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [with_image](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -934,10 +900,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [with_image](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.with_image/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as blocks) |
 | [with_image](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.with_image/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as blocks) |
 | [with_image](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.with_image/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as blocks) |
-| [with_image](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.with_image/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [with_image](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.with_image/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [with_image](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.with_image/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [with_image](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.with_image/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [schema_match](../probe/runs/goose@1.61.0/default/both-http/tools.result.schema_match/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [schema_match](../probe/runs/goose@1.62.0/default/both-http/tools.result.schema_match/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [schema_match](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -946,10 +908,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [schema_match](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.schema_match/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [schema_match](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.schema_match/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [schema_match](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.schema_match/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [schema_match](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.schema_match/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [schema_match](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.schema_match/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [schema_match](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.schema_match/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [schema_match](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.schema_match/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [schema_mismatch](../probe/runs/goose@1.61.0/default/both-http/tools.result.schema_mismatch/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [schema_mismatch](../probe/runs/goose@1.62.0/default/both-http/tools.result.schema_mismatch/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [schema_mismatch](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -958,10 +916,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [schema_mismatch](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.schema_mismatch/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [schema_mismatch](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.schema_mismatch/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [schema_mismatch](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.schema_mismatch/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [schema_mismatch](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.schema_mismatch/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [schema_mismatch](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.schema_mismatch/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [schema_mismatch](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.schema_mismatch/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [schema_mismatch](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.schema_mismatch/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [mirror](../probe/runs/goose@1.61.0/default/both-http/tools.result.mirror/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | payload once (as json) |
 | [mirror](../probe/runs/goose@1.62.0/default/both-http/tools.result.mirror/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | payload once (as json) |
 | [mirror](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.mirror/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | payload once (as json) |
@@ -970,10 +924,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [mirror](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.mirror/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | payload once (as json) |
 | [mirror](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.mirror/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | payload once (as json) |
 | [mirror](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.mirror/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | payload once (as json) |
-| [mirror](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.mirror/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [mirror](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.mirror/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [mirror](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.mirror/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [mirror](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.mirror/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [sc_empty](../probe/runs/goose@1.61.0/default/both-http/tools.result.sc_empty/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/goose@1.62.0/default/both-http/tools.result.sc_empty/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.sc_empty/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -982,10 +932,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [sc_empty](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.sc_empty/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.sc_empty/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_empty](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.sc_empty/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [sc_empty](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.sc_empty/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_empty](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_empty/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [sc_empty](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.sc_empty/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_empty](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_empty/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [sc_null](../probe/runs/goose@1.61.0/default/both-http/tools.result.sc_null/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_null](../probe/runs/goose@1.62.0/default/both-http/tools.result.sc_null/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_null](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.sc_null/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -994,10 +940,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [sc_null](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.sc_null/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_null](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.sc_null/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_null](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.sc_null/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [sc_null](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.sc_null/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_null](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_null/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [sc_null](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.sc_null/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_null](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_null/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [sc_string](../probe/runs/goose@1.61.0/default/both-http/tools.result.sc_string/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_string](../probe/runs/goose@1.62.0/default/both-http/tools.result.sc_string/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_string](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.sc_string/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -1006,10 +948,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [sc_string](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.sc_string/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [sc_string](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.sc_string/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [sc_string](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.sc_string/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [sc_string](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.sc_string/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_string](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.sc_string/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [sc_string](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.sc_string/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [sc_string](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.sc_string/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [structured_only](../probe/runs/goose@1.61.0/default/both-http/tools.result.structured_only/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [structured_only](../probe/runs/goose@1.62.0/default/both-http/tools.result.structured_only/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [structured_only](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.structured_only/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
@@ -1018,10 +956,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [structured_only](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.structured_only/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [structured_only](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.structured_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
 | [structured_only](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.structured_only/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | "…" no marker reached the model; payload: "(empty result)" |
-| [structured_only](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.structured_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [structured_only](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.structured_only/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [structured_only](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.structured_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [structured_only](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.structured_only/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 | [summary_and_data](../probe/runs/goose@1.61.0/default/both-http/tools.result.summary_and_data/record.json) | default | http | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/goose@1.62.0/default/both-http/tools.result.summary_and_data/record.json) | default | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/goose@1.61.0/default/both-stdio/tools.result.summary_and_data/record.json) | default | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
@@ -1030,10 +964,6 @@ The full verdict line per run, with a link to the record and its captures.
 | [summary_and_data](../probe/runs/goose@1.62.0/anthropic/both-http/tools.result.summary_and_data/record.json) | anthropic (setting) | http | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/goose@1.61.0/anthropic/both-stdio/tools.result.summary_and_data/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/goose@1.62.0/anthropic/both-stdio/tools.result.summary_and_data/record.json) | anthropic (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | […] content only (1x, as text) |
-| [summary_and_data](../probe/runs/goose@1.61.0/code-mode/both-http/tools.result.summary_and_data/record.json) | code-mode (setting) | http | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [summary_and_data](../probe/runs/goose@1.62.0/code-mode/both-http/tools.result.summary_and_data/record.json) | code-mode (setting) | http | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
-| [summary_and_data](../probe/runs/goose@1.61.0/code-mode/both-stdio/tools.result.summary_and_data/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.61.0 | Linux | tool not offered to the model |
-| [summary_and_data](../probe/runs/goose@1.62.0/code-mode/both-stdio/tools.result.summary_and_data/record.json) | code-mode (setting) | stdio | `2026-07-28` | 1.62.0 | Linux | tool not offered to the model |
 
 ### Hermes Agent
 
@@ -1530,7 +1460,7 @@ The full verdict line per run, with a link to the record and its captures.
 | [empty_object](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.empty_object/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | Windows | "…" no marker reached the model; payload: "(no tool output)" |
 | [empty_object](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.empty_object/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | Windows | "…" no marker reached the model; payload: "" |
 | [empty_object](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.empty_object/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | Windows | ⟨…⟩ envelope (content 0x, structuredContent 0x) |
-| [empty_object](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.empty_object/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | Windows | "…" no marker reached the model; payload: "[\"Loaded 1 tool. They are available from your next call:\\n- mcp__probe__probe_em" |
+| [empty_object](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.empty_object/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | Windows | "…" no marker reached the model; payload: "(no tool output)" |
 | [large](../probe/runs/pi@1.5.0/default/both-http/tools.result.large/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | Windows | […] content only (1x, as text) |
 | [large](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.large/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | Windows | […] content only (1x, as text) |
 | [large](../probe/runs/pi@1.5.0/anthropic/both-stdio/tools.result.large/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.5.0 | Windows | […] content only (1x, as text) |

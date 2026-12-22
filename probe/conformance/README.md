@@ -199,7 +199,7 @@ One Evidence record per (capability, scenario, spec version, client version, con
 
 - `tier: verified`, `source: modelcontextprotocol/conformance`, `url` the suite tree at its commit, `date`, `at` the spec version the scenario ran at, `scenario: conformance/<scenario>`, `clientVersion`, `config`, `artifact` the run directory.
 - `status`: `full` when every check mapped to that capability passed and the suite accepted the client's exit, `partial` when some passed, and omitted when none did or when only absence checks did. A run with no passing check cannot tell a missing feature from an adapter that does not configure it (mastra's auth runs), so it carries the failure in `note` and leaves the status to the editor.
-- `note`: `conformance <scenario> at <version>: n/m checks pass; failed <ids>`.
+- `note`: `conformance <scenario> at <version>: n/m checks pass; failed <ids>; warned <ids>`. A WARNING check is listed as warned, not failed. It still keeps a run from `full`.
 - `run`: suite, suite version, spec version, forced, harness, platform, exit codes, duration, and the checks (`id`, `status`, `errorMessage`).
 - Runs that record no SUCCESS, FAILURE or WARNING check produce no evidence and are listed under `noSignal` in the summary.
 
