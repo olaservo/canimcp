@@ -95,6 +95,7 @@ function siteLinks(md, from, label) {
     const hash = frag ? `#${frag}` : '';
     let m;
     if (path.startsWith('../probe/')) return `](${REPO}/blob/main/${path.slice(3)}${hash})`;
+    if ((m = path.match(/^\.\.(\/data\/verified\/[^/]+\.json)$/))) return `](${m[1]}${hash})`;
     if ((m = path.match(/^\.\.\/research\/([^/]+)\.md$/))) return `](/research/${m[1]}${hash})`;
     if ((m = path.match(/^\.\.\/cards\/([^/]+)\.md$/))) return `](${cardUrl(m[1])}${hash})`;
     if ((m = path.match(/^([^/]+)\.md$/))) return `](${from === 'cards' ? cardUrl(m[1]) : `/research/${m[1]}`}${hash})`;
