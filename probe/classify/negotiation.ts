@@ -33,7 +33,7 @@ export interface NegotiationObservation {
   headerVersions: string[];
   /** tools/call was seen on the wire. */
   toolCalled: boolean;
-  /** The revision the client used after the handshake: the per-request _meta version if it sent one, else the last initialize result. */
+  /** The revision the client used after the handshake: the per-request _meta version if it sent one, else the last initialize result if the client sent anything after it. */
   negotiatedRevision?: string;
   notes: string[];
 }
@@ -63,6 +63,8 @@ export function classifyNegotiation(runDir: string, forcedReply?: string): Negot
   let initializedSent = false;
   let toolCalled = false;
   let lastInitializeResult: string | undefined;
+  // The client sent something after the last initialize result, so it went on under that version.
+  let continued = false;
 
   for (const line of wire) {
     // HTTP captures hold batches and SSE frames as arrays; stdio captures hold one message.
@@ -81,6 +83,7 @@ export function classifyNegotiation(runDir: string, forcedReply?: string): Negot
           if (m.id !== undefined) pending.set(String(m.id), m.method);
           continue;
         }
+        continued = true;
         if (m.method === 'notifications/initialized') initializedSent = true;
         else if (!followUps.includes(m.method)) followUps.push(m.method);
         if (m.method === 'tools/call') toolCalled = true;
@@ -99,6 +102,7 @@ export function classifyNegotiation(runDir: string, forcedReply?: string): Negot
         if (result && typeof result.protocolVersion === 'string') {
           step.version = result.protocolVersion;
           lastInitializeResult = result.protocolVersion;
+          continued = false;
         }
         if (result && Array.isArray(result.supportedVersions)) step.supportedVersions = result.supportedVersions.map(String);
         handshake.push(step);
@@ -110,7 +114,8 @@ export function classifyNegotiation(runDir: string, forcedReply?: string): Negot
   if (requestMetaVersions.length > 1) notes.push('more than one per-request _meta protocol version after the handshake');
   if (headerVersions.length > 1) notes.push('more than one MCP-Protocol-Version header value after the handshake');
 
-  const negotiatedRevision = requestMetaVersions[requestMetaVersions.length - 1] ?? lastInitializeResult;
+  // A reply the client never acted on is the server's answer, not a negotiated revision.
+  const negotiatedRevision = requestMetaVersions[requestMetaVersions.length - 1] ?? (continued ? lastInitializeResult : undefined);
   return {
     type: 'protocol.negotiation',
     ...(forcedReply ? { forcedReply } : {}),
