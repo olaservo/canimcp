@@ -31,6 +31,10 @@ export default {
   // With mcp_skills on, opencode registers a server's skills as <server>:<name> after it connects, which can be
   // after the first model request.
   opencode: { config: 'codemode-off', timeoutMs: 60000, script: { skill: { tool: 'skill', id: 'probe:pdf-processing', delayMs: 3000 } } },
+  // Kilo Code and OpenClaw run in the releases image (docker/Dockerfile.releases). Both offer a small MCP
+  // inventory to the model directly by default, OpenClaw as probe__<tool>.
+  kilocode: { timeoutMs: 60000 },
+  openclaw: { timeoutMs: 90000 },
   // The TypeScript SDK client with a minimal agent loop, as a control for the bridge (hosts/sdk-host).
   'sdk-host': {},
 };

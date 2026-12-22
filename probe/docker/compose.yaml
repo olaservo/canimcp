@@ -14,7 +14,19 @@ services:
     network_mode: none
     volumes:
       - ../runs:/canimcp/probe/runs
-  # conformance/run.mjs in the same image. The scenario servers listen on loopback beside the client.
+  # The clients installed from a published release (Dockerfile.releases): Kilo Code, OpenClaw,
+  # opencode from npm, Hermes Agent and fast-agent. For conformance, override the entrypoint.
+  # docker compose -f probe/docker/compose.yaml run --rm releases --client openclaw --set core
+  releases:
+    image: canimcp-probe:releases
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.releases
+    network_mode: none
+    volumes:
+      - ../runs:/canimcp/probe/runs
+      - ../conformance/results:/canimcp/probe/conformance/results
+  # conformance/run.mjs in the canimcp-probe:local image. The scenario servers listen on loopback beside the client.
   conformance:
     image: canimcp-probe:local
     network_mode: none

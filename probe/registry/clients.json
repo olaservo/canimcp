@@ -135,9 +135,11 @@
       "repo": "https://github.com/openclaw/openclaw",
       "source": "openclaw",
       "language": "typescript",
-      "sdk": "@modelcontextprotocol/sdk",
+      "sdk": "@modelcontextprotocol/client 2.4.0",
       "drive": "cli",
-      "registryId": "openclaw"
+      "registryId": "openclaw",
+      "adapter": "hosts/openclaw",
+      "notes": "openclaw agent exec with a pinned config: a custom openai-completions provider and one server under mcp.servers (the agent bundle surface). Installed from npm in the releases image. Tool Search is the default route; tool-search-off and apps-enabled configs cover the direct path and the mcp.apps.enabled capabilities."
     },
     "pi": {
       "title": "pi",
@@ -175,8 +177,11 @@
       "repo": "https://github.com/Kilo-Org/kilocode",
       "source": "kilocode",
       "language": "typescript",
-      "drive": "gui",
-      "notes": "VS Code extension; a CLI exists and may be drivable."
+      "sdk": "@modelcontextprotocol/sdk 1.32.1, patched (patches/@modelcontextprotocol%2Fsdk@1.32.1.patch)",
+      "drive": "cli",
+      "registryId": "kilocode",
+      "adapter": "hosts/kilocode",
+      "notes": "kilo run (npm @kilocode/cli) with a custom OpenAI-compatible provider. The VS Code and JetBrains extensions spawn the same CLI as kilo serve. Direct MCP tools are the default; the code-mode config covers experimental.code_mode."
     },
     "librechat": {
       "title": "LibreChat",

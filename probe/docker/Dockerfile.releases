@@ -1,0 +1,67 @@
+# syntax=docker/dockerfile:1.7
+# Linux image for clients the probe installs from a published release, with nothing compiled:
+# Kilo Code, OpenClaw and opencode from npm, fast-agent from PyPI, and Hermes Agent from its
+# release tag with its own lockfile. Build context is probe/ (compose service `releases`).
+# Each client is its own stage, so BuildKit installs them side by side.
+
+ARG NODE_IMAGE=node:24-trixie-slim
+
+FROM ${NODE_IMAGE} AS kilocode
+WORKDIR /canimcp/probe/hosts/kilocode
+COPY hosts/kilocode/package.json hosts/kilocode/package-lock.json ./
+# The adapter runs the platform package's binary, so the postinstall is not needed.
+RUN npm ci --ignore-scripts
+
+FROM ${NODE_IMAGE} AS openclaw
+WORKDIR /canimcp/probe/hosts/openclaw
+COPY hosts/openclaw/package.json hosts/openclaw/package-lock.json ./
+RUN npm ci
+
+FROM ${NODE_IMAGE} AS opencode
+ARG OPENCODE_VERSION=2.6.7
+WORKDIR /canimcp/probe/hosts/opencode
+COPY hosts/opencode/package.json hosts/opencode/package-lock.json ./
+RUN npm ci --ignore-scripts && npm install --no-save "@opencode/cli@$OPENCODE_VERSION"
+
+FROM ${NODE_IMAGE} AS python
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /usr/local/bin/uv
+ENV UV_PYTHON_INSTALL_DIR=/opt/python UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1
+
+FROM python AS hermes
+ARG HERMES_TAG=v1.0.8
+RUN git clone -q --depth 1 --branch "$HERMES_TAG" https://github.com/NousResearch/hermes-agent.git /opt/hermes-agent
+# The venv sits where the adapter looks for it; uv.lock at the tag decides every version.
+ENV UV_PROJECT_ENVIRONMENT=/canimcp/probe/hosts/hermes-agent/.venv
+RUN cd /opt/hermes-agent && uv sync --frozen --no-dev --extra mcp
+
+FROM python AS fast-agent
+ARG FAST_AGENT_VERSION=0.11.0
+RUN uv venv --python 3.14 /canimcp/probe/hosts/fast-agent/.venv \
+    && uv pip install --python /canimcp/probe/hosts/fast-agent/.venv/bin/python "fast-agent-mcp==$FAST_AGENT_VERSION"
+
+FROM ${NODE_IMAGE}
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /canimcp/probe
+RUN chown node:node /canimcp/probe
+USER node
+COPY --chown=node package.json package-lock.json ./
+RUN npm ci
+COPY --chown=node conformance/package.json conformance/package-lock.json conformance/
+RUN cd conformance && npm ci
+COPY --chown=node --from=kilocode /canimcp/probe/hosts/kilocode hosts/kilocode
+COPY --chown=node --from=openclaw /canimcp/probe/hosts/openclaw hosts/openclaw
+COPY --chown=node --from=opencode /canimcp/probe/hosts/opencode hosts/opencode
+COPY --chown=node --from=hermes /opt/python /opt/python
+COPY --chown=node --from=hermes /opt/hermes-agent /opt/hermes-agent
+COPY --chown=node --from=hermes /canimcp/probe/hosts/hermes-agent/.venv hosts/hermes-agent/.venv
+COPY --chown=node --from=fast-agent /opt/python /opt/python
+COPY --chown=node --from=fast-agent /canimcp/probe/hosts/fast-agent/.venv hosts/fast-agent/.venv
+COPY --chown=node . .
+RUN npm run build && mkdir -p runs
+
+# Scratch goes to /tmp/canimcp-probe, outside HOME (lib/operator-guard.ts).
+ENV NO_COLOR=1
+ENTRYPOINT ["node", "dist/runner.js"]

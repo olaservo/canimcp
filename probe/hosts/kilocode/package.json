@@ -1,0 +1,9 @@
+{
+  "name": "canimcp-probe-host-kilocode",
+  "private": true,
+  "type": "module",
+  "description": "The Kilo CLI from npm. @kilocode/cli 7.10.0 is tag v7.10.0 (e615748f, 2026-12-18). The records of 2026-11-27 are 7.8.40, tag v7.8.40 (c0b44ac0b6). The adapter runs the platform package's native binary, so the postinstall is not needed. A bin/kilo(.exe) built from source wins when present (PROBE_KILOCODE_BIN overrides both).",
+  "dependencies": {
+    "@kilocode/cli": "7.10.0"
+  }
+}
