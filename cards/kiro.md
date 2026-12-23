@@ -1,6 +1,6 @@
 # Kiro
 
-AWS's coding agent: the Kiro IDE, the Kiro CLI, Kiro Web and Kiro Mobile on one agent. Closed source, so nothing here is a read. Every row is what Kiro's own documentation and the MCP docs extension matrix say, read on 2026-12-18. Kiro's docs name no protocol revision that Kiro negotiates. They link the 2025-06-18 specification, which is the only revision listed here, and the IDE 1.0.395 changelog of 2026-08-27 says it added the latest MCP protocol revision without naming it. Neither Apify's list nor the Hugging Face telemetry has a record for Kiro, so no wire name is known.
+AWS's coding agent: the Kiro IDE, the Kiro CLI, Kiro Web and Kiro Mobile on one agent. Closed source, so nothing here is a read. Every row is what Kiro's own documentation and the MCP docs extension matrix say, read on 2026-12-18. Kiro's docs name no protocol revision that Kiro negotiates. 2025-06-18 is listed because the docs link that specification. 2026-07-28 is listed because the IDE 1.0.395 changelog of 2026-08-27 (https://kiro.dev/changelog/ide/1-0-395/) says it "adds support for the latest MCP protocol revision", and 2026-07-28 was the latest on that date. The changelog covers the IDE only. Neither Apify's list nor the Hugging Face telemetry has a record for Kiro, so no wire name is known.
 
 ## At a glance
 
@@ -14,8 +14,8 @@ AWS's coding agent: the Kiro IDE, the Kiro CLI, Kiro Web and Kiro Mobile on one 
 | Licence | closed source |
 | Home | <https://kiro.dev> |
 | Wire names | not recorded |
-| Speaks | `2025-06-18` |
-| Rows describe | `2025-06-18`, the newest revision it speaks |
+| Speaks | `2025-06-18`, `2026-07-28` |
+| Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
 | Last read | 2026-12-18 |
 
 ## Capabilities
