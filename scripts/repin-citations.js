@@ -48,6 +48,12 @@ const cloneFor = (source) => {
   if (!heads.has(c.name)) heads.set(c.name, git(c.dir, 'rev-parse', 'HEAD').trim());
   return { ...c, head: heads.get(c.name) };
 };
+const commitCache = new Map();
+const resolveCommit = (clone, commit) => {
+  const key = `${clone.name}:${commit}`;
+  if (!commitCache.has(key)) commitCache.set(key, tryGit(clone.dir, 'rev-parse', '--verify', `${commit}^{commit}`)?.trim());
+  return commitCache.get(key);
+};
 const fileCache = new Map();
 const fileAt = (clone, commit, path) => {
   const key = `${clone.name}:${commit}:${path}`;
@@ -74,7 +80,7 @@ function diffTexts(a, b, label) {
 
 /** {path} when the cited code is unchanged at HEAD, else {reason, diff}. */
 function check(clone, commit, cited) {
-  const full = tryGit(clone.dir, 'rev-parse', '--verify', `${commit}^{commit}`)?.trim();
+  const full = resolveCommit(clone, commit);
   if (!full) return { reason: `commit ${commit} is not in the clone` };
   const i = cited.indexOf(':');
   const file = i === -1 ? cited : cited.slice(0, i);
