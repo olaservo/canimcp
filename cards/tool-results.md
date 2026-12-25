@@ -406,7 +406,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### Codex CLI
 
-136 records, version `0.174.0-alpha.7`, registry entry [openai-codex](openai-codex.md). Overlay `data/verified/codex.json`.
+136 records, versions `0.174.0-alpha.7`, `0.180.0`, registry entry [openai-codex](openai-codex.md). Overlay `data/verified/codex.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -839,7 +839,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### goose
 
-170 records, versions `1.61.0`, `1.62.0`, registry entry [goose](goose.md). Overlay `data/verified/goose.json`.
+170 records, versions `1.61.0`, `1.62.0`, `1.64.0`, registry entry [goose](goose.md). Overlay `data/verified/goose.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|

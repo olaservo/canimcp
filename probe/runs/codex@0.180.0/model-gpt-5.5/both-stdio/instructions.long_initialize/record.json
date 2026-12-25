@@ -1,0 +1,67 @@
+{
+  "client": "codex",
+  "capability": "instructions",
+  "scenario": "instructions.long_initialize",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-06-18",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "instructions.long_initialize",
+    "clientVersion": "0.180.0",
+    "config": "model-gpt-5.5",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/instructions.long_initialize",
+    "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+    "observation": {
+      "type": "instructions",
+      "variant": "long",
+      "asked": [
+        "server/discover",
+        "initialize"
+      ],
+      "sentIn": [
+        "initialize"
+      ],
+      "sentChars": 10019,
+      "reachedModel": true,
+      "placements": [
+        {
+          "where": "developer",
+          "path": "input.1.content.2.text",
+          "source": "initialize",
+          "lastMarkerAt": 0,
+          "complete": false,
+          "firstRequest": 1,
+          "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+          "after": "- message_user: Ask the user questions.\n- multi_agent_v1: Tools for spawning and managing sub-agents.\n</tools>"
+        },
+        {
+          "where": "tool-result",
+          "path": "input.5.tools.0.description",
+          "source": "initialize",
+          "lastMarkerAt": 9900,
+          "complete": true,
+          "firstRequest": 2,
+          "before": "",
+          "after": ""
+        }
+      ],
+      "modelRequests": 3,
+      "requestsWithText": 3,
+      "toolCalled": true,
+      "negotiatedRevision": "2025-06-18",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 10470,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

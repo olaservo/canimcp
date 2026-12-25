@@ -4,9 +4,1363 @@
   "registryId": "openai-codex",
   "title": "Codex CLI",
   "versions": [
-    "0.174.0-alpha.7"
+    "0.174.0-alpha.7",
+    "0.180.0"
   ],
   "capabilities": {
+    "instructions": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "0.180.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/default/both-stdio/instructions.long",
+          "note": "sent in the server/discover result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10634,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "0.180.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/default/both-http/instructions.long",
+          "note": "sent in the initialize result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10624,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "0.180.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/mcp-2026-07-28/both-stdio/instructions.long",
+          "note": "sent in the server/discover result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10507,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "0.180.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/mcp-2026-07-28/both-http/instructions.long",
+          "note": "sent in the server/discover result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10273,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-5.5",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/instructions.long",
+          "note": "sent in the server/discover result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.1.content.2.text",
+                "source": "server/discover",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n- multi_agent_v1: Tools for spawning and managing sub-agents.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.5.tools.0.description",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10403,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-5.5",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-http/instructions.long",
+          "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.1.content.2.text",
+                "source": "initialize",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n- multi_agent_v1: Tools for spawning and managing sub-agents.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.5.tools.0.description",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10294,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-6.3-astra",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/instructions.long",
+          "note": "sent in the server/discover result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.2.content.2.text",
+                "source": "server/discover",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.8.output.1.text",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "{\"name\":\"mcp__probe__probe_summary_and_data\",\"description\":\"Lists open issues. Returns a short summary and the full data.\\n\\n",
+                "after": "\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { mcp__probe__probe_summary_and_data(args: {}): Promise<CallToolResult>; };\\n```\"}"
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10567,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-6.3-astra",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/instructions.long",
+          "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.2.content.2.text",
+                "source": "initialize",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.8.output.1.text",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "{\"name\":\"mcp__probe__probe_summary_and_data\",\"description\":\"Lists open issues. Returns a short summary and the full data.\\n\\n",
+                "after": "\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { mcp__probe__probe_summary_and_data(args: {}): Promise<CallToolResult>; };\\n```\"}"
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10295,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "0.180.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/default/both-stdio/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10422,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "0.180.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/default/both-http/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10294,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "0.180.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/mcp-2026-07-28/both-stdio/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10607,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "0.180.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/mcp-2026-07-28/both-http/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10435,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-5.5",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.1.content.2.text",
+                "source": "initialize",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n- multi_agent_v1: Tools for spawning and managing sub-agents.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.5.tools.0.description",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10470,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-5.5",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-http/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.1.content.2.text",
+                "source": "initialize",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n- multi_agent_v1: Tools for spawning and managing sub-agents.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.5.tools.0.description",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10369,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-6.3-astra",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.2.content.2.text",
+                "source": "initialize",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.8.output.1.text",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "{\"name\":\"mcp__probe__probe_summary_and_data\",\"description\":\"Lists open issues. Returns a short summary and the full data.\\n\\n",
+                "after": "\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { mcp__probe__probe_summary_and_data(args: {}): Promise<CallToolResult>; };\\n```\"}"
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10518,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-6.3-astra",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.2.content.2.text",
+                "source": "initialize",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.8.output.1.text",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "{\"name\":\"mcp__probe__probe_summary_and_data\",\"description\":\"Lists open issues. Returns a short summary and the full data.\\n\\n",
+                "after": "\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { mcp__probe__probe_summary_and_data(args: {}): Promise<CallToolResult>; };\\n```\"}"
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10281,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "0.180.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/default/both-stdio/instructions.short",
+          "note": "sent in the server/discover result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10712,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "0.180.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/default/both-http/instructions.short",
+          "note": "sent in the initialize result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "initialize",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10423,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "0.180.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/mcp-2026-07-28/both-stdio/instructions.short",
+          "note": "sent in the server/discover result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10413,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "0.180.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/mcp-2026-07-28/both-http/instructions.short",
+          "note": "sent in the server/discover result; reached the model in a tool definition, complete; 2 of 2 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "tool-definition",
+                "path": "tools.9.description",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 1,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 2,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10384,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-5.5",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/instructions.short",
+          "note": "sent in the server/discover result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.1.content.2.text",
+                "source": "server/discover",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n- multi_agent_v1: Tools for spawning and managing sub-agents.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.5.tools.0.description",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10511,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-5.5",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-http/instructions.short",
+          "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.1.content.2.text",
+                "source": "initialize",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n- multi_agent_v1: Tools for spawning and managing sub-agents.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.5.tools.0.description",
+                "source": "initialize",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10270,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-6.3-astra",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/instructions.short",
+          "note": "sent in the server/discover result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.2.content.2.text",
+                "source": "server/discover",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.8.output.1.text",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "{\"name\":\"mcp__probe__probe_summary_and_data\",\"description\":\"Lists open issues. Returns a short summary and the full data.\\n\\n",
+                "after": "\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { mcp__probe__probe_summary_and_data(args: {}): Promise<CallToolResult>; };\\n```\"}"
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10479,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-6.3-astra",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/instructions.short",
+          "note": "sent in the initialize result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "developer",
+                "path": "input.2.content.2.text",
+                "source": "initialize",
+                "lastMarkerAt": 0,
+                "complete": false,
+                "firstRequest": 1,
+                "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+                "after": "- message_user: Ask the user questions.\n</tools>"
+              },
+              {
+                "where": "tool-result",
+                "path": "input.8.output.1.text",
+                "source": "initialize",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "{\"name\":\"mcp__probe__probe_summary_and_data\",\"description\":\"Lists open issues. Returns a short summary and the full data.\\n\\n",
+                "after": "\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { mcp__probe__probe_summary_and_data(args: {}): Promise<CallToolResult>; };\\n```\"}"
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 3,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-06-18",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10441,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        }
+      ]
+    },
     "protocol.initializeHandshake": {
       "evidence": [
         {

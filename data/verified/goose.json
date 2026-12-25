@@ -5,9 +5,944 @@
   "title": "goose",
   "versions": [
     "1.61.0",
-    "1.62.0"
+    "1.62.0",
+    "1.64.0"
   ],
   "capabilities": {
+    "instructions": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "1.64.0",
+          "config": "anthropic",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/anthropic/both-stdio/instructions.long",
+          "note": "sent in the server/discover result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "system.0.text",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "ete tasks.\n\nBecause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## probe\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 515,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "1.64.0",
+          "config": "anthropic",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/anthropic/both-http/instructions.long",
+          "note": "sent in the server/discover result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "system.0.text",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "cause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## 127_0_0_1_43643_mcp\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 483,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "1.64.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/code-mode/both-stdio/instructions.long",
+          "note": "sent in the server/discover result; did not reach the model",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": false,
+            "placements": [],
+            "modelRequests": 4,
+            "requestsWithText": 0,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 601,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "1.64.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/code-mode/both-http/instructions.long",
+          "note": "sent in the server/discover result; did not reach the model",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": false,
+            "placements": [],
+            "modelRequests": 4,
+            "requestsWithText": 0,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 374,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "1.64.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/default/both-stdio/instructions.long",
+          "note": "sent in the server/discover result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "messages.0.content",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "ete tasks.\n\nBecause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## probe\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 722,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long",
+          "clientVersion": "1.64.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/default/both-http/instructions.long",
+          "note": "sent in the server/discover result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "messages.0.content",
+                "source": "server/discover",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "cause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## 127_0_0_1_37639_mcp\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 452,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "1.64.0",
+          "config": "anthropic",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/anthropic/both-stdio/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "system.0.text",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "ete tasks.\n\nBecause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## probe\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 793,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "1.64.0",
+          "config": "anthropic",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/anthropic/both-http/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "system.0.text",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "cause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## 127_0_0_1_41055_mcp\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 470,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "1.64.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/code-mode/both-stdio/instructions.long_initialize",
+          "note": "sent in the initialize result; did not reach the model",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": false,
+            "placements": [],
+            "modelRequests": 4,
+            "requestsWithText": 0,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 532,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "1.64.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/code-mode/both-http/instructions.long_initialize",
+          "note": "sent in the initialize result; did not reach the model",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": false,
+            "placements": [],
+            "modelRequests": 4,
+            "requestsWithText": 0,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 452,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "1.64.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/default/both-stdio/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "messages.0.content",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "ete tasks.\n\nBecause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## probe\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 931,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.long_initialize",
+          "clientVersion": "1.64.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/default/both-http/instructions.long_initialize",
+          "note": "sent in the initialize result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "long",
+            "asked": [
+              "server/discover",
+              "initialize"
+            ],
+            "sentIn": [
+              "initialize"
+            ],
+            "sentChars": 10019,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "messages.0.content",
+                "source": "initialize",
+                "lastMarkerAt": 9900,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "cause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## 127_0_0_1_43815_mcp\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 396,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "1.64.0",
+          "config": "anthropic",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/anthropic/both-stdio/instructions.short",
+          "note": "sent in the server/discover result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "system.0.text",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "ete tasks.\n\nBecause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## probe\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 638,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "1.64.0",
+          "config": "anthropic",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/anthropic/both-http/instructions.short",
+          "note": "sent in the server/discover result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "system.0.text",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "cause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## 127_0_0_1_40843_mcp\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 378,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "1.64.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/code-mode/both-stdio/instructions.short",
+          "note": "sent in the server/discover result; did not reach the model",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": false,
+            "placements": [],
+            "modelRequests": 4,
+            "requestsWithText": 0,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 661,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "1.64.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/code-mode/both-http/instructions.short",
+          "note": "sent in the server/discover result; did not reach the model",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": false,
+            "placements": [],
+            "modelRequests": 4,
+            "requestsWithText": 0,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 596,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "1.64.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/default/both-stdio/instructions.short",
+          "note": "sent in the server/discover result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "messages.0.content",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "ete tasks.\n\nBecause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## probe\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 795,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "instructions.short",
+          "clientVersion": "1.64.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/default/both-http/instructions.short",
+          "note": "sent in the server/discover result; reached the model in the system prompt, complete; 2 of 3 model requests",
+          "observation": {
+            "type": "instructions",
+            "variant": "short",
+            "asked": [
+              "server/discover"
+            ],
+            "sentIn": [
+              "server/discover"
+            ],
+            "sentChars": 219,
+            "reachedModel": true,
+            "placements": [
+              {
+                "where": "system",
+                "path": "messages.0.content",
+                "source": "server/discover",
+                "lastMarkerAt": 100,
+                "complete": true,
+                "firstRequest": 2,
+                "before": "cause you dynamically load extensions, your conversation history may refer to interactions with extensions that are not currently active. The currently active extensions are below. Each of these extensions provides tools that are in your tool specification.\n\n## 127_0_0_1_40571_mcp\n\n### Instructions\n",
+                "after": ""
+              }
+            ],
+            "modelRequests": 3,
+            "requestsWithText": 2,
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 642,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        }
+      ]
+    },
     "protocol.initializeHandshake": {
       "evidence": [
         {

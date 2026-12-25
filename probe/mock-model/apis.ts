@@ -1,6 +1,9 @@
 // Wire shapes for the four provider APIs, streaming and not.
 import type { Decision } from './script.js';
 
+/** What every API can express. The item form is for Responses only. */
+export type CommonDecision = Exclude<Decision, { type: 'item' }>;
+
 export interface Reply {
   headers: Record<string, string>;
   text: string;
@@ -19,7 +22,7 @@ function sse(events: Array<{ event?: string; data: unknown }>, done: boolean): R
 
 // ------------------------------------------------------------ Chat Completions
 
-export function chatResponse(d: Decision, model: string, stream: boolean): Reply {
+export function chatResponse(d: CommonDecision, model: string, stream: boolean): Reply {
   const id = 'chatcmpl-probe';
   const created = Math.floor(Date.now() / 1000);
   if (!stream) {
@@ -55,8 +58,10 @@ export function chatResponse(d: Decision, model: string, stream: boolean): Reply
 
 export function responsesResponse(d: Decision, model: string, stream: boolean, request: Record<string, unknown>): Reply {
   const id = 'resp_probe';
-  const item =
-    d.type === 'call'
+  const item: Record<string, unknown> =
+    d.type === 'item'
+      ? { status: 'completed', call_id: d.callId, ...d.item }
+      : d.type === 'call'
       ? { id: 'fc_probe', type: 'function_call', status: 'completed', call_id: d.callId, name: d.tool, ...(d.namespace ? { namespace: d.namespace } : {}), arguments: JSON.stringify(d.args) }
       : { id: 'msg_probe', type: 'message', status: 'completed', role: 'assistant', content: [{ type: 'output_text', text: d.text, annotations: [] }] };
   const response = {
@@ -72,12 +77,12 @@ export function responsesResponse(d: Decision, model: string, stream: boolean, r
   if (!stream) return { headers: JSON_HEADERS, text: JSON.stringify(response), logged: response };
   const events: Array<{ event: string; data: unknown }> = [
     { event: 'response.created', data: { type: 'response.created', sequence_number: 0, response: { ...response, status: 'in_progress', output: [] } } },
-    { event: 'response.output_item.added', data: { type: 'response.output_item.added', sequence_number: 1, output_index: 0, item: { ...item, status: 'in_progress', ...(d.type === 'call' ? { arguments: '' } : { content: [] }) } } },
+    { event: 'response.output_item.added', data: { type: 'response.output_item.added', sequence_number: 1, output_index: 0, item: { ...item, status: 'in_progress', ...(d.type === 'call' ? { arguments: '' } : d.type === 'text' ? { content: [] } : {}) } } },
   ];
   if (d.type === 'call') {
     events.push({ event: 'response.function_call_arguments.delta', data: { type: 'response.function_call_arguments.delta', sequence_number: 2, output_index: 0, item_id: 'fc_probe', delta: JSON.stringify(d.args) } });
     events.push({ event: 'response.function_call_arguments.done', data: { type: 'response.function_call_arguments.done', sequence_number: 3, output_index: 0, item_id: 'fc_probe', arguments: JSON.stringify(d.args) } });
-  } else {
+  } else if (d.type === 'text') {
     events.push({ event: 'response.output_text.delta', data: { type: 'response.output_text.delta', sequence_number: 2, output_index: 0, content_index: 0, item_id: 'msg_probe', delta: d.text } });
     events.push({ event: 'response.output_text.done', data: { type: 'response.output_text.done', sequence_number: 3, output_index: 0, content_index: 0, item_id: 'msg_probe', text: d.text } });
   }
@@ -88,7 +93,7 @@ export function responsesResponse(d: Decision, model: string, stream: boolean, r
 
 // ---------------------------------------------------------- Anthropic Messages
 
-export function anthropicResponse(d: Decision, model: string, stream: boolean): Reply {
+export function anthropicResponse(d: CommonDecision, model: string, stream: boolean): Reply {
   const id = 'msg_probe';
   const block = d.type === 'call' ? { type: 'tool_use', id: d.callId, name: d.tool, input: d.args } : { type: 'text', text: d.text };
   const message = {
@@ -120,7 +125,7 @@ export function anthropicResponse(d: Decision, model: string, stream: boolean): 
 
 // ---------------------------------------------------------- Gemini generateContent
 
-export function geminiResponse(d: Decision, model: string, stream: boolean): Reply {
+export function geminiResponse(d: CommonDecision, model: string, stream: boolean): Reply {
   // The Gemini API echoes a functionCall id back in functionResponse.id, so the call id survives the round trip.
   const part = d.type === 'call' ? { functionCall: { id: d.callId, name: d.tool, args: d.args } } : { text: d.text };
   const body = {

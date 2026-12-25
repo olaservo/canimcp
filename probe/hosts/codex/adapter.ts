@@ -38,6 +38,17 @@ const adapter: HostAdapter = {
       description: 'CODEX_MCP_PROTOCOL_VERSION = "2026-07-28" in the stdio server\'s env table with the feature flag off. Stdio only; over HTTP it is the same as default. In the 0.174.0-alpha.7 captures its stdio handshake is the same as under default.',
       modelApi: 'responses',
     },
+    // gpt-probe is not in Codex's model catalog, so the configs above get its fallback metadata, which lists MCP tools directly.
+    {
+      name: 'model-gpt-5.5', kind: 'setting',
+      description: 'model = "gpt-5.5", sent to the mock. Codex reads the model\'s catalog entry: MCP tools are deferred and found through the tool_search tool.',
+      modelApi: 'responses',
+    },
+    {
+      name: 'model-gpt-6.3-astra', kind: 'setting',
+      description: 'model = "gpt-6.3-astra", sent to the mock. The catalog entry sets code_mode_only, as for most of Codex\'s models: MCP tools are deferred and reached from JavaScript in the exec tool.',
+      modelApi: 'responses',
+    },
     // No Chat Completions config: at 0.169.0-alpha.3 `wire_api = "chat"` fails config loading
     // ("no longer supported", openai/codex discussion 7782). Codex speaks the Responses API only.
   ],
@@ -60,7 +71,7 @@ const adapter: HostAdapter = {
     const flagOn = ctx.config.name === 'mcp-2026-07-28' || ctx.config.name === 'mcp-2026-07-28-stdio-opt-in';
     const stdioOptIn = ctx.transport === 'stdio' && (ctx.config.name === 'mcp-2026-07-28-stdio-opt-in' || ctx.config.name === 'stdio-opt-in-no-flag');
     const config = [
-      'model = "gpt-probe"',
+      `model = ${tomlString(ctx.config.name.startsWith('model-') ? ctx.config.name.slice('model-'.length) : 'gpt-probe')}`,
       'model_provider = "probe"',
       'approval_policy = "never"',
       'sandbox_mode = "danger-full-access"',

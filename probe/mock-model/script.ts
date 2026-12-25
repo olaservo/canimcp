@@ -6,6 +6,8 @@ import type { OfferedTool, ToolResultSeen } from './server.js';
 
 export type Decision =
   | { type: 'call'; tool: string; args: Record<string, unknown>; callId: string; namespace?: string; delayMs?: number }
+  /** Responses API only: an output item the function_call shape does not cover, such as custom_tool_call or tool_search_call. */
+  | { type: 'item'; item: Record<string, unknown>; callId: string; delayMs?: number }
   | { type: 'text'; text: string; delayMs?: number };
 
 export interface ScriptContext {

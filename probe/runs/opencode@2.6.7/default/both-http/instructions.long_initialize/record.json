@@ -1,0 +1,57 @@
+{
+  "client": "opencode",
+  "capability": "instructions",
+  "scenario": "instructions.long_initialize",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "instructions.long_initialize",
+    "clientVersion": "2.6.7",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/opencode@2.6.7/default/both-http/instructions.long_initialize",
+    "note": "sent in the initialize result; reached the model in the system prompt, complete; 2 of 2 model requests",
+    "observation": {
+      "type": "instructions",
+      "variant": "long",
+      "asked": [
+        "server/discover",
+        "initialize"
+      ],
+      "sentIn": [
+        "initialize"
+      ],
+      "sentChars": 10019,
+      "reachedModel": true,
+      "placements": [
+        {
+          "where": "system",
+          "path": "messages.0.content",
+          "source": "initialize",
+          "lastMarkerAt": 9900,
+          "complete": true,
+          "firstRequest": 1,
+          "before": "mise<{\n    directory: string,\n    removed: boolean,\n  }> // Remove a worktree. The repository location selects configuration; directory identifies the worktree to remove.\n- probe\n\n<mcp_instructions>\n  <server name=\"probe\">\n    Use tools from this server through `execute` under `tools[\"probe\"]`.\n    ",
+          "after": "\n  </server>\n</mcp_instructions>\n\nSkills provide specialized instructions and workflows for specific tasks.\nUse the skill tool to load a skill when a task matches its description.\nThe user may also in"
+        }
+      ],
+      "modelRequests": 2,
+      "requestsWithText": 2,
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1404,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}
