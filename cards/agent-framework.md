@@ -73,7 +73,7 @@ Microsoft's agent framework, one repository with a Python binding and a .NET bin
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ○ unsupported | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, verified | `2026-07-28` |
 | &nbsp;&nbsp;↳ providerManagedMcp | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ openTelemetryTraceContext | ● full | read | `2026-07-28` |
 
@@ -147,7 +147,7 @@ While deferral is on. More than one value means it changes with the model, a set
 - **extensions.io.modelcontextprotocol/events.push** — events/stream is never sent and notifications/events/* has no handler.
 - **extensions.io.modelcontextprotocol/events.webhook** — events/subscribe is never sent.
 - **bonusFeatures.modelInitiatedResourceRead** — MCPTool gives the model no resource tool and never calls resources/read. When MCPSkillsSource is configured the skills provider can read a skill's files from the server, which covers skill resources only.
-- **bonusFeatures.deferredToolLoading** — Python only. use_progressive_disclosure is off by default and marked experimental. When on, the model sees list_mcp_tools, load_tool and unload_tool plus any always_load tools, and a tool joins the live list when the model loads it. There is no search, and list_mcp_tools returns the full schema of every tool. No equivalent was found in the .NET packages.
+- **bonusFeatures.deferredToolLoading** — Python only. use_progressive_disclosure is off by default and marked experimental. When on, the model sees list_mcp_tools, load_tool and unload_tool plus any always_load tools, and a tool joins the live list when the model loads it. There is no search, and list_mcp_tools returns the description and full schema of every tool, so one call to it puts the whole list in the conversation. No equivalent was found in the .NET packages.
 - **bonusFeatures.providerManagedMcp** — get_mcp_tool on the OpenAI, Anthropic, Foundry and Gemini chat clients builds a provider-hosted MCP tool. The provider connects to the server and the framework speaks no MCP to it.
 - **bonusFeatures.openTelemetryTraceContext** — Each tools/call carries the current OpenTelemetry context in request _meta, written by the global propagator. Its keys override caller-supplied keys of the same name, and tools/list _meta overrides both. prompts/get carries none.
 

@@ -59,7 +59,7 @@ Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MC
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2025-11-25` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ sessionReusePerExecution | ● full | read | `2025-11-25` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ◐ partial | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◐ partial | read, verified | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -102,7 +102,7 @@ While deferral is on. More than one value means it changes with the model, a set
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented on the client side. No MCP client sends skills/list or skills/get. The skills extension code in the repo belongs to n8n's MCP server.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. No code in the repo sends events/list, events/poll, events/stream or events/subscribe. The client capabilities are built here.
 - **bonusFeatures.sessionReusePerExecution** — MCP Client Tool v1.4 and registry nodes v1.1 keep one client per execution and node, closed when the execution finishes or is cancelled, on a transport error, or after an idle TTL. Earlier versions connect and close per tool call.
-- **bonusFeatures.deferredToolLoading** — Agents defer the tools of every MCP server. The prompt lists tool names by group, the model reads schemas with find_tools, and call_tool runs a tool. The n8n Assistant does the same. The agents SDK can use Anthropic's or OpenAI's own tool search, but both products set its tool-catalog mode. The MCP Client Tool node, used in workflows, has no such step.
+- **bonusFeatures.deferredToolLoading** — Agents defer the tools of every MCP server. A context message lists tool names by group, the model looks tools up with find_tools, and call_tool runs a tool. find_tools includes schemas when it returns five tools or fewer. The n8n Assistant does the same. The agents SDK can use Anthropic's or OpenAI's own tool search, but both products set its tool-catalog mode. The MCP Client Tool node, used in workflows, has no such step.
 
 ## Verified by the probe
 

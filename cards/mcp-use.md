@@ -62,7 +62,7 @@ Open source MCP framework from mcp-use, Inc. with a TypeScript binding and a Pyt
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ◇ opt-in | read | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ◐ partial | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, verified | `2025-11-25`, `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -90,7 +90,7 @@ While deferral is on. More than one value means it changes with the model, a set
 | Model sees first | nothing |
 | Starts | always |
 | Search run by | client, no search |
-| Found tool called | as an ordinary tool |
+| Found tool called | as an ordinary tool, from a script |
 
 ## What the table flattens
 
@@ -125,7 +125,7 @@ While deferral is on. More than one value means it changes with the model, a set
 - **extensions.io.modelcontextprotocol/events.push** — No code in the repo sends events/stream.
 - **extensions.io.modelcontextprotocol/events.webhook** — subscribeEvent sends events/subscribe with delivery mode webhook, a callback URL and a secret. createWebhookReceiver verifies the signature, answers the verification challenge and drops duplicate deliveries. The application calls both and hosts the callback.
 - **bonusFeatures.modelInitiatedResourceRead** — Each concrete resource listed at initialize becomes its own tool with no arguments. The model cannot read a URI that was not listed, and templates are not exposed.
-- **bonusFeatures.deferredToolLoading** — Set use_server_manager (useServerManager in TypeScript) on MCPAgent. The model starts with tools to list and connect to servers, and gets a server's tools in full once it connects to that server. One server is active at a time. The Python agent also has search_mcp_tools, a semantic search across all servers that needs the mcp-use[search] extra. The TypeScript agent has no search tool.
+- **bonusFeatures.deferredToolLoading** — Set use_server_manager on the Python MCPAgent, or useServerManager on the MCPAgent in the TypeScript package's @mcp-use/agent/langchain entry. The MCPAgent of @mcp-use/agent itself has no such option and declares every tool. The model starts with tools to list and connect to servers, and gets a server's tools in full once it connects to that server. One server is active at a time. The Python agent also has search_mcp_tools, a semantic search across all servers that needs the mcp-use[search] extra and returns names and descriptions, 100 tools by default. The TypeScript server manager has no search tool. Separately, code_mode on the Python MCPClient, or codeMode in TypeScript with the LangChain agent, gives the agent only execute_code and search_tools, and the model calls MCP tools from the code it writes. The probe did not run code mode.
 
 ## Verified by the probe
 

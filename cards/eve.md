@@ -73,7 +73,7 @@ Vercel's TypeScript framework for durable backend agents, authored as files unde
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read ⇧ | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ○ unsupported | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read, verified | `2026-07-28` |
 | &nbsp;&nbsp;↳ protocolEraForcing | ◐ partial | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ traceContextInRequestMeta | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ toolResultAuthChallenge | ● full | read | `2026-07-28` |
@@ -103,7 +103,7 @@ While deferral is on. More than one value means it changes with the model, a set
 | Model sees first | servers |
 | Starts | always |
 | Search run by | client |
-| Found tool called | through a call tool |
+| Found tool called | through a call tool, from a script |
 
 ## What the table flattens
 
@@ -150,7 +150,7 @@ While deferral is on. More than one value means it changes with the model, a set
 - **extensions.io.modelcontextprotocol/tasks** — Not declared, and the SDK has no tasks request.
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented in the client through eve 1.27.0. eve passes no capabilities to createMCPClient, and the SDK's assertCapability throws "Unsupported method" for skills/list, skills/get and resources/directory/read. The skills code in the repo is server side: the MCP channel serves the agent's own skills under the extension when its skills option is set. On main (c79943885, unreleased), skills: true on a connection, off by default, finds a server's skills in eve__search and loads them with eve__skill, using skills/list, skills/get and resources/read when the server declares both the extension and resources. Tool filters and connection approvals do not apply to skill reads.
 - **bonusFeatures.modelInitiatedResourceRead** — eve has no general resource read. On main and not in eve 1.27.0, a connection with skills: true lets the model read files listed in a skill's manifest.
-- **bonusFeatures.deferredToolLoading** — Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call. Since eve 1.11.0 (#7436) a context message names each deferred tool or subagent that a dynamic resolver adds mid-session. It covers authored tools and subagents and no connection tool.
+- **bonusFeatures.deferredToolLoading** — Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call. Since eve 1.11.0 (#7436) a context message names each deferred tool or subagent that a dynamic resolver adds mid-session. It covers authored tools and subagents and no connection tool. An agent that exports workflow({ mode: "execute", tools: true }) can also search and call connection tools from a program the model writes. The probe did not run that mode.
 - **bonusFeatures.protocolEraForcing** — protocolVersionDiscovery: false on a connection skips server/discover and starts with initialize at 2025-11-25. Nothing restricts a connection to 2026-07-28.
 - **bonusFeatures.traceContextInRequestMeta** — eve's fetch wrapper rewrites each JSON-RPC request body to add the active OpenTelemetry trace context to params._meta. The probe's capture of eve 1.0.0-rc.6 shows a traceparent key on server/discover, initialize, notifications/initialized, tools/list and tools/call.
 - **bonusFeatures.toolResultAuthChallenge** — An error result with a non-empty _meta["mcp/www_authenticate"] starts sign-in for the connection. The source comment names the key as the OpenAI Apps SDK convention.

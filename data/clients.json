@@ -10017,6 +10017,7 @@
         "notes": "Add a ToolSearchProcessor to an agent's inputProcessors. The model gets search_tools, a BM25 search, and load_tool. With autoLoad, found tools load at once and load_tool is not offered. MCP tools are covered when passed in the processor's tools option, or with includeResolvedTools, which covers every tool resolved for the request. injectCatalog adds the tools' names and short descriptions to the prompt. Without the processor, every tool is declared.",
         "upfront": [
           "nothing",
+          "tool-names",
           "tool-descriptions"
         ],
         "startsWhen": [
@@ -10036,6 +10037,46 @@
             "date": "2026-12-25",
             "commit": "00b3642f",
             "path": "packages/core/src/processors/processors/tool-search.ts:ToolSearchProcessor,ToolSearchProcessorOptions"
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/mastra@mcp-2.13.2+core-1.91.0/default/both-stdio",
+            "clientVersion": "mcp-2.13.2+core-1.91.0",
+            "config": "default",
+            "note": "No processor. Every tool was declared."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/mastra@mcp-2.13.2+core-1.91.0/tool-search/both-stdio",
+            "clientVersion": "mcp-2.13.2+core-1.91.0",
+            "config": "tool-search",
+            "note": "The first request had search_tools and load_tool and nothing of the server's tools. A search returned five names with descriptions, and load_tool declared the one asked for."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/mastra@mcp-2.13.2+core-1.91.0/tool-search-auto-load/both-stdio",
+            "clientVersion": "mcp-2.13.2+core-1.91.0",
+            "config": "tool-search-auto-load",
+            "note": "autoLoad. The five tools a search found were declared on the next request."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/mastra@mcp-2.13.2+core-1.91.0/tool-search-catalog/both-stdio",
+            "clientVersion": "mcp-2.13.2+core-1.91.0",
+            "config": "tool-search-catalog",
+            "note": "injectCatalog. The system prompt had all 101 names and descriptions. By source, a description over 150 characters is cut."
           }
         ]
       }
@@ -11172,7 +11213,7 @@
       },
       "deferredToolLoading": {
         "status": "full",
-        "notes": "MCP servers are listed in a toolbox menu and their tools stay out of the tool list, so every request sends the same tools. The toolbox tool searches, opens and runs them. Since v0.0.21 a server's line in the menu also carries its tool count and tool names when fx holds its list, in memory or saved from its last list. The probe ran 0.0.16, where capability_search and mcp_select_tool did this job.",
+        "notes": "MCP servers are listed in a toolbox menu and their tools stay out of the tool list, so every request sends the same tools. The toolbox tool searches, opens and runs them. Since v0.0.21 a server's line in the menu also carries its tool count and the first tool names, up to 100 bytes of them and fewer when the menu is over its size limit, when fx holds its list, in memory or saved from its last list. Up to 0.0.16, capability_search and mcp_select_tool did this job.",
         "upfront": [
           "servers",
           "tool-names"
@@ -11228,6 +11269,26 @@
             "date": "2026-12-25",
             "commit": "e4ee33e3",
             "path": "CHANGELOG.md:0.0.17"
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/fx@0.0.21/default/both-stdio",
+            "clientVersion": "0.0.21",
+            "config": "default",
+            "note": "First run, no saved list. The menu had the server's name only. No tool of the server was declared, with 9 tools or 101."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/fx@0.0.21/saved-list/both-stdio",
+            "clientVersion": "0.0.21",
+            "config": "saved-list",
+            "note": "With a saved list. The menu line had the tool count and the first six tool names, with 9 tools and with 101."
           }
         ]
       },
@@ -13294,7 +13355,7 @@
       },
       "deferredToolLoading": {
         "status": "full",
-        "notes": "Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call. Since eve 1.11.0 (#7436) a context message names each deferred tool or subagent that a dynamic resolver adds mid-session. It covers authored tools and subagents and no connection tool.",
+        "notes": "Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call. Since eve 1.11.0 (#7436) a context message names each deferred tool or subagent that a dynamic resolver adds mid-session. It covers authored tools and subagents and no connection tool. An agent that exports workflow({ mode: \"execute\", tools: true }) can also search and call connection tools from a program the model writes. The probe did not run that mode.",
         "upfront": [
           "servers"
         ],
@@ -13305,7 +13366,8 @@
           "client"
         ],
         "calledAs": [
-          "call-tool"
+          "call-tool",
+          "script"
         ],
         "evidence": [
           {
@@ -13365,6 +13427,25 @@
             "date": "2026-12-25",
             "commit": "979f6252",
             "path": "packages/eve/src/protocol/catalog-tools.ts:SEARCH_TOOL_NAME,CALL_TOOL_NAME"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-25",
+            "commit": "9c65db51",
+            "path": "docs/tools/code-mode.mdx",
+            "note": "tools.<name>() and search() in a program reach connection tools."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/eve@1.28.0/default/both-http",
+            "clientVersion": "1.28.0",
+            "config": "default",
+            "note": "Nothing of the server's tools was in the first request, with 9 tools or 101. A search over 101 tools returned ten, each with its description and signature."
           }
         ],
         "research": [
@@ -16639,7 +16720,7 @@
       },
       "deferredToolLoading": {
         "status": "opt-in",
-        "notes": "In the TypeScript and Rust bindings, and opt-in in both. The context manager's deferredToolLoading preset, in typescript/v1.28.0 and v1.29.0 and in rust/v0.1.0, defers tools' input schemas once a model call has 20 tools, until the model loads them. Most models get each deferred tool as its name and description. The SDK's own tools and tools without parameters are sent in full. The count covers every tool in the call, so MCP tools are deferred with the rest. From typescript/v1.30.0 the preset searches with the provider's tool search where the model has one and with a search_tools tool for models that take stubs. Models marked deferredToolLoading unsupported get every tool spec. The Python binding has no such preset. Its opt-in mcp_router tool, recorded under mcpRouterTool, also keeps MCP tools out of the tool list.",
+        "notes": "In the TypeScript and Rust bindings, and opt-in in both. The context manager's deferredToolLoading preset, in typescript/v1.27.0 and later and in rust/v0.1.0, defers tools' input schemas once a model call has 20 tools, until the model loads them. Most models get each deferred tool as its name and description. From typescript/v1.30.0, Claude 4.5 and later through AnthropicModel, and GPT-5.4 and later on OpenAI's own Responses API, get the deferred tools in full, marked defer_loading, with the provider's search tool. For Claude the system prompt also lists them, each with the first sentence of its description, or by name only when that list passes 1% of the context window. The SDK's own tools and tools without parameters are sent in full. The count covers every tool in the call, so MCP tools are deferred with the rest. From typescript/v1.30.0 the preset searches with the provider's tool search where the model has one and with a search_tools tool for models that take stubs. Models marked deferredToolLoading unsupported get every tool spec. The Python binding has no such preset. Its opt-in mcp_router tool, recorded under mcpRouterTool, also keeps MCP tools out of the tool list.",
         "upfront": [
           "tool-names",
           "tool-descriptions"
@@ -16691,6 +16772,35 @@
             "commit": "884089d4",
             "path": "strands-py/src/strands/vended_tools/mcp_router/mcp_router.py",
             "note": "Python binding."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-25",
+            "commit": "884089d4",
+            "path": "strands-ts/src/tools/search-tools.ts:toolListing,LISTING_SHARE",
+            "note": "TypeScript binding. The listing's limit is 1% of the context window, at 4 characters a token."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/strands-ts@1.30.0/typescript-deferred/both-stdio",
+            "clientVersion": "1.30.0",
+            "config": "typescript-deferred",
+            "note": "TypeScript binding, Chat Completions. With 9 tools all were sent in full. With 101, the 100 tools that take parameters were declared by name and description only, and a search_tools call returned the schemas of five."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/strands-ts@1.30.0/typescript-deferred-anthropic/both-stdio",
+            "clientVersion": "1.30.0",
+            "config": "typescript-deferred-anthropic",
+            "note": "TypeScript binding, Messages API, claude-haiku-5-5. With 101 tools, what Strands sends to Claude: the 100 tools that take parameters in full, marked defer_loading, their names and shortened descriptions in the system prompt, and tool_search_tool_bm25. The mock model ran no search."
           }
         ]
       }
@@ -18126,7 +18236,7 @@
       },
       "deferredToolLoading": {
         "status": "opt-in",
-        "notes": "Set tool_search on an Anthropic or OpenAI LLM. crewAI then marks function tools for deferred loading and adds the provider's own search tool. MCP tools reach the LLM as ordinary function tools, so they are deferred with the rest. crewAI still sends every schema to the provider, which keeps it out of the model's context until found. On OpenAI the model still sees each deferred tool's name and description. It needs at least two tools, unless one is marked defer_loading itself on OpenAI, and on OpenAI it works only through the Responses API.",
+        "notes": "Set tool_search on an Anthropic or OpenAI LLM. crewAI then marks function tools for deferred loading and adds the provider's own search tool. MCP tools reach the LLM as ordinary function tools, so they are deferred with the rest. crewAI still sends every schema to the provider, which keeps it out of the model's context until found. On OpenAI the model still sees each deferred tool's name and description. It needs at least two tools, unless one is marked defer_loading itself on OpenAI, and on OpenAI it works only through the Responses API, which is not crewAI's default.",
         "upfront": [
           "nothing",
           "tool-descriptions"
@@ -18188,6 +18298,26 @@
             "commit": "d5bde8b3",
             "path": "lib/crewai/src/crewai/utilities/agent_utils.py:convert_tools_to_openai_schema",
             "note": "All of the agent's tools take the same path to the LLM call."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/crewai@1.15.54/anthropic-tool-search/both-stdio",
+            "clientVersion": "1.15.54",
+            "config": "anthropic-tool-search",
+            "note": "What crewAI sends to Claude: every tool in full, marked defer_loading, and tool_search_tool_bm25. The mock model ran no search."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/crewai@1.15.54/responses-tool-search/both-stdio",
+            "clientVersion": "1.15.54",
+            "config": "responses-tool-search",
+            "note": "What crewAI sends to OpenAI's Responses API: every tool in full, marked defer_loading, and tool_search. The mock model ran no search."
           }
         ]
       }
@@ -22243,7 +22373,7 @@
       },
       "deferredToolLoading": {
         "status": "opt-in",
-        "notes": "Python only. use_progressive_disclosure is off by default and marked experimental. When on, the model sees list_mcp_tools, load_tool and unload_tool plus any always_load tools, and a tool joins the live list when the model loads it. There is no search, and list_mcp_tools returns the full schema of every tool. No equivalent was found in the .NET packages.",
+        "notes": "Python only. use_progressive_disclosure is off by default and marked experimental. When on, the model sees list_mcp_tools, load_tool and unload_tool plus any always_load tools, and a tool joins the live list when the model loads it. There is no search, and list_mcp_tools returns the description and full schema of every tool, so one call to it puts the whole list in the conversation. No equivalent was found in the .NET packages.",
         "upfront": [
           "nothing"
         ],
@@ -22272,6 +22402,26 @@
             "date": "2026-12-25",
             "commit": "7e23e3f1",
             "path": "python/packages/core/agent_framework/_mcp.py:MCPTool._progressive_functions,MCPTool._progressive_loader_tools"
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/agent-framework@1.29.0/default/both-stdio",
+            "clientVersion": "1.29.0",
+            "config": "default",
+            "note": "The setting off. Every tool was declared."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/agent-framework@1.29.0/progressive/both-stdio",
+            "clientVersion": "1.29.0",
+            "config": "progressive",
+            "note": "The first request had the three loader tools and nothing of the server's tools. list_mcp_tools returned all 101 tools with descriptions and schemas."
           }
         ]
       },
@@ -26153,7 +26303,7 @@
       },
       "deferredToolLoading": {
         "status": "partial",
-        "notes": "Agents defer the tools of every MCP server. The prompt lists tool names by group, the model reads schemas with find_tools, and call_tool runs a tool. The n8n Assistant does the same. The agents SDK can use Anthropic's or OpenAI's own tool search, but both products set its tool-catalog mode. The MCP Client Tool node, used in workflows, has no such step.",
+        "notes": "Agents defer the tools of every MCP server. A context message lists tool names by group, the model looks tools up with find_tools, and call_tool runs a tool. find_tools includes schemas when it returns five tools or fewer. The n8n Assistant does the same. The agents SDK can use Anthropic's or OpenAI's own tool search, but both products set its tool-catalog mode. The MCP Client Tool node, used in workflows, has no such step.",
         "upfront": [
           "tool-names"
         ],
@@ -26210,6 +26360,16 @@
             "commit": "016154a4",
             "path": "packages/@n8n/nodes-langchain/nodes/mcp",
             "note": "No match for deferred, toolDeferral or find_tools in the MCP nodes."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/n8n@agents-1.7.4/tool-catalog/both-stdio",
+            "clientVersion": "agents-1.7.4",
+            "config": "tool-catalog",
+            "note": "The @n8n/agents version in n8n 3.7.6, with the settings n8n gives an Agent. The n8n server did not run. A user message had all 101 tool names, and find_tools returned five tools with descriptions and schemas."
           }
         ]
       }
@@ -28335,7 +28495,7 @@
       },
       "deferredToolLoading": {
         "status": "opt-in",
-        "notes": "Set use_server_manager (useServerManager in TypeScript) on MCPAgent. The model starts with tools to list and connect to servers, and gets a server's tools in full once it connects to that server. One server is active at a time. The Python agent also has search_mcp_tools, a semantic search across all servers that needs the mcp-use[search] extra. The TypeScript agent has no search tool.",
+        "notes": "Set use_server_manager on the Python MCPAgent, or useServerManager on the MCPAgent in the TypeScript package's @mcp-use/agent/langchain entry. The MCPAgent of @mcp-use/agent itself has no such option and declares every tool. The model starts with tools to list and connect to servers, and gets a server's tools in full once it connects to that server. One server is active at a time. The Python agent also has search_mcp_tools, a semantic search across all servers that needs the mcp-use[search] extra and returns names and descriptions, 100 tools by default. The TypeScript server manager has no search tool. Separately, code_mode on the Python MCPClient, or codeMode in TypeScript with the LangChain agent, gives the agent only execute_code and search_tools, and the model calls MCP tools from the code it writes. The probe did not run code mode.",
         "upfront": [
           "nothing"
         ],
@@ -28347,7 +28507,8 @@
           "none"
         ],
         "calledAs": [
-          "direct"
+          "direct",
+          "script"
         ],
         "evidence": [
           {
@@ -28382,6 +28543,54 @@
             "date": "2026-12-25",
             "commit": "d514bd71",
             "path": "libraries/typescript/packages/agent/src/managers/server_manager.ts:ServerManager"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mcp-use/mcp-use",
+            "date": "2026-12-25",
+            "commit": "d514bd71",
+            "path": "libraries/python/mcp_use/client/connectors/code_mode.py",
+            "note": "Python code mode: the execute_code and search_tools tools."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mcp-use/mcp-use",
+            "date": "2026-12-25",
+            "commit": "d514bd71",
+            "path": "libraries/typescript/packages/agent/src/agents/mcp_agent_langchain.ts",
+            "note": "TypeScript: useServerManager, and code mode's two tools. src/agents/mcp_agent.ts, the MCPAgent of @mcp-use/agent, has no useServerManager."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/mcp-use@2.0.31/default/both-stdio",
+            "clientVersion": "2.0.31",
+            "config": "default",
+            "note": "TypeScript, MCPAgent of @mcp-use/agent. Every tool was declared."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/mcp-use@2.0.31/langchain-server-manager/both-stdio",
+            "clientVersion": "2.0.31",
+            "config": "langchain-server-manager",
+            "note": "TypeScript, @mcp-use/agent/langchain. The first request had five server tools and nothing of the server's own tools. Connecting to the server declared all 101."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/bf6310528897f0114d75fd8e253ae6cf37966454/probe/runs/mcp-use-py@1.7.1/python-server-manager/both-stdio",
+            "clientVersion": "1.7.1",
+            "config": "python-server-manager",
+            "note": "Python. A search returned 100 of the 101 tools by name and description. Connecting to the server declared all 101."
           }
         ]
       }

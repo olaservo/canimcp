@@ -79,7 +79,7 @@ TypeScript agent framework. Its MCP client is the @mastra/mcp package: MCPClient
 | &nbsp;&nbsp;↳ hostAllowlist | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ traceContextPropagation | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ cachedToolDefinitions | ● full | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, verified | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -111,7 +111,7 @@ While deferral is on. More than one value means it changes with the model, a set
 
 | | |
 |---|---|
-| Model sees first | nothing, names and descriptions |
+| Model sees first | nothing, tool names, names and descriptions |
 | Starts | always |
 | Search run by | client |
 | Found tool called | as an ordinary tool |
