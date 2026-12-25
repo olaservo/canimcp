@@ -27,6 +27,7 @@ import { captureGaps } from './classify/guard.js';
 import { freePort, probePrompt, startService, killTree, ensureDir, slash, type HostAdapter, type Era, type ServerMode, type RunContext } from './lib/hosts.js';
 import { arg, flag } from './lib/capture.js';
 import { scratchRoot, operatorMarkers, findOperatorText } from './lib/operator-guard.js';
+import { withholdClientText } from './lib/withhold.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const probeRoot = resolve(here, '..');
@@ -204,6 +205,8 @@ for (const config of configs) {
       killTree(mock);
       if (httpServer) killTree(httpServer);
     }
+    // Before classifying, so a reclassify from the committed capture gives the same record.
+    if (adapter.withholdClientText) withholdClientText(runDir, ctx.prompt);
     writeFileSync(resolve(runDir, 'client-stdout.txt'), result.stdout);
     writeFileSync(resolve(runDir, 'client-stderr.txt'), result.stderr);
 

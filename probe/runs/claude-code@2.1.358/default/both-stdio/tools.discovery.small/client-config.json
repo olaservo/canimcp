@@ -1,0 +1,28 @@
+{
+  "mcp.json": {
+    "mcpServers": {
+      "probe": {
+        "type": "stdio",
+        "command": "/usr/local/bin/node",
+        "args": [
+          "/canimcp/probe/dist/server/fixture-server.js",
+          "--fixture",
+          "summary_and_data",
+          "--mode",
+          "raw",
+          "--era",
+          "both",
+          "--capture",
+          "/canimcp/probe/runs/claude-code@2.1.358/default/both-stdio/tools.discovery.small",
+          "--discovery",
+          "small",
+          "--transport",
+          "stdio"
+        ]
+      }
+    }
+  },
+  "env": {
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+}

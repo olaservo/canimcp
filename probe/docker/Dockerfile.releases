@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Linux image for clients the probe installs from a published release, with nothing compiled:
-# Codex, pi, Cline, Kilo Code, OpenClaw and opencode from npm, goose from its GitHub release, fast-agent from PyPI, and Hermes Agent from its
+# Claude Code, Codex, pi, Cline, Kilo Code, OpenClaw and opencode from npm, goose from its GitHub release, fast-agent from PyPI, and Hermes Agent from its
 # release tag with its own lockfile. Build context is probe/ (compose service `releases`).
 # Each client is its own stage, so BuildKit installs them side by side.
 
@@ -9,6 +9,12 @@ ARG NODE_IMAGE=node:24-trixie-slim
 FROM ${NODE_IMAGE} AS kilocode
 WORKDIR /canimcp/probe/hosts/kilocode
 COPY hosts/kilocode/package.json hosts/kilocode/package-lock.json ./
+# The adapter runs the platform package's binary, so the postinstall is not needed.
+RUN npm ci --ignore-scripts
+
+FROM ${NODE_IMAGE} AS claude-code
+WORKDIR /canimcp/probe/hosts/claude-code
+COPY hosts/claude-code/package.json hosts/claude-code/package-lock.json ./
 # The adapter runs the platform package's binary, so the postinstall is not needed.
 RUN npm ci --ignore-scripts
 
@@ -83,6 +89,7 @@ COPY --chown=node package.json package-lock.json ./
 RUN npm ci
 COPY --chown=node conformance/package.json conformance/package-lock.json conformance/
 RUN cd conformance && npm ci
+COPY --chown=node --from=claude-code /canimcp/probe/hosts/claude-code hosts/claude-code
 COPY --chown=node --from=codex /canimcp/probe/hosts/codex hosts/codex
 COPY --chown=node --from=pi /canimcp/probe/hosts/pi hosts/pi
 COPY --chown=node --from=cline /canimcp/probe/hosts/cline hosts/cline

@@ -80,6 +80,7 @@ export function classifyDiscovery(runDir: string, variant: DiscoveryVariant): Di
     const body = line.body as Json;
     // Hermes asks a local endpoint about its models first. Only model turns count.
     if (!body.messages && !body.input && !body.contents) continue;
+    if (line.api === 'count_tokens') continue;
     const offered = ((line.offeredTools as Array<string | { name: string }> | undefined) ?? []).map((t) => (typeof t === 'string' ? t : t.name));
     const found = new Map<Placement, Record<ToolPart, Set<string>>>();
     for (const { path, text } of texts(body, [])) {
@@ -95,7 +96,8 @@ export function classifyDiscovery(runDir: string, variant: DiscoveryVariant): Di
       n: requests.length + 1,
       declared: new Set(offered.filter(isExtra)).size,
       otherTools: offered.filter((t) => !isExtra(t)),
-      bodyChars: JSON.stringify(body).length,
+      // lib/withhold.ts records the length before it takes text out.
+      bodyChars: typeof line.bodyChars === 'number' ? line.bodyChars : JSON.stringify(body).length,
       places: [...found].map(([where, p]) => ({ where, names: p.name.size, descriptions: p.description.size, schemas: p.schema.size })),
     });
   }

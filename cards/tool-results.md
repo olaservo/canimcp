@@ -1,6 +1,6 @@
 # Tool result handling, verified
 
-What reached the model when each client called a fixture tool: 1753 probe records across 19 clients, generated from `data/verified/` by `scripts/build-cards.js`. Each cell is one run of the live probe (`probe/`) against the instrumented fixture server with the model mocked, so the verdict is read off the request the client sent to the model, not inferred from source. Rerun the probe to change a cell.
+What reached the model when each client called a fixture tool: 1753 probe records across 20 clients, generated from `data/verified/` by `scripts/build-cards.js`. Each cell is one run of the live probe (`probe/`) against the instrumented fixture server with the model mocked, so the verdict is read off the request the client sent to the model, not inferred from source. Rerun the probe to change a cell.
 
 `[…]` content reached the model · `{…}` structuredContent reached it · `[…]{…}` both · `⟨…⟩` the whole CallToolResult (or a wrapper around it) · `"…"` a placeholder or error text and no fixture payload · `≡` the mirror fixture, text and JSON identical, with the count · `×n` the payload arrived n times · `+_meta` the result `_meta` reached the model · `∅` tool hidden from the model · `↛` offered but never called · `✗` called but no result reached the model · blank: not run.
 
@@ -362,6 +362,13 @@ The full verdict line per run, with a link to the record and its captures.
 | [summary_and_data](../probe/runs/agent-framework@1.25.0/content-only/both-stdio/tools.result.summary_and_data/record.json) | content-only (setting) | stdio | `2026-07-28` | 1.25.0 | Windows | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/agent-framework@1.25.0/responses/both-stdio/tools.result.summary_and_data/record.json) | responses (setting) | stdio | `2026-07-28` | 1.25.0 | Windows | {…} structuredContent only (1x, as json) |
 | [summary_and_data](../probe/runs/agent-framework@1.25.0/structured-only/both-stdio/tools.result.summary_and_data/record.json) | structured-only (setting) | stdio | `2026-07-28` | 1.25.0 | Windows | {…} structuredContent only (1x, as json) |
+
+### Claude Code
+
+0 records, version `2.1.358`, registry entry [claude-code](claude-code.md). Overlay `data/verified/claude-code.json`.
+
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
 
 ### Cline
 
