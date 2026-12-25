@@ -9,7 +9,7 @@
 - goose: on main an ACP agent gets its own step list (#14351). The provider path is unchanged.
 - hermes-agent: the raw result is parsed uncut since v1.1.0, and JSON is never cut at that step.
 - fast-agent: truncation leaves media `ResourceLink` blocks out of the budget, and more catalog models have PTC on.
-- fx: on main, a result with images in a saved session starts with a line that names the saved handle.
+- fx: the note now records the "Saved images" line that starts a result with images in a saved session. v0.0.20 already had it.
 - opencode: the env-secret plugin is gone, so nothing scrubs secrets from tool results.
 - deepagents: on main, Talon's deferred tools moved to LangChain's `ToolSearchMiddleware` (#8864).
 - pi: the p4 app is now `apps/roam`. warp: the `structuredContent` change (#17205) is in stable v0.2026.12.16.08.18.
