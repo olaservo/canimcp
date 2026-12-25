@@ -19,31 +19,31 @@ specVersions:
 sources:
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/src/protocol.rs, ModelContextProtocol::initialize
-    commit: 11f973cc
+    commit: 51241d45
     path: crates/context_server/src/protocol.rs:ModelContextProtocol
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/src/context_server.rs, clientInfo
-    commit: 11f973cc
+    commit: 51241d45
     path: crates/context_server/src/context_server.rs:ContextServer.initialize
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/src/client.rs, request handler table and handle_input
-    commit: 11f973cc
+    commit: 51241d45
     path: crates/context_server/src/client.rs:Client,Client.handle_input
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/src/transport/http.rs, POST-only transport
-    commit: 11f973cc
+    commit: 51241d45
     path: crates/context_server/src/transport/http.rs:HttpTransport.build_request
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/zed-industries/zed
     title: crates/context_server/Cargo.toml, dependencies
-    commit: 11f973cc
+    commit: 51241d45
     path: crates/context_server/Cargo.toml
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 related:
   - zed-passes-mcp-servers-to-external-agents-without-oauth
 ---

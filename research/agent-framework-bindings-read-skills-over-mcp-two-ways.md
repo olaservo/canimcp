@@ -13,36 +13,36 @@ specVersions:
 sources:
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_skills.py, MCPSkillsSource
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_skills.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_skills.py, _try_read_index
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_skills.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: AgentMcpSkillsSource.GetSkillsAsync, the extension gate
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: dotnet/src/Microsoft.Agents.AI.Mcp/Skills/AgentMcpSkillsSource.cs
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: McpSkillsCatalog, skills/get and skills/list through SendRequestAsync
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: dotnet/src/Microsoft.Agents.AI.Mcp/Skills/McpSkillsCatalog.cs
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: AgentMcpSkill, resources/read for skill files
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: dotnet/src/Microsoft.Agents.AI.Mcp/Skills/AgentMcpSkill.cs
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: dotnet/Directory.Packages.props, the two ModelContextProtocol packages referenced
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: dotnet/Directory.Packages.props
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-11-16
+lastVerified: 2026-12-25
 related:
   - agent-framework-python-and-dotnet-are-two-mcp-clients
 ---

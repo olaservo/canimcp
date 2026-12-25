@@ -14,25 +14,25 @@ specVersions:
 sources:
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/src/mcp/oauth-provider.ts, clientMetadataUrl and clientMetadata
-    commit: b7cd003b
+    commit: d2870f27
     path: packages/opencode/src/mcp/oauth-provider.ts:McpOAuthProvider
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/src/kilocode/mcp/refresh.ts
-    commit: b7cd003b
+    commit: d2870f27
     path: packages/opencode/src/kilocode/mcp/refresh.ts
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/Kilo-Org/kilocode
     title: packages/opencode/src/mcp/index.ts, connectRemote
-    commit: b7cd003b
+    commit: d2870f27
     path: packages/opencode/src/mcp/index.ts:connectRemote
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://www.npmjs.com/package/@modelcontextprotocol/sdk/v/1.32.1
     title: "@modelcontextprotocol/sdk 1.32.1, dist/esm/client/auth.js"
     path: dist/esm/client/auth.js
     date: 2026-11-10
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-25
 ---
 
 # Kilo Code adds CIMD and a pre-connect token refresh to opencode's OAuth path

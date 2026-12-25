@@ -15,45 +15,45 @@ specVersions:
 sources:
   - url: https://github.com/mcp-use/mcp-use
     title: libraries/python/pyproject.toml, the mcp requirement
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/python/pyproject.toml
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: Python BaseConnector, clientInfo, roots and the list methods
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/python/mcp_use/client/connectors/base.py:BaseConnector
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: Python HttpConnector, default OAuth and the SSE fallback
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/python/mcp_use/client/connectors/http.py:HttpConnector,HttpConnector.connect
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: Python connector factory, auth defaults to an empty dict
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/python/mcp_use/client/config.py:create_connector_from_config
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: Python WebSocketConnector, the hand-written request path
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/python/mcp_use/client/connectors/websocket.py:WebSocketConnector
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: The workflow that closes new Python pull requests
-    commit: 316afb62
+    commit: d514bd71
     path: .github/workflows/close-python-prs.yml
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: The close-python-issue job that closes new Python issues
-    commit: 316afb62
+    commit: d514bd71
     path: .github/workflows/auto-label.yml
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://pypi.org/project/mcp/1.30.0/
     title: mcp 1.30.0, LATEST_PROTOCOL_VERSION and the supported list
     path: mcp/types.py
     date: 2026-11-20
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 related:
   - mcp-use-picks-the-protocol-era-by-transport
   - strands-python-speaks-two-sdk-majors
@@ -65,7 +65,7 @@ The `mcp-use` package on PyPI is at 1.7.1, the same version as `libraries/python
 
 ## Where the bindings differ
 
-| | TypeScript (`@mcp-use/client` 2.5.2) | Python (`mcp-use` 1.7.1) |
+| | TypeScript (`@mcp-use/client` 2.6.0) | Python (`mcp-use` 1.7.1) |
 |---|---|---|
 | SDK | `@modelcontextprotocol/client` 2.5.0, pinned | `mcp` 1.x, a range |
 | Revisions | `2024-11-05` to `2026-07-28` | `2024-11-05` to `2025-11-25` |

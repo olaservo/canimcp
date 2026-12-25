@@ -2,7 +2,7 @@
 id: huggingface-chat-ui-sends-four-client-names
 title: Hugging Face Chat UI sends a different client name for each kind of connection
 kind: idiosyncrasy
-summary: Chat UI introduces itself as chat-ui-mcp for chat, chat-ui-intern for ML Intern, chat-ui-health-check for the add-server check and chat-ui-mcp-probe for OAuth discovery. Only the first two declare elicitation, and only the last is a hand-written initialize.
+summary: Chat UI introduces itself as chat-ui-mcp for chat, chat-ui-intern for attended ML Intern calls, chat-ui-health-check for the add-server check and chat-ui-mcp-probe for OAuth discovery. Only the first two declare elicitation, and only the last is a hand-written initialize.
 capabilities:
   - elicitation
   - authentication.oauth
@@ -14,39 +14,39 @@ specVersions:
 sources:
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/client.ts, CLIENT_INFO and createMcpClient
-    commit: cb524e11
+    commit: 469eca8e
     path: src/lib/server/mcp/client.ts:CLIENT_INFO,createMcpClient,mcpClientCapabilities
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/clientPool.ts, keyOf
-    commit: cb524e11
+    commit: 469eca8e
     path: src/lib/server/mcp/clientPool.ts:keyOf
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/oauth/discover.ts, probeBody and probeMcpServer
-    commit: cb524e11
+    commit: 469eca8e
     path: src/lib/server/mcp/oauth/discover.ts:probeBody,probeMcpServer
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/huggingface/chat-ui
     title: src/routes/api/mcp/health/+server.ts, POST
-    commit: cb524e11
+    commit: 469eca8e
     path: src/routes/api/mcp/health/+server.ts:POST
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/textGeneration/mcp/runMcpFlow.ts, runMcpFlow
-    commit: cb524e11
+    commit: 469eca8e
     path: src/lib/server/textGeneration/mcp/runMcpFlow.ts:runMcpFlow
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/huggingface/chat-ui
     title: scripts/probe-model.ts, hubTools
-    commit: cb524e11
+    commit: 469eca8e
     path: scripts/probe-model.ts:hubTools
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://huggingface.co/datasets/evalstate/mcp-clients/blob/904917c5574ca3c830de12131ed318dec05ea179/reports/dashboard-v1.json
     title: HF MCP client telemetry, huggingface-chatui row
     date: 2026-11-26
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-25
 related:
   - goose-client-name-varies-by-surface
 ---
@@ -61,7 +61,7 @@ intern: { name: "chat-ui-intern", version: "0.1.0", elicits: true },
 health: { name: "chat-ui-health-check", version: "1.0.0", elicits: false },
 ```
 
-`chat-ui-mcp` is ordinary chat, and the client that lists tools for a turn. `chat-ui-intern` is used for tool calls in ML Assistant conversations and for the ML Intern file reads. That mode is compiled in only when the build sets `ML_ASSISTANT_MODE=true`, so a default self-hosted build never sends this name. `chat-ui-health-check` is the check a user runs when adding a server. It connects, lists tools and closes.
+`chat-ui-mcp` is ordinary chat, and the client that lists tools for a turn. `chat-ui-intern` is used for tool calls in ML Assistant conversations and for the ML Intern file reads. Tool calls from ML Intern sub-agents, and since bcf78588 from headless ML Intern runs, go out as `chat-ui-mcp`. That mode is compiled in only when the build sets `ML_ASSISTANT_MODE=true`, so a default self-hosted build never sends this name. `chat-ui-health-check` is the check a user runs when adding a server. It connects, lists tools and closes.
 
 The comment on `CLIENT_INFO` says `chat-ui-intern` exists because a server operator asked to see ML Intern traffic apart from chat. The pool key includes the kind, since the name is sent once per connection and a pooled connection opened under one name must not be handed to a caller meant to be the other.
 

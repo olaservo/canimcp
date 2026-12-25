@@ -12,36 +12,36 @@ specVersions:
 sources:
   - url: https://github.com/warpdotdev/warp
     title: crates/mcp/src/runtime.rs, make_client_info and the User-Agent
-    commit: 6d363ca2
+    commit: 7c4816d6
     path: crates/mcp/src/runtime.rs:MCP_USER_AGENT,make_client_info
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/warpdotdev/warp
     title: crates/warp_core/src/channel/state.rs, ChannelState::new and app_id_from_bundle
-    commit: 6d363ca2
+    commit: 7c4816d6
     path: crates/warp_core/src/channel/state.rs:ChannelState,app_id_from_bundle
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/warpdotdev/warp
     title: script/macos/bundle, bundle id per channel
-    commit: 6d363ca2
+    commit: 7c4816d6
     path: script/macos/bundle
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/warpdotdev/warp
     title: crates/warp_channel_config/src/lib.rs, embedded channel config
-    commit: 6d363ca2
+    commit: 7c4816d6
     path: crates/warp_channel_config/src/lib.rs
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/warpdotdev/warp
     title: app/src/bin/oss.rs, the open-source channel config
-    commit: 6d363ca2
+    commit: 7c4816d6
     path: app/src/bin/oss.rs:main
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/warpdotdev/warp
     title: script/linux/bundle, bundle id per channel
-    commit: 6d363ca2
+    commit: 7c4816d6
     path: script/linux/bundle
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 ---
 
 # Warp's clientInfo.name is the app id, which differs by release channel and operating system

@@ -15,26 +15,26 @@ specVersions:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-transport-config.ts, resolveMcpTransportConfig fallthrough
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/mcp-transport-config.ts:resolveMcpTransportConfig
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-transport.ts, transport factory
-    commit: c40d6968
+    commit: 68ea6206
     path: src/agents/mcp-transport.ts:resolveMcpTransport
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/config/mcp-config-normalize.ts, transport field and type aliases
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/config/mcp-config-normalize.ts:CLI_MCP_TYPE_TO_OPENCLAW_TRANSPORT,resolveConfiguredMcpTransport,canonicalizeConfiguredMcpServer
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
-    title: docs/cli/mcp/transports.md, "when omitted, OpenClaw uses sse"
-    commit: c40d6968
+    title: docs/cli/mcp/transports.md, "Without it, OpenClaw uses SSE."
+    commit: 68ea6206
     path: docs/cli/mcp/transports.md:Streamable HTTP transport
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-25
 related:
   - cline-defaults-a-url-server-to-sse
 ---

@@ -13,29 +13,29 @@ specVersions:
 sources:
   - url: https://github.com/microsoft/vscode
     title: mcpServerRequestHandler.ts, the initialize request
-    commit: a20760f3
+    commit: 99a3a61c
     path: src/vs/workbench/contrib/mcp/common/mcpServerRequestHandler.ts:McpServerRequestHandler.create
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/vscode
     title: Copilot Chat's GitHub MCP server definition provider
-    commit: a20760f3
+    commit: 99a3a61c
     path: extensions/copilot/src/extension/githubMcp/vscode-node/githubMcp.contribution.ts:GitHubMcpContrib._registerGitHubMcpDefinitionProvider
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/vscode
     title: Agent host Claude session, external MCP servers passed to the SDK
-    commit: a20760f3
+    commit: 99a3a61c
     path: src/vs/platform/agentHost/node/claude/claudeAgentSession.ts:ClaudeAgentSession._buildStartupToolWiring,ClaudeAgentSession
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/vscode
     title: Agent host Codex session, mcp_servers in thread/start config
-    commit: a20760f3
+    commit: 99a3a61c
     path: src/vs/platform/agentHost/node/codex/codexAgent.ts
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/vscode
     title: Agent host MCP server delivery, the allowed and denied server policy
-    commit: a20760f3
+    commit: 99a3a61c
     path: src/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostMcpServerSupport.ts:resolveMcpServersForAgentHostDelivery,resolveMcpServerForAgentHostDelivery,AgentHostMcpSupportReason
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
 lastVerified: 2026-11-27
 related:

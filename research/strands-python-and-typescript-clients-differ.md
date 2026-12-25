@@ -2,7 +2,7 @@
 id: strands-python-and-typescript-clients-differ
 title: Strands ships two MCP clients, and a server sees a different client from each
 kind: idiosyncrasy
-summary: The Python and TypeScript bindings each wrap their language's official SDK and both probe server/discover first. They differ in wire name, tool list refresh, server logs, legacy tasks, and where trace context goes on a tool call.
+summary: The Python and TypeScript bindings each wrap their language's official SDK and both probe server/discover first. They differ in wire name, server logs, legacy tasks, and where trace context goes on a tool call.
 capabilities:
   - tools.listChanged
   - logging
@@ -16,59 +16,59 @@ specVersions:
 sources:
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py MCPClient, session construction and negotiation
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-py/src/strands/tools/mcp/mcp_client.py:MCPClient._async_background_thread
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py _compat, negotiate_session and the tools-changed subscription
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-py/src/strands/tools/mcp/_compat.py:negotiate_session,tools_changed_subscription
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpClient, constructor and _createClient
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-ts/src/mcp/client.ts:McpClient
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpClient, tool invocation, legacy tasks and trace context
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-ts/src/mcp/client.ts
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts Agent.initialize, MCP tool registration and refresh
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-ts/src/agent/agent.ts:Agent.initialize
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpTool, content mapping
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-ts/src/tools/mcp-tool.ts:McpTool
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts package.json, MCP dependencies and engines
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-ts/package.json
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: root package-lock.json, resolved MCP packages
-    commit: e6c827a0
+    commit: 884089d4
     path: package-lock.json
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.3.1
     title: "@modelcontextprotocol/client 2.3.1, version negotiation default, the stdio sibling probe and the list page cap"
     path: dist/index.mjs
     date: 2026-11-16
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts TaskTransport, the raw JSON-RPC path and the stdio probe shape
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-ts/src/mcp/task-transport.ts
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://pypi.org/project/mcp/2.3.0/
     title: mcp 2.3.0, negotiate_auto
     path: mcp/client/_probe.py
     date: 2026-11-16
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 related:
   - strands-python-speaks-two-sdk-majors
   - strands-sends-the-server-config-key-as-client-name
@@ -78,7 +78,7 @@ related:
 
 The `strands-agents/harness-sdk` repository holds two SDKs with one MCP client each: `MCPClient` in `strands-py/src/strands/tools/mcp/` and `McpClient` in `strands-ts/src/mcp/`. A search for the SDK imports and for a hand-written `initialize` at `d982a0d4` found no third implementation. The other packages in the repository consume these two: `harness-py` and `harness-ts` call `load_servers` and `loadServers`, `strands-cli` builds `McpClient` instances, and `strands-mcp` is a server.
 
-The registry entry describes the Python binding, because the probe ran it. This note lists what a server sees differently from the TypeScript binding at the same commit. Two rows of the table describe python/v1.70.0 and typescript/v1.29.0 only: on main and not yet in a release, a Python Agent given an MCPClient refreshes its tools without `on_tools_changed`, and the TypeScript `McpClient` has an `autoReconnect` option, off by default.
+The registry entry describes the Python binding, because the probe ran it. This note lists what a server sees differently from the TypeScript binding at the same commit.
 
 | | Python (`strands-agents`) | TypeScript (`@strands-agents/sdk`) |
 |---|---|---|
@@ -91,7 +91,7 @@ The registry entry describes the Python binding, because the probe ran it. This 
 | Default `clientInfo` | `mcp` `0.1.0`, the SDK placeholder | `strands-agents-ts-sdk` `0.0.1` |
 | Default capabilities | `{}` | `{}` |
 | `tools/list` paging | every page, no cap | every page, the SDK's cap of 64 pages |
-| Tools list-changed | acted on only when the application sets `on_tools_changed` | the Agent sets `onToolsChanged` on every client and swaps tools in its registry |
+| Tools list-changed | an Agent given an `MCPClient` registers a listener and swaps tools in its registry, from python/v1.71.0; a client without an Agent needs `on_tools_changed` | the Agent registers a listener on every client with `addToolsChangedListener` and swaps tools in its registry |
 | `notifications/message` | discarded by the SDK's default callback | written to the Strands logger at a mapped level |
 | Unknown content block in a tool result | dropped | passed to the model as a JSON block |
 | Empty `content` in a tool result | an empty result | the text "Tool execution completed successfully with no output." |

@@ -1,6 +1,6 @@
 # How kilocode handles MCP tool results
 
-Notes from reading the kilocode source (`clones/kilocode`, checked out at commit e7f6a3bc421e9602cfc9916d4570882e8fed5f35 (e7f6a3b), read 2026-12-19). File references are relative to `packages/opencode/src/` unless they start with `packages/` or `patches/`.
+Notes from reading the kilocode source (`clones/kilocode`, checked out at commit d2870f279cc44498c6aa3b6b8811a8af20decf37 (d2870f2), read 2026-12-25). File references are relative to `packages/opencode/src/` unless they start with `packages/` or `patches/`.
 
 ## Entry: TypeScript SDK 1.32.1 with a local patch, `CallToolResultSchema` keeps `structuredContent`
 
@@ -22,7 +22,7 @@ The wrapper returns `{ title: "", metadata, output: truncated.content, attachmen
 
 When both fields are present, the model gets the `content` text whether or not it mirrors `structuredContent`, so a mirrored payload appears once and there is no deduplication step. The rule tests only `result.content.length`, so a `content` array holding only an `image`, `audio` or `resource_link` block also suppresses the fallback. In that case the image reaches the model as an attachment, `audio` and `resource_link` are dropped as above, and `structuredContent` is not sent. No placeholder is substituted for an empty result. With `content: []` and no `structuredContent`, `textParts` is empty, `output` is the empty string, and `toModelOutput` emits it as `{ type: "text", value: "" }`. The transforms in `provider/transform.ts` that drop empty parts for `@ai-sdk/anthropic` and for Claude on Bedrock filter only `text` and `reasoning` parts and keep `tool-result` parts. The one fixed string on this path is `"MCP tool returned an error"`, which `convertTool` throws when an `isError` result has no non-blank text block.
 
-The flattening loop in `session/tools.ts` does not read `annotations`, so a block annotated `audience: ["user"]` reaches the model like any other block. A grep for `audience` in `.ts` and `.tsx` files under `packages/` finds it only in `acp/content.ts` and its tests under `packages/opencode/test/acp/`, and in `kilocode/account/uts.ts` and its tests and fixtures under `packages/opencode/test/kilocode/` and `packages/opencode/test/fixture/`, where it is an issued token's `audience` field. There `audienceFlags` maps an ACP prompt text block with `["user"]` to an `ignored` part and one with `["assistant"]` to a `synthetic` part. That file handles ACP prompt input and replay, not MCP tool results.
+The flattening loop in `session/tools.ts` does not read `annotations`, so a block annotated `audience: ["user"]` reaches the model like any other block. A grep for `audience` in `.ts` and `.tsx` files under `packages/` finds it only in `acp/content.ts` and its tests under `packages/opencode/test/acp/`, in `packages/kilo-e2e/src/managed-policy/fixture.ts` (a token audience), and in `kilocode/account/uts.ts` and its tests and fixtures under `packages/opencode/test/kilocode/` and `packages/opencode/test/fixture/`, where it is an issued token's `audience` field. There `audienceFlags` maps an ACP prompt text block with `["user"]` to an `ignored` part and one with `["assistant"]` to a `synthetic` part. That file handles ACP prompt input and replay, not MCP tool results.
 
 ## outputSchema: SDK validates, client code strips it on schema errors
 

@@ -15,21 +15,21 @@ specVersions:
 sources:
   - url: https://github.com/aaif-goose/goose
     title: Shared MCP client
-    commit: a01ae3bf
+    commit: 250d77de
     path: crates/oi-kit-agent/src/mcp/client.rs
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/aaif-goose/goose
     title: CLI form collector
-    commit: a01ae3bf
+    commit: 250d77de
     path: crates/goose-cli/src/session/elicitation.rs
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/aaif-goose/goose
     title: ACP form handler
-    commit: a01ae3bf
+    commit: 250d77de
     path: crates/goose/src/acp/server/elicitation.rs
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-12-10
+lastVerified: 2026-12-25
 ---
 
 # Goose CLI advertises form elicitation and ties its default prompt to a tool call

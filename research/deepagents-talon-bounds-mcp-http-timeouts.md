@@ -13,16 +13,16 @@ specVersions:
 sources:
   - url: https://github.com/langchain-ai/deepagents
     title: libs/talon/deepagents_talon/mcp.py, _mcp_http_client and the timeout constants
-    commit: e81a51f7
+    commit: a37699ea
     path: libs/talon/deepagents_talon/mcp.py:_mcp_http_client,_clamp_timeout
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/langchain-ai/deepagents
     title: libs/talon/deepagents_talon/mcp.py, load_mcp_tools
-    commit: e81a51f7
+    commit: a37699ea
     path: libs/talon/deepagents_talon/mcp.py:load_mcp_tools
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 ---
 
 # deepagents-talon caps MCP HTTP timeouts and does not follow redirects

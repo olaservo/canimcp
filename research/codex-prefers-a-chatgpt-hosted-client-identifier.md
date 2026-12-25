@@ -19,14 +19,14 @@ tracking:
 sources:
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/oauth_client_registration.rs
-    commit: dee711f1
+    commit: f8cc658d
     path: codex-rs/rmcp-client/src/oauth_client_registration.rs:start_authorization
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/oauth_callback.rs, callback_mode and callback_id_from_server_url
-    commit: dee711f1
+    commit: f8cc658d
     path: codex-rs/rmcp-client/src/oauth_callback.rs:callback_mode,callback_id_from_server_url
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://datatracker.ietf.org/doc/draft-ietf-oauth-client-id-metadata-document/
     title: OAuth Client ID Metadata Document (IETF Internet-Draft)
     date: 2026-08-24
@@ -34,7 +34,7 @@ sources:
     title: 2026-07-28 authorization, client registration
     date: 2026-08-24
 status: current
-lastVerified: 2026-12-06
+lastVerified: 2026-12-25
 ---
 
 # Codex takes CIMD over DCR, with a client identifier hosted on chatgpt.com

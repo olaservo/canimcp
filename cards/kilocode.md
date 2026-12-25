@@ -19,8 +19,8 @@ Open-source coding agent for VS Code, JetBrains and the terminal. Now built on o
 | Prefers | `2025-11-25` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` |
 | Rows describe | `2025-11-25`, the newest revision it speaks |
-| Source last updated | 2026-12-06 |
-| Last read | 2026-12-06 |
+| Source last updated | 2026-12-24 |
+| Last read | 2026-12-25 |
 | Probed | `7.10.0`, `7.8.40` (see below) |
 
 ## Capabilities
@@ -94,11 +94,11 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **logging** — Receives notifications/message into the log. Never calls logging/setLevel.
 - **instructions** — Server instructions are trimmed and carried per server.
 - **icons** — No icon handling in the client.
-- **extensions.io.modelcontextprotocol/ui** — Behind KILO_EXPERIMENTAL_MCP_APPS. KILO_EXPERIMENTAL=true also turns it on when that variable is not set. A tool with _meta.ui.resourceUri gets mcpApp metadata on its tool part, and two experimental HTTP endpoints read a resource and call a tool for a widget. The resource endpoint has no permission check. The extension is not declared in the capability object, and no widget host is in the repo. On main and not yet in a release (v7.9.3 lacks it), the tool endpoint calls only a tool in that server's listed catalog, and answers 400 when organization policy or a matching permission rule in the config does not allow the call without a prompt.
+- **extensions.io.modelcontextprotocol/ui** — Behind KILO_EXPERIMENTAL_MCP_APPS. KILO_EXPERIMENTAL=true also turns it on when that variable is not set. A tool with _meta.ui.resourceUri gets mcpApp metadata on its tool part, and two experimental HTTP endpoints read a resource and call a tool for a widget. The resource endpoint has no permission check. The extension is not declared in the capability object, and no widget host is in the repo. From v7.10.0 the tool endpoint calls only a tool in that server's listed catalog. An organization policy rule or fallback that denies the call returns 200 with isError: true and the refusal text, without calling the server. The endpoint answers 400 when that policy asks for approval, turns auto-approve off or cannot be read, or when a permission rule in the config or device management does not allow the call.
 - **extensions.io.modelcontextprotocol/tasks** — Commented out against opencode issue 28567.
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented. The client capabilities declare roots only, nothing sends skills/list, skills/get or resources/directory/read, and the patched @modelcontextprotocol/sdk 1.32.1 has no skills client.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. The client capabilities declare roots only, nothing sends events/list, events/poll, events/stream or events/subscribe, and the patched @modelcontextprotocol/sdk 1.32.1 has no events client.
-- **bonusFeatures.modelInitiatedResourceRead** — The same three tool names as opencode and Codex, each permission-gated. On main and not yet in a release (v7.9.3 lacks it), an organization permission policy can allow, ask or deny MCP tool and resource calls by tool name and server URL. A rule that names a server URL never matches a stdio server, which has no URL bound to it.
+- **bonusFeatures.modelInitiatedResourceRead** — The same three tool names as opencode and Codex, each permission-gated. From v7.10.0 an organization permission policy can allow, ask or deny MCP tool and resource calls by tool name and server URL. A rule that names a server URL never matches a stdio server, which has no URL bound to it.
 - **bonusFeatures.patchedSdkSessionRecovery** — opencode's session-recovery patch carried forward onto SDK 1.32.1: a 404 on a request carrying a session id re-initializes and retries once. The patch also adds offline_access scope selection and keeps output validators across paginated tools/list pages.
 
 ## Verified by the probe
@@ -261,7 +261,7 @@ A run repeated on a newer version is listed at the newer version only. The earli
 
 ## Provenance
 
-Read at `8bcf55bd` on 2026-12-06, from `main` of https://github.com/Kilo-Org/kilocode.git. That commit was authored 2026-12-06.
+Read at `d2870f27` on 2026-12-25, from `main` of https://github.com/Kilo-Org/kilocode.git. That commit was authored 2026-12-24.
 
 **SDK.** Pinned exactly in packages/opencode and patched through bun's patchedDependencies. 1.32.1 sets LATEST_PROTOCOL_VERSION to 2025-11-25 and supports back to 2024-10-07, so the SDK decides the revision. Upstream opencode has since moved to @modelcontextprotocol/client 2.4.0; Kilo's v2 branch is on @modelcontextprotocol/client 2.4.0 at efd2a06b, also patched, and main has not followed.
 

@@ -15,25 +15,25 @@ specVersions:
 sources:
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, the Client construction
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, sampling_callback and the approval gate
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, default caps and the deprecation message
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/modelcontextprotocol/python-sdk
     title: mcp 2.3.0 wheel, mcp/client/session.py, _build_capabilities
     path: mcp/client/session.py
     date: 2026-11-16
 status: current
-lastVerified: 2026-11-16
+lastVerified: 2026-12-25
 related:
   - fast-agent-declares-capabilities-per-server
   - agent-framework-python-and-dotnet-are-two-mcp-clients

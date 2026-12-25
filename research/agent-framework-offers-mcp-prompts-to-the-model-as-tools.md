@@ -15,26 +15,26 @@ specVersions:
 sources:
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, _load_prompts_snapshot
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, _parse_prompt_result_from_mcp
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_mcp.py, functions and _filtered_functions
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_mcp.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/microsoft/agent-framework
     title: python/packages/core/agent_framework/_agents.py, MCP functions added to a run
-    commit: e48a96ed
+    commit: 7e23e3f1
     path: python/packages/core/agent_framework/_agents.py
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-11-16
+lastVerified: 2026-12-25
 related:
   - cline-lists-resources-and-prompts-but-never-reads-them
   - opencode-drops-non-text-prompt-content

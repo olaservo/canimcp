@@ -14,24 +14,24 @@ specVersions:
 sources:
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/http_client_adapter.rs, SessionExpired404
-    commit: dee711f1
+    commit: f8cc658d
     path: codex-rs/rmcp-client/src/http_client_adapter.rs:StreamableHttpClientAdapterError,StreamableHttpClientAdapter.post_message_inner
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/rmcp_client.rs, the operation wrapper and session recovery
-    commit: dee711f1
+    commit: f8cc658d
     path: codex-rs/rmcp-client/src/rmcp_client.rs:RmcpClient.run_service_operation_with_pause_state,RmcpClient.reinitialize_after_session_expiry_inner,RmcpClient.is_session_expired_404,InitializeMode
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/session_expiry_transport.rs, SessionExpiryTransport
-    commit: dee711f1
+    commit: f8cc658d
     path: codex-rs/rmcp-client/src/session_expiry_transport.rs:SessionExpiryTransport,send,serve_http_transport
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openai/codex
     title: codex-rs/rmcp-client/src/recovery_handshake_cleanup.rs, RecoveryHandshakeCleanup
-    commit: dee711f1
+    commit: f8cc658d
     path: codex-rs/rmcp-client/src/recovery_handshake_cleanup.rs:RecoveryHandshakeCleanup
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openai/codex/pull/63782
     title: Recover when an MCP reply hits an expired HTTP session (#63782)
     commit: 358e3dd0
@@ -41,7 +41,7 @@ sources:
     commit: 3d5a786a
     date: 2026-11-27
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-25
 related:
   - openclaw-recovers-expired-http-sessions-without-patching-the-sdk
   - opencode-patches-its-sdk-for-session-recovery

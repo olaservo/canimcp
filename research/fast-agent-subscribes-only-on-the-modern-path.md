@@ -16,21 +16,21 @@ specVersions:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/mcp_connection_manager.py, _subscription_filter and _run_subscription_loop
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/mcp/mcp_connection_manager.py:_subscription_filter,_subscription_filter_fully_honored,_run_subscription_loop
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/client_callback_runtime.py, _handle_message
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/mcp/client_callback_runtime.py:MCPClientCallbackRuntime
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/mcp_aggregator.py, server_notification_callback
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/mcp/mcp_aggregator.py:MCPAggregator.__init__
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 related:
   - fast-agent-leads-with-the-modern-discover-probe
 ---
