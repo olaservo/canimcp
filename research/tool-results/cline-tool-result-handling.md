@@ -1,6 +1,6 @@
 # How cline handles MCP tool results
 
-Notes from reading the cline source (`clones/cline`, checked out at commit 9989d14323e87ca176c90916100e9437751b9129 (9989d14), read on 2026-12-18). File references are relative to the repository root. The repo is a monorepo: `sdk/packages/core` holds the agent runtime and the MCP extension, `apps/vscode` holds the VS Code extension, and `apps/cli` holds the CLI. Both apps run tool calls through the core runtime.
+Notes from reading the cline source (`clones/cline`, checked out at commit 9989d14323e87ca176c90916100e9437751b9129 (9989d14), read on 2026-12-25). File references are relative to the repository root. The repo is a monorepo: `sdk/packages/core` holds the agent runtime and the MCP extension, `apps/vscode` holds the VS Code extension, and `apps/cli` holds the CLI. Both apps run tool calls through the core runtime.
 
 ## Entry: results enter as `unknown` through three clients, two of them SDK-backed
 

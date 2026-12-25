@@ -17,39 +17,39 @@ specVersions:
 sources:
   - url: https://github.com/vercel-labs/fx
     title: CHANGELOG.md, 0.0.15 breaking changes
-    commit: 7f281fdb
-    path: CHANGELOG.md:Breaking Changes
-    date: 2026-12-18
+    commit: e4ee33e3
+    path: CHANGELOG.md:0.0.15
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: CHANGELOG.md, 0.0.8 entries on resources and prompts
-    commit: 7f281fdb
-    path: CHANGELOG.md:New Features,Security
-    date: 2026-12-18
+    commit: e4ee33e3
+    path: CHANGELOG.md:0.0.8
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, the What union and onMessage
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/mcp/server.zig:What,onMessage
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, answerServerRequest
-    commit: 7f281fdb
+    commit: e4ee33e3
     path: src/mcp/server.zig:Server
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/config.zig, the Held reasons and heldFor
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/core/mcp_host/config.zig:Held,heldFor
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/runtime.zig, the message for a held SSE server
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/core/mcp_host/runtime.zig:heldReason
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/mcp.zig, the module root
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/mcp/mcp.zig
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
 lastVerified: 2026-11-27
 related:

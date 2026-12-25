@@ -17,29 +17,29 @@ specVersions:
 sources:
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/versionNegotiation.ts, the three modes and DEFAULT_VERSION_NEGOTIATION_MODE
-    commit: fae78de4
+    commit: 09a097de
     path: packages/client/src/client/versionNegotiation.ts:VersionNegotiationMode,VersionNegotiationOptions,DEFAULT_VERSION_NEGOTIATION_MODE
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/versionNegotiation.ts, resolveVersionNegotiation and the probe request
-    commit: fae78de4
+    commit: 09a097de
     path: packages/client/src/client/versionNegotiation.ts:resolveVersionNegotiation,buildProbeRequest
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/versionNegotiation.ts, negotiateStdioViaSibling
-    commit: fae78de4
+    commit: 09a097de
     path: packages/client/src/client/versionNegotiation.ts:negotiateStdioViaSibling
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/client/src/client/client.ts, connect, the legacy handshake and the negotiated connect
-    commit: fae78de4
+    commit: 09a097de
     path: packages/client/src/client/client.ts:Client.connect,Client._legacyHandshake,Client._connectNegotiated
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/modelcontextprotocol/typescript-sdk
     title: packages/core/src/constants.ts, LATEST_PROTOCOL_VERSION and SUPPORTED_PROTOCOL_VERSIONS
-    commit: fae78de4
+    commit: 09a097de
     path: packages/core/src/constants.ts:LATEST_PROTOCOL_VERSION,DEFAULT_NEGOTIATED_PROTOCOL_VERSION,SUPPORTED_PROTOCOL_VERSIONS
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.4.0
     title: "@modelcontextprotocol/client 2.4.0, dist/public-CvV4ZHkX.mjs, DEFAULT_VERSION_NEGOTIATION_MODE"
     path: dist/public-CvV4ZHkX.mjs

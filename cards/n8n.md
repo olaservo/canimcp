@@ -1,6 +1,6 @@
 # n8n
 
-Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MCP Client Tool node, which an AI Agent node uses as a toolkit, the standalone MCP Client node, and hidden MCP registry nodes, all on one connect function over SDK 1.32.0. A second client in @n8n/agents serves the Agents module and Instance AI. A third, in the mcp-guard module from n8n@3.5.0, sends the name mcp-guard and is off unless MCP_GUARD_HYDRATION=plan is set. All three declare no client capabilities and use only tools.
+Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MCP Client Tool node, which an AI Agent node uses as a toolkit, the standalone MCP Client node, and hidden MCP registry nodes, all on one connect function over SDK 1.32.0. A second client in @n8n/agents serves the Agents module and Instance AI. A third, in the mcp-guard module from n8n@3.5.0, sends the name mcp-guard. Since n8n@3.8.0 it is on only when the user's feature flag 140_agent_safe_testing is test, for Linear and Notion servers in an Agent Builder preview chat that was not started in test mode, and in model comparison runs. In 3.5.0 to 3.7.x MCP_GUARD_HYDRATION=plan turned it on. All three declare no client capabilities and use only tools.
 
 ## At a glance
 
@@ -19,8 +19,8 @@ Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MC
 | Prefers | `2025-11-25` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` |
 | Rows describe | `2025-11-25`, the newest revision it speaks |
-| Source last updated | 2026-12-06 |
-| Last read | 2026-12-06 |
+| Source last updated | 2026-12-25 |
+| Last read | 2026-12-25 |
 
 ## Capabilities
 
@@ -99,7 +99,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Provenance
 
-Read at `a6dfac00` on 2026-12-06, from `master` of https://github.com/n8n-io/n8n.git. That commit was authored 2026-12-06.
+Read at `016154a4` on 2026-12-25, from `master` of https://github.com/n8n-io/n8n.git. That commit was authored 2026-12-25.
 
 **SDK.** The pnpm catalog pins 1.32.0, and nodes-langchain, @n8n/agents and cli all resolve to that one copy. The SDK is not in patchedDependencies. Its dependency pkce-challenge 5.0.0 is patched (drops ~ from the verifier alphabet and adds a types field); n8n's own OAuth code imports that package, and the MCP nodes never call the SDK auth module. 1.32.0 sets LATEST_PROTOCOL_VERSION to 2025-11-25 and supports back to 2024-10-07, so the SDK decides the revision. 2026-07-28 is not reachable. The catalog also lists @modelcontextprotocol/server 2.3.0 and node 2.1.0, which serve n8n's own MCP server.
 

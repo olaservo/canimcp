@@ -13,39 +13,39 @@ specVersions:
 sources:
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py MCPClient, application_name, client_name and the client_info passed to ClientSession
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-py/src/strands/tools/mcp/mcp_client.py:MCPClient.__init__,MCPClient,MCPClient._async_background_thread
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py _build_client_from_config, application_name defaults to the config key
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-py/src/strands/tools/mcp/mcp_client.py:_build_client_from_config
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts McpClient constructor defaults and loadServers baseOptions
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-ts/src/mcp/client.ts:McpClient
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-ts config.node.ts, applicationName falls back to the config key
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-ts/src/mcp/config.node.ts:baseOptions
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: harness-py agent.py, mcp_servers go through load_servers
-    commit: e6c827a0
+    commit: 884089d4
     path: harness-py/src/strands_harness/agent.py:create_harness
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: harness-ts builtin-tools.ts, a subagent keeps every parent McpClient
-    commit: e6c827a0
+    commit: 884089d4
     path: harness-ts/src/builtin-tools.ts:buildDefaultSubagent
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-cli agent/mcp.ts, applicationName is the server name and the version is the harness version
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-cli/src/agent/mcp.ts:CLIENT_DEFAULTS,createClient
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://pypi.org/project/mcp/2.3.0/
     title: mcp 2.3.0, DEFAULT_CLIENT_INFO and the client_info fallback
     path: mcp/client/session.py

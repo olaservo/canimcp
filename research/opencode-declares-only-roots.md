@@ -25,9 +25,9 @@ sources:
     date: 2026-08-24
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, the capabilities passed to Client
-    commit: 5f9e262c
+    commit: 990ce89a
     path: packages/core/src/mcp/client.ts:initialize
-    date: 2026-12-18
+    date: 2026-12-25
 status: stale
 lastVerified: 2026-11-26
 ---

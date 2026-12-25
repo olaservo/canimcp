@@ -15,24 +15,24 @@ specVersions:
 sources:
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py/pyproject.toml, the mcp requirement and the test-only 1.x override
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-py/pyproject.toml
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py _compat.py, MCP_V2 and the per-line branches
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-py/src/strands/tools/mcp/_compat.py:MCP_V2,call_tool
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py/docs/MCP_VERSIONS.md
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-py/docs/MCP_VERSIONS.md:MCP 1.x and 2.x Support and Migration
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/strands-agents/harness-sdk
     title: strands-py mcp_client.py, task gating per SDK line and 1.x cancellation
-    commit: e6c827a0
+    commit: 884089d4
     path: strands-py/src/strands/tools/mcp/mcp_client.py:MCPClient._call_tool_direct,MCPClient._should_use_task,MCPClient._require_v2_task_lifecycle
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://pypi.org/project/mcp-types/2.3.0/
     title: mcp-types 2.3.0, protocol version lists
     path: mcp_types/version.py
@@ -42,7 +42,7 @@ sources:
     path: mcp/types.py
     date: 2026-11-16
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-25
 related:
   - strands-python-and-typescript-clients-differ
   - fast-agent-leads-with-the-modern-discover-probe
@@ -65,7 +65,7 @@ An August 2026 scan of this repository recorded `mcp>=1.23.0,<2.0.0`, which coul
 | Negotiation | `negotiate_auto`: `server/discover` at `2026-07-28`, then `initialize` if the server does not answer it as a modern server | `session.initialize()` only |
 | Revisions reachable | `2024-11-05` to `2026-07-28` | `2024-11-05` to `2025-11-25` |
 | Elicitation during a call | `InputRequiredResult` rounds resolved by Strands' own loop, and server requests on a legacy connection | server-initiated `elicitation/create` requests |
-| Tools list-changed | needs a `subscriptions/listen` stream on a modern connection, opened only if `on_tools_changed` is set before `start()` | pushed by the server |
+| Tools list-changed | needs a `subscriptions/listen` stream on a modern connection, opened at `start()` if `on_tools_changed` is set or, from python/v1.71.0, an Agent has registered its listener | pushed by the server |
 | Tasks | SEP-2663 extension, `2026-07-28` connections only | the 2025-11-25 experimental flow through `session.experimental` |
 | Cancelling a call | the SDK dispatcher sends the cancel | Strands sends `notifications/cancelled` with a request id read from a private session field |
 | HTTP client | `httpx2`, with an adapter for `httpx.Auth` objects | `httpx` |

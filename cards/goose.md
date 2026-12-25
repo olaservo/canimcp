@@ -20,8 +20,8 @@ Open-source agent that is part of the Agentic AI Foundation at the Linux Foundat
 | Prefers | `2026-07-28` |
 | Speaks | `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-12-17 |
-| Last read | 2026-12-18 |
+| Source last updated | 2026-12-24 |
+| Last read | 2026-12-25 |
 | Probed | `1.61.0`, `1.62.0`, `1.64.0` (see below) |
 
 ## Capabilities
@@ -303,7 +303,7 @@ A run repeated on a newer version is listed at the newer version only. The earli
 
 ## Provenance
 
-Read at `a01ae3bf` on 2026-12-18, from `main` of https://github.com/aaif-goose/goose.git. That commit was authored 2026-12-17.
+Read at `250d77de` on 2026-12-25, from `main` of https://github.com/aaif-goose/goose.git. That commit was authored 2026-12-24.
 
 **SDK.** The workspace declares rmcp "3.9.0" as a caret requirement and the lockfile resolves it to 3.11.0, so behavioural claims cite 3.11.0. The lockfile holds one copy of rmcp. [patch.crates-io] exists but covers only cudaforge, not rmcp. goose names ProtocolVersion::V_2026_07_28 and V_2025_11_25 itself rather than inheriting a version from rmcp, and names V_2025_11_25 as the legacy fallback.
 

@@ -2,6 +2,15 @@
 
 Notes from reading the eve source (`clones/eve`, checked out at commit 4075e9180ade049d21c8f6158981f276aa442a2e (4075e91), read on 2026-12-19). File references are relative to `packages/eve/src/` in the clone root unless they start with `docs/`. The MCP client wrapper is `connections/runtime/mcp-client.ts`, the deciding function is `toConnectionToolResult` in `connections/runtime/tool-result.ts`, and the catalog entry that joins them is `execution/catalog/connection-entry.ts`. The SDK and provider code is not in the clone. It was read from the published packages at the versions in `pnpm-lock.yaml`: `@ai-sdk/mcp@2.0.114`, `ai@7.1.4`, `@ai-sdk/anthropic@4.0.119`, `@ai-sdk/openai@4.0.133`, `@ai-sdk/google@4.0.138`.
 
+This note describes 4075e91. Checked again at 979f6252 on 2026-12-25: which field reaches the model has not changed. What has changed since:
+
+- Since eve 1.26.0 the default harness limits the text of a tool result to 48,000 UTF-8 bytes, keeping the head and tail (100,000 on main, unreleased). A JSON value over the limit reaches the model as truncated text (`boundToolModelOutput` in `execution/tool-port/output-budget.ts`).
+- Since eve 1.22.0 `McpConnectionClient.executeTool` calls the SDK's `client.callTool` with a progress handler. The `execute` of a `toolsFromDefinitions` tool is a fallback for a call with no progress handler.
+- Since eve 1.22.0 the SDK changes are a pnpm patch under `patches/`, and eve's own validator (`tools/json-schema-validator.ts`) replaces `@cfworker/json-schema`.
+- A program's calls are checked in `runCallToolsBatch` in `execution/code-mode/batch.ts`. One batch of results is limited to 16 MiB, and a batch over that fails.
+- `execution/code-mode/program-step.ts`, `compiler/stack/catalog.ts`, `callableOf`, `programSearch` and `resultOf` are gone. `execution/catalog/directory-harness.ts` supplies `eve__search` and `eve__tool`, `execution/code-mode/harness.ts` runs programs, and `runtime/subscriptions/actions.ts` moved to `execution/subscriptions/`.
+- Not traced again: a harness with `extends: false`, and where the gateway flag is set now that `resolveModelProfile` is only a test helper.
+
 ## Entry: results enter through `@ai-sdk/mcp` and arrive unchanged at `toConnectionToolResult`
 
 eve has one conversational MCP client path. `McpConnectionClient` in `connections/runtime/mcp-client.ts` wraps `createMCPClient` from `@ai-sdk/mcp`, compiled into eve with three transport and handshake patches listed in `packages/eve/scripts/vendor-compiled/@ai-sdk/mcp.mjs`. None of the patches touches result parsing. It tries the `http` transport and falls back to `sse` on status 400, 404 or 405 (`isMcpHttpFallbackRetryableError`). `runtime/subscriptions/actions.ts` opens a second `createMCPClient` for `experimental.events` catalog and subscribe calls, which send no `tools/call`.

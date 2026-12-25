@@ -16,35 +16,35 @@ specVersions:
 sources:
   - url: https://github.com/mcp-use/mcp-use
     title: HttpConnector defaults and client options
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/typescript/packages/client/src/transport/http.ts:HttpConnectorOptions,HttpConnector,HttpConnector.buildClientOptions
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: StdioConnector defaults and client options
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/typescript/packages/client/src/transport/stdio.ts:StdioConnectorOptions,StdioConnector,StdioConnector.establishTransport
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: Default clientInfo and normalizeClientInfo
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/typescript/packages/client/src/core/config.ts:getDefaultClientInfo,normalizeClientInfo
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: MCPClient passes the normalized clientInfo to each connector
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/typescript/packages/client/src/core/node.ts:MCPClient.createConnectorFromConfig
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mcp-use/mcp-use
     title: The CLI's deploy check builds its own SDK client named manufact-cli
-    commit: 316afb62
+    commit: d514bd71
     path: libraries/typescript/packages/cli/src/cloud/deploy/external-url.ts:validateExternalServer
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.3.1
     title: "@modelcontextprotocol/client 2.3.1, resolveVersionNegotiation and the auto-opened subscriptions/listen stream"
     path: dist/index.mjs
     date: 2026-11-20
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 related:
   - mcp-use-python-binding-runs-on-the-1x-sdk
   - fast-agent-leads-with-the-modern-discover-probe
@@ -65,7 +65,7 @@ At `8ff4b865`, `@mcp-use/client` 2.4.6 runs on `@modelcontextprotocol/client` 2.
 
 The stdio choice is documented in the source: the SDK advises against probing for spawn-per-invocation tools, because a legacy server that never answers an unknown pre-`initialize` request stalls the probe. The HTTP comment says auto negotiates "the most capable protocol available". Either default can be changed per server entry with `protocolNegotiation`, including `{ pin: "2026-07-28" }`.
 
-The capability object is the same on both paths: `roots` with `listChanged`, plus `sampling` and `elicitation` only when callbacks are passed. On a modern connection it travels in each request's `_meta` envelope with `clientInfo`.
+Both paths declare `roots` with `listChanged`, plus `sampling` and `elicitation` only when callbacks are passed. The HTTP connector also declares the `io.modelcontextprotocol/events` extension, and the stdio connector does not. On a modern connection it travels in each request's `_meta` envelope with `clientInfo`.
 
 ## Wire names
 

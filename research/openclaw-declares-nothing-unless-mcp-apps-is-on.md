@@ -20,34 +20,34 @@ sources:
     date: 2026-12-18
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-runtime.ts, mcpAppsEnabled
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-runtime.ts, bundle client construction
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/agent-bundle-mcp-runtime.ts:createServerMcpRuntime
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/mcp.ts, node host client construction
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/node-host/mcp.ts:connectionAdmission
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/runtime.ts, elicitationClient passed only when mcp.apps.enabled
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/node-host/runtime.ts:start
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-client-elicitation.runtime.ts, bindMcpClientElicitation
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/mcp-client-elicitation.runtime.ts:bindMcpClientElicitation
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/agents/native-mcp-runtime-client.ts, roots, elicitation and sampling handlers for a borrowed capability context
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/native-mcp-runtime-client.ts:createNativeMcpClientBridge
-    date: 2026-12-18
+    date: 2026-12-25
 status: stale
 lastVerified: 2026-11-26
 related:
@@ -55,7 +55,7 @@ related:
   - opencode-declares-only-roots
 ---
 
-Stale at c44c610d (2026-11-26): a default install now declares elicitation: { url: {} } and the agent bundle handles elicitation/create for every non-native session. Form elicitation and both extensions are still behind mcp.apps.enabled. The registry's elicitation and MCP Apps rows describe the current behaviour.
+Stale at c44c610d (2026-11-26): a default install now declares elicitation: { url: {} } and the agent bundle handles elicitation/create for every non-native session. Form elicitation and both extensions are still behind mcp.apps.enabled. The registry's elicitation and MCP Apps rows describe the current behaviour. On main at 68ea6206 (unreleased) a 2026-07-28 session also declares io.modelcontextprotocol/tasks by default.
 
 
 # A default OpenClaw install declares no client capabilities at all

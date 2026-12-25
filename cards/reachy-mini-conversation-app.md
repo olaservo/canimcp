@@ -20,7 +20,7 @@ Voice conversation app for Pollen Robotics' Reachy Mini robot. A speech-to-speec
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
 | Source last updated | 2026-12-08 |
-| Last read | 2026-12-18 |
+| Last read | 2026-12-25 |
 
 ## Capabilities
 
@@ -101,7 +101,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Research notes
 
-- [The Reachy Mini conversation app connects only to Hugging Face Gradio Spaces](../research/reachy-mini-conversation-app-reaches-only-gradio-spaces.md) — *idiosyncrasy*. A person adds an MCP server by Hugging Face Space slug, and every URL is checked against https://*.hf.space/gradio_api/mcp/. Four Pollen Spaces ship enabled with cached tool specs, and the client goes on the wire as the Python SDK's placeholder mcp 0.1.0.
+- [The Reachy Mini conversation app takes MCP servers as Hugging Face Spaces or by URL](../research/reachy-mini-conversation-app-reaches-only-gradio-spaces.md) — *idiosyncrasy*. A person adds an MCP server by Hugging Face Space slug or, since v1.3.1, by URL (https, or http to a local-network host). Three Pollen Spaces ship enabled with cached tool specs, and the client goes on the wire as the Python SDK's placeholder mcp 0.1.0.
 - [The Reachy Mini conversation app opens a new MCP connection for every tool call](../research/reachy-mini-conversation-app-connects-once-per-tool-call.md) — *idiosyncrasy*. Each list and each tools/call builds a new httpx2 client, transport and SDK Client, so every call pays a server/discover probe, the SDK lists tools after it, no Mcp-Param headers are sent, and a call that fails for any reason but a timeout is sent twice.
 - [mcp/client/session.py:1100-1127](https://pypi.org/project/mcp/2.2.0/) — *tools*, read 2026-11-26 at `?` in modelcontextprotocol/python-sdk. mcp 2.2.0. call_tool validates a non-error result and lists tools first when the session has no cached output schema.
 - [mcp/client/session.py:614-649](https://pypi.org/project/mcp/2.2.0/) — *sampling*, read 2026-11-26 at `?` in modelcontextprotocol/python-sdk. mcp 2.2.0. sampling, elicitation and roots are declared only when the matching callback is passed.
@@ -113,7 +113,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Provenance
 
-Read at `2679150e` on 2026-12-18, from `main` of https://github.com/pollen-robotics/reachy_mini_conversation_app.git. That commit was authored 2026-12-08.
+Read at `2679150e` on 2026-12-25, from `main` of https://github.com/pollen-robotics/reachy_mini_conversation_app.git. That commit was authored 2026-12-08.
 
 **SDK.** mcp and mcp-types are both declared >=2.0,<3 and resolve to 2.2.0 in uv.lock; httpx2 resolves to 2.9.1. A pip install outside uv can take a newer 2.x. Not patched: no patches directory, no vendored copy, and [tool.uv] sets only required-version, exclude-newer and per-package exclude-newer exemptions, none for mcp. The app names no protocol revision and leaves Client(mode=) at the SDK default auto, so the SDK decides both the era and the version: server/discover at 2026-07-28 first, then initialize offering 2025-11-25 on any non-modern answer, accepting any handshake revision back to 2024-11-05. A comment beside the Client construction states this. Client gets no client_info, so the wire name is the SDK's placeholder mcp 0.1.0 on both eras, and the capability object is empty.
 
