@@ -30,7 +30,9 @@ export interface InstructionsPlacement {
 export interface InstructionsObservation {
   type: 'instructions';
   variant: InstructionsVariant;
-  /** Results on the wire that carried instructions. Empty: the client never asked for them. */
+  /** initialize and server/discover requests the client sent, by first appearance. */
+  asked: InstructionsSource[];
+  /** Results on the wire that carried instructions. */
   sentIn: InstructionsSource[];
   /** Length of the text the server sent. */
   sentChars?: number;
@@ -75,6 +77,7 @@ export function placementOf(body: Json, path: Array<string | number>): Placement
 }
 
 export function classifyInstructions(runDir: string, variant: InstructionsVariant): InstructionsObservation {
+  const asked: InstructionsSource[] = [];
   const sentIn: InstructionsSource[] = [];
   let sentChars: number | undefined;
   let toolCalled = false;
@@ -82,6 +85,7 @@ export function classifyInstructions(runDir: string, variant: InstructionsVarian
     for (const m of (Array.isArray(line.message) ? line.message : [line.message]) as Array<Json | undefined>) {
       if (!m || typeof m !== 'object') continue;
       if (line.dir === 'in' && m.method === 'tools/call') toolCalled = true;
+      if (line.dir === 'in' && (m.method === 'initialize' || m.method === 'server/discover') && !asked.includes(m.method)) asked.push(m.method);
       const text = line.dir === 'out' ? (m.result as Json | undefined)?.instructions : undefined;
       if (typeof text !== 'string') continue;
       sentChars = text.length;
@@ -125,6 +129,7 @@ export function classifyInstructions(runDir: string, variant: InstructionsVarian
   return {
     type: 'instructions',
     variant,
+    asked,
     sentIn,
     ...(sentChars !== undefined ? { sentChars } : {}),
     reachedModel: placements.length > 0,
@@ -149,7 +154,8 @@ const LABEL: Record<Placement, string> = {
 
 /** A one-line reading of the observation. */
 export function instructionsVerdict(o: InstructionsObservation): string {
-  if (!o.sentIn.length) return 'the client sent neither initialize nor server/discover, so it got no instructions';
+  if (!o.asked.length) return 'the client sent neither initialize nor server/discover, so it got no instructions';
+  if (!o.sentIn.length) return `the server refused the client's ${o.asked.join(' and ')}, so it got no instructions`;
   const got = `sent in the ${o.sentIn.join(' and ')} result`;
   if (!o.reachedModel) return `${got}; did not reach the model`;
   const places = o.placements.map((p) => `${LABEL[p.where]}, ${p.complete ? 'complete' : `cut after the marker at ${p.lastMarkerAt}`}`);

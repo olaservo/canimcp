@@ -1,0 +1,56 @@
+{
+  "client": "codex",
+  "capability": "instructions",
+  "scenario": "instructions.short",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-06-18",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "instructions.short",
+    "clientVersion": "0.180.0",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/default/both-http/instructions.short",
+    "note": "sent in the initialize result; reached the model in a tool definition, complete; 2 of 2 model requests",
+    "observation": {
+      "type": "instructions",
+      "variant": "short",
+      "asked": [
+        "initialize"
+      ],
+      "sentIn": [
+        "initialize"
+      ],
+      "sentChars": 219,
+      "reachedModel": true,
+      "placements": [
+        {
+          "where": "tool-definition",
+          "path": "tools.9.description",
+          "source": "initialize",
+          "lastMarkerAt": 100,
+          "complete": true,
+          "firstRequest": 1,
+          "before": "",
+          "after": ""
+        }
+      ],
+      "modelRequests": 2,
+      "requestsWithText": 2,
+      "toolCalled": true,
+      "negotiatedRevision": "2025-06-18",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 10296,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

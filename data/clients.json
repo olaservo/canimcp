@@ -312,7 +312,7 @@
     },
     "instructions": {
       "status": "full",
-      "notes": "Server instructions are carried through into the system prompt as a per-extension block.",
+      "notes": "Server instructions are carried through into the system prompt as a per-extension block. With the code_execution extension on, the prompt leaves out its Extensions section and the instructions with it: in the 1.64.0 probe no model request held them.",
       "evidence": [
         {
           "tier": "read",
@@ -1278,7 +1278,7 @@
     },
     "instructions": {
       "status": "full",
-      "notes": "Server instructions are read from the initialize result and attached to each of that server's tools when the catalog is built.",
+      "notes": "Read from the initialize result, or from server/discover on 2026-07-28, and sent as the description of the server's tool namespace (mcp__<server>). They are not in the system prompt. The 0.180.0 probe's text of about 10,000 characters arrived whole.",
       "evidence": [
         {
           "tier": "read",

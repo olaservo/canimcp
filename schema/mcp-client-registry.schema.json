@@ -231,11 +231,12 @@
     "InstructionsObservation": {
       "type": "object",
       "description": "Whether the server's instructions reached the model, where in the request, and where they were cut. Produced by probe/classify/instructions.ts from the wire and model captures.",
-      "required": ["type", "variant", "sentIn", "reachedModel", "placements", "modelRequests", "requestsWithText", "toolCalled", "notes"],
+      "required": ["type", "variant", "asked", "sentIn", "reachedModel", "placements", "modelRequests", "requestsWithText", "toolCalled", "notes"],
       "properties": {
         "type": { "const": "instructions" },
         "variant": { "type": "string", "enum": ["short", "long"], "description": "The text the server sent, from probe/fixtures/instructions.ts." },
-        "sentIn": { "type": "array", "items": { "type": "string", "enum": ["initialize", "server/discover"] }, "description": "Results on the wire that carried instructions. Empty: the client asked for neither." },
+        "asked": { "type": "array", "items": { "type": "string", "enum": ["initialize", "server/discover"] }, "description": "initialize and server/discover requests the client sent, by first appearance." },
+        "sentIn": { "type": "array", "items": { "type": "string", "enum": ["initialize", "server/discover"] }, "description": "Results on the wire that carried instructions." },
         "sentChars": { "type": "integer", "description": "Length of the text the server sent." },
         "reachedModel": { "type": "boolean", "description": "Any of the text was in a model request." },
         "placements": {

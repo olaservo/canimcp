@@ -11,6 +11,7 @@ Run reports: `pilot-2026-11-07.md` (the first six clients) and `pilot-2026-11-08
 ```
 probe/
   fixtures/tool-results.ts     the fixtures: one tool per fixture, one fixed CallToolResult each, marker strings in every field
+  fixtures/instructions.ts     the server instructions text: a marker every 100 characters, different in each result
   server/fixture-server.ts     the instrumented MCP server: stdio and Streamable HTTP, 2025 handshake and 2026-07-28 stateless
   server/raw-jsonrpc.ts        the hand-written JSON-RPC path for results the SDK will not send unchanged
   server/extensions.ts         tasks and events for the extension scenarios, on the raw path
@@ -19,6 +20,7 @@ probe/
   classify/classify.ts         captures in, observation out
   classify/negotiation.ts      the negotiation family's classifier: wire capture in, handshake observation out
   classify/extension.ts        the extension family's classifier: wire and model captures in, extension observation out
+  classify/instructions.ts     the instructions family's classifier: wire and model captures in, where the text went and where it was cut out
   classify/guard.ts            says when a run's captures are too thin for a record
   registry/scenarios.json      scenario registry: capability id, revisions, fixture, capture, observation type
   registry/clients.json        every client the probe knows about: hosts, harnesses, frameworks, how each is driven
@@ -145,6 +147,18 @@ The `extension` family (`--set extensions`) records whether a client declares an
 The event scenarios hold the mock model's first tool call for a few seconds (`holdMs`), so an event can arrive before the next model request. An event type has to be subscribed to: fast-agent does it from its config (the `events` config), the TypeScript SDK client from its host code (the `extensions` config). A client whose subscriptions start somewhere a one-shot run does not reach, such as opencode's automations, shows the declaration and no events method. The Apps scenario reads the wire, so it shows the declaration and any read of the view, and says nothing about rendering.
 
 A client library with no model is judged on what it returned to its host, in `payloadReachedHost`.
+
+## Instructions scenarios
+
+The `instructions` family (`--set instructions`) records whether the server's instructions reach the model, where in the request, and where they are cut. The scenarios run on the raw server path, which sends the text in both the `initialize` and the `server/discover` result. The other families' servers send no instructions.
+
+| Scenario | The server |
+|---|---|
+| `instructions.short` | sends about 220 characters |
+| `instructions.long` | sends about 10,000 characters |
+| `instructions.long_initialize` | sends the long text and answers `server/discover` with `-32601`, as a server from before 2026-07-28 does |
+
+The text has a marker every 100 characters that carries its own offset, so a cut is located to within 100 characters. The markers in the two results differ, so the record says which copy the model got. A run shows what one server with one tool gets. It does not exercise a limit shared between servers, a limit above 10,000 characters, or a tool that is loaded on demand.
 
 ## Builds and experimental flags
 

@@ -54,13 +54,14 @@
     { "id": "events.poll.one_event", "family": "extension", "capability": "events.poll", "fixture": "summary_and_data", "server": { "extension": "events-poll" }, "target": "events-poll", "holdMs": 4000, "appliesTo": ["2026-07-28"], "question": "One event type that offers poll alone: does the client call events/poll again from its cursor, and does the event reach the model?" },
     { "id": "apps.view_tool", "family": "extension", "capability": "apps", "fixture": "app_view", "target": "apps", "appliesTo": ["2025-11-25", "2026-07-28"], "question": "A tool with a ui:// view, visible to model and app: does the client declare MCP Apps, and does it read the view?" },
     { "id": "instructions.short", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "short" }, "appliesTo": ["2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server sends instructions of about 220 characters: do they reach the model, and where?" },
-    { "id": "instructions.long", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "long" }, "appliesTo": ["2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server sends instructions of about 10,000 characters: how much of them reaches the model?" }
+    { "id": "instructions.long", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "long" }, "appliesTo": ["2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server sends instructions of about 10,000 characters: how much of them reaches the model?" },
+    { "id": "instructions.long_initialize", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "long", "discoverNotFound": true }, "appliesTo": ["2025-06-18", "2025-11-25"], "question": "The same text from a server older than 2026-07-28, which answers server/discover with -32601: does the client use the copy in the initialize result?" }
   ],
   "sets": {
     "core": ["tools.result.summary_and_data", "tools.result.mirror", "tools.result.structured_only"],
     "tool-results": ["tools.result.summary_and_data", "tools.result.mirror", "tools.result.structured_only", "tools.result.sc_empty", "tools.result.with_image", "tools.result.audience_user", "tools.result.is_error", "tools.result.schema_match", "tools.result.schema_mismatch", "tools.result.app_only", "tools.result.large", "tools.result.no_content_key", "tools.result.empty_object", "tools.result.sc_string", "tools.result.sc_null", "tools.result.with_meta", "tools.result.meta_only"],
     "negotiation": ["protocol.initializeHandshake.echo", "protocol.initializeHandshake.reply_2024_11_05", "protocol.initializeHandshake.reply_2025_11_25", "protocol.initializeHandshake.reply_2026_07_28", "protocol.serverDiscover.method_not_found"],
     "extensions": ["tasks.working_then_completed", "events.push.one_event", "events.poll.one_event", "apps.view_tool"],
-    "instructions": ["instructions.short", "instructions.long"]
+    "instructions": ["instructions.short", "instructions.long", "instructions.long_initialize"]
   }
 }

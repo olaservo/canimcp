@@ -1,0 +1,49 @@
+{
+  "client": "goose",
+  "capability": "instructions",
+  "scenario": "instructions.short",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "instructions.short",
+    "clientVersion": "1.64.0",
+    "config": "code-mode",
+    "configKind": "setting",
+    "build": {
+      "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+      "channel": "release"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/goose@1.64.0/code-mode/both-stdio/instructions.short",
+    "note": "sent in the server/discover result; did not reach the model",
+    "observation": {
+      "type": "instructions",
+      "variant": "short",
+      "asked": [
+        "server/discover"
+      ],
+      "sentIn": [
+        "server/discover"
+      ],
+      "sentChars": 219,
+      "reachedModel": false,
+      "placements": [],
+      "modelRequests": 4,
+      "requestsWithText": 0,
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 661,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}
