@@ -2441,6 +2441,318 @@
         }
       ]
     },
+    "tasks": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.180.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/default/both-stdio/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10811,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.180.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/default/both-http/tasks.working_then_completed",
+          "note": "not declared; client sent no tasks method; the server answered the call without a task",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2025-06-18",
+            "notes": [
+              "the call was answered with an ordinary result, since the client did not declare tasks on it"
+            ]
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10242,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.180.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/mcp-2026-07-28/both-stdio/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10795,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.180.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/mcp-2026-07-28/both-http/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10655,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-5.5",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10797,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-5.5",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-http/tasks.working_then_completed",
+          "note": "not declared; client sent no tasks method; the server answered the call without a task",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2025-06-18",
+            "notes": [
+              "the call was answered with an ordinary result, since the client did not declare tasks on it"
+            ]
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10253,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-6.3-astra",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tasks.working_then_completed",
+          "note": "declared; client sent tasks/get ×2; server sent task; the task's result reached the model as the tool result",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": true,
+            "declaredSettings": {},
+            "methods": {
+              "tasks/get": 2
+            },
+            "received": {
+              "task": 1
+            },
+            "toolCalled": true,
+            "payloadReachedModel": true,
+            "payloadAs": "tool",
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10824,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-06-18",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tasks.working_then_completed",
+          "clientVersion": "0.180.0",
+          "config": "model-gpt-6.3-astra",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tasks.working_then_completed",
+          "note": "not declared; client sent no tasks method; the server answered the call without a task",
+          "observation": {
+            "type": "extension",
+            "target": "tasks",
+            "extension": "io.modelcontextprotocol/tasks",
+            "declared": false,
+            "methods": {},
+            "received": {},
+            "toolCalled": true,
+            "payloadReachedModel": false,
+            "negotiatedRevision": "2025-06-18",
+            "notes": [
+              "the call was answered with an ordinary result, since the client did not declare tasks on it"
+            ]
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 10253,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        }
+      ]
+    },
     "apps.visibility": {
       "evidence": [
         {
