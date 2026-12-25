@@ -251,6 +251,7 @@
             "properties": {
               "n": { "type": "integer", "minimum": 1 },
               "declared": { "type": "integer", "description": "Extra tools declared as tools the model can call." },
+              "deferred": { "type": "integer", "description": "How many of the declared ones are marked defer_loading, so the provider keeps them from the model until its tool search finds them. Absent when none are." },
               "otherTools": { "type": "array", "items": { "type": "string" }, "description": "Everything else declared: the client's own tools and the fixture tool." },
               "bodyChars": { "type": "integer" },
               "places": {

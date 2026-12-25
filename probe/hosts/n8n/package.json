@@ -1,0 +1,9 @@
+{
+  "name": "canimcp-probe-host-n8n",
+  "private": true,
+  "type": "module",
+  "description": "Pins the @n8n/agents version n8n 3.7.6 is built with. Install with npm install --ignore-scripts.",
+  "dependencies": {
+    "@n8n/agents": "1.7.4"
+  }
+}

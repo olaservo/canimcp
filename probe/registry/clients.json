@@ -35,7 +35,7 @@
       "drive": "script",
       "adapter": "hosts/mastra",
       "registryId": "mastra",
-      "notes": "Agent plus MCPClient on a model config with a custom url."
+      "notes": "Agent plus MCPClient on a model config with a custom url. The tool-search configs put the tools in a ToolSearchProcessor."
     },
     "fx": {
       "title": "fx (native engine)",
@@ -51,7 +51,7 @@
         "macos"
       ],
       "registryId": "fx",
-      "notes": "fx ask with a configured openai-chat-completions provider. Runs from WSL on Windows."
+      "notes": "fx ask with a configured openai-chat-completions provider, from the release binary. Runs from WSL on Windows. The saved-list config runs fx mcp show first, so the toolbox menu has tool names."
     },
     "libfx": {
       "title": "libfx (fx JavaScript adapter)",
@@ -79,7 +79,7 @@
       "adapter": "hosts/eve",
       "sdk": "@ai-sdk/mcp 2.0.73 (vendored, patched)",
       "registryId": "eve",
-      "notes": "eve dev --no-ui plus eve remote connect --print against a generated app; http only, MCP tools reached through eve__tool."
+      "notes": "eve dev --no-ui plus eve remote connect --print against a generated app; http only, MCP tools found with eve__search and run with eve__tool."
     },
     "opencode": {
       "title": "opencode",
@@ -215,6 +215,18 @@
       "registryId": "strands",
       "notes": "strands-agents[openai,anthropic]; configs default (chat), responses, anthropic."
     },
+    "strands-ts": {
+      "title": "Strands Agents (TypeScript)",
+      "kind": "framework",
+      "repo": "https://github.com/strands-agents/harness-sdk",
+      "source": "strands",
+      "language": "typescript",
+      "sdk": "@modelcontextprotocol/client 2.6.0",
+      "drive": "script",
+      "adapter": "hosts/strands-ts",
+      "registryId": "strands",
+      "notes": "The TypeScript binding, with and without the context manager's deferredToolLoading preset. The strands card lists it with the Python adapter's runs."
+    },
     "crewai": {
       "title": "crewAI",
       "kind": "framework",
@@ -225,7 +237,7 @@
       "adapter": "hosts/crewai",
       "sdk": "mcp 1.30.0 (python-sdk)",
       "registryId": "crewai",
-      "notes": "Agent(mcps=[MCPServerStdio|MCPServerHTTP]) on the native OpenAI provider; the crewai-tools config uses MCPServerAdapter (mcpadapt). Stdio server names are hashed into the tool name, so the adapter spawns a short wrapper."
+      "notes": "Agent(mcps=[MCPServerStdio|MCPServerHTTP]) on the native OpenAI provider; the crewai-tools config uses MCPServerAdapter (mcpadapt). Stdio server names are hashed into the tool name, so the adapter spawns a short wrapper. The tool-search configs set tool_search on the LLM; the mock does not run the provider's search."
     },
     "deepagents": {
       "title": "deepagents",
@@ -259,9 +271,9 @@
       "language": "python, csharp",
       "drive": "script",
       "adapter": "hosts/agent-framework",
-      "sdk": "mcp 2.3.0 (python-sdk)",
+      "sdk": "mcp 2.4.1 (python-sdk)",
       "registryId": "agent-framework",
-      "notes": "Python only; one config per tool_result_content mode plus responses and anthropic. .NET not probed."
+      "notes": "Python only; one config per tool_result_content mode plus responses, anthropic and progressive (use_progressive_disclosure). .NET not probed."
     },
     "ts-sdk-client": {
       "title": "TypeScript SDK client",
@@ -274,6 +286,42 @@
       "adapter": "hosts/ts-sdk-client",
       "registryId": "ts-sdk-client",
       "notes": "The SDK baseline: a minimal host on @modelcontextprotocol/client. See probe/registry/sdks.json."
+    },
+    "mcp-use": {
+      "title": "mcp-use (TypeScript)",
+      "kind": "framework",
+      "repo": "https://github.com/mcp-use/mcp-use",
+      "source": "mcp-use",
+      "language": "typescript",
+      "sdk": "@modelcontextprotocol/client 2.5.0",
+      "drive": "script",
+      "adapter": "hosts/mcp-use",
+      "registryId": "mcp-use",
+      "notes": "MCPAgent from @mcp-use/agent, and the LangChain MCPAgent from @mcp-use/agent/langchain with and without useServerManager."
+    },
+    "mcp-use-py": {
+      "title": "mcp-use (Python)",
+      "kind": "framework",
+      "repo": "https://github.com/mcp-use/mcp-use",
+      "source": "mcp-use",
+      "language": "python",
+      "sdk": "mcp 1.30.0 (python-sdk)",
+      "drive": "script",
+      "adapter": "hosts/mcp-use-py",
+      "registryId": "mcp-use",
+      "notes": "MCPAgent with and without use_server_manager. The [search] extra's embedding model has to be downloaded before a run without a network."
+    },
+    "n8n": {
+      "title": "n8n (@n8n/agents)",
+      "kind": "framework",
+      "repo": "https://github.com/n8n-io/n8n",
+      "source": "n8n",
+      "language": "typescript",
+      "sdk": "@modelcontextprotocol/sdk 1.32.0",
+      "drive": "script",
+      "adapter": "hosts/n8n",
+      "registryId": "n8n",
+      "notes": "The agent library n8n's Agents run on, with the deferral settings n8n gives them. The n8n server does not run. Workflow nodes and the n8n Assistant are not probed."
     }
   }
 }

@@ -20,6 +20,8 @@ export interface DiscoveryRequest {
   n: number;
   /** Extra tools the request declares as tools the model can call. */
   declared: number;
+  /** How many of those are marked `defer_loading`, which asks the provider to keep them from the model until its tool search finds them. Absent when none are. */
+  deferred?: number;
   /** Everything else the request declares, the client's own tools and the fixture tool. */
   otherTools: string[];
   /** Characters in the request body as JSON. */
@@ -60,6 +62,12 @@ function* texts(value: unknown, path: Array<string | number>): Generator<{ path:
     }
 }
 
+/** Names of the tools a request marks `defer_loading`, on the Messages and Responses APIs. */
+function deferredNames(body: Json): string[] {
+  const tools = (Array.isArray(body.tools) ? body.tools : []) as Json[];
+  return tools.flatMap((t) => (Array.isArray(t.tools) ? (t.tools as Json[]) : [t])).filter((t) => t.defer_loading === true).map((t) => String(t.name));
+}
+
 const isExtra = (name: string) => new RegExp(PART_PATTERN.name.source).test(name);
 
 export function classifyDiscovery(runDir: string, variant: DiscoveryVariant): DiscoveryObservation {
@@ -92,9 +100,11 @@ export function classifyDiscovery(runDir: string, variant: DiscoveryVariant): Di
         }
       }
     }
+    const deferred = new Set(deferredNames(body).filter(isExtra)).size;
     requests.push({
       n: requests.length + 1,
       declared: new Set(offered.filter(isExtra)).size,
+      ...(deferred ? { deferred } : {}),
       otherTools: offered.filter((t) => !isExtra(t)),
       // lib/withhold.ts records the length before it takes text out.
       bodyChars: typeof line.bodyChars === 'number' ? line.bodyChars : JSON.stringify(body).length,
@@ -130,7 +140,7 @@ export function discoveryVerdict(o: DiscoveryObservation): string {
   if (o.listedChars === undefined) return 'the client never listed the tools';
   const describe = (r: DiscoveryRequest) => {
     const places = r.places.map((p) => `${LABEL[p.where]} has ${p.names} names, ${p.descriptions} descriptions, ${p.schemas} schemas`);
-    return `${r.declared} of ${o.extraTools} extra tools declared${places.length ? `; ${places.join('; ')}` : '; no trace of the others'}`;
+    return `${r.declared} of ${o.extraTools} extra tools declared${r.deferred ? ` (${r.deferred} marked defer_loading)` : ''}${places.length ? `; ${places.join('; ')}` : '; no trace of the others'}`;
   };
   // A later request is worth a mention only when it differs from the one before.
   const parts: string[] = [];

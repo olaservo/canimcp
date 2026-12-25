@@ -22,7 +22,7 @@ Vercel's TypeScript framework for durable backend agents, authored as files unde
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 | Source last updated | 2026-12-24 |
 | Last read | 2026-12-25 |
-| Probed | `1.0.0-rc.6` (see below) |
+| Probed | `1.0.0-rc.6`, `1.28.0` (see below) |
 
 ## Capabilities
 
@@ -73,7 +73,7 @@ Vercel's TypeScript framework for durable backend agents, authored as files unde
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read ⇧ | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ○ unsupported | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read, verified | `2026-07-28` |
 | &nbsp;&nbsp;↳ protocolEraForcing | ◐ partial | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ traceContextInRequestMeta | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ toolResultAuthChallenge | ● full | read | `2026-07-28` |
@@ -103,7 +103,7 @@ While deferral is on. More than one value means it changes with the model, a set
 | Model sees first | servers |
 | Starts | always |
 | Search run by | client |
-| Found tool called | through a call tool |
+| Found tool called | through a call tool, from a script |
 
 ## What the table flattens
 
@@ -150,7 +150,7 @@ While deferral is on. More than one value means it changes with the model, a set
 - **extensions.io.modelcontextprotocol/tasks** — Not declared, and the SDK has no tasks request.
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented in the client through eve 1.27.0. eve passes no capabilities to createMCPClient, and the SDK's assertCapability throws "Unsupported method" for skills/list, skills/get and resources/directory/read. The skills code in the repo is server side: the MCP channel serves the agent's own skills under the extension when its skills option is set. On main (c79943885, unreleased), skills: true on a connection, off by default, finds a server's skills in eve__search and loads them with eve__skill, using skills/list, skills/get and resources/read when the server declares both the extension and resources. Tool filters and connection approvals do not apply to skill reads.
 - **bonusFeatures.modelInitiatedResourceRead** — eve has no general resource read. On main and not in eve 1.27.0, a connection with skills: true lets the model read files listed in a skill's manifest.
-- **bonusFeatures.deferredToolLoading** — Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call. Since eve 1.11.0 (#7436) a context message names each deferred tool or subagent that a dynamic resolver adds mid-session. It covers authored tools and subagents and no connection tool.
+- **bonusFeatures.deferredToolLoading** — Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call. Since eve 1.11.0 (#7436) a context message names each deferred tool or subagent that a dynamic resolver adds mid-session. It covers authored tools and subagents and no connection tool. An agent that exports workflow({ mode: "execute", tools: true }) can also search and call connection tools from a program the model writes. The probe did not run that mode.
 - **bonusFeatures.protocolEraForcing** — protocolVersionDiscovery: false on a connection skips server/discover and starts with initialize at 2025-11-25. Nothing restricts a connection to 2026-07-28.
 - **bonusFeatures.traceContextInRequestMeta** — eve's fetch wrapper rewrites each JSON-RPC request body to add the active OpenTelemetry trace context to params._meta. The probe's capture of eve 1.0.0-rc.6 shows a traceparent key on server/discover, initialize, notifications/initialized, tools/list and tools/call.
 - **bonusFeatures.toolResultAuthChallenge** — An error result with a non-empty _meta["mcp/www_authenticate"] starts sign-in for the connection. The source comment names the key as the OpenAI Apps SDK convention.
@@ -158,7 +158,7 @@ While deferral is on. More than one value means it changes with the model, a set
 
 ## Verified by the probe
 
-48 records from the live probe (`probe/`), client version `1.0.0-rc.6`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/eve.json`.
+50 records from the live probe (`probe/`), client versions `1.0.0-rc.6`, `1.28.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/eve.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -188,6 +188,8 @@ While deferral is on. More than one value means it changes with the model, a set
 | [conformance/tools_call](../probe/conformance/summary/eve.json) | default | http | `2025-06-18` | 1.0.0-rc.6 | Windows | conformance tools_call at 2025-06-18: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/eve.json) | default | http | `2025-11-25` | 1.0.0-rc.6 | Windows | conformance tools_call at 2025-11-25: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/eve.json) | default | http | `2026-07-28` | 1.0.0-rc.6 | Windows | conformance tools_call at 2026-07-28: 1/1 checks pass |
+| [tools.discovery.large](../probe/runs/eve@1.28.0/default/both-http/tools.discovery.large/record.json) | default | http | `2026-07-28` | 1.28.0 | Linux | request 1: 0 of 100 extra tools declared; no trace of the others \| request 2: 0 of 100 extra tools declared; a tool result has 9 names, 9 descriptions, 9 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/eve@1.28.0/default/both-http/tools.discovery.small/record.json) | default | http | `2026-07-28` | 1.28.0 | Linux | request 1: 0 of 8 extra tools declared; no trace of the others \| request 2: 0 of 8 extra tools declared; a tool result has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
 | **tools.result._meta** | | | | | | |
 | [meta_only](../probe/runs/eve@1.0.0-rc.6/default/both-http/tools.result.meta_only/record.json) | default | http | `2026-07-28` | 1.0.0-rc.6 | Windows | […] content only (1x, as text, _meta did not reach the model); called through eve__tool, the client did not name the tool to the model and the mock supplied the name |
 | [meta_only](../probe/runs/eve@1.0.0-rc.6/no-discovery/both-http/tools.result.meta_only/record.json) | no-discovery (setting) | http | `2025-11-25` | 1.0.0-rc.6 | Windows | […] content only (1x, as text, _meta did not reach the model); called through eve__tool, the client did not name the tool to the model and the mock supplied the name |

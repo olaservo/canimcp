@@ -1,0 +1,11 @@
+# mcp-use (Python) at its current release, with the [search] extra its
+# search_mcp_tools needs, and the LangChain package for the model.
+#
+#   uv venv probe/hosts/mcp-use-py/.venv --python 3.13
+#   uv pip install --python probe/hosts/mcp-use-py/.venv/bin/python -r probe/hosts/mcp-use-py/requirements.txt
+#
+# The search downloads the BAAI/bge-small-en-v1.5 embedding model on first use.
+# For a run without a network, download it first with FASTEMBED_CACHE_PATH set to
+# probe/hosts/mcp-use-py/models, which is where the adapter points it.
+mcp-use[search]==1.7.1
+langchain-openai

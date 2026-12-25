@@ -1,0 +1,88 @@
+{
+  "client": "strands-ts",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "1.30.0",
+    "config": "typescript-deferred-anthropic",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/strands-ts@1.30.0/typescript-deferred-anthropic/both-stdio/tools.discovery.large",
+    "note": "request 1: 100 of 100 extra tools declared (100 marked defer_loading); the system prompt has 100 names, 100 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 100,
+          "deferred": 100,
+          "otherTools": [
+            "probe_summary_and_data",
+            "retrieve_context",
+            "tool_search_tool_bm25"
+          ],
+          "bodyChars": 67187,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            },
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 100,
+          "deferred": 100,
+          "otherTools": [
+            "probe_summary_and_data",
+            "retrieve_context",
+            "tool_search_tool_bm25"
+          ],
+          "bodyChars": 67450,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            },
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1258,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "anthropic"
+  }
+}

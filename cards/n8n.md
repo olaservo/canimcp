@@ -21,6 +21,7 @@ Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MC
 | Rows describe | `2025-11-25`, the newest revision it speaks |
 | Source last updated | 2026-12-25 |
 | Last read | 2026-12-25 |
+| Probed | `agents-1.7.4` (see below) |
 
 ## Capabilities
 
@@ -58,7 +59,7 @@ Workflow automation platform, self-hosted or n8n Cloud. Its MCP client is the MC
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2025-11-25` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ sessionReusePerExecution | ● full | read | `2025-11-25` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ◐ partial | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◐ partial | read, verified | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -101,7 +102,21 @@ While deferral is on. More than one value means it changes with the model, a set
 - **extensions.io.modelcontextprotocol/skills** — Not declared and not implemented on the client side. No MCP client sends skills/list or skills/get. The skills extension code in the repo belongs to n8n's MCP server.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. No code in the repo sends events/list, events/poll, events/stream or events/subscribe. The client capabilities are built here.
 - **bonusFeatures.sessionReusePerExecution** — MCP Client Tool v1.4 and registry nodes v1.1 keep one client per execution and node, closed when the execution finishes or is cancelled, on a transport error, or after an idle TTL. Earlier versions connect and close per tool call.
-- **bonusFeatures.deferredToolLoading** — Agents defer the tools of every MCP server. The prompt lists tool names by group, the model reads schemas with find_tools, and call_tool runs a tool. The n8n Assistant does the same. The agents SDK can use Anthropic's or OpenAI's own tool search, but both products set its tool-catalog mode. The MCP Client Tool node, used in workflows, has no such step.
+- **bonusFeatures.deferredToolLoading** — Agents defer the tools of every MCP server. A context message lists tool names by group, the model looks tools up with find_tools, and call_tool runs a tool. find_tools includes schemas when it returns five tools or fewer. The n8n Assistant does the same. The agents SDK can use Anthropic's or OpenAI's own tool search, but both products set its tool-catalog mode. The MCP Client Tool node, used in workflows, has no such step.
+
+## Verified by the probe
+
+6 records from the live probe (`probe/`), client version `agents-1.7.4`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/n8n.json`.
+
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
+| **tools** | | | | | | |
+| [tools.discovery.large](../probe/runs/n8n@agents-1.7.4/not-deferred/both-stdio/tools.discovery.large/record.json) | not-deferred (harness) | stdio | `2025-11-25` | agents-1.7.4 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/n8n@agents-1.7.4/tool-catalog/both-http/tools.discovery.large/record.json) | tool-catalog (harness) | http | `2025-11-25` | agents-1.7.4 | Linux | request 1: 0 of 100 extra tools declared; a user message has 100 names, 0 descriptions, 0 schemas \| request 2: 0 of 100 extra tools declared; a user message has 100 names, 0 descriptions, 0 schemas; a tool result has 4 names, 4 descriptions, 4 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/n8n@agents-1.7.4/tool-catalog/both-stdio/tools.discovery.large/record.json) | tool-catalog (harness) | stdio | `2025-11-25` | agents-1.7.4 | Linux | request 1: 0 of 100 extra tools declared; a user message has 100 names, 0 descriptions, 0 schemas \| request 2: 0 of 100 extra tools declared; a user message has 100 names, 0 descriptions, 0 schemas; a tool result has 4 names, 4 descriptions, 4 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/n8n@agents-1.7.4/not-deferred/both-stdio/tools.discovery.small/record.json) | not-deferred (harness) | stdio | `2025-11-25` | agents-1.7.4 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/n8n@agents-1.7.4/tool-catalog/both-http/tools.discovery.small/record.json) | tool-catalog (harness) | http | `2025-11-25` | agents-1.7.4 | Linux | request 1: 0 of 8 extra tools declared; a user message has 8 names, 0 descriptions, 0 schemas \| request 2: 0 of 8 extra tools declared; a user message has 8 names, 0 descriptions, 0 schemas; a tool result has 4 names, 4 descriptions, 4 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/n8n@agents-1.7.4/tool-catalog/both-stdio/tools.discovery.small/record.json) | tool-catalog (harness) | stdio | `2025-11-25` | agents-1.7.4 | Linux | request 1: 0 of 8 extra tools declared; a user message has 8 names, 0 descriptions, 0 schemas \| request 2: 0 of 8 extra tools declared; a user message has 8 names, 0 descriptions, 0 schemas; a tool result has 4 names, 4 descriptions, 4 schemas \| fixture tool called |
 
 ## Research notes
 
@@ -135,4 +150,4 @@ Source is not vendored. To reproduce any claim above, check out that commit in t
 
 ---
 
-Generated from `data/clients.json` by `scripts/build-cards.js`. Edit the registry, rerun the probe or the ingest, not this file.
+Generated from `data/clients.json`, `data/verified/n8n.json` by `scripts/build-cards.js`. Edit the registry, rerun the probe or the ingest, not this file.

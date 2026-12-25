@@ -4,9 +4,651 @@
   "registryId": "crewai",
   "title": "crewAI",
   "versions": [
-    "1.15.37"
+    "1.15.37",
+    "1.15.54"
   ],
   "capabilities": {
+    "tools": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.15.54",
+          "config": "anthropic",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/crewai@1.15.54/anthropic/both-stdio/tools.discovery.large",
+          "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 100,
+                "otherTools": [
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 57571,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 100,
+                "otherTools": [
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 57844,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3477,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.15.54",
+          "config": "anthropic-tool-search",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/crewai@1.15.54/anthropic-tool-search/both-stdio/tools.discovery.large",
+          "note": "request 1: 100 of 100 extra tools declared (100 marked defer_loading); tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 100,
+                "deferred": 100,
+                "otherTools": [
+                  "tool_search_tool_bm25",
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 59765,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 100,
+                "deferred": 100,
+                "otherTools": [
+                  "tool_search_tool_bm25",
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 60038,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3361,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.15.54",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/crewai@1.15.54/default/both-stdio/tools.discovery.large",
+          "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 100,
+                "otherTools": [
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 62865,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 100,
+                "otherTools": [
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 63200,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4184,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.15.54",
+          "config": "responses-tool-search",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/crewai@1.15.54/responses-tool-search/both-stdio/tools.discovery.large",
+          "note": "request 1: 100 of 100 extra tools declared (100 marked defer_loading); tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 100,
+                "deferred": 100,
+                "otherTools": [
+                  "tool_search",
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 68020,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 100,
+                "deferred": 100,
+                "otherTools": [
+                  "tool_search",
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 68252,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4185,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.15.54",
+          "config": "anthropic",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/crewai@1.15.54/anthropic/both-stdio/tools.discovery.small",
+          "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 8,
+                "otherTools": [
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 5499,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "otherTools": [
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 5772,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5624,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.15.54",
+          "config": "anthropic-tool-search",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/crewai@1.15.54/anthropic-tool-search/both-stdio/tools.discovery.small",
+          "note": "request 1: 8 of 8 extra tools declared (8 marked defer_loading); tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 8,
+                "deferred": 8,
+                "otherTools": [
+                  "tool_search_tool_bm25",
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 5761,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "deferred": 8,
+                "otherTools": [
+                  "tool_search_tool_bm25",
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 6034,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 5611,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "anthropic"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.15.54",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/crewai@1.15.54/default/both-stdio/tools.discovery.small",
+          "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 8,
+                "otherTools": [
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 5825,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "otherTools": [
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 6160,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3747,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.15.54",
+          "config": "responses-tool-search",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/crewai@1.15.54/responses-tool-search/both-stdio/tools.discovery.small",
+          "note": "request 1: 8 of 8 extra tools declared (8 marked defer_loading); tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 8,
+                "deferred": 8,
+                "otherTools": [
+                  "tool_search",
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 6196,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "deferred": 8,
+                "otherTools": [
+                  "tool_search",
+                  "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+                ],
+                "bodyChars": 6428,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4748,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "responses"
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.15.37",
+          "config": "default",
+          "configKind": "default",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/crewai.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 28421,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.15.37",
+          "config": "default",
+          "configKind": "default",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/crewai.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 28525,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.15.37",
+          "config": "default",
+          "configKind": "default",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/crewai.json",
+          "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers; client exited 1",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 1,
+            "timedOut": false,
+            "durationMs": 21339,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "FAILURE"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "apps.visibility": {
       "evidence": [
         {
@@ -3862,111 +4504,6 @@
               {
                 "id": "client-sse-last-event-id",
                 "status": "SUCCESS"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "tools": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.15.37",
-          "config": "default",
-          "configKind": "default",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/crewai.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 28421,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.15.37",
-          "config": "default",
-          "configKind": "default",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/crewai.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 28525,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.15.37",
-          "config": "default",
-          "configKind": "default",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/crewai.json",
-          "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers; client exited 1",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 1,
-            "exitCode": 1,
-            "timedOut": false,
-            "durationMs": 21339,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "FAILURE"
               }
             ]
           }

@@ -1,6 +1,6 @@
 # Tool result handling, verified
 
-What reached the model when each client called a fixture tool: 1827 probe records across 20 clients, generated from `data/verified/` by `scripts/build-cards.js`. Each cell is one run of the live probe (`probe/`) against the instrumented fixture server with the model mocked, so the verdict is read off the request the client sent to the model, not inferred from source. Rerun the probe to change a cell.
+What reached the model when each client called a fixture tool: 1827 probe records across 24 clients, generated from `data/verified/` by `scripts/build-cards.js`. Each cell is one run of the live probe (`probe/`) against the instrumented fixture server with the model mocked, so the verdict is read off the request the client sent to the model, not inferred from source. Rerun the probe to change a cell.
 
 `[…]` content reached the model · `{…}` structuredContent reached it · `[…]{…}` both · `⟨…⟩` the whole CallToolResult (or a wrapper around it) · `"…"` a placeholder or error text and no fixture payload · `≡` the mirror fixture, text and JSON identical, with the count · `×n` the payload arrived n times · `+_meta` the result `_meta` reached the model · `∅` tool hidden from the model · `↛` offered but never called · `✗` called but no result reached the model · blank: not run.
 
@@ -224,7 +224,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### Microsoft Agent Framework
 
-136 records, version `1.25.0`, registry entry [agent-framework](agent-framework.md). Overlay `data/verified/agent-framework.json`.
+136 records, versions `1.25.0`, `1.29.0`, registry entry [agent-framework](agent-framework.md). Overlay `data/verified/agent-framework.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -558,7 +558,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### crewAI
 
-51 records, version `1.15.37`, registry entry [crewai](crewai.md). Overlay `data/verified/crewai.json`.
+51 records, versions `1.15.37`, `1.15.54`, registry entry [crewai](crewai.md). Overlay `data/verified/crewai.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -765,7 +765,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### eve
 
-34 records, version `1.0.0-rc.6`, registry entry [eve](eve.md). Overlay `data/verified/eve.json`.
+34 records, versions `1.0.0-rc.6`, `1.28.0`, registry entry [eve](eve.md). Overlay `data/verified/eve.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -898,7 +898,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### fx (native engine)
 
-17 records, version `0.0.16`, registry entry [fx](fx.md). Overlay `data/verified/fx.json`.
+17 records, versions `0.0.16`, `0.0.21`, registry entry [fx](fx.md). Overlay `data/verified/fx.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -1302,7 +1302,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### Mastra
 
-29 records, version `mcp-2.9.0-alpha.1+core-1.83.0-alpha.1`, registry entry [mastra](mastra.md). Overlay `data/verified/mastra.json`.
+29 records, versions `mcp-2.13.2+core-1.91.0`, `mcp-2.9.0-alpha.1+core-1.83.0-alpha.1`, registry entry [mastra](mastra.md). Overlay `data/verified/mastra.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -1335,6 +1335,27 @@ The full verdict line per run, with a link to the record and its captures.
 | [summary_and_data](../probe/runs/mastra@mcp-2.9.0-alpha.1+core-1.83.0-alpha.1/default/both-stdio/tools.result.summary_and_data/record.json) | default | stdio | `2026-07-28` | mcp-2.9.0-alpha.1+core-1.83.0-alpha.1 | Windows | {…} structuredContent only (1x, as json) |
 | [summary_and_data](../probe/runs/mastra@mcp-2.9.0-alpha.1+core-1.83.0-alpha.1/legacy/both-stdio/tools.result.summary_and_data/record.json) | legacy (setting) | stdio | `2025-11-25` | mcp-2.9.0-alpha.1+core-1.83.0-alpha.1 | Windows | {…} structuredContent only (1x, as json) |
 | [summary_and_data](../probe/runs/mastra@mcp-2.9.0-alpha.1+core-1.83.0-alpha.1/return-errors/both-stdio/tools.result.summary_and_data/record.json) | return-errors (setting) | stdio | `2026-07-28` | mcp-2.9.0-alpha.1+core-1.83.0-alpha.1 | Windows | {…} structuredContent only (1x, as json) |
+
+### mcp-use (Python)
+
+0 records, version `1.7.1`, registry entry [mcp-use](mcp-use.md). Overlay `data/verified/mcp-use-py.json`.
+
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
+
+### mcp-use (TypeScript)
+
+0 records, version `2.0.31`, registry entry [mcp-use](mcp-use.md). Overlay `data/verified/mcp-use.json`.
+
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
+
+### n8n (@n8n/agents)
+
+0 records, version `agents-1.7.4`, registry entry [n8n](n8n.md). Overlay `data/verified/n8n.json`.
+
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
 
 ### OpenClaw
 
@@ -1861,6 +1882,13 @@ The full verdict line per run, with a link to the record and its captures.
 | [summary_and_data](../probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.summary_and_data/record.json) | codemode (default) | stdio | `2025-11-25` | 1.5.0 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 1x); called through codemode, the client did not name the tool to the model and the mock supplied the name |
 | [summary_and_data](../probe/runs/pi@1.5.0/deferred/both-stdio/tools.result.summary_and_data/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.5.0 | Windows | […] content only (1x, as text) |
 | [summary_and_data](../probe/runs/pi@1.8.0/mcp-2026-07-28/both-http/tools.result.summary_and_data/record.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | Windows | […] content only (1x, as text) |
+
+### Strands Agents (TypeScript)
+
+0 records, version `1.30.0`, registry entry [strands](strands.md). Overlay `data/verified/strands-ts.json`.
+
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
 
 ### Strands Agents
 

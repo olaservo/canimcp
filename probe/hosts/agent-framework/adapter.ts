@@ -33,6 +33,7 @@ function installedVersion(dist: string): string | undefined {
 const adapter: HostAdapter = {
   id: 'agent-framework',
   title: 'Microsoft Agent Framework (Python)',
+  mockScript: 'mock-script.js',
   configs: [
     { name: 'default', kind: 'default', description: 'MCPStdioTool default tool_result_content=structured_first, OpenAIChatCompletionClient (Chat Completions).', modelApi: 'chat' },
     { name: 'content-first', kind: 'setting', description: 'tool_result_content=content_first: content when non-empty, else structuredContent.', modelApi: 'chat' },
@@ -41,6 +42,7 @@ const adapter: HostAdapter = {
     { name: 'both', kind: 'setting', description: 'tool_result_content=both: content blocks, then serialized structuredContent.', modelApi: 'chat' },
     { name: 'responses', kind: 'setting', description: 'OpenAIChatClient (Responses API), default structured_first.', modelApi: 'responses' },
     { name: 'anthropic', kind: 'setting', description: 'AnthropicClient (Messages API), default structured_first.', modelApi: 'anthropic' },
+    { name: 'progressive', kind: 'setting', description: 'use_progressive_disclosure=True on the MCP tool: list_mcp_tools, load_tool and unload_tool in place of the tools.', modelApi: 'chat' },
   ],
   async version() {
     if (!existsSync(venvPython)) return { missing: 'create the venv: see probe/hosts/agent-framework/requirements.txt' };

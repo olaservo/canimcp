@@ -22,7 +22,7 @@ Python framework for crews of role-playing agents and for flows. An agent takes 
 | Rows describe | `2025-11-25`, the newest revision it speaks |
 | Source last updated | 2026-12-24 |
 | Last read | 2026-12-25 |
-| Probed | `1.15.37` (see below) |
+| Probed | `1.15.37`, `1.15.54` (see below) |
 
 ## Capabilities
 
@@ -78,7 +78,7 @@ Python framework for crews of role-playing agents and for flows. An agent takes 
 | &nbsp;&nbsp;↳ platformManagedServers | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ stdioEnvFilterHook | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ lifecycleEvents | ● full | read | `2025-11-25` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, declared | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, verified, declared | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -145,11 +145,11 @@ While deferral is on. More than one value means it changes with the model, a set
 - **bonusFeatures.platformManagedServers** — A bare slug in mcps, such as notion or notion#search, is looked up through the CrewAI+ API with a platform integration token and resolved to an HTTP or SSE config with headers. It needs crewai-tools installed for the token helper.
 - **bonusFeatures.stdioEnvFilterHook** — A module-level _env_filter_hook can rewrite the merged environment before a stdio server is spawned. It is None by default and is meant for an enterprise policy layer.
 - **bonusFeatures.lifecycleEvents** — MCPClient emits connection started, completed and failed events and tool execution started, completed and failed events on crewAI's event bus, with the server name, transport type and, for a refused connection, the HTTP status.
-- **bonusFeatures.deferredToolLoading** — Set tool_search on an Anthropic or OpenAI LLM. crewAI then marks function tools for deferred loading and adds the provider's own search tool. MCP tools reach the LLM as ordinary function tools, so they are deferred with the rest. crewAI still sends every schema to the provider, which keeps it out of the model's context until found. On OpenAI the model still sees each deferred tool's name and description. It needs at least two tools, unless one is marked defer_loading itself on OpenAI, and on OpenAI it works only through the Responses API.
+- **bonusFeatures.deferredToolLoading** — Set tool_search on an Anthropic or OpenAI LLM. crewAI then marks function tools for deferred loading and adds the provider's own search tool. MCP tools reach the LLM as ordinary function tools, so they are deferred with the rest. crewAI still sends every schema to the provider, which keeps it out of the model's context until found. On OpenAI the model still sees each deferred tool's name and description. It needs at least two tools, unless one is marked defer_loading itself on OpenAI, and on OpenAI it works only through the Responses API, which is not crewAI's default. With tool_search on or off, crewAI marks tools strict for Claude unless their schemas allow extra properties, and Claude 5.5 and earlier models refuse a request with more than 20 strict tools.
 
 ## Verified by the probe
 
-65 records from the live probe (`probe/`), client version `1.15.37`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/crewai.json`.
+73 records from the live probe (`probe/`), client versions `1.15.37`, `1.15.54`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/crewai.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -180,6 +180,14 @@ While deferral is on. More than one value means it changes with the model, a set
 | [conformance/tools_call](../probe/conformance/summary/crewai.json) | default | http | `2025-06-18` | 1.15.37 | Windows | conformance tools_call at 2025-06-18: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/crewai.json) | default | http | `2025-11-25` | 1.15.37 | Windows | conformance tools_call at 2025-11-25: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/crewai.json) | default | http | `2026-07-28` | 1.15.37 | Windows | conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers; client exited 1 |
+| [tools.discovery.large](../probe/runs/crewai@1.15.54/default/both-stdio/tools.discovery.large/record.json) | default | stdio | `2025-11-25` | 1.15.54 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/crewai@1.15.54/anthropic/both-stdio/tools.discovery.large/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.15.54 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/crewai@1.15.54/anthropic-tool-search/both-stdio/tools.discovery.large/record.json) | anthropic-tool-search (setting) | stdio | `2025-11-25` | 1.15.54 | Linux | request 1: 100 of 100 extra tools declared (100 marked defer_loading); tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/crewai@1.15.54/responses-tool-search/both-stdio/tools.discovery.large/record.json) | responses-tool-search (setting) | stdio | `2025-11-25` | 1.15.54 | Linux | request 1: 100 of 100 extra tools declared (100 marked defer_loading); tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/crewai@1.15.54/default/both-stdio/tools.discovery.small/record.json) | default | stdio | `2025-11-25` | 1.15.54 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/crewai@1.15.54/anthropic/both-stdio/tools.discovery.small/record.json) | anthropic (setting) | stdio | `2025-11-25` | 1.15.54 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/crewai@1.15.54/anthropic-tool-search/both-stdio/tools.discovery.small/record.json) | anthropic-tool-search (setting) | stdio | `2025-11-25` | 1.15.54 | Linux | request 1: 8 of 8 extra tools declared (8 marked defer_loading); tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/crewai@1.15.54/responses-tool-search/both-stdio/tools.discovery.small/record.json) | responses-tool-search (setting) | stdio | `2025-11-25` | 1.15.54 | Linux | request 1: 8 of 8 extra tools declared (8 marked defer_loading); tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
 | **tools.result._meta** | | | | | | |
 | [meta_only](../probe/runs/crewai@1.15.37/default/both-http/tools.result.meta_only/record.json) | default | http | `2025-11-25` | 1.15.37 | Windows | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/crewai@1.15.37/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2025-11-25` | 1.15.37 | Windows | […] content only (1x, as text, _meta did not reach the model) |

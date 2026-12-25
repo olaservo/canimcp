@@ -139,7 +139,7 @@ function startDev(port) {
       const s = d.toString();
       log += s;
       process.stderr.write(s.replace(/^/gm, '[eve dev] '));
-      if (!ready && /server listening at/.test(log)) {
+      if (!ready && /server listening at|ready at/.test(log)) {
         ready = true;
         clearTimeout(timer);
         res(child);

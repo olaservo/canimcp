@@ -33,6 +33,9 @@ const adapter: HostAdapter = {
   configs: [
     { name: 'default', kind: 'default', description: 'Agent(mcps=[MCPServerStdio|MCPServerHTTP]): the native crewai.mcp client, every block as text, str(result) when content is empty.', modelApi: 'chat' },
     { name: 'crewai-tools', kind: 'setting', description: 'crewai_tools.MCPServerAdapter over mcpadapt: first block as text, list repr of text blocks otherwise.', modelApi: 'chat' },
+    { name: 'anthropic', kind: 'setting', description: 'default with the native Anthropic provider (Messages API).', modelApi: 'anthropic' },
+    { name: 'anthropic-tool-search', kind: 'setting', description: 'anthropic with tool_search=True on the LLM: Claude\'s hosted tool search. The mock does not run a search.', modelApi: 'anthropic' },
+    { name: 'responses-tool-search', kind: 'setting', description: 'OpenAI provider with api=responses and tool_search=True: OpenAI\'s hosted tool search. The mock does not run a search.', modelApi: 'responses' },
   ],
   async version() {
     if (!existsSync(python)) return { missing: 'create the venv: uv venv probe/hosts/crewai/.venv --python 3.12 && uv pip install -r probe/hosts/crewai/requirements.txt' };
@@ -58,6 +61,7 @@ const adapter: HostAdapter = {
       CREWAI_TRACING_ENABLED: 'false',
       CREWAI_STORAGE_DIR: 'canimcp-probe-crewai',
       OPENAI_API_KEY: 'probe',
+      ANTHROPIC_API_KEY: 'probe',
     };
     // -I ignores PYTHON* variables, so utf-8 and unbuffered output go on the command line.
     const r = await runCommand(python, ['-I', '-X', 'utf8', '-u', resolve(hostDir, 'agent.py')], { cwd, env, timeoutMs: ctx.timeoutMs });

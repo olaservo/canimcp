@@ -1,0 +1,74 @@
+{
+  "client": "crewai",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "1.15.54",
+    "config": "responses-tool-search",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/crewai@1.15.54/responses-tool-search/both-stdio/tools.discovery.small",
+    "note": "request 1: 8 of 8 extra tools declared (8 marked defer_loading); tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 8,
+          "deferred": 8,
+          "otherTools": [
+            "tool_search",
+            "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+          ],
+          "bodyChars": 6196,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 8,
+          "deferred": 8,
+          "otherTools": [
+            "tool_search",
+            "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+          ],
+          "bodyChars": 6428,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 4748,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

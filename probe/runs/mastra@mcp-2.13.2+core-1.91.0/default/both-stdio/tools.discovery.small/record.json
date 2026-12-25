@@ -1,0 +1,70 @@
+{
+  "client": "mastra",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "mcp-2.13.2+core-1.91.0",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/mastra@mcp-2.13.2+core-1.91.0/default/both-stdio/tools.discovery.small",
+    "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 8,
+          "otherTools": [
+            "probe_probe_summary_and_data"
+          ],
+          "bodyChars": 6947,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 8,
+          "otherTools": [
+            "probe_probe_summary_and_data"
+          ],
+          "bodyChars": 7411,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1759,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

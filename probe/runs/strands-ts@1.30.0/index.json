@@ -1,0 +1,478 @@
+[
+  {
+    "client": "strands-ts",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "1.30.0",
+      "config": "typescript",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/strands-ts@1.30.0/typescript/both-stdio/tools.discovery.small",
+      "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 8,
+            "otherTools": [
+              "probe_summary_and_data"
+            ],
+            "bodyChars": 4709,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 8,
+            "otherTools": [
+              "probe_summary_and_data"
+            ],
+            "bodyChars": 4956,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1127,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "strands-ts",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "1.30.0",
+      "config": "typescript",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/strands-ts@1.30.0/typescript/both-stdio/tools.discovery.large",
+      "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 100,
+            "otherTools": [
+              "probe_summary_and_data"
+            ],
+            "bodyChars": 52365,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 100,
+            "otherTools": [
+              "probe_summary_and_data"
+            ],
+            "bodyChars": 52612,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1229,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "strands-ts",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "1.30.0",
+      "config": "typescript-deferred",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/strands-ts@1.30.0/typescript-deferred/both-stdio/tools.discovery.small",
+      "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 8,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context"
+            ],
+            "bodyChars": 6265,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 8,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context"
+            ],
+            "bodyChars": 6512,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1160,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "strands-ts",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "1.30.0",
+      "config": "typescript-deferred",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/strands-ts@1.30.0/typescript-deferred/both-stdio/tools.discovery.large",
+      "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 0 schemas | request 2: 100 of 100 extra tools declared; a tool result has 5 names, 0 descriptions, 5 schemas; tool definitions has 100 names, 100 descriptions, 0 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 100,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context",
+              "search_tools"
+            ],
+            "bodyChars": 33241,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 0
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 100,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context",
+              "search_tools"
+            ],
+            "bodyChars": 35264,
+            "places": [
+              {
+                "where": "tool-result",
+                "names": 5,
+                "descriptions": 0,
+                "schemas": 5
+              },
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 0
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "declared": 100,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context",
+              "search_tools"
+            ],
+            "bodyChars": 35527,
+            "places": [
+              {
+                "where": "tool-result",
+                "names": 5,
+                "descriptions": 0,
+                "schemas": 5
+              },
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 0
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1176,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "strands-ts",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "1.30.0",
+      "config": "typescript-deferred-anthropic",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/strands-ts@1.30.0/typescript-deferred-anthropic/both-stdio/tools.discovery.small",
+      "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 8,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context"
+            ],
+            "bodyChars": 5941,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 8,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context"
+            ],
+            "bodyChars": 6204,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1251,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  },
+  {
+    "client": "strands-ts",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "1.30.0",
+      "config": "typescript-deferred-anthropic",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/strands-ts@1.30.0/typescript-deferred-anthropic/both-stdio/tools.discovery.large",
+      "note": "request 1: 100 of 100 extra tools declared (100 marked defer_loading); the system prompt has 100 names, 100 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 100,
+            "deferred": 100,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context",
+              "tool_search_tool_bm25"
+            ],
+            "bodyChars": 67187,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 0
+              },
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 100,
+            "deferred": 100,
+            "otherTools": [
+              "probe_summary_and_data",
+              "retrieve_context",
+              "tool_search_tool_bm25"
+            ],
+            "bodyChars": 67450,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 0
+              },
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1258,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  }
+]

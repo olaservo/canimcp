@@ -1,0 +1,137 @@
+{
+  "client": "mcp-use-py",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "1.7.1",
+    "config": "python-server-manager",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/mcp-use-py@1.7.1/python-server-manager/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 0 of 100 extra tools declared; a tool result has 99 names, 99 descriptions, 0 schemas | request 3: 100 of 100 extra tools declared; the system prompt has 100 names, 100 descriptions, 0 schemas; a tool result has 99 names, 99 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "list_mcp_servers",
+            "connect_to_mcp_server",
+            "get_active_mcp_server",
+            "disconnect_from_mcp_server",
+            "search_mcp_tools"
+          ],
+          "bodyChars": 4316,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "list_mcp_servers",
+            "connect_to_mcp_server",
+            "get_active_mcp_server",
+            "disconnect_from_mcp_server",
+            "search_mcp_tools"
+          ],
+          "bodyChars": 26691,
+          "places": [
+            {
+              "where": "tool-result",
+              "names": 99,
+              "descriptions": 99,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 100,
+          "otherTools": [
+            "list_mcp_servers",
+            "connect_to_mcp_server",
+            "get_active_mcp_server",
+            "disconnect_from_mcp_server",
+            "search_mcp_tools",
+            "probe_summary_and_data"
+          ],
+          "bodyChars": 94008,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            },
+            {
+              "where": "tool-result",
+              "names": 99,
+              "descriptions": 99,
+              "schemas": 0
+            },
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "declared": 100,
+          "otherTools": [
+            "list_mcp_servers",
+            "connect_to_mcp_server",
+            "get_active_mcp_server",
+            "disconnect_from_mcp_server",
+            "search_mcp_tools",
+            "probe_summary_and_data"
+          ],
+          "bodyChars": 94273,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            },
+            {
+              "where": "tool-result",
+              "names": 99,
+              "descriptions": 99,
+              "schemas": 0
+            },
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 4938,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

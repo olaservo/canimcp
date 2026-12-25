@@ -4,9 +4,318 @@
   "registryId": "eve",
   "title": "eve",
   "versions": [
-    "1.0.0-rc.6"
+    "1.0.0-rc.6",
+    "1.28.0"
   ],
   "capabilities": {
+    "tools": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.28.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/eve@1.28.0/default/both-http/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 0 of 100 extra tools declared; a tool result has 9 names, 9 descriptions, 9 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "bash",
+                  "read_file",
+                  "write_file",
+                  "edit_file",
+                  "web_fetch",
+                  "agent",
+                  "eve__task_wait",
+                  "eve__task_cancel",
+                  "eve__search",
+                  "eve__tool"
+                ],
+                "bodyChars": 9188,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "bash",
+                  "read_file",
+                  "write_file",
+                  "edit_file",
+                  "web_fetch",
+                  "agent",
+                  "eve__task_wait",
+                  "eve__task_cancel",
+                  "eve__search",
+                  "eve__tool"
+                ],
+                "bodyChars": 13458,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 9,
+                    "descriptions": 9,
+                    "schemas": 9
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "declared": 0,
+                "otherTools": [
+                  "bash",
+                  "read_file",
+                  "write_file",
+                  "edit_file",
+                  "web_fetch",
+                  "agent",
+                  "eve__task_wait",
+                  "eve__task_cancel",
+                  "eve__search",
+                  "eve__tool"
+                ],
+                "bodyChars": 13958,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 9,
+                    "descriptions": 9,
+                    "schemas": 9
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1235,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.28.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/eve@1.28.0/default/both-http/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; no trace of the others | request 2: 0 of 8 extra tools declared; a tool result has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "bash",
+                  "read_file",
+                  "write_file",
+                  "edit_file",
+                  "web_fetch",
+                  "agent",
+                  "eve__task_wait",
+                  "eve__task_cancel",
+                  "eve__search",
+                  "eve__tool"
+                ],
+                "bodyChars": 9188,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "bash",
+                  "read_file",
+                  "write_file",
+                  "edit_file",
+                  "web_fetch",
+                  "agent",
+                  "eve__task_wait",
+                  "eve__task_cancel",
+                  "eve__search",
+                  "eve__tool"
+                ],
+                "bodyChars": 13035,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "declared": 0,
+                "otherTools": [
+                  "bash",
+                  "read_file",
+                  "write_file",
+                  "edit_file",
+                  "web_fetch",
+                  "agent",
+                  "eve__task_wait",
+                  "eve__task_cancel",
+                  "eve__search",
+                  "eve__tool"
+                ],
+                "bodyChars": 13535,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1662,
+            "transport": "http",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.0-rc.6",
+          "config": "default",
+          "configKind": "default",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/eve.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs eve, mock model bridge/call-every-tool.mjs route eve (eve__search then eve__tool); no-auth scenarios; concurrency 1",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 44563,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.0-rc.6",
+          "config": "default",
+          "configKind": "default",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/eve.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs eve, mock model bridge/call-every-tool.mjs route eve (eve__search then eve__tool); no-auth scenarios; concurrency 1",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 45569,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.0-rc.6",
+          "config": "default",
+          "configKind": "default",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/eve.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs eve, mock model bridge/call-every-tool.mjs route eve (eve__search then eve__tool); no-auth scenarios; concurrency 1",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 44809,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "apps.visibility": {
       "evidence": [
         {
@@ -2977,112 +3286,6 @@
                 "id": "client-sse-last-event-id",
                 "status": "WARNING",
                 "errorMessage": "Client did not send Last-Event-ID header on reconnection. This is a SHOULD requirement for resumability."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "tools": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.0-rc.6",
-          "config": "default",
-          "configKind": "default",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/eve.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs eve, mock model bridge/call-every-tool.mjs route eve (eve__search then eve__tool); no-auth scenarios; concurrency 1",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 44563,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.0-rc.6",
-          "config": "default",
-          "configKind": "default",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/eve.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs eve, mock model bridge/call-every-tool.mjs route eve (eve__search then eve__tool); no-auth scenarios; concurrency 1",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 45569,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.0-rc.6",
-          "config": "default",
-          "configKind": "default",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/eve.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs eve, mock model bridge/call-every-tool.mjs route eve (eve__search then eve__tool); no-auth scenarios; concurrency 1",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 44809,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
               }
             ]
           }

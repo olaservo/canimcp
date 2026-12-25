@@ -1,0 +1,93 @@
+{
+  "client": "mastra",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "mcp-2.13.2+core-1.91.0",
+    "config": "tool-search-auto-load",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/mastra@mcp-2.13.2+core-1.91.0/tool-search-auto-load/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 4 of 100 extra tools declared; a tool result has 4 names, 4 descriptions, 0 schemas; tool definitions has 4 names, 4 descriptions, 4 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "search_tools"
+          ],
+          "bodyChars": 1035,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 4,
+          "otherTools": [
+            "search_tools",
+            "probe_probe_summary_and_data"
+          ],
+          "bodyChars": 6090,
+          "places": [
+            {
+              "where": "tool-result",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 0
+            },
+            {
+              "where": "tool-definition",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 4
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 4,
+          "otherTools": [
+            "search_tools",
+            "probe_probe_summary_and_data"
+          ],
+          "bodyChars": 6570,
+          "places": [
+            {
+              "where": "tool-result",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 0
+            },
+            {
+              "where": "tool-definition",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 4
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1863,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

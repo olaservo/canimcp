@@ -24,7 +24,7 @@ const adapter: HostAdapter = {
     const p = resolve(hostDir, 'node_modules/eve/package.json');
     if (!existsSync(p)) return { missing: 'run npm install in probe/hosts/eve' };
     const pkg = JSON.parse(readFileSync(p, 'utf8')) as { version: string };
-    return { version: pkg.version, detail: 'npm release eve@1.0.0-rc.6, 12 commits below the pin f50f672' };
+    return { version: pkg.version, detail: `npm release eve@${pkg.version}` };
   },
   async run(ctx: RunContext): Promise<RunResult> {
     const appDir = ensureDir(resolve(ctx.tmpDir, 'app'));

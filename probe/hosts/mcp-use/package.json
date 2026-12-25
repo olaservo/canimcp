@@ -1,0 +1,14 @@
+{
+  "name": "canimcp-probe-host-mcp-use",
+  "private": true,
+  "type": "module",
+  "description": "Pins the @mcp-use/agent release the probe runs, with the LangChain packages its peer ranges ask for.",
+  "dependencies": {
+    "@langchain/core": "^1.1.0",
+    "@langchain/openai": "^1.2.0",
+    "@mcp-use/agent": "2.0.31",
+    "@mcp-use/client": "2.6.0",
+    "langchain": "^1.2.10",
+    "zod": "^4.0.0"
+  }
+}

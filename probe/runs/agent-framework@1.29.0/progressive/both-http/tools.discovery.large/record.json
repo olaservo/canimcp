@@ -1,0 +1,105 @@
+{
+  "client": "agent-framework",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "1.29.0",
+    "config": "progressive",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/agent-framework@1.29.0/progressive/both-http/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 0 of 100 extra tools declared; a tool result has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "list_mcp_tools",
+            "load_tool",
+            "unload_tool"
+          ],
+          "bodyChars": 1181,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "list_mcp_tools",
+            "load_tool",
+            "unload_tool"
+          ],
+          "bodyChars": 69625,
+          "places": [
+            {
+              "where": "tool-result",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "list_mcp_tools",
+            "load_tool",
+            "unload_tool",
+            "probe_summary_and_data"
+          ],
+          "bodyChars": 70159,
+          "places": [
+            {
+              "where": "tool-result",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "declared": 0,
+          "otherTools": [
+            "list_mcp_tools",
+            "load_tool",
+            "unload_tool",
+            "probe_summary_and_data"
+          ],
+          "bodyChars": 70636,
+          "places": [
+            {
+              "where": "tool-result",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1913,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

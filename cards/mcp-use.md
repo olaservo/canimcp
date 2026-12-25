@@ -21,6 +21,7 @@ Open source MCP framework from mcp-use, Inc. with a TypeScript binding and a Pyt
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 | Source last updated | 2026-12-18 |
 | Last read | 2026-12-25 |
+| Probed | `1.7.1`, `2.0.31` (see below) |
 
 ## Capabilities
 
@@ -61,7 +62,7 @@ Open source MCP framework from mcp-use, Inc. with a TypeScript binding and a Pyt
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ◇ opt-in | read | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ◐ partial | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, verified | `2025-11-25`, `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -89,7 +90,7 @@ While deferral is on. More than one value means it changes with the model, a set
 | Model sees first | nothing |
 | Starts | always |
 | Search run by | client, no search |
-| Found tool called | as an ordinary tool |
+| Found tool called | as an ordinary tool, from a script |
 
 ## What the table flattens
 
@@ -124,7 +125,25 @@ While deferral is on. More than one value means it changes with the model, a set
 - **extensions.io.modelcontextprotocol/events.push** — No code in the repo sends events/stream.
 - **extensions.io.modelcontextprotocol/events.webhook** — subscribeEvent sends events/subscribe with delivery mode webhook, a callback URL and a secret. createWebhookReceiver verifies the signature, answers the verification challenge and drops duplicate deliveries. The application calls both and hosts the callback.
 - **bonusFeatures.modelInitiatedResourceRead** — Each concrete resource listed at initialize becomes its own tool with no arguments. The model cannot read a URI that was not listed, and templates are not exposed.
-- **bonusFeatures.deferredToolLoading** — Set use_server_manager (useServerManager in TypeScript) on MCPAgent. The model starts with tools to list and connect to servers, and gets a server's tools in full once it connects to that server. One server is active at a time. The Python agent also has search_mcp_tools, a semantic search across all servers that needs the mcp-use[search] extra. The TypeScript agent has no search tool.
+- **bonusFeatures.deferredToolLoading** — Set use_server_manager on the Python MCPAgent, or useServerManager on the MCPAgent in the TypeScript package's @mcp-use/agent/langchain entry. The MCPAgent of @mcp-use/agent itself has no such option and declares every tool. The model starts with tools to list and connect to servers, and gets a server's tools in full once it connects to that server. One server is active at a time. The Python agent also has search_mcp_tools, a semantic search across all servers that needs the mcp-use[search] extra and returns names and descriptions, 100 tools by default. The TypeScript server manager has no search tool. Separately, code_mode on the Python MCPClient, or codeMode in TypeScript with the LangChain agent, gives the agent only execute_code and search_tools, and the model calls MCP tools from the code it writes. The probe did not run code mode.
+
+## Verified by the probe
+
+10 records from the live probe (`probe/`), client versions `1.7.1`, `2.0.31`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlays: `data/verified/mcp-use-py.json`, `data/verified/mcp-use.json`.
+
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
+| **tools** | | | | | | |
+| [tools.discovery.large](../probe/runs/mcp-use@2.0.31/default/both-stdio/tools.discovery.large/record.json) | default | stdio | `2025-11-25` | 2.0.31 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/mcp-use@2.0.31/langchain/both-stdio/tools.discovery.large/record.json) | langchain (setting) | stdio | `2025-11-25` | 2.0.31 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas; the system prompt has 100 names, 100 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/mcp-use@2.0.31/langchain-server-manager/both-stdio/tools.discovery.large/record.json) | langchain-server-manager (setting) | stdio | `2025-11-25` | 2.0.31 | Linux | request 1: 0 of 100 extra tools declared; no trace of the others \| request 3: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas; the system prompt has 100 names, 100 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/mcp-use-py@1.7.1/python/both-stdio/tools.discovery.large/record.json) | python (default) | stdio | `2025-11-25` | 1.7.1 | Linux | request 1: 100 of 100 extra tools declared; the system prompt has 100 names, 100 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/mcp-use-py@1.7.1/python-server-manager/both-stdio/tools.discovery.large/record.json) | python-server-manager (setting) | stdio | `2025-11-25` | 1.7.1 | Linux | request 1: 0 of 100 extra tools declared; no trace of the others \| request 2: 0 of 100 extra tools declared; a tool result has 99 names, 99 descriptions, 0 schemas \| request 3: 100 of 100 extra tools declared; the system prompt has 100 names, 100 descriptions, 0 schemas; a tool result has 99 names, 99 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/mcp-use@2.0.31/default/both-stdio/tools.discovery.small/record.json) | default | stdio | `2025-11-25` | 2.0.31 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/mcp-use@2.0.31/langchain/both-stdio/tools.discovery.small/record.json) | langchain (setting) | stdio | `2025-11-25` | 2.0.31 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas; the system prompt has 8 names, 8 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/mcp-use@2.0.31/langchain-server-manager/both-stdio/tools.discovery.small/record.json) | langchain-server-manager (setting) | stdio | `2025-11-25` | 2.0.31 | Linux | request 1: 0 of 8 extra tools declared; no trace of the others \| request 3: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas; the system prompt has 8 names, 8 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/mcp-use-py@1.7.1/python/both-stdio/tools.discovery.small/record.json) | python (default) | stdio | `2025-11-25` | 1.7.1 | Linux | request 1: 8 of 8 extra tools declared; the system prompt has 8 names, 8 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/mcp-use-py@1.7.1/python-server-manager/both-stdio/tools.discovery.small/record.json) | python-server-manager (setting) | stdio | `2025-11-25` | 1.7.1 | Linux | request 1: 0 of 8 extra tools declared; no trace of the others \| request 2: 0 of 8 extra tools declared; a tool result has 8 names, 8 descriptions, 0 schemas \| request 3: 8 of 8 extra tools declared; the system prompt has 8 names, 8 descriptions, 0 schemas; a tool result has 8 names, 8 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
 
 ## Research notes
 
@@ -163,4 +182,4 @@ Source is not vendored. To reproduce any claim above, check out that commit in t
 
 ---
 
-Generated from `data/clients.json` by `scripts/build-cards.js`. Edit the registry, rerun the probe or the ingest, not this file.
+Generated from `data/clients.json`, `data/verified/mcp-use-py.json`, `data/verified/mcp-use.json` by `scripts/build-cards.js`. Edit the registry, rerun the probe or the ingest, not this file.
