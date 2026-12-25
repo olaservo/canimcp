@@ -1,0 +1,66 @@
+{
+  "client": "deepagents",
+  "capability": "tools.result.isError",
+  "scenario": "tools.result.is_error",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.result.is_error",
+    "clientVersion": "0.7.56+code-0.2.30",
+    "config": "interpreter",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/deepagents@0.7.56+code-0.2.30/interpreter/both-stdio/tools.result.is_error",
+    "note": "[…] content only (1x, as text); called through js_eval, the client named the tool to the model outside the tool list",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "is_error",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "js_eval (renamed)",
+      "toolNamedBy": "client",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "<result>[{type: \"text\", text: \"Lookup failed MARK_CONTENT_7f3a\", id: \"lc_0a924de6-38ac-4375-a302-928378fccd7b\"}]</result>",
+      "payloadBytes": 121,
+      "form": "text",
+      "markers": [
+        {
+          "marker": "content",
+          "count": 1,
+          "firstIndex": 45
+        }
+      ],
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "sdk",
+      "sentResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Lookup failed MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": {
+          "error": "rate limited MARK_SC_91be"
+        },
+        "isError": true
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 4246,
+    "transport": "stdio",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

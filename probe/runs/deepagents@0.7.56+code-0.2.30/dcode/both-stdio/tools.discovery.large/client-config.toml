@@ -1,0 +1,4 @@
+[models.providers.openai]
+models = ["gpt-probe"]
+base_url = "http://127.0.0.1:37973/v1"
+api_key_env = "PROBE_API_KEY"

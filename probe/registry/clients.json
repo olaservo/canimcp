@@ -235,9 +235,9 @@
       "language": "python",
       "drive": "script",
       "adapter": "hosts/deepagents",
-      "sdk": "fastmcp 4.1.2 over mcp 2.2.0 (python-sdk)",
+      "sdk": "fastmcp 4.2.11 over mcp 2.4.1 (python-sdk)",
       "registryId": "deepagents",
-      "notes": "The MCP route is deepagents-code (FastMCP proxy router + langchain.mcp); configs default, hooks, interpreter."
+      "notes": "The MCP route is deepagents-code (FastMCP proxy router + langchain.mcp); configs default, hooks and interpreter build the agent with create_deep_agent, and the dcode configs run the dcode CLI headless."
     },
     "adk-python": {
       "title": "Google ADK (Python)",

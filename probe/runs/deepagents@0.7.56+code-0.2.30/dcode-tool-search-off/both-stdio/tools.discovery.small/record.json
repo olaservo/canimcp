@@ -1,0 +1,94 @@
+{
+  "client": "deepagents",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "0.7.56+code-0.2.30",
+    "config": "dcode-tool-search-off",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/deepagents@0.7.56+code-0.2.30/dcode-tool-search-off/both-stdio/tools.discovery.small",
+    "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 8,
+          "otherTools": [
+            "ls",
+            "read_file",
+            "write_file",
+            "edit_file",
+            "delete",
+            "glob",
+            "grep",
+            "task",
+            "compact_conversation",
+            "update_goal",
+            "js_eval",
+            "fetch_url",
+            "probe_probe_summary_and_data"
+          ],
+          "bodyChars": 43781,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 8,
+          "otherTools": [
+            "ls",
+            "read_file",
+            "write_file",
+            "edit_file",
+            "delete",
+            "glob",
+            "grep",
+            "task",
+            "compact_conversation",
+            "update_goal",
+            "js_eval",
+            "fetch_url",
+            "probe_probe_summary_and_data"
+          ],
+          "bodyChars": 44039,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 20864,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

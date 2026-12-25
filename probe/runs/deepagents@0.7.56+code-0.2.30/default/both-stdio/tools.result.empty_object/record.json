@@ -1,0 +1,49 @@
+{
+  "client": "deepagents",
+  "capability": "tools.result.content",
+  "scenario": "tools.result.empty_object",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.result.empty_object",
+    "clientVersion": "0.7.56+code-0.2.30",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/deepagents@0.7.56+code-0.2.30/default/both-stdio/tools.result.empty_object",
+    "note": "\"…\" no marker reached the model; payload: \"[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"MCP tool '70726f6265_probe_empty_object' failed with JSO\"",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "empty_object",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "probe_probe_empty_object",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[{\"type\":\"text\",\"text\":\"MCP tool '70726f6265_probe_empty_object' failed with JSON-RPC error -32602.\"}]",
+      "payloadBytes": 102,
+      "form": "text",
+      "markers": [],
+      "placeholder": "[{\"type\":\"text\",\"text\":\"MCP tool '70726f6265_probe_empty_object' failed with JSON-RPC error -32602.\"}]",
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "raw",
+      "sentResult": {},
+      "sentUnchanged": true,
+      "notes": [
+        "1 text block(s) joined for classification"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 2916,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

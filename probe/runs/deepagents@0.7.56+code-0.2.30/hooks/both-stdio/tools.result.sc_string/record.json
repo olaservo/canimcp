@@ -1,0 +1,57 @@
+{
+  "client": "deepagents",
+  "capability": "tools.result.structuredContent",
+  "scenario": "tools.result.sc_string",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.result.sc_string",
+    "clientVersion": "0.7.56+code-0.2.30",
+    "config": "hooks",
+    "configKind": "harness",
+    "platform": "linux",
+    "artifact": "probe/runs/deepagents@0.7.56+code-0.2.30/hooks/both-stdio/tools.result.sc_string",
+    "note": "\"…\" no marker reached the model; payload: \"[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"MCP tool '70726f6265_probe_sc_string' failed with JSON-R\"",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "sc_string",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "probe_probe_sc_string",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[{\"type\":\"text\",\"text\":\"MCP tool '70726f6265_probe_sc_string' failed with JSON-RPC error -32602.\"}]",
+      "payloadBytes": 99,
+      "form": "text",
+      "markers": [],
+      "placeholder": "[{\"type\":\"text\",\"text\":\"MCP tool '70726f6265_probe_sc_string' failed with JSON-RPC error -32602.\"}]",
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "raw",
+      "sentResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 3 open issues MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": "three issues MARK_SC_91be"
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "1 text block(s) joined for classification"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 3653,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}
