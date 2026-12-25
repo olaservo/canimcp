@@ -18236,7 +18236,7 @@
       },
       "deferredToolLoading": {
         "status": "opt-in",
-        "notes": "Set tool_search on an Anthropic or OpenAI LLM. crewAI then marks function tools for deferred loading and adds the provider's own search tool. MCP tools reach the LLM as ordinary function tools, so they are deferred with the rest. crewAI still sends every schema to the provider, which keeps it out of the model's context until found. On OpenAI the model still sees each deferred tool's name and description. It needs at least two tools, unless one is marked defer_loading itself on OpenAI, and on OpenAI it works only through the Responses API, which is not crewAI's default.",
+        "notes": "Set tool_search on an Anthropic or OpenAI LLM. crewAI then marks function tools for deferred loading and adds the provider's own search tool. MCP tools reach the LLM as ordinary function tools, so they are deferred with the rest. crewAI still sends every schema to the provider, which keeps it out of the model's context until found. On OpenAI the model still sees each deferred tool's name and description. It needs at least two tools, unless one is marked defer_loading itself on OpenAI, and on OpenAI it works only through the Responses API, which is not crewAI's default. With tool_search on or off, crewAI marks tools strict for Claude unless their schemas allow extra properties, and Claude 5.5 and earlier models refuse a request with more than 20 strict tools.",
         "upfront": [
           "nothing",
           "tool-descriptions"
@@ -18300,6 +18300,15 @@
             "note": "All of the agent's tools take the same path to the LLM call."
           },
           {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-25",
+            "commit": "d5bde8b3",
+            "path": "lib/crewai/src/crewai/llms/providers/anthropic/completion.py:_convert_tools_for_interference",
+            "note": "Where strict is set on each tool sent to Claude."
+          },
+          {
             "tier": "verified",
             "at": "2025-11-25",
             "source": "canimcp-probe",
@@ -18318,6 +18327,13 @@
             "clientVersion": "1.15.54",
             "config": "responses-tool-search",
             "note": "What crewAI sends to OpenAI's Responses API: every tool in full, marked defer_loading, and tool_search. The mock model ran no search."
+          },
+          {
+            "tier": "declared",
+            "source": "platform.claude.com",
+            "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models",
+            "date": "2026-12-25",
+            "note": "Strict tools per request: 20, on Claude 5.5 and earlier models."
           }
         ]
       }
