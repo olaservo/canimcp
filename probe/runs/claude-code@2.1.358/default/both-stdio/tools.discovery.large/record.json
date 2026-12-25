@@ -1,0 +1,121 @@
+{
+  "client": "claude-code",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "2.1.358",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/claude-code@2.1.358/default/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "Agent",
+            "Bash",
+            "Edit",
+            "ListAgents",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "Skill",
+            "ToolSearch",
+            "Workflow",
+            "DeferredToolPlaceholder",
+            "Write"
+          ],
+          "bodyChars": 52741,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "Agent",
+            "Bash",
+            "Edit",
+            "ListAgents",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "Skill",
+            "ToolSearch",
+            "Workflow",
+            "Write",
+            "DeferredToolPlaceholder",
+            "mcp__probe__probe_summary_and_data"
+          ],
+          "bodyChars": 53329,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "Agent",
+            "Bash",
+            "Edit",
+            "ListAgents",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "Skill",
+            "ToolSearch",
+            "Workflow",
+            "Write",
+            "DeferredToolPlaceholder",
+            "mcp__probe__probe_summary_and_data"
+          ],
+          "bodyChars": 53751,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1313,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "anthropic"
+  }
+}

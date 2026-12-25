@@ -66,6 +66,8 @@ export interface HostAdapter {
   mockScript?: string;
   /** Tools the mock script reaches the fixture tool through when the client does not offer it by name. The classifier counts no other tool as an indirect route. */
   bridgeTools?: string[];
+  /** The client's prompts are not public: lib/withhold.ts takes them out of model.jsonl. Anthropic Messages requests only. */
+  withholdClientText?: boolean;
   /** The installed client version, or a reason it is not installed. */
   version(): Promise<{
     version: string;

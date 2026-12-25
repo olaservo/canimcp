@@ -86,6 +86,8 @@ const adapter: HostAdapter = {
       HOME: home,
       USERPROFILE: home,
       CLINE_DIR: clineDir,
+      // Cline 3.0.77 refuses to run in a folder it has not been told to trust. The workspace is the run's empty scratch folder.
+      CLINE_TRUST_WORKSPACE: '1',
       CLINE_NO_AUTO_UPDATE: '1',
       OPENAI_API_KEY: 'probe',
       NO_COLOR: '1',

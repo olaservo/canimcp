@@ -1,0 +1,961 @@
+[
+  {
+    "client": "claude-code",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "2.1.358",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/claude-code@2.1.358/default/both-stdio/tools.discovery.small",
+      "note": "request 1: 0 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "DeferredToolPlaceholder",
+              "Write"
+            ],
+            "bodyChars": 50165,
+            "places": [
+              {
+                "where": "system",
+                "names": 8,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "Write",
+              "DeferredToolPlaceholder",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 50753,
+            "places": [
+              {
+                "where": "system",
+                "names": 8,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "Write",
+              "DeferredToolPlaceholder",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 51175,
+            "places": [
+              {
+                "where": "system",
+                "names": 8,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1159,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  },
+  {
+    "client": "claude-code",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "2.1.358",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/claude-code@2.1.358/default/both-stdio/tools.discovery.large",
+      "note": "request 1: 0 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "DeferredToolPlaceholder",
+              "Write"
+            ],
+            "bodyChars": 52741,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "Write",
+              "DeferredToolPlaceholder",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 53329,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "Write",
+              "DeferredToolPlaceholder",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 53751,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1313,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  },
+  {
+    "client": "claude-code",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "2.1.358",
+      "config": "tool-search-off",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/claude-code@2.1.358/tool-search-off/both-stdio/tools.discovery.small",
+      "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 8,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 82821,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 8,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 83279,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1203,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  },
+  {
+    "client": "claude-code",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "2.1.358",
+      "config": "tool-search-off",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/claude-code@2.1.358/tool-search-off/both-stdio/tools.discovery.large",
+      "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 100,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 128913,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 100,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 129371,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1017,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  },
+  {
+    "client": "claude-code",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "2.1.358",
+      "config": "tool-search-auto",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/claude-code@2.1.358/tool-search-auto/both-stdio/tools.discovery.small",
+      "note": "request 1: 8 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 8,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 83468,
+            "places": [
+              {
+                "where": "system",
+                "names": 8,
+                "descriptions": 0,
+                "schemas": 0
+              },
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 8,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 83926,
+            "places": [
+              {
+                "where": "system",
+                "names": 8,
+                "descriptions": 0,
+                "schemas": 0
+              },
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1064,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  },
+  {
+    "client": "claude-code",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "2.1.358",
+      "config": "tool-search-auto",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/claude-code@2.1.358/tool-search-auto/both-stdio/tools.discovery.large",
+      "note": "request 1: 100 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 100,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 132136,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 0,
+                "schemas": 0
+              },
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 100,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 132594,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 0,
+                "schemas": 0
+              },
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1130,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  },
+  {
+    "client": "claude-code",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "2.1.358",
+      "config": "tool-search-auto-1",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/claude-code@2.1.358/tool-search-auto-1/both-stdio/tools.discovery.small",
+      "note": "request 1: 8 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 8,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 83474,
+            "places": [
+              {
+                "where": "system",
+                "names": 8,
+                "descriptions": 0,
+                "schemas": 0
+              },
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 8,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "CronCreate",
+              "CronDelete",
+              "CronList",
+              "Edit",
+              "EnterWorktree",
+              "ExitWorktree",
+              "ListAgents",
+              "Monitor",
+              "NotebookEdit",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "SendMessage",
+              "Skill",
+              "TaskStop",
+              "WebFetch",
+              "WebSearch",
+              "Workflow",
+              "Write",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 83932,
+            "places": [
+              {
+                "where": "system",
+                "names": 8,
+                "descriptions": 0,
+                "schemas": 0
+              },
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1286,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  },
+  {
+    "client": "claude-code",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "2.1.358",
+      "config": "tool-search-auto-1",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/claude-code@2.1.358/tool-search-auto-1/both-stdio/tools.discovery.large",
+      "note": "request 1: 0 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "DeferredToolPlaceholder",
+              "Write"
+            ],
+            "bodyChars": 52774,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "Write",
+              "DeferredToolPlaceholder",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 53362,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "declared": 0,
+            "otherTools": [
+              "Agent",
+              "Bash",
+              "Edit",
+              "ListAgents",
+              "Read",
+              "ReportFindings",
+              "ScheduleWakeup",
+              "Skill",
+              "ToolSearch",
+              "Workflow",
+              "Write",
+              "DeferredToolPlaceholder",
+              "mcp__probe__probe_summary_and_data"
+            ],
+            "bodyChars": 53784,
+            "places": [
+              {
+                "where": "system",
+                "names": 100,
+                "descriptions": 0,
+                "schemas": 0
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 1382,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "anthropic"
+    }
+  }
+]

@@ -2028,6 +2028,855 @@
         }
       ]
     },
+    "tools": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.0.8",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/hermes-agent@1.0.8/default/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 0 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "browser_exec",
+                  "delegate_task",
+                  "execute_code",
+                  "manage_connections",
+                  "memory",
+                  "patch",
+                  "read_file",
+                  "search_files",
+                  "skill_manage",
+                  "skill_view",
+                  "skills_list",
+                  "terminal",
+                  "vision_analyze",
+                  "web_extract",
+                  "web_search",
+                  "write_file",
+                  "tool_search",
+                  "tool_describe",
+                  "tool_call"
+                ],
+                "bodyChars": 58031,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 0
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "browser_exec",
+                  "delegate_task",
+                  "execute_code",
+                  "manage_connections",
+                  "memory",
+                  "patch",
+                  "read_file",
+                  "search_files",
+                  "skill_manage",
+                  "skill_view",
+                  "skills_list",
+                  "terminal",
+                  "vision_analyze",
+                  "web_extract",
+                  "web_search",
+                  "write_file",
+                  "tool_search",
+                  "tool_describe",
+                  "tool_call"
+                ],
+                "bodyChars": 59016,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 0
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 20334,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.0.8",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/hermes-agent@1.0.8/tool-search-off/both-stdio/tools.discovery.large",
+          "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 100,
+                "otherTools": [
+                  "browser_exec",
+                  "browser_vault",
+                  "cronjob_manage",
+                  "delegate_task",
+                  "execute_code",
+                  "manage_connections",
+                  "mcp__probe__probe_summary_and_data",
+                  "memory",
+                  "patch",
+                  "process_manage",
+                  "read_file",
+                  "search_files",
+                  "session_search",
+                  "skill_manage",
+                  "skill_view",
+                  "skills_list",
+                  "terminal",
+                  "text_to_speech",
+                  "todo_list",
+                  "vision_analyze",
+                  "web_extract",
+                  "web_search",
+                  "write_file"
+                ],
+                "bodyChars": 116325,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 100,
+                "otherTools": [
+                  "browser_exec",
+                  "browser_vault",
+                  "cronjob_manage",
+                  "delegate_task",
+                  "execute_code",
+                  "manage_connections",
+                  "mcp__probe__probe_summary_and_data",
+                  "memory",
+                  "patch",
+                  "process_manage",
+                  "read_file",
+                  "search_files",
+                  "session_search",
+                  "skill_manage",
+                  "skill_view",
+                  "skills_list",
+                  "terminal",
+                  "text_to_speech",
+                  "todo_list",
+                  "vision_analyze",
+                  "web_extract",
+                  "web_search",
+                  "write_file"
+                ],
+                "bodyChars": 117257,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 20375,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.0.8",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/hermes-agent@1.0.8/default/both-stdio/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 0 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "browser_exec",
+                  "delegate_task",
+                  "execute_code",
+                  "manage_connections",
+                  "memory",
+                  "patch",
+                  "read_file",
+                  "search_files",
+                  "skill_manage",
+                  "skill_view",
+                  "skills_list",
+                  "terminal",
+                  "vision_analyze",
+                  "web_extract",
+                  "web_search",
+                  "write_file",
+                  "tool_search",
+                  "tool_describe",
+                  "tool_call"
+                ],
+                "bodyChars": 47724,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 0
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "browser_exec",
+                  "delegate_task",
+                  "execute_code",
+                  "manage_connections",
+                  "memory",
+                  "patch",
+                  "read_file",
+                  "search_files",
+                  "skill_manage",
+                  "skill_view",
+                  "skills_list",
+                  "terminal",
+                  "vision_analyze",
+                  "web_extract",
+                  "web_search",
+                  "write_file",
+                  "tool_search",
+                  "tool_describe",
+                  "tool_call"
+                ],
+                "bodyChars": 48709,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 0
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 46727,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.0.8",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/hermes-agent@1.0.8/tool-search-off/both-stdio/tools.discovery.small",
+          "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 8,
+                "otherTools": [
+                  "browser_exec",
+                  "browser_vault",
+                  "cronjob_manage",
+                  "delegate_task",
+                  "execute_code",
+                  "manage_connections",
+                  "mcp__probe__probe_summary_and_data",
+                  "memory",
+                  "patch",
+                  "process_manage",
+                  "read_file",
+                  "search_files",
+                  "session_search",
+                  "skill_manage",
+                  "skill_view",
+                  "skills_list",
+                  "terminal",
+                  "text_to_speech",
+                  "todo_list",
+                  "vision_analyze",
+                  "web_extract",
+                  "web_search",
+                  "write_file"
+                ],
+                "bodyChars": 67565,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "otherTools": [
+                  "browser_exec",
+                  "browser_vault",
+                  "cronjob_manage",
+                  "delegate_task",
+                  "execute_code",
+                  "manage_connections",
+                  "mcp__probe__probe_summary_and_data",
+                  "memory",
+                  "patch",
+                  "process_manage",
+                  "read_file",
+                  "search_files",
+                  "session_search",
+                  "skill_manage",
+                  "skill_view",
+                  "skills_list",
+                  "terminal",
+                  "text_to_speech",
+                  "todo_list",
+                  "vision_analyze",
+                  "web_extract",
+                  "web_search",
+                  "write_file"
+                ],
+                "bodyChars": 68497,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 38858,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "0.23.0+689.ga9ff979",
+          "config": "tool-search-off-stateless",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off-stateless), mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 43425,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "0.23.0+689.ga9ff979",
+          "config": "tool-search-off-stateless",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off-stateless), mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 43370,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "0.23.0+689.ga9ff979",
+          "config": "tool-search-off-stateless",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off-stateless), mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 44167,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.8",
+          "config": "tool-search-off-stateless",
+          "configKind": "setting",
+          "build": {
+            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/hermes-agent-stateless@1.0.8.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent tool-search-off-stateless (source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 27418,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.8",
+          "config": "tool-search-off-stateless",
+          "configKind": "setting",
+          "build": {
+            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/hermes-agent-stateless@1.0.8.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent tool-search-off-stateless (source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 18962,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.8",
+          "config": "tool-search-off-stateless",
+          "configKind": "setting",
+          "build": {
+            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/hermes-agent-stateless@1.0.8.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent tool-search-off-stateless (source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 18389,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "0.23.0+689.ga9ff979",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/hermes-agent.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off), mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 51165,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "0.23.0+689.ga9ff979",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/hermes-agent.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off), mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 50986,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "0.23.0+689.ga9ff979",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/hermes-agent.json",
+          "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off), mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 61661,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "FAILURE"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.8",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "build": {
+            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/hermes-agent@1.0.8.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off; source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 28266,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.8",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "build": {
+            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/hermes-agent@1.0.8.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off; source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 15942,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.0.8",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "build": {
+            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/hermes-agent@1.0.8.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off; source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 15377,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "apps.visibility": {
       "evidence": [
         {
@@ -9982,435 +10831,6 @@
               },
               {
                 "id": "client-sse-last-event-id",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "tools": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "0.23.0+689.ga9ff979",
-          "config": "tool-search-off-stateless",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off-stateless), mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 43425,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "0.23.0+689.ga9ff979",
-          "config": "tool-search-off-stateless",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off-stateless), mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 43370,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "0.23.0+689.ga9ff979",
-          "config": "tool-search-off-stateless",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/hermes-agent-stateless.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off-stateless), mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 44167,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.8",
-          "config": "tool-search-off-stateless",
-          "configKind": "setting",
-          "build": {
-            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/hermes-agent-stateless@1.0.8.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent tool-search-off-stateless (source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 27418,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.8",
-          "config": "tool-search-off-stateless",
-          "configKind": "setting",
-          "build": {
-            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/hermes-agent-stateless@1.0.8.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent tool-search-off-stateless (source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 18962,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.8",
-          "config": "tool-search-off-stateless",
-          "configKind": "setting",
-          "build": {
-            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/hermes-agent-stateless@1.0.8.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent tool-search-off-stateless (source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 18389,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "0.23.0+689.ga9ff979",
-          "config": "tool-search-off",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/hermes-agent.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off), mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 51165,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "0.23.0+689.ga9ff979",
-          "config": "tool-search-off",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/hermes-agent.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off), mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 50986,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "0.23.0+689.ga9ff979",
-          "config": "tool-search-off",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/hermes-agent.json",
-          "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off), mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 1,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 61661,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "FAILURE"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.8",
-          "config": "tool-search-off",
-          "configKind": "setting",
-          "build": {
-            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/hermes-agent@1.0.8.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off; source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 28266,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.8",
-          "config": "tool-search-off",
-          "configKind": "setting",
-          "build": {
-            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/hermes-agent@1.0.8.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off; source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 15942,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.0.8",
-          "config": "tool-search-off",
-          "configKind": "setting",
-          "build": {
-            "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/hermes-agent@1.0.8.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs hermes-agent (profile config tool-search-off; source at v1.0.8), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 15377,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
                 "status": "SUCCESS"
               }
             ]

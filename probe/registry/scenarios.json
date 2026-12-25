@@ -24,6 +24,12 @@
       "observation": "instructions",
       "description": "Whether the server's instructions reach the model, where in the request, and where they are cut. Runs on the raw server path; `server.instructions` is the text the server sends in the initialize and server/discover results, each copy with its own markers.",
       "classifier": "classify/instructions.ts"
+    },
+    "tools.discovery": {
+      "capture": ["wire", "model"],
+      "observation": "tools.discovery",
+      "description": "Which of a server's tools the model is given in each request, which parts of their definitions, and where. Runs on the raw server path; `server.discovery` is the set of extra tools the server lists beside the fixture tool, each with a marker in its name, description and schema.",
+      "classifier": "classify/discovery.ts"
     }
   },
   "scenarios": [
@@ -55,13 +61,16 @@
     { "id": "apps.view_tool", "family": "extension", "capability": "apps", "fixture": "app_view", "target": "apps", "appliesTo": ["2025-11-25", "2026-07-28"], "question": "A tool with a ui:// view, visible to model and app: does the client declare MCP Apps, and does it read the view?" },
     { "id": "instructions.short", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "short" }, "appliesTo": ["2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server sends instructions of about 220 characters: do they reach the model, and where?" },
     { "id": "instructions.long", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "long" }, "appliesTo": ["2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server sends instructions of about 10,000 characters: how much of them reaches the model?" },
-    { "id": "instructions.long_initialize", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "long", "discoverNotFound": true }, "appliesTo": ["2025-06-18", "2025-11-25"], "question": "The same text from a server older than 2026-07-28, which answers server/discover with -32601: does the client use the copy in the initialize result?" }
+    { "id": "instructions.long_initialize", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "long", "discoverNotFound": true }, "appliesTo": ["2025-06-18", "2025-11-25"], "question": "The same text from a server older than 2026-07-28, which answers server/discover with -32601: does the client use the copy in the initialize result?" },
+    { "id": "tools.discovery.small", "family": "tools.discovery", "capability": "tools", "fixture": "summary_and_data", "server": { "discovery": "small" }, "appliesTo": ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server lists 9 tools, under 8 KB of definitions: which of them does the model have from the start, and how much of each?" },
+    { "id": "tools.discovery.large", "family": "tools.discovery", "capability": "tools", "fixture": "summary_and_data", "server": { "discovery": "large" }, "appliesTo": ["2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server lists 101 tools, about 47 KB of definitions: which of them does the model have from the start, and how much of each?" }
   ],
   "sets": {
     "core": ["tools.result.summary_and_data", "tools.result.mirror", "tools.result.structured_only"],
     "tool-results": ["tools.result.summary_and_data", "tools.result.mirror", "tools.result.structured_only", "tools.result.sc_empty", "tools.result.with_image", "tools.result.audience_user", "tools.result.is_error", "tools.result.schema_match", "tools.result.schema_mismatch", "tools.result.app_only", "tools.result.large", "tools.result.no_content_key", "tools.result.empty_object", "tools.result.sc_string", "tools.result.sc_null", "tools.result.with_meta", "tools.result.meta_only"],
     "negotiation": ["protocol.initializeHandshake.echo", "protocol.initializeHandshake.reply_2024_11_05", "protocol.initializeHandshake.reply_2025_11_25", "protocol.initializeHandshake.reply_2026_07_28", "protocol.serverDiscover.method_not_found"],
     "extensions": ["tasks.working_then_completed", "events.push.one_event", "events.poll.one_event", "apps.view_tool"],
-    "instructions": ["instructions.short", "instructions.long", "instructions.long_initialize"]
+    "instructions": ["instructions.short", "instructions.long", "instructions.long_initialize"],
+    "discovery": ["tools.discovery.small", "tools.discovery.large"]
   }
 }

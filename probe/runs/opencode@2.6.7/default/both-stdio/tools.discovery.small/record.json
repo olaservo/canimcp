@@ -1,0 +1,76 @@
+{
+  "client": "opencode",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "2.6.7",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/opencode@2.6.7/default/both-stdio/tools.discovery.small",
+    "note": "request 1: 0 of 8 extra tools declared; no trace of the others | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "glob",
+            "grep",
+            "patch",
+            "question",
+            "read",
+            "shell",
+            "skill",
+            "subagent",
+            "webfetch",
+            "websearch",
+            "execute"
+          ],
+          "bodyChars": 26811,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "glob",
+            "grep",
+            "patch",
+            "question",
+            "read",
+            "shell",
+            "skill",
+            "subagent",
+            "webfetch",
+            "websearch",
+            "execute"
+          ],
+          "bodyChars": 27335,
+          "places": []
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 5450,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

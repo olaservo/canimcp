@@ -1,0 +1,158 @@
+[
+  {
+    "client": "cline",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2024-11-05",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "3.0.77",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/cline@3.0.77/default/both-stdio/tools.discovery.small",
+      "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 8,
+            "otherTools": [
+              "read_files",
+              "run_commands",
+              "editor",
+              "submit_and_exit",
+              "probe__probe_summary_and_data"
+            ],
+            "bodyChars": 17956,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 8,
+            "otherTools": [
+              "read_files",
+              "run_commands",
+              "editor",
+              "submit_and_exit",
+              "probe__probe_summary_and_data"
+            ],
+            "bodyChars": 18530,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2024-11-05",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 3287,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  },
+  {
+    "client": "cline",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2024-11-05",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "3.0.77",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/cline@3.0.77/default/both-stdio/tools.discovery.large",
+      "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 100,
+            "otherTools": [
+              "read_files",
+              "run_commands",
+              "editor",
+              "submit_and_exit",
+              "probe__probe_summary_and_data"
+            ],
+            "bodyChars": 66256,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 100,
+            "otherTools": [
+              "read_files",
+              "run_commands",
+              "editor",
+              "submit_and_exit",
+              "probe__probe_summary_and_data"
+            ],
+            "bodyChars": 66830,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2024-11-05",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 3140,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "chat"
+    }
+  }
+]

@@ -225,8 +225,52 @@
         { "$ref": "#/$defs/ToolResultObservation" },
         { "$ref": "#/$defs/NegotiationObservation" },
         { "$ref": "#/$defs/ExtensionObservation" },
-        { "$ref": "#/$defs/InstructionsObservation" }
+        { "$ref": "#/$defs/InstructionsObservation" },
+        { "$ref": "#/$defs/DiscoveryObservation" }
       ]
+    },
+    "DiscoveryObservation": {
+      "type": "object",
+      "description": "How many of a server's tools the model was given in each request, which parts of their definitions, and where. Produced by probe/classify/discovery.ts from the wire and model captures.",
+      "required": ["type", "variant", "extraTools", "requests", "toolCalled", "notes"],
+      "properties": {
+        "type": { "const": "tools.discovery" },
+        "variant": { "type": "string", "enum": ["small", "large"], "description": "The tool set the server listed, from probe/fixtures/discovery.ts." },
+        "extraTools": { "type": "integer", "description": "Tools the server has beside the fixture tool. Counts below are of these." },
+        "listedChars": { "type": "integer", "description": "Length of the tools array in the tools/list result, as JSON." },
+        "requests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["n", "declared", "otherTools", "bodyChars", "places"],
+            "properties": {
+              "n": { "type": "integer", "minimum": 1 },
+              "declared": { "type": "integer", "description": "Extra tools declared as tools the model can call." },
+              "otherTools": { "type": "array", "items": { "type": "string" }, "description": "Everything else declared: the client's own tools and the fixture tool." },
+              "bodyChars": { "type": "integer" },
+              "places": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["where", "names", "descriptions", "schemas"],
+                  "properties": {
+                    "where": { "type": "string", "enum": ["system", "developer", "user", "assistant", "tool-definition", "tool-result", "other"] },
+                    "names": { "type": "integer" },
+                    "descriptions": { "type": "integer" },
+                    "schemas": { "type": "integer" }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "toolCalled": { "type": "boolean", "description": "The fixture tool was called on the wire." },
+        "negotiatedRevision": { "type": "string" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
     },
     "InstructionsObservation": {
       "type": "object",

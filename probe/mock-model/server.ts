@@ -177,6 +177,15 @@ const server = createServer(async (req: IncomingMessage, res: ServerResponse) =>
     return;
   }
 
+  // Claude Code sizes its MCP tools with this call when ENABLE_TOOL_SEARCH is auto. Four characters to a token is an estimate.
+  if (req.method === 'POST' && /\/messages\/count_tokens\/?$/.test(url.split('?')[0])) {
+    const payload = { input_tokens: Math.ceil(text.length / 4) };
+    capture.write({ seq, kind: 'request', method: req.method, url, headers, api: 'count_tokens', body });
+    capture.write({ seq, kind: 'response', status: 200, body: payload });
+    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(payload));
+    return;
+  }
+
   if (!api || req.method !== 'POST') {
     capture.write({ seq, kind: 'request', method: req.method, url, headers, body });
     capture.write({ seq, kind: 'response', status: 404 });

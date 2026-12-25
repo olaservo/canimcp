@@ -1,0 +1,124 @@
+{
+  "client": "claude-code",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "2.1.358",
+    "config": "tool-search-auto-1",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/claude-code@2.1.358/tool-search-auto-1/both-stdio/tools.discovery.small",
+    "note": "request 1: 8 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 8,
+          "otherTools": [
+            "Agent",
+            "Bash",
+            "CronCreate",
+            "CronDelete",
+            "CronList",
+            "Edit",
+            "EnterWorktree",
+            "ExitWorktree",
+            "ListAgents",
+            "Monitor",
+            "NotebookEdit",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "SendMessage",
+            "Skill",
+            "TaskStop",
+            "WebFetch",
+            "WebSearch",
+            "Workflow",
+            "Write",
+            "mcp__probe__probe_summary_and_data"
+          ],
+          "bodyChars": 83474,
+          "places": [
+            {
+              "where": "system",
+              "names": 8,
+              "descriptions": 0,
+              "schemas": 0
+            },
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 8,
+          "otherTools": [
+            "Agent",
+            "Bash",
+            "CronCreate",
+            "CronDelete",
+            "CronList",
+            "Edit",
+            "EnterWorktree",
+            "ExitWorktree",
+            "ListAgents",
+            "Monitor",
+            "NotebookEdit",
+            "Read",
+            "ReportFindings",
+            "ScheduleWakeup",
+            "SendMessage",
+            "Skill",
+            "TaskStop",
+            "WebFetch",
+            "WebSearch",
+            "Workflow",
+            "Write",
+            "mcp__probe__probe_summary_and_data"
+          ],
+          "bodyChars": 83932,
+          "places": [
+            {
+              "where": "system",
+              "names": 8,
+              "descriptions": 0,
+              "schemas": 0
+            },
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1286,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "anthropic"
+  }
+}

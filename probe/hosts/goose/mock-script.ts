@@ -8,7 +8,14 @@ import type { Script, Decision } from '../../mock-model/script.js';
 import { DONE_TEXT } from '../../mock-model/script.js';
 
 const script: Script = (ctx, helpers): Decision | undefined => {
-  if (helpers.findFixtureTool(ctx)) return undefined;
+  // With GOOSE_TOOL_DEFERRAL=lookup the names are in the system prompt and enable_tools loads the schema.
+  const enabled = ctx.toolResults.some((r) => r.callId?.startsWith('call_probe_enable'));
+  const enable = ctx.offeredTools.find((t) => t.name === 'enable_tools');
+  const direct = helpers.findFixtureTool(ctx);
+  if (enable && !direct && !enabled) return { type: 'call', tool: enable.name, args: { tool_names: [`probe__${ctx.fixtureTool}`] }, callId: `call_probe_enable_${ctx.seq}` };
+  if (enable && direct && !ctx.toolResults.some((r) => r.callId?.startsWith('call_probe_fixture')))
+    return { type: 'call', tool: direct.name, namespace: direct.namespace, args: ctx.toolArgs, callId: `call_probe_fixture_${ctx.seq}` };
+  if (direct) return undefined;
   const execute = ctx.offeredTools.find((t) => t.name === 'execute_javascript');
   const list = ctx.offeredTools.find((t) => t.name === 'list_functions');
   if (!execute || !list) return undefined;

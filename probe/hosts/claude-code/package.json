@@ -1,0 +1,9 @@
+{
+  "name": "canimcp-probe-host-claude-code",
+  "private": true,
+  "type": "module",
+  "description": "Pins @anthropic-ai/claude-code from npm. The binary is in @anthropic-ai/claude-code-<platform>-<arch>, and the adapter runs it directly.",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.358"
+  }
+}

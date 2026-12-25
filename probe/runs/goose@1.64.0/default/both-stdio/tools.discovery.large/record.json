@@ -1,0 +1,83 @@
+{
+  "client": "goose",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "1.64.0",
+    "config": "default",
+    "configKind": "default",
+    "build": {
+      "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+      "channel": "release"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/goose@1.64.0/default/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [],
+          "bodyChars": 1992,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 100,
+          "otherTools": [
+            "load_skill",
+            "probe__probe_summary_and_data"
+          ],
+          "bodyChars": 57511,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 100,
+          "otherTools": [
+            "load_skill",
+            "probe__probe_summary_and_data"
+          ],
+          "bodyChars": 57767,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 2307,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

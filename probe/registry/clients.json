@@ -93,6 +93,17 @@
       "adapter": "hosts/opencode",
       "notes": "opencode run --standalone with a custom OpenAI-compatible provider. Code Mode is the default route; codemode-off, execute-denied and protocol-2026-07-28 configs cover the direct path."
     },
+    "claude-code": {
+      "title": "Claude Code",
+      "kind": "host",
+      "repo": "https://github.com/anthropics/claude-code",
+      "language": "typescript",
+      "sdk": "not public",
+      "drive": "cli",
+      "adapter": "hosts/claude-code",
+      "registryId": "claude-code",
+      "notes": "claude -p with ANTHROPIC_BASE_URL at the mock. Closed source: the client's own prompt text is taken out of model.jsonl."
+    },
     "cline": {
       "title": "Cline",
       "kind": "host",

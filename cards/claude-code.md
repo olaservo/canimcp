@@ -17,6 +17,7 @@ Anthropic's coding agent for the terminal and IDEs. Closed source, so nothing he
 | Prefers | `2026-07-28` |
 | Speaks | `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
+| Probed | `2.1.358` (see below) |
 | In traffic | evalstate/mcp-clients, window ending 2026-12-09 (see below) |
 
 ## Capabilities
@@ -56,6 +57,22 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/skills** — Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude Code under Skills. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.
 - **extensions.io.modelcontextprotocol/events** — No source to read, and the HF telemetry does not report events.
 
+## Verified by the probe
+
+8 records from the live probe (`probe/`), client version `2.1.358`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/claude-code.json`.
+
+| Scenario | Config | Run | At | Version | OS | Verdict |
+|---|---|---|---|---|---|---|
+| **tools** | | | | | | |
+| [tools.discovery.large](../probe/runs/claude-code@2.1.358/default/both-stdio/tools.discovery.large/record.json) | default | stdio | `2026-07-28` | 2.1.358 | Linux | request 1: 0 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/claude-code@2.1.358/tool-search-auto/both-stdio/tools.discovery.large/record.json) | tool-search-auto (setting) | stdio | `2026-07-28` | 2.1.358 | Linux | request 1: 100 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/claude-code@2.1.358/tool-search-auto-1/both-stdio/tools.discovery.large/record.json) | tool-search-auto-1 (setting) | stdio | `2026-07-28` | 2.1.358 | Linux | request 1: 0 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/claude-code@2.1.358/tool-search-off/both-stdio/tools.discovery.large/record.json) | tool-search-off (setting) | stdio | `2026-07-28` | 2.1.358 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/claude-code@2.1.358/default/both-stdio/tools.discovery.small/record.json) | default | stdio | `2026-07-28` | 2.1.358 | Linux | request 1: 0 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/claude-code@2.1.358/tool-search-auto/both-stdio/tools.discovery.small/record.json) | tool-search-auto (setting) | stdio | `2026-07-28` | 2.1.358 | Linux | request 1: 8 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/claude-code@2.1.358/tool-search-auto-1/both-stdio/tools.discovery.small/record.json) | tool-search-auto-1 (setting) | stdio | `2026-07-28` | 2.1.358 | Linux | request 1: 8 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/claude-code@2.1.358/tool-search-off/both-stdio/tools.discovery.small/record.json) | tool-search-off (setting) | stdio | `2026-07-28` | 2.1.358 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+
 ## Observed in traffic
 
 From [evalstate’s MCP client dataset on Hugging Face](https://huggingface.co/datasets/evalstate/mcp-clients) at [`6a13a612`](https://huggingface.co/datasets/evalstate/mcp-clients/blob/6a13a612cc942d55a1cfff8b0e5e9e8d87f2755a/reports/dashboard-v1.json), report generated 2026-12-10, window 2026-10-11 to 2026-12-09. Grouped as `claude-code` from wire names `claude-code`. Tool calls by revision over the 30 days to 2026-12-09: `2026-07-28` 99.4%, `2025-11-25` 0.6%, `2025-06-18` <0.1%.
@@ -86,4 +103,4 @@ No source read is recorded for this client. Every claim above comes from another
 
 ---
 
-Generated from `data/clients.json`, `data/observed/hf-mcp-clients.json` by `scripts/build-cards.js`. Edit the registry, rerun the probe or the ingest, not this file.
+Generated from `data/clients.json`, `data/verified/claude-code.json`, `data/observed/hf-mcp-clients.json` by `scripts/build-cards.js`. Edit the registry, rerun the probe or the ingest, not this file.

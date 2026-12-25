@@ -1,0 +1,116 @@
+{
+  "client": "kilocode",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "7.10.0",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/kilocode@7.10.0/default/both-stdio/tools.discovery.small",
+    "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 8,
+          "otherTools": [
+            "agent_manager_models",
+            "apply_patch",
+            "background_process",
+            "bash",
+            "board_post",
+            "board_read",
+            "cancel_wakeup",
+            "cron_create",
+            "cron_delete",
+            "cron_list",
+            "glob",
+            "goal",
+            "goal_report",
+            "grep",
+            "kilo_local_recall",
+            "link_pr",
+            "probe_probe_summary_and_data",
+            "read",
+            "schedule_wakeup",
+            "skill",
+            "task",
+            "todowrite",
+            "webfetch",
+            "write"
+          ],
+          "bodyChars": 69816,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 8,
+          "otherTools": [
+            "agent_manager_models",
+            "apply_patch",
+            "background_process",
+            "bash",
+            "board_post",
+            "board_read",
+            "cancel_wakeup",
+            "cron_create",
+            "cron_delete",
+            "cron_list",
+            "glob",
+            "goal",
+            "goal_report",
+            "grep",
+            "kilo_local_recall",
+            "link_pr",
+            "probe_probe_summary_and_data",
+            "read",
+            "schedule_wakeup",
+            "skill",
+            "task",
+            "todowrite",
+            "webfetch",
+            "write"
+          ],
+          "bodyChars": 70087,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 8,
+              "descriptions": 8,
+              "schemas": 8
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 27315,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

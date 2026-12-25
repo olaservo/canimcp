@@ -1,0 +1,64 @@
+{
+  "client": "pi",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "1.11.0",
+    "config": "codemode",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/pi@1.11.0/codemode/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; no trace of the others | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "codemode"
+          ],
+          "bodyChars": 7866,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "read",
+            "bash",
+            "edit",
+            "write",
+            "codemode"
+          ],
+          "bodyChars": 8583,
+          "places": []
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 2468,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}
