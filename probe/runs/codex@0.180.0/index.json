@@ -1467,5 +1467,621 @@
       "eraPolicy": "both",
       "modelApi": "responses"
     }
+  },
+  {
+    "client": "codex",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "0.180.0",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/codex@0.180.0/default/both-stdio/tools.discovery.small",
+      "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 8,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "message_user/request_user_input",
+              "view_image",
+              "list_agent_models",
+              "multi_agent_v1/close_agent",
+              "multi_agent_v1/resume_agent",
+              "multi_agent_v1/send_input",
+              "multi_agent_v1/spawn_agent",
+              "multi_agent_v1/wait_agent",
+              "mcp__probe/probe_summary_and_data",
+              "goals/create_goal",
+              "goals/get_goal",
+              "goals/update_goal",
+              "web_search"
+            ],
+            "bodyChars": 43637,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 8,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "message_user/request_user_input",
+              "view_image",
+              "list_agent_models",
+              "multi_agent_v1/close_agent",
+              "multi_agent_v1/resume_agent",
+              "multi_agent_v1/send_input",
+              "multi_agent_v1/spawn_agent",
+              "multi_agent_v1/wait_agent",
+              "mcp__probe/probe_summary_and_data",
+              "goals/create_goal",
+              "goals/get_goal",
+              "goals/update_goal",
+              "web_search"
+            ],
+            "bodyChars": 44213,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 8,
+                "descriptions": 8,
+                "schemas": 8
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 11366,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "responses"
+    }
+  },
+  {
+    "client": "codex",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "0.180.0",
+      "config": "default",
+      "configKind": "default",
+      "platform": "linux",
+      "artifact": "probe/runs/codex@0.180.0/default/both-stdio/tools.discovery.large",
+      "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 100,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "message_user/request_user_input",
+              "view_image",
+              "list_agent_models",
+              "multi_agent_v1/close_agent",
+              "multi_agent_v1/resume_agent",
+              "multi_agent_v1/send_input",
+              "multi_agent_v1/spawn_agent",
+              "multi_agent_v1/wait_agent",
+              "mcp__probe/probe_summary_and_data",
+              "goals/create_goal",
+              "goals/get_goal",
+              "goals/update_goal",
+              "web_search"
+            ],
+            "bodyChars": 89177,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "declared": 100,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "message_user/request_user_input",
+              "view_image",
+              "list_agent_models",
+              "multi_agent_v1/close_agent",
+              "multi_agent_v1/resume_agent",
+              "multi_agent_v1/send_input",
+              "multi_agent_v1/spawn_agent",
+              "multi_agent_v1/wait_agent",
+              "mcp__probe/probe_summary_and_data",
+              "goals/create_goal",
+              "goals/get_goal",
+              "goals/update_goal",
+              "web_search"
+            ],
+            "bodyChars": 89753,
+            "places": [
+              {
+                "where": "tool-definition",
+                "names": 100,
+                "descriptions": 100,
+                "schemas": 100
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 11287,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "responses"
+    }
+  },
+  {
+    "client": "codex",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "0.180.0",
+      "config": "model-gpt-5.5",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/tools.discovery.small",
+      "note": "request 1: 0 of 8 extra tools declared; no trace of the others | request 2: 0 of 8 extra tools declared; a tool result has 7 names, 7 descriptions, 7 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 0,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "apply_patch",
+              "view_image",
+              "list_agent_models",
+              "tool_search",
+              "web_search"
+            ],
+            "bodyChars": 34365,
+            "places": []
+          },
+          {
+            "n": 2,
+            "declared": 0,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "apply_patch",
+              "view_image",
+              "list_agent_models",
+              "tool_search",
+              "web_search"
+            ],
+            "bodyChars": 38690,
+            "places": [
+              {
+                "where": "tool-result",
+                "names": 7,
+                "descriptions": 7,
+                "schemas": 7
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "declared": 0,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "apply_patch",
+              "view_image",
+              "list_agent_models",
+              "tool_search",
+              "web_search"
+            ],
+            "bodyChars": 39266,
+            "places": [
+              {
+                "where": "tool-result",
+                "names": 7,
+                "descriptions": 7,
+                "schemas": 7
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 11389,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "responses"
+    }
+  },
+  {
+    "client": "codex",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "0.180.0",
+      "config": "model-gpt-5.5",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/tools.discovery.large",
+      "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 0 of 100 extra tools declared; a tool result has 7 names, 7 descriptions, 7 schemas | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 0,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "apply_patch",
+              "view_image",
+              "list_agent_models",
+              "tool_search",
+              "web_search"
+            ],
+            "bodyChars": 34365,
+            "places": []
+          },
+          {
+            "n": 2,
+            "declared": 0,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "apply_patch",
+              "view_image",
+              "list_agent_models",
+              "tool_search",
+              "web_search"
+            ],
+            "bodyChars": 38690,
+            "places": [
+              {
+                "where": "tool-result",
+                "names": 7,
+                "descriptions": 7,
+                "schemas": 7
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "declared": 0,
+            "otherTools": [
+              "exec_command",
+              "write_stdin",
+              "list_mcp_resources",
+              "list_mcp_resource_templates",
+              "read_mcp_resource",
+              "apply_patch",
+              "view_image",
+              "list_agent_models",
+              "tool_search",
+              "web_search"
+            ],
+            "bodyChars": 39266,
+            "places": [
+              {
+                "where": "tool-result",
+                "names": 7,
+                "descriptions": 7,
+                "schemas": 7
+              }
+            ]
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 11361,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "responses"
+    }
+  },
+  {
+    "client": "codex",
+    "capability": "tools",
+    "scenario": "tools.discovery.small",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.small",
+      "clientVersion": "0.180.0",
+      "config": "model-gpt-6.3-astra",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.discovery.small",
+      "note": "request 1: 0 of 8 extra tools declared; no trace of the others | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "small",
+        "extraTools": 8,
+        "listedChars": 4094,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 0,
+            "otherTools": [
+              "functions/exec",
+              "functions/wait",
+              "functions/request_user_input_async",
+              "functions/send_message_to_user_async",
+              "functions/list_agent_models",
+              "clock/sleep",
+              "collaboration/followup_task",
+              "collaboration/interrupt_agent",
+              "collaboration/list_agents",
+              "collaboration/send_message",
+              "collaboration/spawn_agent",
+              "collaboration/wait_agent"
+            ],
+            "bodyChars": 45263,
+            "places": []
+          },
+          {
+            "n": 2,
+            "declared": 0,
+            "otherTools": [
+              "functions/exec",
+              "functions/wait",
+              "functions/request_user_input_async",
+              "functions/send_message_to_user_async",
+              "functions/list_agent_models",
+              "clock/sleep",
+              "collaboration/followup_task",
+              "collaboration/interrupt_agent",
+              "collaboration/list_agents",
+              "collaboration/send_message",
+              "collaboration/spawn_agent",
+              "collaboration/wait_agent"
+            ],
+            "bodyChars": 46165,
+            "places": []
+          },
+          {
+            "n": 3,
+            "declared": 0,
+            "otherTools": [
+              "functions/exec",
+              "functions/wait",
+              "functions/request_user_input_async",
+              "functions/send_message_to_user_async",
+              "functions/list_agent_models",
+              "clock/sleep",
+              "collaboration/followup_task",
+              "collaboration/interrupt_agent",
+              "collaboration/list_agents",
+              "collaboration/send_message",
+              "collaboration/spawn_agent",
+              "collaboration/wait_agent"
+            ],
+            "bodyChars": 47012,
+            "places": []
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 11407,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "responses"
+    }
+  },
+  {
+    "client": "codex",
+    "capability": "tools",
+    "scenario": "tools.discovery.large",
+    "evidence": {
+      "tier": "verified",
+      "at": "2026-07-28",
+      "source": "canimcp-probe",
+      "date": "2026-12-25",
+      "scenario": "tools.discovery.large",
+      "clientVersion": "0.180.0",
+      "config": "model-gpt-6.3-astra",
+      "configKind": "setting",
+      "platform": "linux",
+      "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.discovery.large",
+      "note": "request 1: 0 of 100 extra tools declared; no trace of the others | fixture tool called",
+      "observation": {
+        "type": "tools.discovery",
+        "variant": "large",
+        "extraTools": 100,
+        "listedChars": 48990,
+        "requests": [
+          {
+            "n": 1,
+            "declared": 0,
+            "otherTools": [
+              "functions/exec",
+              "functions/wait",
+              "functions/request_user_input_async",
+              "functions/send_message_to_user_async",
+              "functions/list_agent_models",
+              "clock/sleep",
+              "collaboration/followup_task",
+              "collaboration/interrupt_agent",
+              "collaboration/list_agents",
+              "collaboration/send_message",
+              "collaboration/spawn_agent",
+              "collaboration/wait_agent"
+            ],
+            "bodyChars": 45263,
+            "places": []
+          },
+          {
+            "n": 2,
+            "declared": 0,
+            "otherTools": [
+              "functions/exec",
+              "functions/wait",
+              "functions/request_user_input_async",
+              "functions/send_message_to_user_async",
+              "functions/list_agent_models",
+              "clock/sleep",
+              "collaboration/followup_task",
+              "collaboration/interrupt_agent",
+              "collaboration/list_agents",
+              "collaboration/send_message",
+              "collaboration/spawn_agent",
+              "collaboration/wait_agent"
+            ],
+            "bodyChars": 46165,
+            "places": []
+          },
+          {
+            "n": 3,
+            "declared": 0,
+            "otherTools": [
+              "functions/exec",
+              "functions/wait",
+              "functions/request_user_input_async",
+              "functions/send_message_to_user_async",
+              "functions/list_agent_models",
+              "clock/sleep",
+              "collaboration/followup_task",
+              "collaboration/interrupt_agent",
+              "collaboration/list_agents",
+              "collaboration/send_message",
+              "collaboration/spawn_agent",
+              "collaboration/wait_agent"
+            ],
+            "bodyChars": 47012,
+            "places": []
+          }
+        ],
+        "toolCalled": true,
+        "negotiatedRevision": "2026-07-28",
+        "notes": []
+      }
+    },
+    "run": {
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 11429,
+      "transport": "stdio",
+      "serverMode": "raw",
+      "eraPolicy": "both",
+      "modelApi": "responses"
+    }
   }
 ]

@@ -1,0 +1,106 @@
+{
+  "client": "codex",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "0.180.0",
+    "config": "model-gpt-5.5",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/tools.discovery.small",
+    "note": "request 1: 0 of 8 extra tools declared; no trace of the others | request 2: 0 of 8 extra tools declared; a tool result has 7 names, 7 descriptions, 7 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "exec_command",
+            "write_stdin",
+            "list_mcp_resources",
+            "list_mcp_resource_templates",
+            "read_mcp_resource",
+            "apply_patch",
+            "view_image",
+            "list_agent_models",
+            "tool_search",
+            "web_search"
+          ],
+          "bodyChars": 34365,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "exec_command",
+            "write_stdin",
+            "list_mcp_resources",
+            "list_mcp_resource_templates",
+            "read_mcp_resource",
+            "apply_patch",
+            "view_image",
+            "list_agent_models",
+            "tool_search",
+            "web_search"
+          ],
+          "bodyChars": 38690,
+          "places": [
+            {
+              "where": "tool-result",
+              "names": 7,
+              "descriptions": 7,
+              "schemas": 7
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "exec_command",
+            "write_stdin",
+            "list_mcp_resources",
+            "list_mcp_resource_templates",
+            "read_mcp_resource",
+            "apply_patch",
+            "view_image",
+            "list_agent_models",
+            "tool_search",
+            "web_search"
+          ],
+          "bodyChars": 39266,
+          "places": [
+            {
+              "where": "tool-result",
+              "names": 7,
+              "descriptions": 7,
+              "schemas": 7
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 11389,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

@@ -2610,6 +2610,804 @@
         }
       ]
     },
+    "tools": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "2026.12.17",
+          "config": "code-mode-preferred",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/openclaw@2026.12.17/code-mode-preferred/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; no trace of the others | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "ask_user",
+                  "exec",
+                  "github_read",
+                  "github_search",
+                  "session_project",
+                  "sessions_yield",
+                  "view_image",
+                  "wait"
+                ],
+                "bodyChars": 32618,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "ask_user",
+                  "exec",
+                  "github_read",
+                  "github_search",
+                  "session_project",
+                  "sessions_yield",
+                  "view_image",
+                  "wait"
+                ],
+                "bodyChars": 33609,
+                "places": []
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 24721,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "2026.12.17",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/openclaw@2026.12.17/default/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 4 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "apply_patch",
+                  "ask_user",
+                  "dispatch_action",
+                  "edit",
+                  "exec",
+                  "github_read",
+                  "github_search",
+                  "ls",
+                  "process",
+                  "progress_card",
+                  "read",
+                  "session_project",
+                  "sessions_yield",
+                  "tool_describe",
+                  "tool_search",
+                  "view_image",
+                  "write"
+                ],
+                "bodyChars": 37573,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 100,
+                    "descriptions": 0,
+                    "schemas": 4
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "apply_patch",
+                  "ask_user",
+                  "dispatch_action",
+                  "edit",
+                  "exec",
+                  "github_read",
+                  "github_search",
+                  "ls",
+                  "process",
+                  "progress_card",
+                  "read",
+                  "session_project",
+                  "sessions_yield",
+                  "tool_describe",
+                  "tool_search",
+                  "view_image",
+                  "write"
+                ],
+                "bodyChars": 38791,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 100,
+                    "descriptions": 0,
+                    "schemas": 4
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 24480,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "2026.12.17",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/openclaw@2026.12.17/tool-search-off/both-stdio/tools.discovery.large",
+          "note": "request 1: 100 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 100,
+                "otherTools": [
+                  "agents_wait",
+                  "apply_patch",
+                  "ask_user",
+                  "automations",
+                  "conversations_list",
+                  "conversations_send",
+                  "conversations_turn",
+                  "create_goal",
+                  "dashboard",
+                  "dismiss_task",
+                  "edit",
+                  "exec",
+                  "gateway",
+                  "get_goal",
+                  "github_read",
+                  "github_search",
+                  "intent",
+                  "ls",
+                  "memory_get",
+                  "memory_search",
+                  "plugins",
+                  "portal",
+                  "presence",
+                  "probe__probe_summary_and_data",
+                  "process",
+                  "progress_card",
+                  "read",
+                  "screen",
+                  "secrets",
+                  "session_project",
+                  "session_status",
+                  "sessions",
+                  "sessions_create",
+                  "sessions_history",
+                  "sessions_list",
+                  "sessions_search",
+                  "sessions_send",
+                  "sessions_spawn",
+                  "sessions_yield",
+                  "skill_library",
+                  "skill_workshop",
+                  "skills_read",
+                  "skills_search",
+                  "subagents",
+                  "suggest_task",
+                  "terminal",
+                  "theme",
+                  "update_goal",
+                  "view_image",
+                  "web_fetch",
+                  "write"
+                ],
+                "bodyChars": 179968,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 100,
+                    "descriptions": 0,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 100,
+                "otherTools": [
+                  "agents_wait",
+                  "apply_patch",
+                  "ask_user",
+                  "automations",
+                  "conversations_list",
+                  "conversations_send",
+                  "conversations_turn",
+                  "create_goal",
+                  "dashboard",
+                  "dismiss_task",
+                  "edit",
+                  "exec",
+                  "gateway",
+                  "get_goal",
+                  "github_read",
+                  "github_search",
+                  "intent",
+                  "ls",
+                  "memory_get",
+                  "memory_search",
+                  "plugins",
+                  "portal",
+                  "presence",
+                  "probe__probe_summary_and_data",
+                  "process",
+                  "progress_card",
+                  "read",
+                  "screen",
+                  "secrets",
+                  "session_project",
+                  "session_status",
+                  "sessions",
+                  "sessions_create",
+                  "sessions_history",
+                  "sessions_list",
+                  "sessions_search",
+                  "sessions_send",
+                  "sessions_spawn",
+                  "sessions_yield",
+                  "skill_library",
+                  "skill_workshop",
+                  "skills_read",
+                  "skills_search",
+                  "subagents",
+                  "suggest_task",
+                  "terminal",
+                  "theme",
+                  "update_goal",
+                  "view_image",
+                  "web_fetch",
+                  "write"
+                ],
+                "bodyChars": 180502,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 100,
+                    "descriptions": 0,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 23828,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "2026.12.17",
+          "config": "code-mode-preferred",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/openclaw@2026.12.17/code-mode-preferred/both-stdio/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; no trace of the others | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "ask_user",
+                  "exec",
+                  "github_read",
+                  "github_search",
+                  "session_project",
+                  "sessions_yield",
+                  "view_image",
+                  "wait"
+                ],
+                "bodyChars": 32618,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "ask_user",
+                  "exec",
+                  "github_read",
+                  "github_search",
+                  "session_project",
+                  "sessions_yield",
+                  "view_image",
+                  "wait"
+                ],
+                "bodyChars": 33609,
+                "places": []
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 24272,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "2026.12.17",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/openclaw@2026.12.17/default/both-stdio/tools.discovery.small",
+          "note": "request 1: 8 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 8,
+                "otherTools": [
+                  "apply_patch",
+                  "ask_user",
+                  "dispatch_action",
+                  "edit",
+                  "exec",
+                  "github_read",
+                  "github_search",
+                  "ls",
+                  "probe__probe_summary_and_data",
+                  "process",
+                  "progress_card",
+                  "read",
+                  "session_project",
+                  "sessions_yield",
+                  "tool_describe",
+                  "tool_search",
+                  "view_image",
+                  "write"
+                ],
+                "bodyChars": 38060,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 8,
+                    "descriptions": 0,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "otherTools": [
+                  "apply_patch",
+                  "ask_user",
+                  "dispatch_action",
+                  "edit",
+                  "exec",
+                  "github_read",
+                  "github_search",
+                  "ls",
+                  "probe__probe_summary_and_data",
+                  "process",
+                  "progress_card",
+                  "read",
+                  "session_project",
+                  "sessions_yield",
+                  "tool_describe",
+                  "tool_search",
+                  "view_image",
+                  "write"
+                ],
+                "bodyChars": 38594,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 8,
+                    "descriptions": 0,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 23555,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "2026.12.17",
+          "config": "tool-search-off",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/openclaw@2026.12.17/tool-search-off/both-stdio/tools.discovery.small",
+          "note": "request 1: 8 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 8,
+                "otherTools": [
+                  "agents_wait",
+                  "apply_patch",
+                  "ask_user",
+                  "automations",
+                  "conversations_list",
+                  "conversations_send",
+                  "conversations_turn",
+                  "create_goal",
+                  "dashboard",
+                  "dismiss_task",
+                  "edit",
+                  "exec",
+                  "gateway",
+                  "get_goal",
+                  "github_read",
+                  "github_search",
+                  "intent",
+                  "ls",
+                  "memory_get",
+                  "memory_search",
+                  "plugins",
+                  "portal",
+                  "presence",
+                  "probe__probe_summary_and_data",
+                  "process",
+                  "progress_card",
+                  "read",
+                  "screen",
+                  "secrets",
+                  "session_project",
+                  "session_status",
+                  "sessions",
+                  "sessions_create",
+                  "sessions_history",
+                  "sessions_list",
+                  "sessions_search",
+                  "sessions_send",
+                  "sessions_spawn",
+                  "sessions_yield",
+                  "skill_library",
+                  "skill_workshop",
+                  "skills_read",
+                  "skills_search",
+                  "subagents",
+                  "suggest_task",
+                  "terminal",
+                  "theme",
+                  "update_goal",
+                  "view_image",
+                  "web_fetch",
+                  "write"
+                ],
+                "bodyChars": 129368,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 8,
+                    "descriptions": 0,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "otherTools": [
+                  "agents_wait",
+                  "apply_patch",
+                  "ask_user",
+                  "automations",
+                  "conversations_list",
+                  "conversations_send",
+                  "conversations_turn",
+                  "create_goal",
+                  "dashboard",
+                  "dismiss_task",
+                  "edit",
+                  "exec",
+                  "gateway",
+                  "get_goal",
+                  "github_read",
+                  "github_search",
+                  "intent",
+                  "ls",
+                  "memory_get",
+                  "memory_search",
+                  "plugins",
+                  "portal",
+                  "presence",
+                  "probe__probe_summary_and_data",
+                  "process",
+                  "progress_card",
+                  "read",
+                  "screen",
+                  "secrets",
+                  "session_project",
+                  "session_status",
+                  "sessions",
+                  "sessions_create",
+                  "sessions_history",
+                  "sessions_list",
+                  "sessions_search",
+                  "sessions_send",
+                  "sessions_spawn",
+                  "sessions_yield",
+                  "skill_library",
+                  "skill_workshop",
+                  "skills_read",
+                  "skills_search",
+                  "subagents",
+                  "suggest_task",
+                  "terminal",
+                  "theme",
+                  "update_goal",
+                  "view_image",
+                  "web_fetch",
+                  "write"
+                ],
+                "bodyChars": 129902,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 8,
+                    "descriptions": 0,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 24609,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "2026.12.17",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/openclaw@2026.12.17.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs openclaw (profile config default; npm openclaw 2026.12.17), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 19775,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "2026.12.17",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/openclaw@2026.12.17.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs openclaw (profile config default; npm openclaw 2026.12.17), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 17573,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "2026.12.17",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/openclaw@2026.12.17.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs openclaw (profile config default; npm openclaw 2026.12.17), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 17053,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "apps.visibility": {
       "evidence": [
         {
@@ -9971,112 +10769,6 @@
               },
               {
                 "id": "client-sse-last-event-id",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "tools": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "2026.12.17",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/openclaw@2026.12.17.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs openclaw (profile config default; npm openclaw 2026.12.17), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 19775,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "2026.12.17",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/openclaw@2026.12.17.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs openclaw (profile config default; npm openclaw 2026.12.17), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 17573,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "2026.12.17",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/openclaw@2026.12.17.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs openclaw (profile config default; npm openclaw 2026.12.17), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 17053,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
                 "status": "SUCCESS"
               }
             ]

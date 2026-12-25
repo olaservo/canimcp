@@ -35,6 +35,12 @@ const adapter: HostAdapter = {
       description: 'mcp.apps.enabled: true: the bundle declares form and url elicitation, the io.modelcontextprotocol/ui extension and openai/elicitation.',
       modelApi: 'chat',
     },
+    // gpt-probe has no catalog flag, so the configs above get the plain-tools route.
+    {
+      name: 'code-mode-preferred', kind: 'setting',
+      description: 'compat.codeMode: "preferred" on the mock model, the flag OpenClaw\'s bundled catalogs put on their preferred Code Mode models. tools.codeMode stays unset (auto), which turns Code Mode on for a model with the flag.',
+      modelApi: 'chat',
+    },
   ],
   async version() {
     if (!existsSync(entry)) return { missing: `${entry} not found; run npm ci in probe/hosts/openclaw or set PROBE_OPENCLAW_DIR` };
@@ -72,6 +78,7 @@ const adapter: HostAdapter = {
                 cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
                 contextWindow: 128000,
                 maxTokens: 16384,
+                ...(ctx.config.name === 'code-mode-preferred' ? { compat: { codeMode: 'preferred' } } : {}),
               },
             ],
           },

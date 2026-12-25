@@ -1,0 +1,70 @@
+{
+  "client": "openclaw",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "2026.12.17",
+    "config": "code-mode-preferred",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/openclaw@2026.12.17/code-mode-preferred/both-stdio/tools.discovery.small",
+    "note": "request 1: 0 of 8 extra tools declared; no trace of the others | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "ask_user",
+            "exec",
+            "github_read",
+            "github_search",
+            "session_project",
+            "sessions_yield",
+            "view_image",
+            "wait"
+          ],
+          "bodyChars": 32618,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "ask_user",
+            "exec",
+            "github_read",
+            "github_search",
+            "session_project",
+            "sessions_yield",
+            "view_image",
+            "wait"
+          ],
+          "bodyChars": 33609,
+          "places": []
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 24272,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

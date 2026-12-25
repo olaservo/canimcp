@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Linux image for clients the probe installs from a published release, with nothing compiled:
-# Kilo Code, OpenClaw and opencode from npm, fast-agent from PyPI, and Hermes Agent from its
+# Codex, Kilo Code, OpenClaw and opencode from npm, fast-agent from PyPI, and Hermes Agent from its
 # release tag with its own lockfile. Build context is probe/ (compose service `releases`).
 # Each client is its own stage, so BuildKit installs them side by side.
 
@@ -11,6 +11,12 @@ WORKDIR /canimcp/probe/hosts/kilocode
 COPY hosts/kilocode/package.json hosts/kilocode/package-lock.json ./
 # The adapter runs the platform package's binary, so the postinstall is not needed.
 RUN npm ci --ignore-scripts
+
+FROM ${NODE_IMAGE} AS codex
+ARG CODEX_VERSION=0.180.0
+WORKDIR /canimcp/probe/hosts/codex
+COPY hosts/codex/package.json hosts/codex/package-lock.json ./
+RUN npm ci && npm install --no-save "@openai/codex@$CODEX_VERSION"
 
 FROM ${NODE_IMAGE} AS openclaw
 WORKDIR /canimcp/probe/hosts/openclaw
@@ -51,6 +57,7 @@ COPY --chown=node package.json package-lock.json ./
 RUN npm ci
 COPY --chown=node conformance/package.json conformance/package-lock.json conformance/
 RUN cd conformance && npm ci
+COPY --chown=node --from=codex /canimcp/probe/hosts/codex hosts/codex
 COPY --chown=node --from=kilocode /canimcp/probe/hosts/kilocode hosts/kilocode
 COPY --chown=node --from=openclaw /canimcp/probe/hosts/openclaw hosts/openclaw
 COPY --chown=node --from=opencode /canimcp/probe/hosts/opencode hosts/opencode

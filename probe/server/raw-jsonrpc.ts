@@ -3,6 +3,7 @@
 // envelope. tools/call returns the fixture's result value byte for byte.
 import type { Fixture } from '../fixtures/tool-results.js';
 import { APP_RESOURCE } from '../fixtures/tool-results.js';
+import { extraTools, type DiscoveryVariant } from '../fixtures/discovery.js';
 import { serverInstructions, type InstructionsSource, type InstructionsVariant } from '../fixtures/instructions.js';
 import { ExtensionServer, type ExtensionMode, type Stream } from './extensions.js';
 
@@ -26,6 +27,8 @@ export interface RawServerOptions {
   extension?: ExtensionMode;
   /** Send instructions in the initialize and server/discover results. */
   instructions?: InstructionsVariant;
+  /** List extra tools beside the fixture tool. */
+  discovery?: DiscoveryVariant;
 }
 
 type Json = Record<string, unknown>;
@@ -63,6 +66,10 @@ export class RawServer {
 
   constructor(private readonly opts: RawServerOptions) {
     if (opts.extension) this.extension = new ExtensionServer(opts.extension, opts.fixture.result);
+  }
+
+  private tools(): Json[] {
+    return [...(this.opts.discovery ? extraTools(this.opts.discovery) : []), fixtureToolDefinition(this.opts.fixture)];
   }
 
   private instructions(source: InstructionsSource): Json {
@@ -108,7 +115,7 @@ export class RawServer {
         case 'server/discover':
           return ok(stamp({ supportedVersions: MODERN_VERSIONS, capabilities: { ...fixtureCapabilities(this.opts.fixture), ...(this.extension ? { extensions: this.extension.capabilities() } : {}) }, ...this.instructions('server/discover') }, true), claimed);
         case 'tools/list':
-          return ok(stamp({ tools: [fixtureToolDefinition(this.opts.fixture)] }, true), claimed);
+          return ok(stamp({ tools: this.tools() }, true), claimed);
         case 'tools/call': {
           const task = params.name === this.opts.fixture.tool ? this.extension?.createTask(params) : undefined;
           return task ? ok(task, claimed) : this.call(params, id, claimed, true);
@@ -155,7 +162,7 @@ export class RawServer {
       case 'ping':
         return ok({});
       case 'tools/list':
-        return ok({ tools: [fixtureToolDefinition(this.opts.fixture)] }, headerVersion);
+        return ok({ tools: this.tools() }, headerVersion);
       case 'tools/call':
         return this.call(params, id, headerVersion, false);
       case 'resources/list':

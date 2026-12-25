@@ -1,0 +1,98 @@
+{
+  "client": "codex",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "0.180.0",
+    "config": "model-gpt-6.3-astra",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; no trace of the others | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "functions/exec",
+            "functions/wait",
+            "functions/request_user_input_async",
+            "functions/send_message_to_user_async",
+            "functions/list_agent_models",
+            "clock/sleep",
+            "collaboration/followup_task",
+            "collaboration/interrupt_agent",
+            "collaboration/list_agents",
+            "collaboration/send_message",
+            "collaboration/spawn_agent",
+            "collaboration/wait_agent"
+          ],
+          "bodyChars": 45263,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "functions/exec",
+            "functions/wait",
+            "functions/request_user_input_async",
+            "functions/send_message_to_user_async",
+            "functions/list_agent_models",
+            "clock/sleep",
+            "collaboration/followup_task",
+            "collaboration/interrupt_agent",
+            "collaboration/list_agents",
+            "collaboration/send_message",
+            "collaboration/spawn_agent",
+            "collaboration/wait_agent"
+          ],
+          "bodyChars": 46165,
+          "places": []
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "functions/exec",
+            "functions/wait",
+            "functions/request_user_input_async",
+            "functions/send_message_to_user_async",
+            "functions/list_agent_models",
+            "clock/sleep",
+            "collaboration/followup_task",
+            "collaboration/interrupt_agent",
+            "collaboration/list_agents",
+            "collaboration/send_message",
+            "collaboration/spawn_agent",
+            "collaboration/wait_agent"
+          ],
+          "bodyChars": 47012,
+          "places": []
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 11429,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}
