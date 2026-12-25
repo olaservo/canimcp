@@ -241,7 +241,7 @@
         "reachedModel": { "type": "boolean", "description": "Any of the text was in a model request." },
         "placements": {
           "type": "array",
-          "description": "Each distinct place in a model request that held the text, by first appearance.",
+          "description": "Each string in a model request that held the text, by first appearance. The same string in a later request is not listed again.",
           "items": {
             "type": "object",
             "required": ["where", "path", "source", "lastMarkerAt", "complete", "firstRequest", "before", "after"],
@@ -250,7 +250,8 @@
               "path": { "type": "string", "description": "Path of the string in the first request body that held it." },
               "source": { "type": "string", "enum": ["initialize", "server/discover"], "description": "Which result's copy of the text this is." },
               "lastMarkerAt": { "type": "integer", "description": "Offset of the last marker present. Markers are 100 characters apart." },
-              "complete": { "type": "boolean", "description": "Every marker is present, the end marker included." },
+              "complete": { "type": "boolean", "description": "Every marker the server sent is present, the end marker included. The text between markers is not compared." },
+              "gapAt": { "type": "integer", "description": "Offset of the first missing marker, when a later one is present." },
               "firstRequest": { "type": "integer", "minimum": 1 },
               "before": { "type": "string", "description": "Up to 300 characters before the text." },
               "after": { "type": "string", "description": "Up to 200 characters after it." }

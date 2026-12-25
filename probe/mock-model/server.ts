@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 import { Capture, arg } from '../lib/capture.js';
 import { restoreCallId } from '../lib/call-ids.js';
 import { decide, type Decision, type ScriptContext, type Script } from './script.js';
-import { chatResponse, responsesResponse, anthropicResponse, geminiResponse } from './apis.js';
+import { chatResponse, responsesResponse, anthropicResponse, geminiResponse, type CommonDecision } from './apis.js';
 
 const port = Number(arg('port'));
 const captureDir = arg('capture');
@@ -67,7 +67,11 @@ export interface ToolResultSeen {
 }
 
 function offeredTools(api: Api, body: Record<string, unknown>): OfferedTool[] {
-  const tools = Array.isArray(body.tools) ? (body.tools as Array<Record<string, unknown>>) : [];
+  const tools = Array.isArray(body.tools) ? [...(body.tools as Array<Record<string, unknown>>)] : [];
+  // Codex sends the tool list of some models as an input item.
+  if (api === 'responses' && Array.isArray(body.input)) {
+    for (const item of body.input as Array<Record<string, unknown>>) if (item.type === 'additional_tools' && Array.isArray(item.tools)) tools.push(...(item.tools as Array<Record<string, unknown>>));
+  }
   const out: OfferedTool[] = [];
   for (const t of tools) {
     if (api === 'chat') {
@@ -103,6 +107,7 @@ function toolResults(api: Api, body: Record<string, unknown>): ToolResultSeen[] 
     const input = Array.isArray(body.input) ? (body.input as Array<Record<string, unknown>>) : [];
     input.forEach((item, i) => {
       if (item.type === 'function_call_output') out.push({ callId: item.call_id as string | undefined, payload: item.output, path: `input[${i}].output` });
+      if (item.type === 'tool_search_output') out.push({ callId: item.call_id as string | undefined, payload: item.tools, path: `input[${i}].tools` });
       if (item.type === 'custom_tool_call_output') out.push({ callId: item.call_id as string | undefined, payload: item.output, path: `input[${i}].output` });
     });
   } else if (api === 'gemini') {
@@ -205,7 +210,7 @@ const server = createServer(async (req: IncomingMessage, res: ServerResponse) =>
   } catch (e) {
     decision = { type: 'text', text: `script error: ${String(e)}` };
   }
-  if (decision.type === 'call') {
+  if (decision.type === 'call' || decision.type === 'item') {
     if (holdMs && issuedCallIds.length === 0) decision = { ...decision, delayMs: Math.max(decision.delayMs ?? 0, holdMs) };
     issuedCallIds.push(decision.callId);
   }
@@ -214,14 +219,15 @@ const server = createServer(async (req: IncomingMessage, res: ServerResponse) =>
   if (decision.delayMs) await new Promise((r) => setTimeout(r, decision.delayMs));
 
   const model = String(body.model ?? (api === 'gemini' ? geminiModel(url) : undefined) ?? 'gpt-probe');
+  const common: CommonDecision = decision.type === 'item' ? { type: 'text', text: 'script error: an item decision needs the Responses API' } : decision;
   const reply =
     api === 'chat'
-      ? chatResponse(decision, model, stream)
+      ? chatResponse(common, model, stream)
       : api === 'responses'
         ? responsesResponse(decision, model, stream, body)
         : api === 'gemini'
-          ? geminiResponse(decision, model, stream)
-          : anthropicResponse(decision, model, stream);
+          ? geminiResponse(common, model, stream)
+          : anthropicResponse(common, model, stream);
   capture.write({ seq, kind: 'response', status: 200, stream, body: reply.logged });
   res.writeHead(200, reply.headers);
   res.end(reply.text);

@@ -17,8 +17,10 @@ export interface InstructionsPlacement {
   source: InstructionsSource;
   /** Offset of the last marker present. The next one, 100 characters on, is missing unless `complete`. */
   lastMarkerAt: number;
-  /** The end marker is present and no marker before it is missing. */
+  /** Every marker the server sent is present, the end marker included. The text between markers is not compared. */
   complete: boolean;
+  /** Offset of the first missing marker, when a later one is present: text was taken out of the middle or the start. */
+  gapAt?: number;
   /** First model request that held it, counting model requests from 1. */
   firstRequest: number;
   /** Up to 300 characters before the first marker: the client's own framing. */
@@ -37,7 +39,7 @@ export interface InstructionsObservation {
   /** Length of the text the server sent. */
   sentChars?: number;
   reachedModel: boolean;
-  /** One entry per distinct place in the request, by first appearance. */
+  /** One entry per string in a model request that held the text, by first appearance. The same string in a later request is not listed again. */
   placements: InstructionsPlacement[];
   modelRequests: number;
   /** How many of the model requests held any of the text. */
@@ -71,6 +73,7 @@ export function placementOf(body: Json, path: Array<string | number>): Placement
     const part = path[2] === 'content' && typeof path[3] === 'number' ? ((item.content as Json[])[path[3]] as Json) : undefined;
     if (item.role === 'tool' || /_output$/.test(String(item.type ?? '')) || part?.type === 'tool_result') return 'tool-result';
     if (path[2] === 'tools') return 'tool-definition';
+    if (/_call$/.test(String(item.type ?? ''))) return 'assistant';
     if (['system', 'developer', 'user', 'assistant'].includes(String(item.role))) return item.role as Placement;
   }
   return 'other';
@@ -79,6 +82,7 @@ export function placementOf(body: Json, path: Array<string | number>): Placement
 export function classifyInstructions(runDir: string, variant: InstructionsVariant): InstructionsObservation {
   const asked: InstructionsSource[] = [];
   const sentIn: InstructionsSource[] = [];
+  const sentOffsets: Partial<Record<InstructionsSource, number[]>> = {};
   let sentChars: number | undefined;
   let toolCalled = false;
   for (const line of readJsonl(`${runDir}/wire.jsonl`)) {
@@ -89,9 +93,12 @@ export function classifyInstructions(runDir: string, variant: InstructionsVarian
       const text = line.dir === 'out' ? (m.result as Json | undefined)?.instructions : undefined;
       if (typeof text !== 'string') continue;
       sentChars = text.length;
-      const tag = [...text.matchAll(MARKER_PATTERN)][0]?.[1];
+      const markers = [...text.matchAll(MARKER_PATTERN)];
+      const tag = markers[0]?.[1];
       const source = tag ? sourceOfTag(tag) : undefined;
-      if (source && !sentIn.includes(source)) sentIn.push(source);
+      if (!source) continue;
+      sentOffsets[source] = markers.filter((h) => h[2] !== 'END').map((h) => Number(h[2]));
+      if (!sentIn.includes(source)) sentIn.push(source);
     }
   }
 
@@ -102,6 +109,7 @@ export function classifyInstructions(runDir: string, variant: InstructionsVarian
   for (const [n, request] of requests.entries()) {
     const body = request.body as Json;
     let held = false;
+    const inThisRequest = new Map<string, number>();
     for (const { path, text } of strings(body, [])) {
       const hits = [...text.matchAll(MARKER_PATTERN)];
       for (const tag of new Set(hits.map((h) => h[1] as string))) {
@@ -109,17 +117,22 @@ export function classifyInstructions(runDir: string, variant: InstructionsVarian
         const own = hits.filter((h) => h[1] === tag);
         const offsets = own.filter((h) => h[2] !== 'END').map((h) => Number(h[2]));
         const lastMarkerAt = offsets.length ? Math.max(...offsets) : 0;
-        const unbroken = new Set(offsets).size === lastMarkerAt / STEP + 1;
         const where = placementOf(body, path);
         const source = sourceOfTag(tag);
-        const complete = own.some((h) => h[2] === 'END') && unbroken;
-        const key = `${where}|${source}|${lastMarkerAt}|${complete}`;
+        const hasEnd = own.some((h) => h[2] === 'END');
+        const missing = (sentOffsets[source] ?? []).find((n) => !offsets.includes(n));
+        const complete = hasEnd && missing === undefined;
+        const gapAt = missing !== undefined && (hasEnd || missing < lastMarkerAt) ? missing : undefined;
+        const kind = `${where}|${source}|${lastMarkerAt}|${complete}|${gapAt}`;
+        const nth = (inThisRequest.get(kind) ?? 0) + 1;
+        inThisRequest.set(kind, nth);
+        const key = `${kind}|${nth}`;
         if (seen.has(key)) continue;
         seen.add(key);
         const first = own[0]!.index;
         const last = own[own.length - 1]!;
         const end = last[2] === 'END' ? last.index + last[0].length : Math.min(text.length, last.index + STEP);
-        placements.push({ where, path: path.join('.'), source, lastMarkerAt, complete, firstRequest: n + 1, before: text.slice(Math.max(0, first - 300), first), after: text.slice(end, end + 200) });
+        placements.push({ where, path: path.join('.'), source, lastMarkerAt, complete, ...(gapAt !== undefined ? { gapAt } : {}), firstRequest: n + 1, before: text.slice(Math.max(0, first - 300), first), after: text.slice(end, end + 200) });
       }
     }
     if (held) requestsWithText++;
@@ -158,6 +171,6 @@ export function instructionsVerdict(o: InstructionsObservation): string {
   if (!o.sentIn.length) return `the server refused the client's ${o.asked.join(' and ')}, so it got no instructions`;
   const got = `sent in the ${o.sentIn.join(' and ')} result`;
   if (!o.reachedModel) return `${got}; did not reach the model`;
-  const places = o.placements.map((p) => `${LABEL[p.where]}, ${p.complete ? 'complete' : `cut after the marker at ${p.lastMarkerAt}`}`);
+  const places = o.placements.map((p) => `${LABEL[p.where]}, ${p.complete ? 'complete' : p.gapAt !== undefined ? `with text missing from the marker at ${p.gapAt}` : `cut after the marker at ${p.lastMarkerAt}`}${p.firstRequest > 1 && p.where === 'tool-result' ? ` (request ${p.firstRequest})` : ''}`);
   return `${got}; reached the model ${[...new Set(places)].join('; ')}; ${o.requestsWithText} of ${o.modelRequests} model requests`;
 }

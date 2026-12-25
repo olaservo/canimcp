@@ -47,7 +47,7 @@
   "run": {
     "exitCode": 0,
     "timedOut": false,
-    "durationMs": 10241,
+    "durationMs": 10273,
     "transport": "http",
     "serverMode": "raw",
     "eraPolicy": "both",

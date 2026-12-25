@@ -158,7 +158,9 @@ The `instructions` family (`--set instructions`) records whether the server's in
 | `instructions.long` | sends about 10,000 characters |
 | `instructions.long_initialize` | sends the long text and answers `server/discover` with `-32601`, as a server from before 2026-07-28 does |
 
-The text has a marker every 100 characters that carries its own offset, so a cut is located to within 100 characters. The markers in the two results differ, so the record says which copy the model got. A run shows what one server with one tool gets. It does not exercise a limit shared between servers, a limit above 10,000 characters, or a tool that is loaded on demand.
+The text has a marker every 100 characters that carries its own offset, so a cut is located to within 100 characters. The markers in the two results differ, so the record says which copy the model got. A run shows what one server with one tool gets. It does not exercise a limit shared between servers, a limit above 10,000 characters, or a limit that depends on the wording. The classifier compares markers, not the text between them, and a cut inside the first marker reads as not reaching the model.
+
+Where the text goes can depend on the model name. Codex defers MCP tools for the models in its catalog and lists them directly for a name it does not know, such as the mock's `gpt-probe`. Its `model-gpt-5.5` and `model-gpt-6.3-astra` configs send a real name to the mock, and the script then looks the tool up as Codex's own tool descriptions say to. Those records show what the model has from the start and what it has after the lookup.
 
 ## Builds and experimental flags
 

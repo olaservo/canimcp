@@ -5,12 +5,12 @@ sandbox_mode = "danger-full-access"
 
 [model_providers.probe]
 name = "probe"
-base_url = "http://127.0.0.1:45263/v1"
+base_url = "http://127.0.0.1:35135/v1"
 env_key = "PROBE_API_KEY"
 wire_api = "responses"
 
 [mcp_servers.probe]
-url = "http://127.0.0.1:33875/mcp"
+url = "http://127.0.0.1:39237/mcp"
 startup_timeout_sec = 60
 tool_timeout_sec = 60
 

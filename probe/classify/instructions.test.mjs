@@ -77,3 +77,21 @@ test('the copy the client used is named', () => {
   assert.deepEqual(o.sentIn, ['server/discover', 'initialize']);
   assert.equal(o.placements[0].source, 'initialize');
 });
+
+test('a removed middle is a gap, not a cut', () => {
+  const o = classify(discover, [{ system: long.slice(0, 1000) + long.slice(-1000) }]);
+  assert.equal(o.placements[0].gapAt, 1000);
+  assert.match(instructionsVerdict(o), /text missing from the marker at 1000/);
+});
+
+test('two copies in one request are two placements, and a repeat in the next request is not a third', () => {
+  const body = { tools: [{ description: long }, { description: long }] };
+  assert.deepEqual(classify(discover, [body, body]).placements.map((p) => p.path), ['tools.0.description', 'tools.1.description']);
+});
+
+test('a deferred listing and a later search result are separate placements', () => {
+  const first = { type: 'message', role: 'developer', content: [{ type: 'input_text', text: long.slice(0, 99) }] };
+  const o = classify(discover, [{ input: [first] }, { input: [first, { type: 'tool_search_output', tools: [{ description: long }] }] }]);
+  assert.deepEqual(o.placements.map((p) => [p.where, p.complete, p.firstRequest]), [['developer', false, 1], ['tool-result', true, 2]]);
+  assert.match(instructionsVerdict(o), /developer message, cut after the marker at 0; in a tool result, complete \(request 2\)/);
+});

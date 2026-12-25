@@ -5,7 +5,7 @@ sandbox_mode = "danger-full-access"
 
 [model_providers.probe]
 name = "probe"
-base_url = "http://127.0.0.1:33773/v1"
+base_url = "http://127.0.0.1:45299/v1"
 env_key = "PROBE_API_KEY"
 wire_api = "responses"
 

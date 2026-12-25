@@ -1,0 +1,66 @@
+{
+  "client": "codex",
+  "capability": "instructions",
+  "scenario": "instructions.short",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "instructions.short",
+    "clientVersion": "0.180.0",
+    "config": "model-gpt-6.3-astra",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/instructions.short",
+    "note": "sent in the server/discover result; reached the model in a developer message, cut after the marker at 0; in a tool result, complete (request 2); 3 of 3 model requests",
+    "observation": {
+      "type": "instructions",
+      "variant": "short",
+      "asked": [
+        "server/discover"
+      ],
+      "sentIn": [
+        "server/discover"
+      ],
+      "sentChars": 219,
+      "reachedModel": true,
+      "placements": [
+        {
+          "where": "developer",
+          "path": "input.2.content.2.text",
+          "source": "server/discover",
+          "lastMarkerAt": 0,
+          "complete": false,
+          "firstRequest": 1,
+          "before": "<tools>\nDeferred tool namespaces:\n- goals: Tools in the goals namespace.\n- mcp__probe: ",
+          "after": "- message_user: Ask the user questions.\n</tools>"
+        },
+        {
+          "where": "tool-result",
+          "path": "input.8.output.1.text",
+          "source": "server/discover",
+          "lastMarkerAt": 100,
+          "complete": true,
+          "firstRequest": 2,
+          "before": "{\"name\":\"mcp__probe__probe_summary_and_data\",\"description\":\"Lists open issues. Returns a short summary and the full data.\\n\\n",
+          "after": "\\n\\nexec tool declaration:\\n```ts\\ndeclare const tools: { mcp__probe__probe_summary_and_data(args: {}): Promise<CallToolResult>; };\\n```\"}"
+        }
+      ],
+      "modelRequests": 3,
+      "requestsWithText": 3,
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 10479,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

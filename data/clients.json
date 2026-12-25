@@ -312,7 +312,7 @@
     },
     "instructions": {
       "status": "full",
-      "notes": "Server instructions are carried through into the system prompt as a per-extension block. With the code_execution extension on, the prompt leaves out its Extensions section and the instructions with it: in the 1.64.0 probe no model request held them.",
+      "notes": "Server instructions are carried through into the system prompt as a per-extension block. With the code_execution extension on, the prompt leaves out its Extensions section and the instructions with it: in the 1.64.0 probe no model request held them. Subagents do not get them either.",
       "evidence": [
         {
           "tier": "read",
@@ -321,6 +321,14 @@
           "date": "2026-12-18",
           "commit": "a01ae3bf",
           "path": "crates/oi-kit-agent/src/mcp/lease.rs:ExtensionLease"
+        },
+        {
+          "tier": "read",
+          "at": "2026-07-28",
+          "source": "aaif-goose/goose",
+          "date": "2026-12-15",
+          "commit": "360f14ee",
+          "path": "crates/goose/src/agents/state_machine/ops_toolcalling.rs:GooseExtensions"
         },
         {
           "tier": "read",
@@ -1277,9 +1285,25 @@
       ]
     },
     "instructions": {
-      "status": "full",
-      "notes": "Read from the initialize result, or from server/discover on 2026-07-28, and sent as the description of the server's tool namespace (mcp__<server>). They are not in the system prompt. The 0.180.0 probe's text of about 10,000 characters arrived whole.",
+      "status": "partial",
+      "notes": "Read from the initialize result, or from server/discover on 2026-07-28, and kept as the description of the server's tool namespace. Every model in Codex's bundled catalog has MCP tools deferred, so the model starts with the first line only, cut to 250 characters, in a developer message that lists the namespaces. The whole text arrives when the model looks the tool up, with tool_search or, in code mode, by printing its ALL_TOOLS entry. A model name the catalog does not know gets the tools listed directly with the whole description. Seen in the 0.180.0 probe with gpt-5.5, gpt-6.3-astra and an unknown name.",
       "evidence": [
+        {
+          "tier": "read",
+          "at": "2025-06-18",
+          "source": "openai/codex",
+          "date": "2026-12-22",
+          "commit": "98abd003",
+          "path": "codex-rs/core/src/mcp_tool_exposure.rs:append_mcp_tools"
+        },
+        {
+          "tier": "read",
+          "at": "2025-06-18",
+          "source": "openai/codex",
+          "date": "2026-12-22",
+          "commit": "98abd003",
+          "path": "codex-rs/core/src/context/world_state/tools.rs:ToolsState"
+        },
         {
           "tier": "read",
           "at": "2025-06-18",
@@ -5735,7 +5759,7 @@
     },
     "instructions": {
       "status": "partial",
-      "notes": "The agent bundle reads the server's instructions, from the initialize result or, on 2026-07-28, from server/discover, and puts them in the system prompt under an \"MCP Server Instructions\" heading, per server, cut at 2,000 characters, and only while that server backs at least one tool in the prompt. On main and in v2026.12.18-beta.1, a tool whose execution is denied is left out of the prompt and does not count; v2026.12.14 does not have this. The node host does not read them.",
+      "notes": "The agent bundle reads the server's instructions, from the initialize result or, on 2026-07-28, from server/discover, and keeps the first 2,000 characters per server. With Tool Search on, the default, tools of a server with instructions stay out of the prompt unless configuration or a plugin pins them. The tool directory marks them [instructions], tool_search returns up to 512 characters of the text, and tool_describe returns what was kept. The system prompt has the text under an \"MCP Server Instructions\" heading only for a server that backs at least one tool in the prompt. On main and in v2026.12.18-beta.1, a tool whose execution is denied is left out of the prompt and does not count; v2026.12.14 does not have this. The node host does not read them.",
       "evidence": [
         {
           "tier": "read",
@@ -24284,7 +24308,7 @@
     },
     "instructions": {
       "status": "full",
-      "notes": "Stored with the server metadata. Copilot Chat's agent prompt adds each server's instructions in an instruction tag for tools with that server's prefix.",
+      "notes": "Stored with the server metadata. Copilot Chat's agent prompt adds each server's instructions in an instruction tag for tools with that server's prefix. The prompts for gpt-5-codex, gpt-5.1-codex, gpt-5.2-codex and MiniMax, and for some unnamed preview models, leave them out.",
       "evidence": [
         {
           "tier": "read",
