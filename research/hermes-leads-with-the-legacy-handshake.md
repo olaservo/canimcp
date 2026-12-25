@@ -14,9 +14,9 @@ specVersions:
 sources:
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_transport.py, _negotiate_session and _complete_handshake_at_offered_version
-    commit: a4c1df0f
+    commit: 08a4f6f0
     path: tools/mcp/connection.py:MCPServerTask._advertises_tools
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/NousResearch/hermes-agent
     title: tools/mcp_tool_errors.py, the fallback signals
     commit: 77236c4a

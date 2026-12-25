@@ -17,34 +17,34 @@ specVersions:
 sources:
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/core/era.zig, Config, Detector.step and the classify functions
-    commit: 7f281fdb
+    commit: e4ee33e3
     path: src/mcp/core/era.zig
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, the request headers for a probe
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/mcp/server.zig:sendAttempt
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/mcp/server.zig, sendLegacy
-    commit: 7f281fdb
+    commit: e4ee33e3
     path: src/mcp/server.zig:Server
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/core/mcp_host/runtime.zig, the engine options fx passes
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/core/mcp_host/runtime.zig:start
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: tests/e2e/conformance/README.md, the pinned conformance baseline
-    commit: 7f281fdb
+    commit: a20bde5e
     path: tests/e2e/conformance/README.md:MCP conformance baseline
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: tests/e2e/conformance/expected-failures.yml
-    commit: 7f281fdb
+    commit: a20bde5e
     path: tests/e2e/conformance/expected-failures.yml
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
 lastVerified: 2026-11-27
 related:

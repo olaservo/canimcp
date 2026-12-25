@@ -14,46 +14,46 @@ specVersions:
 sources:
   - url: https://github.com/n8n-io/n8n
     title: shared/utils.ts, connectMcpClientForCredential passes node.type and node.typeVersion
-    commit: 395f1240
+    commit: 016154a4
     path: packages/@n8n/nodes-langchain/nodes/mcp/shared/utils.ts:connectMcpClientForCredential
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/n8n-io/n8n
     title: shared/utils.ts, the Client constructor
-    commit: 395f1240
+    commit: 016154a4
     path: packages/@n8n/nodes-langchain/nodes/mcp/shared/utils.ts:connectMcpClient
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/n8n-io/n8n
     title: McpRegistryClientTool, registry nodes saved as @n8n/mcp-registry.<slug>
-    commit: 395f1240
+    commit: 016154a4
     path: packages/@n8n/nodes-langchain/nodes/mcp/McpRegistryClientTool/McpRegistryClientTool.node.ts:McpRegistryClientTool
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/n8n-io/n8n
     title: microsoft-utils.ts, the Agent 365 trigger connects with its own name
-    commit: 395f1240
+    commit: 016154a4
     path: packages/@n8n/nodes-langchain/nodes/vendors/Microsoft/microsoft-utils.ts:getMicrosoftMcpTools
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/n8n-io/n8n
     title: "@n8n/agents McpConnection"
-    commit: 395f1240
+    commit: 016154a4
     path: packages/@n8n/agents/src/runtime/mcp/mcp-connection.ts:McpConnection,McpConnection.listTools
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/n8n-io/n8n
     title: Agents module builds an @n8n/agents McpClient per JSON-config server
-    commit: 395f1240
+    commit: 016154a4
     path: packages/cli/src/modules/agents/json-config/mcp-client-factory.ts:buildMcpClientForServer
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/n8n-io/n8n
     title: Instance AI reads name=url pairs from N8N_INSTANCE_AI_MCP_SERVERS
-    commit: 395f1240
+    commit: 016154a4
     path: packages/cli/src/modules/instance-ai/turn-setup/assistant-agent.factory.ts:AssistantAgentFactory
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/n8n-io/n8n
     title: mcp-guard, a third SDK client named mcp-guard
-    commit: 395f1240
+    commit: 016154a4
     path: packages/cli/src/modules/mcp-guard/mcp-upstream.ts:createMcpCaller
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-25
 ---
 
 # n8n sends the workflow node's type as clientInfo.name, and has a second MCP client with its own name
@@ -69,6 +69,6 @@ The version is the node's type version, not the n8n release. A telemetry feed th
 
 A second MCP client lives in `@n8n/agents`, the code-first agent runtime. The Agents module builds one per JSON-config server, and Instance AI builds them from `N8N_INSTANCE_AI_MCP_SERVERS` and the MCP registry. It sends `@n8n/agents` with version `0.1.0`, on the same SDK 1.32.0, also with `capabilities: {}`. It differs from the node path in three ways: it reads only the first `tools/list` page, it falls back from Streamable HTTP to SSE on a 404 or 405 when no transport is configured, and it has a stdio path for a config with a `command`. No n8n surface traced at this commit supplies a command: the Agent JSON schema and the Instance AI variable carry URLs.
 
-A third SDK client is in the `mcp-guard` module of `cli`, in releases from n8n 3.5.0 and at 395f1240. `createMcpCaller` builds a `Client` named `mcp-guard`, version `0.1.0`, with no capabilities argument, over Streamable HTTP with a bearer header, and opens one session per `tools/list` or `tools/call`. It runs only in the Agent Builder preview chat when `MCP_GUARD_HYDRATION=plan` is set, and the variable is unset by default. The guard answers the agent's Linear and Notion MCP calls from a simulator and sends reads to the real server under this name.
+A third SDK client is in the `mcp-guard` module of `cli`, in releases from n8n 3.5.0 and at 395f1240. `createMcpCaller` builds a `Client` named `mcp-guard`, version `0.1.0`, with no capabilities argument, over Streamable HTTP with a bearer header, and opens one session per `tools/list` or `tools/call`. Since n8n 3.8.0 it runs only when the user's feature flag `140_agent_safe_testing` is `test` (from PostHog or `N8N_FEATURE_FLAG_OVERRIDES`), in an Agent Builder preview chat that was not started in test mode and in model comparison runs. In 3.5.0 to 3.7.x it ran in the preview chat when `MCP_GUARD_HYDRATION=plan` was set. The guard answers the agent's Linear and Notion MCP calls from a simulator and sends reads to the real server under this name.
 
 The Apify seed list has an entry named `n8n-mcp-client` with stdio support. That string does not appear in `packages/` at this commit, and the n8n nodes have no stdio transport. It may name a community node or an older release. I did not trace which.

@@ -17,50 +17,50 @@ specVersions:
 sources:
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/client.ts, the connect order and what counts as a rejected initialize
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/mcp/src/client.ts:McpClient.connect,McpClient.initializeOrDiscover,McpClient.initialize,McpClient.discover,initializeRejection
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/client.ts, input rounds, extension results, listen and ping on the stateless revision
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/mcp/src/client.ts:McpClient.requestConnected,McpClient.answerResult,McpClient.answerInputRequests,McpClient.listen,McpClient.ping
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/protocol/stateless.ts, the request _meta and the reserved error codes
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/mcp/src/protocol/stateless.ts:withStatelessMeta,STATELESS_ERROR_CODES,readStatelessResult
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/runtime.ts, the stdio restart and the tool change subscription
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/coding-agent/src/extensions/mcp/runtime.ts:McpServerConnection.open,McpServerConnection.connectOnce,McpServerConnection.watchToolChanges
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/transports/streamable-http.ts, the HTTP transport on the stateless revision
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/mcp/src/transports/streamable-http.ts:StreamableHttpTransport.send,StreamableHttpTransport.setProtocolVersion
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/docs/mcp.md, Protocol versions
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/coding-agent/docs/mcp.md:Protocol versions
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/README.md, Protocol versions and Extensions
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/mcp/README.md:Protocol versions,Extensions
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/test/mcp-conformance/README.md, Known failures
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/coding-agent/test/mcp-conformance/README.md:Known failures
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi/commit/981a5ee96
     title: feat(mcp) Mcp 2026 07 28 Support (#12652), released in v1.8.0 on 2026-12-03
     commit: 981a5ee9
     date: 2026-12-06
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 related:
   - hermes-leads-with-the-legacy-handshake
   - fast-agent-leads-with-the-modern-discover-probe

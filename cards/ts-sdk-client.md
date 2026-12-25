@@ -1,6 +1,6 @@
 # TypeScript SDK Client
 
-The Client class of the official TypeScript SDK, published as @modelcontextprotocol/client. Rows describe what new Client(clientInfo) with no options declares and does, at 2.4.0 (the version the probe pins and Mastra resolves) and at the clone HEAD, which is the 2.6.0 release commit. A default construction runs the 2025 initialize handshake at 2025-11-25 and declares no capabilities. server/discover and 2026-07-28 are reached only with versionNegotiation set to auto or a pin.
+The Client class of the official TypeScript SDK, published as @modelcontextprotocol/client. Rows describe what new Client(clientInfo) with no options declares and does, at 2.4.0 (the version the probe pins and Mastra resolves) and at the clone HEAD, which is past the 2.6.0 release. A default construction runs the 2025 initialize handshake at 2025-11-25 and declares no capabilities. server/discover and 2026-07-28 are reached only with versionNegotiation set to auto or a pin.
 
 ## At a glance
 
@@ -19,8 +19,8 @@ The Client class of the official TypeScript SDK, published as @modelcontextproto
 | Prefers | `2025-11-25` |
 | Speaks | `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
-| Source last updated | 2026-12-17 |
-| Last read | 2026-12-18 |
+| Source last updated | 2026-12-23 |
+| Last read | 2026-12-25 |
 | Probed | `2.4.0`, `2.6.0` (see below) |
 
 ## Capabilities
@@ -518,9 +518,9 @@ A run repeated on a newer version is listed at the newer version only. The earli
 
 ## Provenance
 
-Read at `fae78de4` on 2026-12-18, from `main` of https://github.com/modelcontextprotocol/typescript-sdk.git. That commit was authored 2026-12-17.
+Read at `09a097de` on 2026-12-25, from `main` of https://github.com/modelcontextprotocol/typescript-sdk.git. That commit was authored 2026-12-23.
 
-**SDK.** This entry is the SDK itself. declared is packages/client/package.json at HEAD, which reads 2.6.0; HEAD is the commit the @modelcontextprotocol/client@2.6.0 tag points at (fae78de4, 2026-12-17). resolved is the published 2.4.0, which the probe and Mastra install, read from the npm tarball. npm listed 2.6.0 as latest on 2026-12-18, and Mastra still pins 2.4.0 exactly at 1060ee0a. 2.4.0 depends on @modelcontextprotocol/core 2.4.0 exactly. patched does not apply to the SDK's own source. 2.5.0 adds ClientOptions.extensions (experimental), an injectable logger, OpenTelemetry instrumentation that is off unless the application passes openTelemetry: true (it injects trace context only when an OpenTelemetry propagator is registered), and skipOfflineAccessConsentPrompt. 2.6.0 adds the Events and Tasks client extensions under the ext/events and ext/tasks subpaths. None changes the declared capabilities of a default Client, the protocol versions or the negotiation default. The handshake accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07, a revision this registry does not track.
+**SDK.** This entry is the SDK itself. declared is packages/client/package.json at HEAD, which reads 2.6.0; HEAD (09a097de) is past the @modelcontextprotocol/client@2.6.0 tag (fae78de4, 2026-12-17). resolved is the published 2.4.0, which the probe and Mastra install, read from the npm tarball. npm listed 2.6.0 as latest on 2026-12-18, and Mastra still pins 2.4.0 exactly at 1060ee0a. 2.4.0 depends on @modelcontextprotocol/core 2.4.0 exactly. patched does not apply to the SDK's own source. 2.5.0 adds ClientOptions.extensions (experimental), an injectable logger, OpenTelemetry instrumentation that is off unless the application passes openTelemetry: true (it injects trace context only when an OpenTelemetry propagator is registered), and skipOfflineAccessConsentPrompt. 2.6.0 adds the Events and Tasks client extensions under the ext/events and ext/tasks subpaths. On main and not in a release, client.use and an extension's ctx.use (experimental) can wrap the core requests a client sends, but not initialize, server/discover or subscriptions/listen, and connect() waits for async extension setup before the server/discover probe. None changes the declared capabilities of a default Client, the protocol versions or the negotiation default. The handshake accepts 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 and 2024-10-07, a revision this registry does not track.
 
 Paths read:
 

@@ -17,49 +17,49 @@ specVersions:
 sources:
   - url: https://github.com/vercel-labs/fx
     title: sdk/mcp.js, createMcpAdapter
-    commit: 7f281fdb
+    commit: a20bde5e
     path: sdk/mcp.js:createMcpAdapter
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: sdk/types/mcp.d.ts, the McpClient interface
-    commit: 7f281fdb
+    commit: a20bde5e
     path: sdk/types/mcp.d.ts:McpClient
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: sdk/package.json, no dependency fields
-    commit: 7f281fdb
+    commit: a20bde5e
     path: sdk/package.json
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: sdk/README.md, MCP and skills
-    commit: 7f281fdb
+    commit: a20bde5e
     path: sdk/README.md:MCP and skills
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/wasm_core_main.zig, allow_acp_mcp
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/core/cli/acp_runner.zig:allowsAcpMcp
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/napi_core_main.zig, allow_acp_mcp
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/core/cli/acp_runner.zig:allowsAcpMcp
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/acp/sessions.zig, the refusal when MCP is off
-    commit: 7f281fdb
+    commit: a20bde5e
     path: src/acp/sessions.zig:handleNewSession
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: src/main.zig, no MCP host on WebAssembly
-    commit: 7f281fdb
+    commit: e4ee33e3
     path: src/main.zig:init
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/vercel-labs/fx
     title: sdk/NAPI.md, capability profile
-    commit: 7f281fdb
+    commit: a20bde5e
     path: sdk/NAPI.md:Capability profile
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://www.npmjs.com/package/@modelcontextprotocol/sdk/v/1.32.2
     title: "@modelcontextprotocol/sdk 1.32.2, protocol version constants"
     path: dist/esm/types.js

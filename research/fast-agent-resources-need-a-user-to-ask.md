@@ -14,29 +14,29 @@ specVersions:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/ui/prompt/resource_mentions.py, resolve_mentions
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/ui/prompt/resource_mentions.py:resolve_mentions
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/agents/mcp_agent.py, get_resource and apply_prompt
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/agents/mcp_agent.py:McpAgent.apply_prompt,McpAgent
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/core/harness_tools.py, the opt-in get_resource tool
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/core/harness_tools.py:_read_resource,set_harness_tools
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/agents/agent_types.py, AgentConfig.harness_tools and mcp_skills
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/agents/agent_types.py:AgentConfig
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/tools/mcp_skills_tool.py, the read_mcp_skill tool
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/tools/mcp_skills_tool.py:McpSkillsToolRuntime
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
 lastVerified: 2026-12-18
 related:

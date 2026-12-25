@@ -1,5 +1,20 @@
 # Imported client refresh history
 
+## 2026-12-25 — notes and registry
+
+- Which field reaches the model by default did not change in any client, so no summary cell changed.
+- eve: since 1.26.0 the default harness limits the text of a tool result to 48,000 UTF-8 bytes (100,000 on main), so a JSON value over the limit reaches the model as truncated text (#8253). Since 1.22.0 `executeTool` calls the SDK's `client.callTool` and the SDK changes are a pnpm patch. The note keeps its 4075e91 pin and lists what moved by 979f6252.
+- crewAI: on main and not in 1.15.54 the native and `https://` paths use crewAI's own MCP client in place of the Python SDK, with no `outputSchema` validation. The note keeps its a991e3c pin and has a paragraph about main.
+- codex: `mcp_direct_call_mixed_output` and MCP tasks are in stable rust-v0.180.0. From rust-v0.181.0-alpha.2 an oversized result keeps its `resource_link` blocks after the preview. `apps_resource_links` (off by default, on main) appends them for `codex_apps` results.
+- goose: on main an ACP agent gets its own step list (#14351). The provider path is unchanged.
+- hermes-agent: the raw result is parsed uncut since v1.1.0, and JSON is never cut at that step.
+- fast-agent: truncation leaves media `ResourceLink` blocks out of the budget, and more catalog models have PTC on.
+- fx: on main, a result with images in a saved session starts with a line that names the saved handle.
+- opencode: the env-secret plugin is gone, so nothing scrubs secrets from tool results.
+- deepagents: on main, Talon's deferred tools moved to LangChain's `ToolSearchMiddleware` (#8864).
+- pi: the p4 app is now `apps/roam`. warp: the `structuredContent` change (#17205) is in stable v0.2026.12.16.08.18.
+- Commit pins moved with no change to the result path: adk-python, agent-framework, kilocode, mastra, strands, vscode, zed. cline was already at upstream HEAD. LibreChat was not read in this refresh.
+
 ## 2026-12-16 — notes and registry
 
 - codex: the under-development, off-by-default feature `mcp_direct_call_mixed_output` (#68392) makes `as_function_call_output_payload` in `protocol/src/models.rs` send the serialized `structuredContent` first and then the `content` blocks, skipping a successful result's bare text block that equals the JSON (`is_json_fallback`). The default still replaces `content` with `structuredContent`. 2026-07-28 tool calls can return a task, polled through `tasks/get` in `rmcp-client/src/tool_task.rs` (#68372). rmcp moves to 3.14.0, with no change in what the `CallToolResult` deserializer accepts. The clients.json `content` row and the summary's "Who can change the answer" table gain the flag.

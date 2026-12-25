@@ -12,14 +12,14 @@ specVersions:
 sources:
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/plugin/command.ts, MCP prompts registered as commands
-    commit: 5f9e262c
+    commit: 990ce89a
     path: packages/core/src/plugin/command.ts:Plugin,promptMessageText
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/anomalyco/opencode
     title: packages/core/src/mcp/client.ts, prompts listing
-    commit: 5f9e262c
+    commit: 990ce89a
     path: packages/core/src/mcp/client.ts:connect
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
 lastVerified: 2026-11-27
 ---

@@ -19,29 +19,29 @@ tracking:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: extensions/mcp-events/src/service.ts, McpEventsService.createBinding, the server/discover check
-    commit: c40d6968
+    commit: 8abd3f3a
     path: extensions/mcp-events/src/service.ts:McpEventsService.createBinding
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/gateway/server-methods/mcp-events.ts, the same check before the event catalog
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/gateway/server-methods/mcp-events.ts:mcpEventsHandlers
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: extensions/mcp-events/src/protocol.ts, MCP_EVENTS_PROFILE
-    commit: c40d6968
+    commit: 8abd3f3a
     path: extensions/mcp-events/src/protocol.ts:MCP_EVENTS_PROFILE
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: extensions/mcp-events/README.md, the server requirement and the protocol reference
-    commit: c40d6968
+    commit: 8abd3f3a
     path: extensions/mcp-events/README.md
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-event-request.ts, requestMcpEvent and the per-request _meta
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/mcp-event-request.ts:requestMcpEvent
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://developers.openai.com/plugins/build/mcp-events
     title: OpenAI, MCP Events, the server/discover example with capabilities.events
     date: 2026-11-27
@@ -55,7 +55,7 @@ sources:
     title: MCP Events overview, Advertise support and Declare support
     date: 2026-11-27
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-25
 related:
   - openclaw-declares-nothing-unless-mcp-apps-is-on
 ---

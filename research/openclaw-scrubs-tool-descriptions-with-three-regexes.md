@@ -12,26 +12,26 @@ specVersions:
 sources:
   - url: https://github.com/openclaw/openclaw
     title: src/agents/mcp-metadata.ts, sanitizeMcpMetadataText
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/mcp-metadata.ts:sanitizeMcpMetadataText
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-catalog-projection.ts, applied to tool.description
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/agent-bundle-mcp-catalog-projection.ts:projectBundleMcpServerCatalog
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/node-host/mcp.ts, applied on the node host surface
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/node-host/mcp.ts:buildNodeMcpToolDescriptors
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/openclaw/openclaw
     title: src/agents/agent-bundle-mcp-materialize.ts, server instructions take a different path
-    commit: c40d6968
+    commit: 8abd3f3a
     path: src/agents/agent-bundle-mcp-materialize.ts:buildBundleMcpToolsFromCatalog
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-11-27
+lastVerified: 2026-12-25
 related:
   - openclaw-names-its-resource-tools-a-fourth-way
 ---

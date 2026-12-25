@@ -15,34 +15,34 @@ specVersions:
 sources:
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/oauth/client-settings.ts, offersClientMetadataDocument, clientMetadataDocument and callbackId
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/mcp/src/oauth/client-settings.ts
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/oauth/flow.ts, runFlow, where a stored client wins and the iss parameter is checked
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/mcp/src/oauth/flow.ts:runFlow
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/extensions/mcp/oauth.ts, pi's documents and the rebranded-build rule
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/coding-agent/src/extensions/mcp/oauth.ts
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/src/core/mcp-servers.ts, isClientMetadataDocumentCallback
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/coding-agent/src/core/mcp-servers.ts:isClientMetadataDocumentCallback
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/mcp/src/oauth/loopback.ts, the extra callback path the loopback server listens on
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/mcp/src/oauth/loopback.ts:listenForLoopbackSignIn
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi
     title: packages/coding-agent/docs/mcp.md, Authenticate with OAuth
-    commit: 9f191f94
+    commit: e85bdbe1
     path: packages/coding-agent/docs/mcp.md:Authenticate with OAuth
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/earendil-works/pi/commit/908aa7b74baa7502321293797313f64c6fec22ee
     title: feat(coding-agent) prefer the client ID metadata document for MCP OAuth, first released in v1.5.0
     commit: 908aa7b7
@@ -51,7 +51,7 @@ sources:
     title: pi's Client ID Metadata Document as served on 2026-11-16
     date: 2026-11-16
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 related:
   - codex-prefers-a-chatgpt-hosted-client-identifier
   - kilocode-adds-cimd-and-pre-connect-token-refresh

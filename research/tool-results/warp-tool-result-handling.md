@@ -1,6 +1,6 @@
 # How warp handles MCP tool results
 
-Notes from reading the Warp source (`_clients/warp`, at commit ba9667492417de0636f11299876a61b4303bc3f3 (ba966749), read on 2026-12-19). The repository has no release tag after `v0.2026.06.09.19.54.dev_00` and no changelog file, so the build this commit ships in was not identified. File references are relative to the repository root.
+Notes from reading the Warp source (`_clients/warp`, at commit dff4ea8e19162c5d5cbe8cadefa9ff623582d67f (dff4ea8e), read on 2026-12-25). The repository has no release tag after `v0.2026.06.09.19.54.dev_00` and no changelog file, so the build this commit ships in was not identified. File references are relative to the repository root.
 
 Warp's client does not build the model request. It converts each tool result into a protobuf message (`warp_multi_agent_api`, from `warpdotdev/warp-proto-apis`, pinned in the root `Cargo.toml`) and sends it to Warp's server, which is not in this repository. Everything below says what the client sends to that server. What the server puts in front of the model was not read.
 
@@ -36,7 +36,7 @@ No `_meta` key, per-server setting or schema changes which field is sent.
 
 ## Upstream history: structuredContent added to the model path on 2026-12-15
 
-The append in `convert_mcp_tool_call_result` comes from [warpdotdev/warp#17205](https://github.com/warpdotdev/warp/pull/17205), "Preserve structured content in native MCP tool results", commit c9545fcc4, 2026-12-15. Its description says native agents dropped `structuredContent`, "so they could miss record IDs needed for follow-up calls", and that the fix "appends the JSON as an existing `Text` result". It names a follow-up: a dedicated `structuredContent` protobuf field, "so it stays distinct from text until model rendering". The code carries a matching `TODO`. Before that commit a successful result's `structuredContent` reached the display path only. The error branch in `handle_call_tool_result` is older; its origin was not traced past the file's history in the clone, which starts at the initial public release on 2026-04-28. No GitHub search was run.
+The append in `convert_mcp_tool_call_result` comes from [warpdotdev/warp#17205](https://github.com/warpdotdev/warp/pull/17205), "Preserve structured content in native MCP tool results", commit c9545fcc4, 2026-12-15. Warp's [published changelog](https://releases.warp.dev/channel_versions.json) lists it under stable v0.2026.12.16.08.18. Its description says native agents dropped `structuredContent`, "so they could miss record IDs needed for follow-up calls", and that the fix "appends the JSON as an existing `Text` result". It names a follow-up: a dedicated `structuredContent` protobuf field, "so it stays distinct from text until model rendering". The code carries a matching `TODO`. Before that commit a successful result's `structuredContent` reached the display path only. The error branch in `handle_call_tool_result` is older; its origin was not traced past the file's history in the clone, which starts at the initial public release on 2026-04-28. No GitHub search was run.
 
 ## Quirks
 

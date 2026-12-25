@@ -10,7 +10,7 @@ One result can have several consumers: the model's context, a script the model w
 
 The twenty-one implementations come from twenty open source repositories, and the tables use three example results. Each client links to its note, which has the file paths, the quoted source and the commit it was read at.
 
-Every row describes a default installation at the commit its note names, read from source against [a fixed checklist](CHECKLIST.md) and not run. Opt-in routes are marked. The cells were last reconciled with the notes at their 2026-12-19 commits. What built clients sent to a model for the same kinds of result is on [Tool result handling, verified](../../cards/tool-results.md).
+Every row describes a default installation at the commit its note names, read from source against [a fixed checklist](CHECKLIST.md) and not run. Opt-in routes are marked. The cells were last reconciled with the notes on 2026-12-25. What built clients sent to a model for the same kinds of result is on [Tool result handling, verified](../../cards/tool-results.md).
 
 ### Notation
 

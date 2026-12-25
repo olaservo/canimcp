@@ -12,26 +12,26 @@ specVersions:
 sources:
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/discovery/site.py, the well-known probes and the 405 fallback to /server-card
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/discovery/site.py:inspect_site_stream
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/mcp/server_card.py, reading a card into server settings
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/mcp/server_card.py:resolve_mcp_server_card,fetch_and_resolve_mcp_server_card,_headers,_resolve_endpoint,MCP_SERVER_CARD_V1_SCHEMA_URI
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/discovery/tools.py, the discover_ model tools
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/discovery/tools.py:build_discovery_tools
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/evalstate/fast-agent
     title: src/fast_agent/config/discovery.py, tools_enabled and the network settings
-    commit: 9bcfd219
+    commit: 3bdf493b
     path: src/fast_agent/config/discovery.py:DiscoverySettings
-    date: 2026-12-18
+    date: 2026-12-25
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 ---
 
 # fast-agent probes a site for an MCP Server Card and can connect from it

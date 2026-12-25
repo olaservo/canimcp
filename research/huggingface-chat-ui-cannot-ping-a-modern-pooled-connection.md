@@ -13,14 +13,14 @@ specVersions:
 sources:
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/clientPool.ts, getClient
-    commit: cb524e11
+    commit: 469eca8e
     path: src/lib/server/mcp/clientPool.ts:getClient
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/huggingface/chat-ui
     title: src/lib/server/mcp/client.ts, createMcpClient
-    commit: cb524e11
+    commit: 469eca8e
     path: src/lib/server/mcp/client.ts:createMcpClient
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://www.npmjs.com/package/@modelcontextprotocol/client/v/2.0.0
     title: "@modelcontextprotocol/client 2.0.0, dist/src-D_zzAWoS.mjs, the 2026-07-28 request registry and Protocol._assertOutboundRequestInEra"
     path: dist/src-D_zzAWoS.mjs:Protocol._assertOutboundRequestInEra
@@ -30,7 +30,7 @@ sources:
     path: dist/index.mjs:Client.ping
     date: 2026-11-27
 status: current
-lastVerified: 2026-12-18
+lastVerified: 2026-12-25
 ---
 
 # Hugging Face Chat UI replaces a 2026-07-28 pooled connection whenever it has been idle 30 seconds

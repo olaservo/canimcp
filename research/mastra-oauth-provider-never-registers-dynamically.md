@@ -21,19 +21,19 @@ sources:
     date: 2026-12-18
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/configuration.ts, authenticate() and runAuthorizationFlow
-    commit: 1060ee0a
+    commit: e8423a87
     path: packages/mcp/src/client/configuration.ts:MCPClient.authenticate,MCPClient.runAuthorizationFlow
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/src/client/client.ts, finishAuth
-    commit: 1060ee0a
+    commit: e8423a87
     path: packages/mcp/src/client/client.ts:InternalMastraMCPClient.finishAuth
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mastra-ai/mastra
     title: packages/mcp/CHANGELOG.md, 2.0.0 OAuth change and the 1.0.0 provider description
-    commit: 1060ee0a
+    commit: e8423a87
     path: packages/mcp/CHANGELOG.md:Major Changes,Minor Changes
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/mastra-ai/mastra
     title: mastracode/sdk/src/mcp/manager.ts, Mastra Code's provider construction
     commit: 1060ee0a

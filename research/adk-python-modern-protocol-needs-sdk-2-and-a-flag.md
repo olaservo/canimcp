@@ -13,44 +13,44 @@ specVersions:
 sources:
   - url: https://github.com/google/adk-python
     title: src/google/adk/tools/mcp_tool/session_context.py, _CLIENT_INFO and _connect
-    commit: b1f08e60
+    commit: 229e79b6
     path: src/google/adk/tools/mcp_tool/session_context.py:_connect,_warn_probe_unavailable
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/google/adk-python
     title: src/google/adk/features/_feature_registry.py, _MCP_MODERN_PROTOCOL and is_feature_enabled
-    commit: b1f08e60
+    commit: 229e79b6
     path: src/google/adk/features/_feature_registry.py:FeatureName,is_feature_enabled
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/google/adk-python
     title: src/google/adk/dependencies/_mcp.py, SDK major detection and the negotiate_auto import
-    commit: b1f08e60
+    commit: 229e79b6
     path: src/google/adk/dependencies/_mcp.py
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/google/adk-python
     title: pyproject.toml, base dependencies and the all, mcp and test extras
-    commit: b1f08e60
+    commit: 229e79b6
     path: pyproject.toml
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/google/adk-python
     title: constraints-3.13.txt, the mcp pin
-    commit: b1f08e60
+    commit: 229e79b6
     path: constraints-3.13.txt
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/google/adk-python
     title: constraints-3.15.txt, the mcp and mcp-types pins
-    commit: b1f08e60
+    commit: 229e79b6
     path: constraints-3.15.txt
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/google/adk-python
     title: scripts/update_constraints.sh, the existing file passed back as a constraint
-    commit: b1f08e60
+    commit: 229e79b6
     path: scripts/update_constraints.sh
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://github.com/google/adk-python
     title: README.md, the recommended install with a constraints file
-    commit: b1f08e60
+    commit: 229e79b6
     path: README.md:For example,for Python 3.11
-    date: 2026-12-18
+    date: 2026-12-25
   - url: https://pypi.org/project/mcp/2.3.0/
     title: mcp 2.3.0, negotiate_auto and ClientSession.initialize
     path: mcp/client/_probe.py, mcp/client/session.py
