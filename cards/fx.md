@@ -21,7 +21,7 @@ Coding agent CLI from Vercel Labs, one native Zig binary. Its MCP client is hand
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 | Source last updated | 2026-12-25 |
 | Last read | 2026-12-25 |
-| Probed | `0.0.16` (see below) |
+| Probed | `0.0.16`, `0.0.21` (see below) |
 
 ## Capabilities
 
@@ -155,7 +155,7 @@ While deferral is on. More than one value means it changes with the model, a set
 
 ## Verified by the probe
 
-31 records from the live probe (`probe/`), client version `0.0.16`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/fx.json`.
+39 records from the live probe (`probe/`), client versions `0.0.16`, `0.0.21`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/fx.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -184,6 +184,14 @@ While deferral is on. More than one value means it changes with the model, a set
 | [conformance/tools_call](../probe/conformance/summary/fx.json) | default | http | `2025-06-18` | 0.0.16 | Linux | conformance tools_call at 2025-06-18: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/fx.json) | default | http | `2025-11-25` | 0.0.16 | Linux | conformance tools_call at 2025-11-25: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/fx.json) | default | http | `2026-07-28` | 0.0.16 | Linux | conformance tools_call at 2026-07-28: 1/1 checks pass |
+| [tools.discovery.large](../probe/runs/fx@0.0.21/default/both-http/tools.discovery.large/record.json) | default | http | `2026-07-28` | 0.0.21 | Linux | request 1: 0 of 100 extra tools declared; no trace of the others \| fixture tool called |
+| [tools.discovery.large](../probe/runs/fx@0.0.21/default/both-stdio/tools.discovery.large/record.json) | default | stdio | `2026-07-28` | 0.0.21 | Linux | request 1: 0 of 100 extra tools declared; no trace of the others \| fixture tool called |
+| [tools.discovery.large](../probe/runs/fx@0.0.21/saved-list/both-http/tools.discovery.large/record.json) | saved-list (setting) | http | `2026-07-28` | 0.0.21 | Linux | request 1: 0 of 100 extra tools declared; the system prompt has 6 names, 0 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/fx@0.0.21/saved-list/both-stdio/tools.discovery.large/record.json) | saved-list (setting) | stdio | `2026-07-28` | 0.0.21 | Linux | request 1: 0 of 100 extra tools declared; the system prompt has 6 names, 0 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/fx@0.0.21/default/both-http/tools.discovery.small/record.json) | default | http | `2026-07-28` | 0.0.21 | Linux | request 1: 0 of 8 extra tools declared; no trace of the others \| fixture tool called |
+| [tools.discovery.small](../probe/runs/fx@0.0.21/default/both-stdio/tools.discovery.small/record.json) | default | stdio | `2026-07-28` | 0.0.21 | Linux | request 1: 0 of 8 extra tools declared; no trace of the others \| fixture tool called |
+| [tools.discovery.small](../probe/runs/fx@0.0.21/saved-list/both-http/tools.discovery.small/record.json) | saved-list (setting) | http | `2026-07-28` | 0.0.21 | Linux | request 1: 0 of 8 extra tools declared; the system prompt has 6 names, 0 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/fx@0.0.21/saved-list/both-stdio/tools.discovery.small/record.json) | saved-list (setting) | stdio | `2026-07-28` | 0.0.21 | Linux | request 1: 0 of 8 extra tools declared; the system prompt has 6 names, 0 descriptions, 0 schemas \| fixture tool called |
 | **tools.result._meta** | | | | | | |
 | [meta_only](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta did not reach the model) |
 | [with_meta](../probe/runs/fx@0.0.16/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2026-07-28` | 0.0.16 | Linux | ⟨…⟩ envelope (content 1x, structuredContent 1x, _meta did not reach the model) |

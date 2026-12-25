@@ -26,7 +26,14 @@ server_command = json.loads(os.environ["PROBE_SERVER_COMMAND"])
 from crewai import LLM, Agent, Crew, Task  # noqa: E402
 
 mark("crewai imported")
-llm =LLM(model="openai/gpt-probe", base_url=f"{mock_url}/v1", api_key="probe")
+if config.startswith("anthropic"):
+    # crewAI picks the Anthropic provider by model name.
+    search = {"tool_search": True} if config.endswith("tool-search") else {}
+    llm = LLM(model="anthropic/claude-haiku-5-5", base_url=mock_url, api_key="probe", **search)
+elif config == "responses-tool-search":
+    llm = LLM(model="openai/gpt-6-luna", base_url=f"{mock_url}/v1", api_key="probe", api="responses", tool_search=True)
+else:
+    llm = LLM(model="openai/gpt-probe", base_url=f"{mock_url}/v1", api_key="probe")
 
 
 def native_mcps():

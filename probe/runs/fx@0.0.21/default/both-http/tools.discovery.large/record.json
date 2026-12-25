@@ -1,0 +1,89 @@
+{
+  "client": "fx",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "0.0.21",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/fx@0.0.21/default/both-http/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; no trace of the others | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "read_file",
+            "glob_files",
+            "grep_files",
+            "edit_file",
+            "write_file",
+            "shell",
+            "toolbox",
+            "web_fetch",
+            "read_tool_result"
+          ],
+          "bodyChars": 14449,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "read_file",
+            "glob_files",
+            "grep_files",
+            "edit_file",
+            "write_file",
+            "shell",
+            "toolbox",
+            "web_fetch",
+            "read_tool_result"
+          ],
+          "bodyChars": 15098,
+          "places": []
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "read_file",
+            "glob_files",
+            "grep_files",
+            "edit_file",
+            "write_file",
+            "shell",
+            "toolbox",
+            "web_fetch",
+            "read_tool_result"
+          ],
+          "bodyChars": 15825,
+          "places": []
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 75,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

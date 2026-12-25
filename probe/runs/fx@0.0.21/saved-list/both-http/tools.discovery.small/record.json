@@ -1,0 +1,110 @@
+{
+  "client": "fx",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "0.0.21",
+    "config": "saved-list",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/fx@0.0.21/saved-list/both-http/tools.discovery.small",
+    "note": "request 1: 0 of 8 extra tools declared; the system prompt has 6 names, 0 descriptions, 0 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "read_file",
+            "glob_files",
+            "grep_files",
+            "edit_file",
+            "write_file",
+            "shell",
+            "toolbox",
+            "web_fetch",
+            "read_tool_result"
+          ],
+          "bodyChars": 14556,
+          "places": [
+            {
+              "where": "system",
+              "names": 6,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "read_file",
+            "glob_files",
+            "grep_files",
+            "edit_file",
+            "write_file",
+            "shell",
+            "toolbox",
+            "web_fetch",
+            "read_tool_result"
+          ],
+          "bodyChars": 15205,
+          "places": [
+            {
+              "where": "system",
+              "names": 6,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "read_file",
+            "glob_files",
+            "grep_files",
+            "edit_file",
+            "write_file",
+            "shell",
+            "toolbox",
+            "web_fetch",
+            "read_tool_result"
+          ],
+          "bodyChars": 15932,
+          "places": [
+            {
+              "where": "system",
+              "names": 6,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 79,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

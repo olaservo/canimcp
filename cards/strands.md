@@ -21,7 +21,7 @@ Open source agent SDK from AWS with a Python binding (strands-agents) and a Type
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 | Source last updated | 2026-12-24 |
 | Last read | 2026-12-25 |
-| Probed | `1.64.0+mcp-2.3.0` (see below) |
+| Probed | `1.30.0`, `1.64.0+mcp-2.3.0` (see below) |
 
 ## Capabilities
 
@@ -156,7 +156,7 @@ While deferral is on. More than one value means it changes with the model, a set
 
 ## Verified by the probe
 
-96 records from the live probe (`probe/`), client version `1.64.0+mcp-2.3.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/strands.json`.
+102 records from the live probe (`probe/`), client versions `1.30.0`, `1.64.0+mcp-2.3.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlays: `data/verified/strands-ts.json`, `data/verified/strands.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -202,6 +202,12 @@ While deferral is on. More than one value means it changes with the model, a set
 | [conformance/tools_call](../probe/conformance/summary/strands-answer.json) | answer (harness) | http | `2025-06-18` | 1.64.0+mcp-2.3.0 | Windows | conformance tools_call at 2025-06-18: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/strands-answer.json) | answer (harness) | http | `2025-11-25` | 1.64.0+mcp-2.3.0 | Windows | conformance tools_call at 2025-11-25: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/strands-answer.json) | answer (harness) | http | `2026-07-28` | 1.64.0+mcp-2.3.0 | Windows | conformance tools_call at 2026-07-28: 1/1 checks pass |
+| [tools.discovery.large](../probe/runs/strands-ts@1.30.0/typescript/both-stdio/tools.discovery.large/record.json) | typescript (default) | stdio | `2026-07-28` | 1.30.0 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/strands-ts@1.30.0/typescript-deferred/both-stdio/tools.discovery.large/record.json) | typescript-deferred (setting) | stdio | `2026-07-28` | 1.30.0 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 0 schemas \| request 2: 100 of 100 extra tools declared; a tool result has 5 names, 0 descriptions, 5 schemas; tool definitions has 100 names, 100 descriptions, 0 schemas \| fixture tool called |
+| [tools.discovery.large](../probe/runs/strands-ts@1.30.0/typescript-deferred-anthropic/both-stdio/tools.discovery.large/record.json) | typescript-deferred-anthropic (setting) | stdio | `2026-07-28` | 1.30.0 | Linux | request 1: 100 of 100 extra tools declared (100 marked defer_loading); the system prompt has 100 names, 100 descriptions, 0 schemas; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/strands-ts@1.30.0/typescript/both-stdio/tools.discovery.small/record.json) | typescript (default) | stdio | `2026-07-28` | 1.30.0 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/strands-ts@1.30.0/typescript-deferred/both-stdio/tools.discovery.small/record.json) | typescript-deferred (setting) | stdio | `2026-07-28` | 1.30.0 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/strands-ts@1.30.0/typescript-deferred-anthropic/both-stdio/tools.discovery.small/record.json) | typescript-deferred-anthropic (setting) | stdio | `2026-07-28` | 1.30.0 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
 | **tools.result._meta** | | | | | | |
 | [meta_only](../probe/runs/strands@1.64.0+mcp-2.3.0/default/both-http/tools.result.meta_only/record.json) | default | http | `2026-07-28` | 1.64.0+mcp-2.3.0 | Windows | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/strands@1.64.0+mcp-2.3.0/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2026-07-28` | 1.64.0+mcp-2.3.0 | Windows | […] content only (1x, as text, _meta did not reach the model) |
@@ -328,4 +334,4 @@ Source is not vendored. To reproduce any claim above, check out that commit in t
 
 ---
 
-Generated from `data/clients.json`, `data/verified/strands.json` by `scripts/build-cards.js`. Edit the registry, rerun the probe or the ingest, not this file.
+Generated from `data/clients.json`, `data/verified/strands-ts.json`, `data/verified/strands.json` by `scripts/build-cards.js`. Edit the registry, rerun the probe or the ingest, not this file.

@@ -1,0 +1,126 @@
+{
+  "client": "mastra",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "mcp-2.13.2+core-1.91.0",
+    "config": "tool-search-catalog",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/mastra@mcp-2.13.2+core-1.91.0/tool-search-catalog/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; the system prompt has 100 names, 100 descriptions, 0 schemas | request 2: 0 of 100 extra tools declared; the system prompt has 100 names, 100 descriptions, 0 schemas; a tool result has 4 names, 4 descriptions, 0 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "search_tools",
+            "load_tool"
+          ],
+          "bodyChars": 19079,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "search_tools",
+            "load_tool"
+          ],
+          "bodyChars": 20451,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            },
+            {
+              "where": "tool-result",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "search_tools",
+            "load_tool",
+            "probe_probe_summary_and_data"
+          ],
+          "bodyChars": 21160,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            },
+            {
+              "where": "tool-result",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "declared": 0,
+          "otherTools": [
+            "search_tools",
+            "load_tool",
+            "probe_probe_summary_and_data"
+          ],
+          "bodyChars": 21640,
+          "places": [
+            {
+              "where": "system",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            },
+            {
+              "where": "tool-result",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 0
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 1922,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

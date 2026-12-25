@@ -26,6 +26,7 @@ CONFIGS = {
     "both": ("chat", "both"),
     "responses": ("responses", "structured_first"),
     "anthropic": ("anthropic", "structured_first"),
+    "progressive": ("chat", "structured_first"),
 }
 
 
@@ -56,14 +57,16 @@ def make_client(api: str):
 
 
 def make_mcp_tool(mode: str):
+    extra = {"use_progressive_disclosure": True} if config == "progressive" else {}
     if server_url:
-        return MCPStreamableHTTPTool(name="probe", url=server_url, approval_mode="never_require", tool_result_content=mode)
+        return MCPStreamableHTTPTool(name="probe", url=server_url, approval_mode="never_require", tool_result_content=mode, **extra)
     return MCPStdioTool(
         name="probe",
         command=server_command["command"],
         args=server_command["args"],
         approval_mode="never_require",
         tool_result_content=mode,
+        **extra,
     )
 
 

@@ -1,0 +1,13 @@
+{
+  "name": "canimcp-probe-host-strands-ts",
+  "private": true,
+  "type": "module",
+  "description": "Pins the @strands-agents/sdk release the probe runs and the packages its MCP client and model providers need.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.7.0",
+    "@modelcontextprotocol/client": "2.6.0",
+    "@strands-agents/sdk": "1.30.0",
+    "openai": "^6.45.0",
+    "zod": "^4.5.4"
+  }
+}

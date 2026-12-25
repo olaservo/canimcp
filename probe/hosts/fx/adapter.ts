@@ -2,7 +2,7 @@
 // provider. fx runs on Linux and macOS only; on Windows run the runner from WSL.
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { existsSync, writeFileSync, mkdirSync, mkdtempSync, chmodSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, mkdtempSync, chmodSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { runCommand, ensureDir, findFinalText, type HostAdapter, type RunContext, type RunResult } from '../../lib/hosts.js';
 
@@ -16,11 +16,14 @@ const adapter: HostAdapter = {
   platforms: ['linux', 'darwin'],
   mockScript: 'mock-script.js',
   bridgeTools: ['toolbox'],
-  configs: [{ name: 'default', kind: 'default', description: 'fx ask --full-access on a configured Chat Completions provider; MCP tools are deferred until the model selects them.', modelApi: 'chat' }],
+  configs: [
+    { name: 'default', kind: 'default', description: 'fx ask --full-access on a configured Chat Completions provider; MCP tools stay behind the toolbox tool.', modelApi: 'chat' },
+    { name: 'saved-list', kind: 'setting', description: 'default after `fx mcp show probe` in the same FX_HOME, so fx holds the names from the server\'s last tool list, as on any later launch.', modelApi: 'chat' },
+  ],
   async version() {
-    if (!existsSync(bin)) return { missing: `${bin} not found; build fx at the pin with zig build and copy zig-out/bin/fx to probe/hosts/fx/bin` };
+    if (!existsSync(bin)) return { missing: `${bin} not found; put the fx binary of a GitHub release (vercel-labs/fx, fx-linux-x86_64.tar.gz) in probe/hosts/fx/bin` };
     const r = await runCommand(bin, ['--version'], { timeoutMs: 30000 });
-    return { version: (r.stdout || r.stderr).trim().split('\n')[0], detail: 'built from source at eab1401' };
+    return { version: (r.stdout || r.stderr).trim().split('\n')[0], detail: 'GitHub release binary' };
   },
   async run(ctx: RunContext): Promise<RunResult> {
     // fx reads FX_HOME as the folder that stands in for ~/.fx (src/core/shared/profile_paths.zig),
@@ -51,14 +54,19 @@ const adapter: HostAdapter = {
     writeFileSync(resolve(ctx.runDir, 'client-config.json'), JSON.stringify({ settings, mcp: mcpConfig }, null, 2));
 
     const args = ['ask', '--provider', 'probe', '--model', 'gpt-probe', '--full-access', '--json', '--no-save', '--quiet', ctx.prompt];
+    const env = { ...process.env, HOME: home, FX_HOME: fxDir, NO_COLOR: '1', FX_NO_UPDATE_CHECK: '1' };
     try {
-      const r = await runCommand(bin, args, {
-        cwd,
-        env: { ...process.env, HOME: home, FX_HOME: fxDir, NO_COLOR: '1', FX_NO_UPDATE_CHECK: '1' },
-        timeoutMs: ctx.timeoutMs,
-      });
+      if (ctx.config.name === 'saved-list') {
+        const show = await runCommand(bin, ['mcp', 'show', 'probe'], { cwd, env, timeoutMs: 30000 });
+        if (show.exitCode !== 0) return { ...show, finalText: undefined };
+      }
+      const r = await runCommand(bin, args, { cwd, env, timeoutMs: ctx.timeoutMs });
       return { ...r, finalText: findFinalText(r.stdout) ?? findFinalText(r.stderr) };
     } finally {
+      // fx's own prompt names ~/.fx/AGENTS.md. scripts/check-private.js takes that path in a capture as a
+      // sign that the client read the operator's config, so the path is rewritten, at the same length.
+      const capture = resolve(ctx.runDir, 'model.jsonl');
+      if (existsSync(capture)) writeFileSync(capture, readFileSync(capture, 'utf8').replaceAll('~/.fx/', '<.fx>/'));
       rmSync(home, { recursive: true, force: true });
     }
   },

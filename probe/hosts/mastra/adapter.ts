@@ -10,10 +10,14 @@ const hostDir = resolve(here, '../../../hosts/mastra');
 const adapter: HostAdapter = {
   id: 'mastra',
   title: 'Mastra',
+  mockScript: 'mock-script.js',
   configs: [
     { name: 'default', kind: 'default', description: 'Agent + MCPClient, onToolError throw, Chat Completions.', modelApi: 'chat' },
     { name: 'return-errors', kind: 'setting', description: 'onToolError: return, so isError results come back as the envelope.', modelApi: 'chat' },
     { name: 'legacy', kind: 'setting', description: 'protocolVersion: legacy on the server entry: initialize handshake only.', modelApi: 'chat' },
+    { name: 'tool-search', kind: 'setting', description: 'ToolSearchProcessor in inputProcessors with the MCP tools in its tools option, other options at their defaults.', modelApi: 'chat' },
+    { name: 'tool-search-auto-load', kind: 'setting', description: 'tool-search with search.autoLoad on: found tools load without a load_tool call.', modelApi: 'chat' },
+    { name: 'tool-search-catalog', kind: 'setting', description: 'tool-search with injectCatalog on: tool names and short descriptions go in the prompt.', modelApi: 'chat' },
   ],
   async version() {
     const p = resolve(hostDir, 'node_modules/@mastra/mcp/package.json');

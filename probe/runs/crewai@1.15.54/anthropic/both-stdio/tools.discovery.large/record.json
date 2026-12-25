@@ -1,0 +1,70 @@
+{
+  "client": "crewai",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "1.15.54",
+    "config": "anthropic",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/crewai@1.15.54/anthropic/both-stdio/tools.discovery.large",
+    "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 100,
+          "otherTools": [
+            "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+          ],
+          "bodyChars": 57571,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 100,
+          "otherTools": [
+            "usr_local_bin_node_srv_mjs_probe_summary_and_data"
+          ],
+          "bodyChars": 57844,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 100
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 3477,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "anthropic"
+  }
+}
