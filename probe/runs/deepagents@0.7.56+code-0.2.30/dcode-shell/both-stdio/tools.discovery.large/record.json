@@ -1,0 +1,140 @@
+{
+  "client": "deepagents",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "0.7.56+code-0.2.30",
+    "config": "dcode-shell",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/deepagents@0.7.56+code-0.2.30/dcode-shell/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; the system prompt has 10 names, 0 descriptions, 0 schemas | request 2: 0 of 100 extra tools declared; the system prompt has 10 names, 0 descriptions, 0 schemas; a tool result has 4 names, 4 descriptions, 4 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "ls",
+            "read_file",
+            "write_file",
+            "edit_file",
+            "delete",
+            "glob",
+            "grep",
+            "execute",
+            "task",
+            "compact_conversation",
+            "update_goal",
+            "search_tools",
+            "call_tool",
+            "js_eval",
+            "fetch_url"
+          ],
+          "bodyChars": 42827,
+          "places": [
+            {
+              "where": "system",
+              "names": 10,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "ls",
+            "read_file",
+            "write_file",
+            "edit_file",
+            "delete",
+            "glob",
+            "grep",
+            "execute",
+            "task",
+            "compact_conversation",
+            "update_goal",
+            "search_tools",
+            "call_tool",
+            "js_eval",
+            "fetch_url"
+          ],
+          "bodyChars": 46181,
+          "places": [
+            {
+              "where": "system",
+              "names": 10,
+              "descriptions": 0,
+              "schemas": 0
+            },
+            {
+              "where": "tool-result",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 4
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "ls",
+            "read_file",
+            "write_file",
+            "edit_file",
+            "delete",
+            "glob",
+            "grep",
+            "execute",
+            "task",
+            "compact_conversation",
+            "update_goal",
+            "search_tools",
+            "call_tool",
+            "js_eval",
+            "fetch_url"
+          ],
+          "bodyChars": 46349,
+          "places": [
+            {
+              "where": "system",
+              "names": 10,
+              "descriptions": 0,
+              "schemas": 0
+            },
+            {
+              "where": "tool-result",
+              "names": 4,
+              "descriptions": 4,
+              "schemas": 4
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2025-11-25",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 15136,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

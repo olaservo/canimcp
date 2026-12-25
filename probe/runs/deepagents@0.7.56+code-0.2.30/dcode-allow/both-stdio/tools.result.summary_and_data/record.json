@@ -1,0 +1,82 @@
+{
+  "client": "deepagents",
+  "capability": "tools.result.structuredContent",
+  "scenario": "tools.result.summary_and_data",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.result.summary_and_data",
+    "clientVersion": "0.7.56+code-0.2.30",
+    "config": "dcode-allow",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/deepagents@0.7.56+code-0.2.30/dcode-allow/both-stdio/tools.result.summary_and_data",
+    "note": "[…] content only (1x, as text); called through call_tool, the client named the tool to the model outside the tool list",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "summary_and_data",
+      "api": "responses",
+      "toolOffered": true,
+      "offeredAs": "call_tool (renamed)",
+      "toolNamedBy": "client",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[{\"type\":\"input_text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}]",
+      "payloadBytes": 70,
+      "form": "text",
+      "markers": [
+        {
+          "marker": "content",
+          "count": 1,
+          "firstIndex": 50
+        }
+      ],
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "sdk",
+      "sentResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 3 open issues MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": {
+          "issues": [
+            {
+              "id": 101,
+              "title": "Login button unresponsive MARK_SC_91be",
+              "state": "open"
+            },
+            {
+              "id": 102,
+              "title": "Dark mode flickers on load",
+              "state": "open"
+            },
+            {
+              "id": 103,
+              "title": "Export CSV drops header row",
+              "state": "open"
+            }
+          ]
+        }
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "tool offered under a name the matcher did not recognise; the mock called it and a result came back",
+        "1 text block(s) joined for classification"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 20082,
+    "transport": "stdio",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

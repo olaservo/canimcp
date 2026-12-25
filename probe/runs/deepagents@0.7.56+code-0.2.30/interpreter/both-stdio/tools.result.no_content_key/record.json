@@ -1,0 +1,70 @@
+{
+  "client": "deepagents",
+  "capability": "tools.result.content",
+  "scenario": "tools.result.no_content_key",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.result.no_content_key",
+    "clientVersion": "0.7.56+code-0.2.30",
+    "config": "interpreter",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/deepagents@0.7.56+code-0.2.30/interpreter/both-stdio/tools.result.no_content_key",
+    "note": "\"…\" no marker reached the model; payload: \"<result>[{type: \\\"text\\\", text: \\\"MCP tool '70726f6265_probe_no_content_key' failed\"; called through js_eval, the client named the tool to the model outside the tool list",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "no_content_key",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "js_eval (renamed)",
+      "toolNamedBy": "client",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "<result>[{type: \"text\", text: \"MCP tool '70726f6265_probe_no_content_key' failed with JSON-RPC error -32602.\", id: \"lc_f068f044-6648-470f-ab3c-f3858dbb8619\"}]</result>",
+      "payloadBytes": 167,
+      "form": "text",
+      "markers": [],
+      "placeholder": "<result>[{type: \"text\", text: \"MCP tool '70726f6265_probe_no_content_key' failed with JSON-RPC error -32602.\", id: \"lc_f068f044-6648-470f-ab3c-f3858dbb8619\"}]</result>",
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "raw",
+      "sentResult": {
+        "structuredContent": {
+          "issues": [
+            {
+              "id": 101,
+              "title": "Login button unresponsive MARK_SC_91be",
+              "state": "open"
+            },
+            {
+              "id": 102,
+              "title": "Dark mode flickers on load",
+              "state": "open"
+            },
+            {
+              "id": 103,
+              "title": "Export CSV drops header row",
+              "state": "open"
+            }
+          ]
+        }
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 4185,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

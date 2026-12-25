@@ -18778,7 +18778,7 @@
       },
       "deferredToolLoading": {
         "status": "full",
-        "notes": "On by default since deepagents-code 0.2.28, on every model. The main agent uses Anthropic's native tool search on a listed Claude model reached directly or through the LangSmith gateway. Every other model, OpenAI's included, gets LangChain's client-side ToolSearchMiddleware in dispatch mode: MCP tools are left out of the request, search_tools returns up to 5 matches with their schemas, and call_tool(name, arguments) runs one. Subagents do the same since 0.2.29; in 0.2.28 they had native search only and loaded all schemas elsewhere. Up to 10 tool names per server are still listed in the prompt. models.provider_tool_search = false sends every schema in full, and models.mcp_tool_search_dispatch = true uses dispatch on every model. The /goal criteria agent and the rubric grader get read-only MCP tools with full schemas. On main and not yet in a release (0.2.30 lacks it), Opus 5.6 and Sonnet 5.6 join the native list. deepagents-talon 0.1.3 defers MCP tool schemas by default on any provider when a session has more than 10 MCP tools. DEEPAGENTS_TALON_DEFER_MCP_TOOLS=0 restores eager binding and DEEPAGENTS_TALON_MCP_EAGER_TOOL_LIMIT changes the 10. On main and not yet in a release (0.1.3 lacks it), Talon subclasses the same LangChain middleware, the limit is 0, and the tools are list_mcp_tools, search_tools and call_tool.",
+        "notes": "On by default since deepagents-code 0.2.28, on every model. The main agent uses Anthropic's native tool search on a listed Claude model reached directly or through the LangSmith gateway. Every other model, OpenAI's included, gets LangChain's client-side ToolSearchMiddleware in dispatch mode: MCP tools are left out of the request, search_tools returns up to 5 matches with their schemas, and call_tool(name, arguments) runs one. Subagents do the same since 0.2.29; in 0.2.28 they had native search only and loaded all schemas elsewhere. With the shell tool on, as in the interactive TUI by default, the system prompt still lists the server and up to 10 of its tool names. Headless dcode -n has the shell off unless shell.allow_list is set (flag, environment variable or config). With it off and no remote sandbox, the system prompt names neither. In the 0.2.30 probe of dcode -n on a mock OpenAI model, 9 and 101 tools were both deferred. models.provider_tool_search = false sends every schema in full, and models.mcp_tool_search_dispatch = true uses dispatch on every model. The /goal criteria agent and the rubric grader get read-only MCP tools with full schemas. On main and not yet in a release (0.2.30 lacks it), Opus 5.6 and Sonnet 5.6 join the native list. deepagents-talon 0.1.3 defers MCP tool schemas by default on any provider when a session has more than 10 MCP tools. DEEPAGENTS_TALON_DEFER_MCP_TOOLS=0 restores eager binding and DEEPAGENTS_TALON_MCP_EAGER_TOOL_LIMIT changes the 10. On main and not yet in a release (0.1.3 lacks it), Talon subclasses the same LangChain middleware, the limit is 0, and the tools are list_mcp_tools, search_tools and call_tool.",
         "evidence": [
           {
             "tier": "read",
@@ -18858,6 +18858,15 @@
             "commit": "a37699ea",
             "path": "libs/talon/deepagents_talon/mcp_middleware.py:deferred_mcp_middleware",
             "note": "Deferral is installed only when the MCP tool count is above the limit."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-25",
+            "commit": "a37699ea",
+            "path": "libs/code/deepagents_code/local_context.py:_TOOL_NAME_DISPLAY_LIMIT,_build_mcp_context",
+            "note": "agent.py adds LocalContextMiddleware only when the backend can execute commands."
           }
         ]
       },
@@ -18902,7 +18911,7 @@
       },
       "toolAnnotationPolicies": {
         "status": "full",
-        "notes": "An MCP tool is called without approval only when its annotations carry a literal readOnlyHint: true, no destructiveHint: true, and no hint that is not a boolean. Every other MCP tool is added to the approval list, and Auto mode sends it to review. Since deepagents-code 0.2.24 the interpreter.ptc setting takes mcp:<server> and mcp:<server>/<tool-glob> selectors, and a selector admits only the tools that pass the same check, so a js_eval script can call them. No hint changes retries.",
+        "notes": "An MCP tool is called without approval only when its annotations carry a literal readOnlyHint: true, no destructiveHint: true, and no hint that is not a boolean. Every other MCP tool is added to the approval list, and Auto mode sends it to review. Headless dcode -n has no one to ask, so it refuses the call unless a PreToolUse hook explicitly allows it. Since deepagents-code 0.2.24 the interpreter.ptc setting takes mcp:<server> and mcp:<server>/<tool-glob> selectors, and a selector admits only the tools that pass the same check, so a js_eval script can call them. No hint changes retries.",
         "evidence": [
           {
             "tier": "read",
@@ -18929,6 +18938,15 @@
             "commit": "a37699ea",
             "path": "libs/code/deepagents_code/_ptc_selectors.py:expand_mcp_selectors,parse_mcp_selector",
             "note": "In the deepagents-code==0.2.24 tag and absent at 0.2.23."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "langchain-ai/deepagents",
+            "date": "2026-12-25",
+            "commit": "a37699ea",
+            "path": "libs/code/deepagents_code/auto_mode.py:HeadlessMCPGuardMiddleware",
+            "note": "The headless refusal."
           }
         ]
       },
@@ -19037,7 +19055,7 @@
         "resolved": "4.1.2",
         "patched": false,
         "pinsProtocolVersion": "2025-11-25",
-        "notes": "Versions are deepagents-code's, from libs/code. fastmcp 4.1.2 is a metapackage over fastmcp-slim 4.1.2, which holds the code. It runs the official mcp SDK, declared \"mcp>=2.0.0\" and resolved to 2.3.0 with mcp-types 2.3.0. langchain is declared \">=1.7.1,<2.0.0\" since deepagents-code 0.2.28 and resolves to 1.7.1, whose mcp extra asks for fastmcp>=4.0.11; deepagents-code depends on fastmcp directly and does not use the extra. Not patched: no patches directory, no vendored fork, and the one [tool.uv] override in libs/code is for filelock. deepagents-code does subclass the SDK's OAuthClientProvider and reads private FastMCP attributes (_disconnect, _session_state). The core library's manifest and lockfile hold neither fastmcp nor mcp. deepagents-talon declares \"fastmcp>=4.2.3\" and \"mcp>=2.3.0\" and resolves to fastmcp 4.2.3 and mcp 2.3.0. The evals harness declares \"langchain[mcp]>=1.4.1\" and resolves fastmcp 4.2.2 and mcp 2.3.0. deepagents names no protocol revision: FastMCP's ProxyClient picks the handshake era and the mcp SDK's LATEST_HANDSHAKE_VERSION picks 2025-11-25. The probe ran deepagents-code 0.2.5 with mcp 2.2.0; the lockfile now resolves 2.3.0. The resolved fastmcp 4.1.2 is libs/code's lockfile. deepagents-code declares fastmcp>=4.0.0b4 with no upper bound, so a fresh install of deepagents-code 0.2.15 from PyPI resolves fastmcp 4.2.6 (2026-11-25).",
+        "notes": "Versions are deepagents-code's, from libs/code. fastmcp 4.1.2 is a metapackage over fastmcp-slim 4.1.2, which holds the code. It runs the official mcp SDK, declared \"mcp>=2.0.0\" and resolved to 2.3.0 with mcp-types 2.3.0. langchain is declared \">=1.7.1,<2.0.0\" since deepagents-code 0.2.28 and resolves to 1.7.1, whose mcp extra asks for fastmcp>=4.0.11; deepagents-code depends on fastmcp directly and does not use the extra. Not patched: no patches directory, no vendored fork, and the one [tool.uv] override in libs/code is for filelock. deepagents-code does subclass the SDK's OAuthClientProvider and reads private FastMCP attributes (_disconnect, _session_state). The core library's manifest and lockfile hold neither fastmcp nor mcp. deepagents-talon declares \"fastmcp>=4.2.3\" and \"mcp>=2.3.0\" and resolves to fastmcp 4.2.3 and mcp 2.3.0. The evals harness declares \"langchain[mcp]>=1.4.1\" and resolves fastmcp 4.2.2 and mcp 2.3.0. deepagents names no protocol revision: FastMCP's ProxyClient picks the handshake era and the mcp SDK's LATEST_HANDSHAKE_VERSION picks 2025-11-25. The latest probe ran deepagents-code 0.2.30 with fastmcp 4.2.11 and mcp 2.4.1, the versions a fresh install resolved on 2026-12-25; the lockfile resolves mcp 2.3.0. The resolved fastmcp 4.1.2 is libs/code's lockfile. deepagents-code declares fastmcp>=4.0.0b4 with no upper bound, so a fresh install of deepagents-code 0.2.15 from PyPI resolves fastmcp 4.2.6 (2026-11-25).",
         "evidence": [
           {
             "tier": "read",

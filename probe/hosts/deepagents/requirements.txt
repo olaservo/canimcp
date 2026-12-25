@@ -1,19 +1,22 @@
-# Pins for the deepagents probe host, matching libs/code/uv.lock at research pin
-# 9c5d330 (2026-11-07). deepagents-code 0.2.5 was tagged 9 commits below the pin;
-# none of the commits between touch libs/code/deepagents_code/mcp_* (the two that
-# touch libs/code are a quickjs shutdown fix and a dependency-minimum bump).
-# deepagents-code requires Python 3.14. Install:
+# Pins for the deepagents probe host: deepagents-code 0.2.30 (2026-12-23) with the versions
+# PyPI resolved for a new install on 2026-12-25. deepagents-code requires Python 3.14. Install:
 #   uv venv probe/hosts/deepagents/.venv --python 3.14
-#   uv pip install --python probe/hosts/deepagents/.venv/Scripts/python.exe -r probe/hosts/deepagents/requirements.txt
-deepagents-code==0.2.5
-deepagents==0.7.34
-langchain==1.4.9
-langchain-core==1.7.6
-langchain-openai==1.7.4
-langchain-quickjs==0.3.12
-langgraph-prebuilt==1.1.0
-fastmcp==4.1.2
-mcp==2.2.0
-mcp-types==2.2.0
-openai==2.46.0
-pydantic==2.13.5
+#   uv pip install --python probe/hosts/deepagents/.venv/bin/python -r probe/hosts/deepagents/requirements.txt
+# docker/Dockerfile.releases does this in its deepagents stage.
+deepagents-code==0.2.30
+deepagents==0.7.56
+langchain==1.7.1
+langchain-anthropic==1.9.3
+langchain-core==1.9.6
+langchain-openai==1.8.11
+langchain-quickjs==0.4.3
+langgraph==1.3.6
+langgraph-api==0.20.7
+langgraph-cli==0.5.2
+langgraph-prebuilt==1.2.0
+langgraph-sdk==0.4.17
+fastmcp==4.2.11
+mcp==2.4.1
+mcp-types==2.4.1
+openai==3.76.1
+pydantic==2.14.4

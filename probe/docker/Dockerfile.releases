@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Linux image for clients the probe installs from a published release, with nothing compiled:
-# Claude Code, Codex, pi, Cline, Kilo Code, OpenClaw and opencode from npm, goose from its GitHub release, fast-agent from PyPI, and Hermes Agent from its
+# Claude Code, Codex, pi, Cline, Kilo Code, OpenClaw and opencode from npm, goose from its GitHub release, fast-agent and deepagents-code from PyPI, and Hermes Agent from its
 # release tag with its own lockfile. Build context is probe/ (compose service `releases`).
 # Each client is its own stage, so BuildKit installs them side by side.
 
@@ -77,6 +77,11 @@ ARG FAST_AGENT_VERSION=0.11.0
 RUN uv venv --python 3.14 /canimcp/probe/hosts/fast-agent/.venv \
     && uv pip install --python /canimcp/probe/hosts/fast-agent/.venv/bin/python "fast-agent-mcp==$FAST_AGENT_VERSION"
 
+FROM python AS deepagents
+COPY hosts/deepagents/requirements.txt /tmp/requirements.txt
+RUN uv venv --python 3.14 /canimcp/probe/hosts/deepagents/.venv \
+    && uv pip install --python /canimcp/probe/hosts/deepagents/.venv/bin/python -r /tmp/requirements.txt
+
 # The four libraries are goose's.
 FROM ${NODE_IMAGE}
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -102,6 +107,8 @@ COPY --chown=node --from=hermes /opt/hermes-agent /opt/hermes-agent
 COPY --chown=node --from=hermes /canimcp/probe/hosts/hermes-agent/.venv hosts/hermes-agent/.venv
 COPY --chown=node --from=fast-agent /opt/python /opt/python
 COPY --chown=node --from=fast-agent /canimcp/probe/hosts/fast-agent/.venv hosts/fast-agent/.venv
+COPY --chown=node --from=deepagents /opt/python /opt/python
+COPY --chown=node --from=deepagents /canimcp/probe/hosts/deepagents/.venv hosts/deepagents/.venv
 COPY --chown=node . .
 RUN npm run build && mkdir -p runs
 

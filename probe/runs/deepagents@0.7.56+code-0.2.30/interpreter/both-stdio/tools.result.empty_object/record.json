@@ -1,0 +1,50 @@
+{
+  "client": "deepagents",
+  "capability": "tools.result.content",
+  "scenario": "tools.result.empty_object",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-11-25",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.result.empty_object",
+    "clientVersion": "0.7.56+code-0.2.30",
+    "config": "interpreter",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/deepagents@0.7.56+code-0.2.30/interpreter/both-stdio/tools.result.empty_object",
+    "note": "\"…\" no marker reached the model; payload: \"<result>[{type: \\\"text\\\", text: \\\"MCP tool '70726f6265_probe_empty_object' failed w\"; called through js_eval, the client named the tool to the model outside the tool list",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "empty_object",
+      "api": "chat",
+      "toolOffered": true,
+      "offeredAs": "js_eval (renamed)",
+      "toolNamedBy": "client",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "<result>[{type: \"text\", text: \"MCP tool '70726f6265_probe_empty_object' failed with JSON-RPC error -32602.\", id: \"lc_1e8d329a-d62a-4a6d-8df1-8d8872cd6e53\"}]</result>",
+      "payloadBytes": 165,
+      "form": "text",
+      "markers": [],
+      "placeholder": "<result>[{type: \"text\", text: \"MCP tool '70726f6265_probe_empty_object' failed with JSON-RPC error -32602.\", id: \"lc_1e8d329a-d62a-4a6d-8df1-8d8872cd6e53\"}]</result>",
+      "negotiatedRevision": "2025-11-25",
+      "serverMode": "raw",
+      "sentResult": {},
+      "sentUnchanged": true,
+      "notes": [
+        "tool offered under a name the matcher did not recognise; the mock called it and a result came back"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 4165,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}
