@@ -94,6 +94,17 @@ When a server's newest revision is `2025-11-25`, Microsoft Agent Framework negot
 - **bonusFeatures.sessionRecovery** — A ClosedResourceError, or an MCPError whose message contains 'session terminated', counts as connection loss. For a framework-owned connection the tool reconnects, reloads tools and prompts if needed, and retries the tools/call once. mcp 2.3.0 produces that message from an HTTP 404 on a request that carried a session id. A caller-owned Client or ClientSession is not recreated and the call fails. prompts/get retries only on ClosedResourceError. .NET: C# SDK 2.4.0 marks the transport closed on the same 404 and does not re-initialize. dotnet/src has no recovery code, and the clients the framework builds live for one invocation or one response.
 - **bonusFeatures.healthPing** — ping is sent before each tools/list and prompts/list page on a handshake-era connection, and a failure triggers a reconnect. A -32601 reply turns pinging off for the session. There is no periodic loop and no ping before tools/call. A 2026-07-28 connection skips it.
 
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | nothing |
+| Starts | always |
+| Search run by | no search |
+| Found tool called | as an ordinary tool |
+
 ## What the table flattens
 
 - **transports.stdio** — MCPStdioTool passes command, args, env and encoding to the SDK's stdio_client. Extra keyword arguments go into StdioServerParameters. .NET: the framework builds no stdio client. An application passes its own McpClient, on any transport the C# SDK offers.
@@ -136,7 +147,7 @@ When a server's newest revision is `2025-11-25`, Microsoft Agent Framework negot
 - **extensions.io.modelcontextprotocol/events.push** — events/stream is never sent and notifications/events/* has no handler.
 - **extensions.io.modelcontextprotocol/events.webhook** — events/subscribe is never sent.
 - **bonusFeatures.modelInitiatedResourceRead** — MCPTool gives the model no resource tool and never calls resources/read. When MCPSkillsSource is configured the skills provider can read a skill's files from the server, which covers skill resources only.
-- **bonusFeatures.deferredToolLoading** — use_progressive_disclosure is off by default and marked experimental. When on, the model sees list_mcp_tools, load_tool and unload_tool plus any always_load tools, and a tool joins the live list when the model loads it.
+- **bonusFeatures.deferredToolLoading** — Python only. use_progressive_disclosure is off by default and marked experimental. When on, the model sees list_mcp_tools, load_tool and unload_tool plus any always_load tools, and a tool joins the live list when the model loads it. There is no search, and list_mcp_tools returns the full schema of every tool. No equivalent was found in the .NET packages.
 - **bonusFeatures.providerManagedMcp** — get_mcp_tool on the OpenAI, Anthropic, Foundry and Gemini chat clients builds a provider-hosted MCP tool. The provider connects to the server and the framework speaks no MCP to it.
 - **bonusFeatures.openTelemetryTraceContext** — Each tools/call carries the current OpenTelemetry context in request _meta, written by the global propagator. Its keys override caller-supplied keys of the same name, and tools/list _meta overrides both. prompts/get carries none.
 

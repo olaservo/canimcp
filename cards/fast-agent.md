@@ -74,6 +74,7 @@ Python framework and CLI for building and running agents, from the maintainer of
 | &nbsp;&nbsp;↳ transportDiagnostics | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ remoteFileUriSanitization | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ providerManagedMcp | ● full | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◐ partial | read, verified | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -103,6 +104,17 @@ When a server's newest revision is `2025-11-25`, fast-agent negotiates it and th
 - **bonusFeatures.healthPing** — A ping loop runs on the handshake path only, every 30 seconds by default, treating the connection as failed after three consecutive misses. ping was removed in 2026-07-28 and the SDK deprecates the method outside legacy mode, so a modern connection is not pinged. Since v0.10.84 a persistent connection on either era is also marked failed and shut down when its transport stops delivering messages, such as when a stdio server exits.
 - **bonusFeatures.sessionRecovery** — The SDK's SessionNotFoundError, raised for an HTTP 404 on a handshake-era request that carried a session id, is turned into a typed error and, with reconnect_on_disconnect left on, the operation is replayed against a fresh connection. The check explicitly excludes modern connections, which carry no session to lose.
 - **extensions.io.modelcontextprotocol/tasks** — Not declared on a handshake-era connection, and no tasks/* call is made.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers |
+| Starts | always, past a size |
+| Search run by | client, model provider |
+| Found tool called | from a script, as an ordinary tool |
 
 ## What the table flattens
 
@@ -146,6 +158,7 @@ When a server's newest revision is `2025-11-25`, fast-agent negotiates it and th
 - **bonusFeatures.transportDiagnostics** — Every frame is attributed to a channel — stdio, GET, POST (JSON), POST (SSE), listen, resumption — and rendered as a bucketed timeline in /mcp. The channel for a POST is decided from the response content type and the request method, so a subscriptions/listen stream is separated from ordinary SSE traffic. Discovery responses are accounted separately so a probe rejection is not counted as a transport error.
 - **bonusFeatures.remoteFileUriSanitization** — A tool result, prompt result or resource read from a remote server that carries a file:// URI is rewritten before it reaches the conversation: a ResourceLink becomes a text block saying the attachment was blocked, and an embedded resource keeps its content under a sanitized URI.
 - **bonusFeatures.providerManagedMcp** — A server entry can set management: provider, which hands the server URL or connector id to the model provider (OpenAI Responses) instead of connecting to it. fast-agent then speaks no MCP to that server at all, and the settings that only make sense for a local connection are rejected in validation.
+- **bonusFeatures.deferredToolLoading** — Part of programmatic tool calling (PTC), which is on by default for the models marked ptc_enabled in the bundled catalog, such as claude-opus-5-6 and gpt-6.3-astra, and off for others. With PTC on, MCP tools are Python functions in the exec_sandbox tool. When the stubs of the functions that are neither built in nor declared directly total more than 32,768 bytes, all of them are left out, the model sees each source with a function count, and a script finds them with search_tools(). Below that, every stub is in the exec_sandbox description. ptc.search: false always sends them, and --ptc-search always defers them. With PTC off, every MCP tool is declared. Separately, defer_loading on a remote server that OpenAI's Responses API connects to itself uses OpenAI's hosted tool search.
 
 ## Verified by the probe
 

@@ -192,6 +192,11 @@
         "bonusFeatures": {
           "type": "object",
           "description": "Useful-to-know capabilities that are not formal protocol features (SHOULD-level recommendations, conventions, proposals). See data/spec-versions.json#bonusFeatures.",
+          "properties": {
+            "deferredToolLoading": {
+              "$ref": "#/$defs/DeferredToolLoading"
+            }
+          },
           "additionalProperties": {
             "$ref": "#/$defs/CapabilityStatus"
           }
@@ -677,6 +682,86 @@
                 }
               },
               "unevaluatedProperties": false
+            }
+          },
+          "unevaluatedProperties": false
+        }
+      ]
+    },
+    "DeferredToolLoading": {
+      "description": "Whether MCP tools stay out of the model's context until needed, and how. The four lists describe what happens while deferral is on. A list has more than one value when the behaviour changes with the model, a setting, the product or the size of the catalog, and the notes say which. A list that is absent is not known.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Status"
+        },
+        {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "allOf": [
+            {
+              "$ref": "#/$defs/CapabilityCore"
+            }
+          ],
+          "properties": {
+            "upfront": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "nothing",
+                  "servers",
+                  "tool-names",
+                  "tool-descriptions",
+                  "some-schemas"
+                ]
+              },
+              "description": "What the model sees of the deferred MCP tools before it looks any up. nothing: only the tools that find or load them. servers: a line per server, without its tool names. tool-names: tool names. tool-descriptions: tool names with descriptions. some-schemas: input schemas or signatures of some tools, up to a budget."
+            },
+            "startsWhen": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "always",
+                  "size",
+                  "tool-count"
+                ]
+              },
+              "description": "When tool definitions are held back from the model. always: at any number of tools. size: past a size in bytes, tokens or share of the context window. tool-count: from a number of tools."
+            },
+            "searchedBy": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "client",
+                  "provider",
+                  "none"
+                ]
+              },
+              "description": "Who runs the search. client: the client, or its vendor's service. provider: the model provider's hosted tool search. none: there is no search, and the model lists tools or asks for them by exact name."
+            },
+            "calledAs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "direct",
+                  "call-tool",
+                  "script"
+                ]
+              },
+              "description": "How the model calls a tool it found. direct: as an ordinary tool, once its schema is loaded. call-tool: through one generic tool that takes the tool's name and arguments. script: from code the model writes."
             }
           },
           "unevaluatedProperties": false

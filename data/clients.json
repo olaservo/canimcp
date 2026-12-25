@@ -669,6 +669,61 @@
         "research": [
           "goose-reads-one-page-of-prompts-and-resources"
         ]
+      },
+      "deferredToolLoading": {
+        "status": "opt-in",
+        "notes": "Off by default, where every MCP tool is declared. With GOOSE_TOOL_DEFERRAL=lookup, the system prompt lists the MCP tool names and the model calls enable_tools with exact names to load their schemas for its next response. There is no search. GOOSE_TOOL_DEFERRAL_ALWAYS_LOAD names tools to keep loaded. The setting has no effect while the code_execution extension is on. That extension also keeps MCP tools out of the tool list.",
+        "upfront": [
+          "tool-names"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "none"
+        ],
+        "calledAs": [
+          "direct"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "aaif-goose/goose",
+            "date": "2026-12-25",
+            "commit": "250d77de",
+            "path": "crates/goose/src/agents/services.rs",
+            "note": "GOOSE_TOOL_DEFERRAL and GOOSE_TOOL_DEFERRAL_ALWAYS_LOAD."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "aaif-goose/goose",
+            "date": "2026-12-25",
+            "commit": "250d77de",
+            "path": "crates/goose/src/agents/state_machine/ops_toolcalling.rs:ToolDeferral,ToolDeferralOperation"
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/goose@1.64.0/default/both-stdio",
+            "clientVersion": "1.64.0",
+            "config": "default",
+            "note": "9 and 101 tools were declared in full."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/goose@1.64.0/tool-deferral/both-stdio",
+            "clientVersion": "1.64.0",
+            "config": "tool-deferral",
+            "note": "The system prompt had every name at both sizes, and no schema was sent before enable_tools."
+          }
+        ]
       }
     },
     "byProtocolVersion": {
@@ -1755,6 +1810,90 @@
         "research": [
           "codex-recovers-expired-http-sessions-two-ways"
         ]
+      },
+      "deferredToolLoading": {
+        "status": "full",
+        "notes": "MCP tools are deferred at any size when the model's catalog entry has supports_search_tool, which every model in the bundled catalog has. The model starts with the server's namespace and no tool names. gpt-5.5 finds tools with tool_search. The other models are code_mode_only and look them up in ALL_TOOLS from a script run with exec. Without a ChatGPT sign-in, a model name the catalog does not know gets every MCP tool directly, as in the probe's default run. A server's omit_tools_from can also force direct tools on gpt-5.5.",
+        "upfront": [
+          "servers"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "direct",
+          "script"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "openai/codex",
+            "date": "2026-12-25",
+            "commit": "f8cc658d",
+            "path": "codex-rs/core/src/mcp_tool_exposure.rs:append_mcp_tools",
+            "note": "Exposure is Deferred when tool search is enabled and Direct otherwise. No size threshold."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "openai/codex",
+            "date": "2026-12-25",
+            "commit": "f8cc658d",
+            "path": "codex-rs/core/src/tools/spec_plan.rs:tool_search_enabled"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "openai/codex",
+            "date": "2026-12-25",
+            "commit": "f8cc658d",
+            "path": "codex-rs/models-manager/models.json",
+            "note": "supports_search_tool and tool_mode for each model."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "openai/codex",
+            "date": "2026-12-25",
+            "commit": "f8cc658d",
+            "path": "codex-rs/models-manager/src/manager.rs",
+            "note": "With a ChatGPT account an unknown name takes the bundled default model's settings."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio",
+            "clientVersion": "0.180.0",
+            "config": "model-gpt-5.5",
+            "note": "No trace of 9 or 101 tools in the first request. One tool_search call returned 7 of the extra tools with their schemas."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio",
+            "clientVersion": "0.180.0",
+            "config": "model-gpt-6.3-astra",
+            "note": "No trace of 9 or 101 tools in the model requests. The tool was called from exec."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/codex@0.180.0/default/both-stdio",
+            "clientVersion": "0.180.0",
+            "config": "default",
+            "note": "The model name gpt-probe is not in the catalog, and every tool was declared."
+          }
+        ]
       }
     },
     "research": [
@@ -2525,6 +2664,61 @@
         "research": [
           "opencode-checks-listed-tools-itself-on-a-patched-sdk",
           "opencode-patches-its-sdk-for-session-recovery"
+        ]
+      },
+      "deferredToolLoading": {
+        "status": "full",
+        "notes": "On by default through Code Mode, at any size. The model gets the execute tool and one catalog line per MCP server, with no tool names. A script calls search() to get tool paths and signatures, then calls the tools. With codemode: false on a server, its tools are declared in full.",
+        "upfront": [
+          "servers"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "script"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-25",
+            "commit": "990ce89a",
+            "path": "packages/core/src/codemode/catalog.ts",
+            "note": "Only pinned tools are listed with a signature. MCP tools are registered without the pinned option."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "anomalyco/opencode",
+            "date": "2026-12-25",
+            "commit": "990ce89a",
+            "path": "packages/core/src/codemode/instructions.ts:render"
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/opencode@2.6.7/default/both-stdio",
+            "clientVersion": "2.6.7",
+            "config": "default",
+            "note": "No trace of 9 or 101 tools in the model requests beyond the server name."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/opencode@2.6.7/codemode-off/both-stdio",
+            "clientVersion": "2.6.7",
+            "config": "codemode-off",
+            "note": "9 and 101 tools were declared in full."
+          }
         ]
       }
     },
@@ -5060,6 +5254,91 @@
             "path": "src/fast_agent/config/mcp.py:MCPServerSettings"
           }
         ]
+      },
+      "deferredToolLoading": {
+        "status": "partial",
+        "notes": "Part of programmatic tool calling (PTC), which is on by default for the models marked ptc_enabled in the bundled catalog, such as claude-opus-5-6 and gpt-6.3-astra, and off for others. With PTC on, MCP tools are Python functions in the exec_sandbox tool. When the stubs of the functions that are neither built in nor declared directly total more than 32,768 bytes, all of them are left out, the model sees each source with a function count, and a script finds them with search_tools(). Below that, every stub is in the exec_sandbox description. ptc.search: false always sends them, and --ptc-search always defers them. With PTC off, every MCP tool is declared. Separately, defer_loading on a remote server that OpenAI's Responses API connects to itself uses OpenAI's hosted tool search.",
+        "upfront": [
+          "servers"
+        ],
+        "startsWhen": [
+          "always",
+          "size"
+        ],
+        "searchedBy": [
+          "client",
+          "provider"
+        ],
+        "calledAs": [
+          "script",
+          "direct"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-25",
+            "commit": "3bdf493b",
+            "path": "src/fast_agent/ptc/catalog.py:PTC_SEARCH_EXTRA_BYTE_THRESHOLD"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-25",
+            "commit": "3bdf493b",
+            "path": "src/fast_agent/ptc/runtime.py",
+            "note": "search_active and the deferred set."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-25",
+            "commit": "3bdf493b",
+            "path": "src/fast_agent/llm/model_database.py:ModelParameters",
+            "note": "ptc_enabled, False unless a model sets it."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-25",
+            "commit": "3bdf493b",
+            "path": "docs/docs/ref/config_file.md",
+            "note": "The Tool search section."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "evalstate/fast-agent",
+            "date": "2026-12-25",
+            "commit": "3bdf493b",
+            "path": "src/fast_agent/llm/provider/openai/responses.py:OPENAI_TOOL_SEARCH_TOOL",
+            "note": "Hosted search for provider-managed servers."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/fast-agent@0.11.0/ptc/both-stdio",
+            "clientVersion": "0.11.0",
+            "config": "ptc",
+            "note": "With PTC on, 9 tools were in the exec_sandbox description and 101 were not in the request."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/fast-agent@0.11.0/default/both-stdio",
+            "clientVersion": "0.11.0",
+            "config": "default",
+            "note": "The model name gpt-probe is not in the catalog, so PTC was off and every tool was declared."
+          }
+        ]
       }
     },
     "research": [
@@ -6058,6 +6337,84 @@
         },
         "research": [
           "openclaw-looks-for-events-under-the-pre-extension-key"
+        ]
+      }
+    },
+    "bonusFeatures": {
+      "deferredToolLoading": {
+        "status": "full",
+        "notes": "On by default in one of two forms on OpenClaw's own runner. Models marked compat.codeMode: \"preferred\", which covers most current ones in the bundled catalogs, get Code Mode, where the model sees the server names, and MCP tools are called from scripts and are not declared at any size. Other models get Tool Search. There a run's MCP tools are sent with full schemas when they total at most 8,192 bytes, and deferred when they total more. Tools of a server with instructions are deferred at any size unless pinned. Deferred tools are reached through tool_search, tool_describe and dispatch_action, with a directory of names and some input signatures, up to 4,096 bytes, in the system prompt. tools.toolSearch: false sends every schema. The Codex, Claude CLI and ACP runners use other paths.",
+        "upfront": [
+          "servers",
+          "tool-names",
+          "some-schemas"
+        ],
+        "startsWhen": [
+          "always",
+          "size"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "call-tool",
+          "script"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "openclaw/openclaw",
+            "date": "2026-12-25",
+            "commit": "a6cfd8fd",
+            "path": "src/agents/tool-search-catalog.ts:selectDirectMcpToolNames,MAX_DIRECT_MCP_SCHEMA_BYTES"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "openclaw/openclaw",
+            "date": "2026-12-25",
+            "commit": "a6cfd8fd",
+            "path": "src/agents/tool-search-directory.ts:MAX_MCP_TOOL_DIRECTORY_BYTES"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "openclaw/openclaw",
+            "date": "2026-12-25",
+            "commit": "a6cfd8fd",
+            "path": "docs/tools/tool-search.md",
+            "note": "The default, the settings and the runners."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "openclaw/openclaw",
+            "date": "2026-12-25",
+            "commit": "a6cfd8fd",
+            "path": "docs/tools/code-mode/configuration.md",
+            "note": "Code Mode is \"auto\" by default, with a table of the models marked preferred."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/openclaw@2026.12.17/default/both-stdio",
+            "clientVersion": "2026.12.17",
+            "config": "default",
+            "note": "9 tools (4 KB) were declared in full. None of 101 tools (49 KB) were: the system prompt had their names, and input shapes for the first few."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/openclaw@2026.12.17/code-mode-preferred/both-stdio",
+            "clientVersion": "2026.12.17",
+            "config": "code-mode-preferred",
+            "note": "No trace of 9 or 101 tools in the model requests."
+          }
         ]
       }
     },
@@ -7085,7 +7442,21 @@
       },
       "deferredToolLoading": {
         "status": "full",
-        "notes": "MCP tools are removed from the model-visible tool array by default and replaced with a tool_search, tool_describe and tool_call bridge, with a catalog listing embedded in the bridge's description under a token budget that degrades through five fixed forms rather than truncating. Core Hermes tools are deferred only when named in a curated list.",
+        "notes": "MCP tools are removed from the model-visible tool array by default and replaced with a tool_search, tool_describe and tool_call bridge, with a catalog listing embedded in the bridge's description under a token budget that degrades through five fixed forms rather than truncating. tools.tool_search.enabled: off sends every schema. Core Hermes tools are deferred only when named in a curated list.",
+        "upfront": [
+          "servers",
+          "tool-names",
+          "tool-descriptions"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "call-tool"
+        ],
         "evidence": [
           {
             "tier": "read",
@@ -7102,6 +7473,16 @@
             "date": "2026-12-25",
             "commit": "3a618461",
             "path": "tools/schemas.py:_compute_tool_definitions"
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/hermes-agent@1.0.8/default/both-stdio",
+            "clientVersion": "1.0.8",
+            "config": "default",
+            "note": "9 and 101 tools were both deferred. The bridge's tool descriptions had every name with a shortened description."
           }
         ]
       },
@@ -8116,6 +8497,63 @@
         ],
         "research": [
           "opencode-patches-its-sdk-for-session-recovery"
+        ]
+      },
+      "deferredToolLoading": {
+        "status": "opt-in",
+        "notes": "Off by default, where every MCP tool is declared. With Code Mode on (KILO_EXPERIMENTAL_CODE_MODE or experimental.code_mode), MCP tools are left out of the tool list. The execute tool's description lists every server with its tool count, and call signatures up to a token budget. A script finds the rest with tools.$codemode.search.",
+        "upfront": [
+          "servers",
+          "some-schemas"
+        ],
+        "startsWhen": [
+          "size"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "script"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "Kilo-Org/kilocode",
+            "date": "2026-12-25",
+            "commit": "d2870f27",
+            "path": "packages/codemode/src/tool-runtime.ts",
+            "note": "The PARTIAL and COMPLETE catalog sections and the search step."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "Kilo-Org/kilocode",
+            "date": "2026-12-25",
+            "commit": "d2870f27",
+            "path": "packages/opencode/src/effect/runtime-flags.ts",
+            "note": "experimentalCodeMode, from KILO_EXPERIMENTAL_CODE_MODE."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/kilocode@7.10.0/default/both-stdio",
+            "clientVersion": "7.10.0",
+            "config": "default",
+            "note": "9 and 101 tools were declared in full."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/kilocode@7.10.0/code-mode/both-stdio",
+            "clientVersion": "7.10.0",
+            "config": "code-mode",
+            "note": "The execute description had signatures for all 9 tools, and for 24 of 101."
+          }
         ]
       }
     },
@@ -9573,6 +10011,33 @@
             "path": "packages/mcp/src/client/types.ts:SerializableMCPToolDefinition"
           }
         ]
+      },
+      "deferredToolLoading": {
+        "status": "opt-in",
+        "notes": "Add a ToolSearchProcessor to an agent's inputProcessors. The model gets search_tools, a BM25 search, and load_tool. With autoLoad, found tools load at once and load_tool is not offered. MCP tools are covered when passed in the processor's tools option, or with includeResolvedTools, which covers every tool resolved for the request. injectCatalog adds the tools' names and short descriptions to the prompt. Without the processor, every tool is declared.",
+        "upfront": [
+          "nothing",
+          "tool-descriptions"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "direct"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mastra-ai/mastra",
+            "date": "2026-12-25",
+            "commit": "00b3642f",
+            "path": "packages/core/src/processors/processors/tool-search.ts:ToolSearchProcessor,ToolSearchProcessorOptions"
+          }
+        ]
       }
     },
     "research": [
@@ -10708,6 +11173,19 @@
       "deferredToolLoading": {
         "status": "full",
         "notes": "MCP servers are listed in a toolbox menu and their tools stay out of the tool list, so every request sends the same tools. The toolbox tool searches, opens and runs them. Since v0.0.21 a server's line in the menu also carries its tool count and tool names when fx holds its list, in memory or saved from its last list. The probe ran 0.0.16, where capability_search and mcp_select_tool did this job.",
+        "upfront": [
+          "servers",
+          "tool-names"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "call-tool"
+        ],
         "evidence": [
           {
             "tier": "read",
@@ -12817,6 +13295,18 @@
       "deferredToolLoading": {
         "status": "full",
         "notes": "Every connection tool is a deferred catalog entry with an empty description. The model gets two fixed tools, eve__search and eve__tool, whose definitions do not change when the catalog does. Since eve 1.17.0 (#7851) a model call that names a deferred tool directly is rewritten to an eve__tool call. Since eve 1.11.0 (#7436) a context message names each deferred tool or subagent that a dynamic resolver adds mid-session. It covers authored tools and subagents and no connection tool.",
+        "upfront": [
+          "servers"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "call-tool"
+        ],
         "evidence": [
           {
             "tier": "read",
@@ -14407,7 +14897,20 @@
       },
       "deferredToolLoading": {
         "status": "full",
-        "notes": "Opt-in with exposure deferred on a server or a tool. The tools are not declared until the tool_search tool, a BM25 ranker over tool and namespace text, loads matches for the next model call. Loaded tools are then called directly. Since 1.9.0 tool_search does not load a tool whose input schema has a parameter name providers reject. The default route is codemode, not this one.",
+        "notes": "MCP tools stay out of the tool list by default. The default exposure, codemode, lets scripts look them up and call them. With exposure deferred on a server or a tool, the tools are not declared until the tool_search tool, a BM25 ranker over tool and namespace text, loads matches for the next model call. Loaded tools are then called directly. Since 1.9.0 tool_search does not load a tool whose input schema has a parameter name providers reject.",
+        "upfront": [
+          "servers"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "script",
+          "direct"
+        ],
         "evidence": [
           {
             "tier": "read",
@@ -14424,6 +14927,26 @@
             "date": "2026-12-25",
             "commit": "e85bdbe1",
             "path": "packages/coding-agent/src/extensions/mcp/index.ts:createMcpExtension"
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/pi@1.11.0/deferred/both-stdio",
+            "clientVersion": "1.11.0",
+            "config": "deferred",
+            "note": "No trace of 9 or 101 tools in the first request. One tool_search call loaded 7 of the extra tools."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/pi@1.11.0/codemode/both-stdio",
+            "clientVersion": "1.11.0",
+            "config": "codemode",
+            "note": "The default. No trace of 9 or 101 tools in the model requests."
           }
         ],
         "research": [
@@ -16115,8 +16638,23 @@
         ]
       },
       "deferredToolLoading": {
-        "status": "partial",
-        "notes": "TypeScript binding only, and opt-in there. The context manager's deferredToolLoading preset, in typescript/v1.28.0 and v1.29.0, defers tools' input schemas once a model call has 20 tools, until the model loads them. Most models get each deferred tool as its name and description. The SDK's own tools and tools without parameters are sent in full. The count covers every tool in the call, so MCP tools are deferred with the rest. From typescript/v1.30.0 the preset searches with the provider's tool search where the model has one and with a search_tools tool for models that take stubs. Models marked deferredToolLoading unsupported get every tool spec. No equivalent was found in the Python binding.",
+        "status": "opt-in",
+        "notes": "In the TypeScript and Rust bindings, and opt-in in both. The context manager's deferredToolLoading preset, in typescript/v1.28.0 and v1.29.0 and in rust/v0.1.0, defers tools' input schemas once a model call has 20 tools, until the model loads them. Most models get each deferred tool as its name and description. The SDK's own tools and tools without parameters are sent in full. The count covers every tool in the call, so MCP tools are deferred with the rest. From typescript/v1.30.0 the preset searches with the provider's tool search where the model has one and with a search_tools tool for models that take stubs. Models marked deferredToolLoading unsupported get every tool spec. The Python binding has no such preset. Its opt-in mcp_router tool, recorded under mcpRouterTool, also keeps MCP tools out of the tool list.",
+        "upfront": [
+          "tool-names",
+          "tool-descriptions"
+        ],
+        "startsWhen": [
+          "tool-count"
+        ],
+        "searchedBy": [
+          "provider",
+          "client",
+          "none"
+        ],
+        "calledAs": [
+          "direct"
+        ],
         "evidence": [
           {
             "tier": "read",
@@ -16135,6 +16673,24 @@
             "commit": "884089d4",
             "path": "strands-ts/src/context-manager/strategies/deferred-tool-loading.ts",
             "note": "TypeScript binding. The toolCount condition counts every tool in the call."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-25",
+            "commit": "884089d4",
+            "path": "strands-rs/strands/src/context_manager/presets.rs:StrategyPresetName",
+            "note": "Rust binding."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "strands-agents/harness-sdk",
+            "date": "2026-12-25",
+            "commit": "884089d4",
+            "path": "strands-py/src/strands/vended_tools/mcp_router/mcp_router.py",
+            "note": "Python binding."
           }
         ]
       }
@@ -17567,6 +18123,73 @@
             "path": "lib/crewai/src/crewai/mcp/client.py:MCPClient.connect,MCPClient,MCPClient.call_tool_result"
           }
         ]
+      },
+      "deferredToolLoading": {
+        "status": "opt-in",
+        "notes": "Set tool_search on an Anthropic or OpenAI LLM. crewAI then marks function tools for deferred loading and adds the provider's own search tool. MCP tools reach the LLM as ordinary function tools, so they are deferred with the rest. crewAI still sends every schema to the provider, which keeps it out of the model's context until found. On OpenAI the model still sees each deferred tool's name and description. It needs at least two tools, unless one is marked defer_loading itself on OpenAI, and on OpenAI it works only through the Responses API.",
+        "upfront": [
+          "nothing",
+          "tool-descriptions"
+        ],
+        "startsWhen": [
+          "tool-count"
+        ],
+        "searchedBy": [
+          "provider"
+        ],
+        "calledAs": [
+          "direct"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-25",
+            "commit": "d5bde8b3",
+            "path": "lib/crewai/src/crewai/llms/providers/anthropic/completion.py:AnthropicToolSearchConfig,AnthropicCompletion._apply_tool_search"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-25",
+            "commit": "d5bde8b3",
+            "path": "lib/crewai/src/crewai/llms/providers/openai/completion.py:OpenAICompletion._apply_tool_search"
+          },
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/api/docs/guides/tools-tool-search",
+            "date": "2026-12-25",
+            "note": "What the model sees of a deferred function."
+          },
+          {
+            "tier": "declared",
+            "source": "platform.claude.com",
+            "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+            "date": "2026-12-25",
+            "note": "With Claude, only the search tool and tools that are not deferred are in context at first."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-25",
+            "commit": "d5bde8b3",
+            "path": "lib/crewai/src/crewai/agent/core.py",
+            "note": "get_mcp_tools results join the agent's other tools."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "crewAIInc/crewAI",
+            "date": "2026-12-25",
+            "commit": "d5bde8b3",
+            "path": "lib/crewai/src/crewai/utilities/agent_utils.py:convert_tools_to_openai_schema",
+            "note": "All of the agent's tools take the same path to the LLM call."
+          }
+        ]
       }
     },
     "research": [
@@ -18779,6 +19402,22 @@
       "deferredToolLoading": {
         "status": "full",
         "notes": "On by default since deepagents-code 0.2.28, on every model. The main agent uses Anthropic's native tool search on a listed Claude model reached directly or through the LangSmith gateway. Every other model, OpenAI's included, gets LangChain's client-side ToolSearchMiddleware in dispatch mode: MCP tools are left out of the request, search_tools returns up to 5 matches with their schemas, and call_tool(name, arguments) runs one. Subagents do the same since 0.2.29; in 0.2.28 they had native search only and loaded all schemas elsewhere. With the shell tool on, as in the interactive TUI by default, the system prompt still lists the server and up to 10 of its tool names. Headless dcode -n has the shell off unless shell.allow_list is set (flag, environment variable or config). With it off and no remote sandbox, the system prompt names neither. In the 0.2.30 probe of dcode -n on a mock OpenAI model, 9 and 101 tools were both deferred. models.provider_tool_search = false sends every schema in full, and models.mcp_tool_search_dispatch = true uses dispatch on every model. The /goal criteria agent and the rubric grader get read-only MCP tools with full schemas. On main and not yet in a release (0.2.30 lacks it), Opus 5.6 and Sonnet 5.6 join the native list. deepagents-talon 0.1.3 defers MCP tool schemas by default on any provider when a session has more than 10 MCP tools. DEEPAGENTS_TALON_DEFER_MCP_TOOLS=0 restores eager binding and DEEPAGENTS_TALON_MCP_EAGER_TOOL_LIMIT changes the 10. On main and not yet in a release (0.1.3 lacks it), Talon subclasses the same LangChain middleware, the limit is 0, and the tools are list_mcp_tools, search_tools and call_tool.",
+        "upfront": [
+          "nothing",
+          "tool-names"
+        ],
+        "startsWhen": [
+          "always",
+          "tool-count"
+        ],
+        "searchedBy": [
+          "provider",
+          "client"
+        ],
+        "calledAs": [
+          "direct",
+          "call-tool"
+        ],
         "evidence": [
           {
             "tier": "read",
@@ -21604,7 +22243,19 @@
       },
       "deferredToolLoading": {
         "status": "opt-in",
-        "notes": "use_progressive_disclosure is off by default and marked experimental. When on, the model sees list_mcp_tools, load_tool and unload_tool plus any always_load tools, and a tool joins the live list when the model loads it.",
+        "notes": "Python only. use_progressive_disclosure is off by default and marked experimental. When on, the model sees list_mcp_tools, load_tool and unload_tool plus any always_load tools, and a tool joins the live list when the model loads it. There is no search, and list_mcp_tools returns the full schema of every tool. No equivalent was found in the .NET packages.",
+        "upfront": [
+          "nothing"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "none"
+        ],
+        "calledAs": [
+          "direct"
+        ],
         "evidence": [
           {
             "tier": "read",
@@ -22254,6 +22905,54 @@
           "commit": "2b28e97"
         }
       ]
+    },
+    "bonusFeatures": {
+      "deferredToolLoading": {
+        "status": "full",
+        "notes": "On by default for Claude Opus 4, Sonnet 4, Haiku 4.5 and later (4.5 and later on Google Cloud's Agent Platform). It is off on Microsoft Foundry deployments hosted on Azure and with CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS. The model gets every MCP tool's name in a system message and loads schemas with the ToolSearch tool. ENABLE_TOOL_SEARCH=false loads every tool up front, and auto or auto:N defers only once the definitions reach 10% or N% of the context window. alwaysLoad keeps a server's or a tool's schemas loaded. When 2.1.358 loads the tools up front under auto, the system message still says to fetch them with ToolSearch, which is not offered.",
+        "upfront": [
+          "tool-names"
+        ],
+        "startsWhen": [
+          "always",
+          "size"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "direct"
+        ],
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "code.claude.com",
+            "url": "https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search",
+            "date": "2026-12-25",
+            "note": "Defaults, models, the ENABLE_TOOL_SEARCH values and alwaysLoad."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/claude-code@2.1.358/default/both-stdio",
+            "clientVersion": "2.1.358",
+            "config": "default",
+            "note": "With claude-opus-5-6, 9 and 101 MCP tools were both deferred, with every name in a system message."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-25",
+            "url": "https://github.com/olaservo/canimcp/tree/41e9f6fe/probe/runs/claude-code@2.1.358/tool-search-auto/both-stdio",
+            "clientVersion": "2.1.358",
+            "config": "tool-search-auto",
+            "note": "ENABLE_TOOL_SEARCH=auto declared 9 and 101 tools in full, and the system message still listed them as not loaded."
+          }
+        ]
+      }
     },
     "metadata": {
       "vendor": "Anthropic",
@@ -24610,6 +25309,93 @@
             "path": "src/vs/workbench/contrib/mcp/common/mcpServer.ts:McpTool._callWithProgress"
           }
         ]
+      },
+      "deferredToolLoading": {
+        "status": "full",
+        "notes": "In Copilot Chat's agent, on Copilot's Claude models from 4.5, gpt-5.4, gpt-5.5 and the GPT-5.6 and GPT-6 families. Every tool outside a fixed core set is deferred, MCP tools included. The prompt lists the deferred tool names, and the model calls tool_search, which ranks tools by embedding similarity and returns 5 by default. Claude requests carry the deferred schemas marked defer_loading, and OpenAI requests leave them out. VS Code runs the search and returns the matches in each API's own format. It is off in subagents, for users not signed in to Copilot, when tool_search is turned off in the tool picker, and for models from other providers (bring your own key). There every tool is sent.",
+        "upfront": [
+          "tool-names"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "direct"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "microsoft/vscode",
+            "date": "2026-12-25",
+            "commit": "bec937b6",
+            "path": "extensions/copilot/src/platform/endpoint/common/chatModelCapabilities.ts:modelSupportsToolSearch"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "microsoft/vscode",
+            "date": "2026-12-25",
+            "commit": "bec937b6",
+            "path": "extensions/copilot/src/extension/tools/node/toolSearchTool.ts:ToolSearchTool"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "microsoft/vscode",
+            "date": "2026-12-25",
+            "commit": "bec937b6",
+            "path": "extensions/copilot/src/extension/tools/common/toolDeferralService.ts:ToolDeferralService"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "microsoft/vscode",
+            "date": "2026-12-25",
+            "commit": "bec937b6",
+            "path": "extensions/copilot/src/platform/endpoint/node/messagesApi.ts",
+            "note": "Claude: deferred tools are sent with defer_loading: true."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "microsoft/vscode",
+            "date": "2026-12-25",
+            "commit": "bec937b6",
+            "path": "extensions/copilot/src/platform/endpoint/node/responsesApi.ts",
+            "note": "OpenAI: deferred tools are left out, and tool search runs with execution: client."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "microsoft/vscode",
+            "date": "2026-12-25",
+            "commit": "bec937b6",
+            "path": "extensions/copilot/src/extension/prompt/node/defaultIntentRequestHandler.ts",
+            "note": "enableToolSearch is false for a subagent."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "microsoft/vscode",
+            "date": "2026-12-25",
+            "commit": "bec937b6",
+            "path": "extensions/copilot/src/extension/prompt/vscode-node/endpointProviderImpl.ts",
+            "note": "A model whose vendor is not copilot gets ExtensionContributedChatEndpoint, which has no supportsToolSearch."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "microsoft/vscode",
+            "date": "2026-12-25",
+            "commit": "bec937b6",
+            "path": "extensions/copilot/src/platform/endpoint/node/copilotChatEndpoint.ts:CopilotChatEndpoint",
+            "note": "supportsToolSearch is false without a signed-in Copilot user."
+          }
+        ]
       }
     },
     "research": [
@@ -25362,6 +26148,68 @@
             "date": "2026-12-25",
             "commit": "016154a4",
             "path": "packages/@n8n/nodes-langchain/nodes/mcp/McpRegistryClientTool/McpRegistryClientTool.node.ts:McpRegistryClientTool.execute"
+          }
+        ]
+      },
+      "deferredToolLoading": {
+        "status": "partial",
+        "notes": "Agents defer the tools of every MCP server. The prompt lists tool names by group, the model reads schemas with find_tools, and call_tool runs a tool. The n8n Assistant does the same. The agents SDK can use Anthropic's or OpenAI's own tool search, but both products set its tool-catalog mode. The MCP Client Tool node, used in workflows, has no such step.",
+        "upfront": [
+          "tool-names"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "calledAs": [
+          "call-tool"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "n8n-io/n8n",
+            "date": "2026-12-25",
+            "commit": "016154a4",
+            "path": "packages/cli/src/modules/agents/json-config/from-json-config.ts",
+            "note": "MCP servers are added with deferred: true, and the agent uses the tool-catalog mode."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "n8n-io/n8n",
+            "date": "2026-12-25",
+            "commit": "016154a4",
+            "path": "packages/@n8n/agents/src/runtime/tools/tool-catalog.ts:ToolCatalog"
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "n8n-io/n8n",
+            "date": "2026-12-25",
+            "commit": "016154a4",
+            "path": "packages/@n8n/instance-ai/src/agent/instance-agent.ts",
+            "note": "The n8n Assistant."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "n8n-io/n8n",
+            "date": "2026-12-25",
+            "commit": "016154a4",
+            "path": "packages/@n8n/agents/src/types/sdk/agent.ts:ToolDeferralMode",
+            "note": "The provider and tool-catalog modes."
+          },
+          {
+            "tier": "read",
+            "at": "2025-11-25",
+            "source": "n8n-io/n8n",
+            "date": "2026-12-25",
+            "commit": "016154a4",
+            "path": "packages/@n8n/nodes-langchain/nodes/mcp",
+            "note": "No match for deferred, toolDeferral or find_tools in the MCP nodes."
           }
         ]
       }
@@ -27482,6 +28330,58 @@
             "date": "2026-12-25",
             "commit": "d514bd71",
             "path": "libraries/typescript/packages/agent/src/adapters/native_adapter.ts:NativeAdapter.convertResource"
+          }
+        ]
+      },
+      "deferredToolLoading": {
+        "status": "opt-in",
+        "notes": "Set use_server_manager (useServerManager in TypeScript) on MCPAgent. The model starts with tools to list and connect to servers, and gets a server's tools in full once it connects to that server. One server is active at a time. The Python agent also has search_mcp_tools, a semantic search across all servers that needs the mcp-use[search] extra. The TypeScript agent has no search tool.",
+        "upfront": [
+          "nothing"
+        ],
+        "startsWhen": [
+          "always"
+        ],
+        "searchedBy": [
+          "client",
+          "none"
+        ],
+        "calledAs": [
+          "direct"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mcp-use/mcp-use",
+            "date": "2026-12-25",
+            "commit": "d514bd71",
+            "path": "libraries/python/mcp_use/agents/mcpagent.py:MCPAgent"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mcp-use/mcp-use",
+            "date": "2026-12-25",
+            "commit": "d514bd71",
+            "path": "libraries/python/mcp_use/agents/managers/server_manager.py:ServerManager",
+            "note": "tools returns the management tools plus the active server's tools."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mcp-use/mcp-use",
+            "date": "2026-12-25",
+            "commit": "d514bd71",
+            "path": "libraries/python/mcp_use/agents/managers/tools/search_tools.py:SearchToolsTool"
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "mcp-use/mcp-use",
+            "date": "2026-12-25",
+            "commit": "d514bd71",
+            "path": "libraries/typescript/packages/agent/src/managers/server_manager.ts:ServerManager"
           }
         ]
       }
@@ -30447,6 +31347,34 @@
             "path": "app/src/settings/ai.rs:AISettings.is_file_based_mcp_enabled"
           }
         ]
+      },
+      "deferredToolLoading": {
+        "status": "full",
+        "notes": "Warp says the main agent gets a short list of MCP servers with a brief description of each. A search subagent picks the tools and resources a task needs and returns only those. Warp says it is rolled out to all production users and works with every model. The open source client sends every tool's name, description and schema to Warp's server, and no search subagent was found in it, so this rests on Warp's own post.",
+        "upfront": [
+          "servers"
+        ],
+        "searchedBy": [
+          "client"
+        ],
+        "evidence": [
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "warpdotdev/warp",
+            "date": "2026-12-25",
+            "commit": "1ee63fe1",
+            "path": "app/src/ai/agent/api/convert_to.rs:convert_mcp_tool",
+            "note": "What the client sends to the server."
+          },
+          {
+            "tier": "declared",
+            "source": "warp.dev",
+            "url": "https://www.warp.dev/blog/mcp-search-subagent",
+            "date": "2026-12-25",
+            "note": "Post dated 2026-01-02."
+          }
+        ]
       }
     },
     "research": [
@@ -31731,13 +32659,24 @@
     "bonusFeatures": {
       "deferredToolLoading": {
         "status": "full",
-        "notes": "Tool Search. The model gets a compact list of MCP tools, and Kiro loads a tool's description and input schema when it is needed. Automatic in Kiro IDE 1.3 and later and in local V3 sessions of Kiro CLI 2.31 and later, opt-in in V2 sessions, and not on Web or Mobile.",
+        "notes": "Tool Search. The model gets a compact list of MCP tools, and Kiro loads a tool's description and input schema when it is needed. Automatic in Kiro IDE 1.3 and later and in local V3 sessions of Kiro CLI 2.31 and later, opt-in in V2 sessions, and not on Web or Mobile. A V2 session uses it once MCP tool definitions pass 5% of the context window or 50,000 tokens (toolSearch.minPct, toolSearch.minTokens). Kiro CLI 2.31.1 and later applies saved toolSearch settings to V3 as well. The IDE and V3 load tools with tool_load and run them with tool_call. V2 uses tool_search.",
+        "startsWhen": [
+          "always",
+          "size"
+        ],
+        "searchedBy": [
+          "none",
+          "client"
+        ],
+        "calledAs": [
+          "call-tool"
+        ],
         "evidence": [
           {
             "tier": "declared",
             "source": "kiro.dev",
             "url": "https://kiro.dev/docs/mcp/tool-search/",
-            "date": "2026-12-18"
+            "date": "2026-12-25"
           }
         ]
       }

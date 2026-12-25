@@ -97,6 +97,17 @@ When a server's newest revision is `2025-11-25`, fx (native engine) negotiates i
 - **bonusFeatures.sessionRecovery** — A 404 for the current session starts a new session with initialize. A 404 without a session id is a plain failure.
 - **bonusFeatures.standardRequestHeaders** — A 2025 session sends Accept, MCP-Protocol-Version, Mcp-Session-Id and Last-Event-ID only.
 
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers, tool names |
+| Starts | always |
+| Search run by | client |
+| Found tool called | through a call tool |
+
 ## What the table flattens
 
 - **transports.stdio** — One process per server in its own process group, one JSON-RPC message per line. The child gets HOME, LOGNAME, PATH, SHELL, TERM and USER from fx plus the entry's env, and nothing else of fx's environment. stderr lines go to the debug log. Each new process is probed again.

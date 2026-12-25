@@ -79,6 +79,7 @@ TypeScript agent framework. Its MCP client is the @mastra/mcp package: MCPClient
 | &nbsp;&nbsp;↳ hostAllowlist | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ traceContextPropagation | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ cachedToolDefinitions | ● full | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -103,6 +104,17 @@ When a server's newest revision is `2025-11-25`, Mastra negotiates it and these 
 - **resources.subscribe** — resources/subscribe is never sent. subscribeResource() needs the subscriptions/listen stream and throws an error naming the negotiated revision.
 - **logging** — logging/setLevel is never sent, so the server decides the level. The notifications/message handler is registered all the same, and the logLevel _meta key is still attached to each request.
 - **extensions.io.modelcontextprotocol/tasks** — Only the SEP-2663 extension form is implemented: a result with resultType task. The 2025-11-25 task-augmented request form is not sent.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | nothing, names and descriptions |
+| Starts | always |
+| Search run by | client |
+| Found tool called | as an ordinary tool |
 
 ## What the table flattens
 
@@ -155,6 +167,7 @@ When a server's newest revision is `2025-11-25`, Mastra negotiates it and these 
 - **bonusFeatures.hostAllowlist** — allowedHosts on a url entry limits the connect, every POST, OAuth requests routed through the transport fetch and every redirect hop to listed hosts. With the default fetch a disallowed hop is blocked before it is sent; with a custom fetch it is checked from the response URL afterwards.
 - **bonusFeatures.traceContextPropagation** — Each request's _meta carries W3C traceparent, tracestate and baggage, taken from the entry's traceContext provider or from the span making the request.
 - **bonusFeatures.cachedToolDefinitions** — listToolDefinitions() returns the tools/list entries as plain JSON with the server name, version and instructions. toolsFromDefinitions() rebuilds executable tools from it without connecting; each connects on its first call. On the default branch (#33956, prerelease @mastra/mcp 2.13.3-alpha.2), a tool obtained before MCPClient.disconnect() fails when called and does not reconnect until the application connects again.
+- **bonusFeatures.deferredToolLoading** — Add a ToolSearchProcessor to an agent's inputProcessors. The model gets search_tools, a BM25 search, and load_tool. With autoLoad, found tools load at once and load_tool is not offered. MCP tools are covered when passed in the processor's tools option, or with includeResolvedTools, which covers every tool resolved for the request. injectCatalog adds the tools' names and short descriptions to the prompt. Without the processor, every tool is declared.
 
 ## Verified by the probe
 

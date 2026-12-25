@@ -19,6 +19,7 @@ import { evidenceUrl, observedSourceLabel } from './lib/data-sources.js';
 import { KIND_MEANING, kindOf } from './lib/kinds.js';
 import { capabilityNodes, newestRevision, recordedPerRevision } from './lib/capabilities.js';
 import { splitSuperseded } from './lib/superseded.js';
+import { TOOL_LOADING_FIELDS, toolLoadingCells } from './lib/tool-loading.js';
 
 const REGISTRY = 'data/clients.json';
 const RESEARCH_DIR = 'research';
@@ -588,6 +589,18 @@ function renderCard(id, entry, notes, verified, observed) {
     }
     L.push('');
     for (const n of collectNotes(over)) L.push(`- **${escapeCell(n.path)}** — ${n.text}`);
+    L.push('');
+  }
+
+  const loading = toolLoadingCells(entry.bonusFeatures?.deferredToolLoading);
+  if (loading) {
+    L.push('## How tool deferral works');
+    L.push('');
+    L.push('While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.');
+    L.push('');
+    L.push('| | |');
+    L.push('|---|---|');
+    TOOL_LOADING_FIELDS.forEach(([, label], i) => L.push(`| ${label} | ${loading[i]} |`));
     L.push('');
   }
 

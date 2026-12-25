@@ -70,10 +70,22 @@ Terminal with a built-in coding agent, for macOS, Linux and Windows, plus a TUI 
 | &nbsp;&nbsp;↳ importsOtherClientConfigs | ◇ opt-in | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ platformManagedServers | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ projectServerApproval | ● full | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read, declared | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers |
+| Starts | not known |
+| Search run by | client |
+| Found tool called | not known |
 
 ## What the table flattens
 
@@ -114,6 +126,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **bonusFeatures.importsOtherClientConfigs** — Reads ~/.warp/.mcp.json, ~/.claude.json and project .mcp.json, ~/.codex/config.toml (normalised from TOML), and .agents/.mcp.json, and watches them. Servers in ~/.warp/.mcp.json start automatically. Global third-party servers start only when agents.mcp_servers.file_based_mcp_enabled is on, which defaults to false. Project-scoped servers never start automatically.
 - **bonusFeatures.platformManagedServers** — Logged-in GUI and TUI users get the Warp-hosted Factory MCP server attached automatically, authenticated with their session token (factory_mcp, on by default). Team-managed servers and well-known ids such as linear resolve through Warp's server to a config with short-lived proxy credentials, refreshed during agent runs. Since fe7a4ccb4 (#17078), first in stable v0.2026.12.09.08.19, they are also renewed while an agent sandbox is in prewarmed standby, where the well-known github server is not started. Cloud agent runs also get the Warp-hosted preview URLs MCP server (preview_urls_mcp, on by default) when the run has a workload token.
 - **bonusFeatures.projectServerApproval** — Servers found in a repository config are listed and never auto-started. Cloud agent runs apply the same decision and do not force the third-party setting on.
+- **bonusFeatures.deferredToolLoading** — Warp says the main agent gets a short list of MCP servers with a brief description of each. A search subagent picks the tools and resources a task needs and returns only those. Warp says it is rolled out to all production users and works with every model. The open source client sends every tool's name, description and schema to Warp's server, and no search subagent was found in it, so this rests on Warp's own post.
 
 ## Research notes
 

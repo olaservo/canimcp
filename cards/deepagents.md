@@ -83,6 +83,17 @@ LangChain's Python agent harness. The core deepagents library has no MCP code an
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
 
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | nothing, tool names |
+| Starts | always, from a number of tools |
+| Search run by | model provider, client |
+| Found tool called | as an ordinary tool, through a call tool |
+
 ## What the table flattens
 
 - **speaksMcpVia** — FastMCP's client is what speaks to a server, over the official mcp SDK's ClientSession. deepagents-code builds one FastMCP StatefulProxyClient per configured server and mounts them on an in-process FastMCP router. langchain.mcp, a module inside the langchain package, turns each MCP tool into a LangChain tool and each result into a ToolMessage. deepagents-code's own code covers config discovery and merging, ${VAR} expansion, project server approval, OAuth login and token storage, tool naming and filtering, timeouts and reconnects. langchain-mcp-adapters was removed in deepagents-code 0.1.71 and is in no manifest or lockfile at 87f6080d.
