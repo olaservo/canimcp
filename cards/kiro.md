@@ -57,6 +57,17 @@ AWS's coding agent: the Kiro IDE, the Kiro CLI, Kiro Web and Kiro Mobile on one 
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
 
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | not known |
+| Starts | always, past a size |
+| Search run by | no search, client |
+| Found tool called | through a call tool |
+
 ## What the table flattens
 
 - **transports.stdio** — Local servers are a command, args and env in mcp.json, on the IDE, CLI, Web and Mobile.
@@ -78,7 +89,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/tasks** — Rests on the MCP docs extension matrix. Kiro's own docs mention MCP Tasks once: a call to a server that supports MCP Tasks has no idle limit. They do not say what Kiro declares or which task requests it sends.
 - **extensions.io.modelcontextprotocol/skills** — When a configured server declares the io.modelcontextprotocol/skills extension, Kiro CLI 3.7 or later adds its skills to the catalog beside local skills. A skill loads by a namespaced handle such as mcp/docs::pdf-forms, Kiro asks before loading it, a local skill with the same handle wins, and supporting files are read from the server while the skill is loaded. The IDE lists MCP-served skills under Agent Steering & Skills from 1.7.2.
 - **extensions.io.modelcontextprotocol/events** — The MCP docs extension matrix leaves Events blank for Kiro, and Kiro's docs do not mention MCP Events. No source to read.
-- **bonusFeatures.deferredToolLoading** — Tool Search. The model gets a compact list of MCP tools, and Kiro loads a tool's description and input schema when it is needed. Automatic in Kiro IDE 1.3 and later and in local V3 sessions of Kiro CLI 2.31 and later, opt-in in V2 sessions, and not on Web or Mobile.
+- **bonusFeatures.deferredToolLoading** — Tool Search. The model gets a compact list of MCP tools, and Kiro loads a tool's description and input schema when it is needed. Automatic in Kiro IDE 1.3 and later and in local V3 sessions of Kiro CLI 2.31 and later, opt-in in V2 sessions, and not on Web or Mobile. A V2 session uses it once MCP tool definitions pass 5% of the context window or 50,000 tokens (toolSearch.minPct, toolSearch.minTokens). Kiro CLI 2.31.1 and later applies saved toolSearch settings to V3 as well. The IDE and V3 load tools with tool_load and run them with tool_call. V2 uses tool_search.
 
 ## Provenance
 

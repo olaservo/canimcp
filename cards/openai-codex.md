@@ -71,10 +71,22 @@ OpenAI's coding agent, shipping as a CLI and an app-server. Rust, using rmcp (3.
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ● full | read | `2025-06-18` |
 | &nbsp;&nbsp;↳ sessionRecovery | ● full | read | `2025-06-18` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read, verified | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers |
+| Starts | always |
+| Search run by | client |
+| Found tool called | as an ordinary tool, from a script |
 
 ## What the table flattens
 
@@ -114,6 +126,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/enterprise-managed-authorization** — Behind the use_xaa feature, which is under development and off by default, and a per-server EmaAuth setting. With both set, Codex uses the 2026-07-28 mode for that server and declares the extension. Its resource discovery sends server/discover, then initialize at 2025-06-18, with clientInfo name codex in place of codex-mcp-client.
 - **bonusFeatures.modelInitiatedResourceRead** — list_mcp_resources, list_mcp_resource_templates and read_mcp_resource are registered as built-in tools whenever any MCP server is configured, with no feature gate. Pagination cursors are passed to and from the model. From rust-v0.179.0 (35f04c93), for a model whose catalog entry lists deferred_mcp_resource_tools, the three tools are registered under the mcp_utils namespace and reach the model through tool discovery, unless an MCP server already uses that namespace. No model definition in the repo sets that flag.
 - **bonusFeatures.sessionRecovery** — A request that gets a 404 on a session re-initializes and is sent once more, tool calls included. From rust-v0.175.0 a 404 on a reply to a server request also marks the session expired; in-flight calls then fail and the next operation re-initializes. A session left behind by a failed recovery handshake is closed with DELETE, also from rust-v0.175.0. It applies to the handshake era only.
+- **bonusFeatures.deferredToolLoading** — MCP tools are deferred at any size when the model's catalog entry has supports_search_tool, which every model in the bundled catalog has. The model starts with the server's namespace and no tool names. gpt-5.5 finds tools with tool_search. The other models are code_mode_only and look them up in ALL_TOOLS from a script run with exec. Without a ChatGPT sign-in, a model name the catalog does not know gets every MCP tool directly, as in the probe's default run. A server's omit_tools_from can also force direct tools on gpt-5.5.
 
 ## Verified by the probe
 

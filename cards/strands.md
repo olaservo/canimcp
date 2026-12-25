@@ -77,7 +77,7 @@ Open source agent SDK from AWS with a Python binding (strands-agents) and a Type
 | &nbsp;&nbsp;↳ callCancellation | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ traceContextPropagation | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ mcpRouterTool | ◇ opt-in | read | `2026-07-28` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ◐ partial | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -96,6 +96,17 @@ When a server's newest revision is `2025-11-25`, Strands Agents negotiates it an
 
 - **tools.listChanged** — On by default for an MCPClient given to an Agent, from python/v1.71.0. The server pushes the notification without a subscription, so an on_tools_changed callback set after start() also works. This is the path after a failed discover probe, and the only path on an mcp 1.x install.
 - **extensions.io.modelcontextprotocol/tasks** — On mcp 2.x a 2025-11-25 server's tasks capability is not used: support is read from capabilities.extensions only, and the lifecycle methods raise unless the connection negotiated 2026-07-28. On an mcp 1.x install the legacy flow runs through session.experimental, for tools whose taskSupport is optional or required: call_tool_as_task, poll_task, then get_task_result. TypeScript runs the legacy flow on the 2.x SDK with raw tools/call, tasks/get and tasks/result requests. The extension itself is not declared on this revision: its result claim is active at 2026-07-28 only, so the SDK leaves it out of the initialize capabilities.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | tool names, names and descriptions |
+| Starts | from a number of tools |
+| Search run by | model provider, client, no search |
+| Found tool called | as an ordinary tool |
 
 ## What the table flattens
 
@@ -141,7 +152,7 @@ When a server's newest revision is `2025-11-25`, Strands Agents negotiates it an
 - **bonusFeatures.callCancellation** — The agent's cancel signal is passed to every MCP tool call. Setting it cancels the in-flight request and returns an error result marked cancelled. On mcp 1.x Strands sends notifications/cancelled itself with the request id it captured. On 2.x the SDK dispatcher sends it. For a task-backed call it sends tasks/cancel.
 - **bonusFeatures.traceContextPropagation** — The active OpenTelemetry context is injected into params._meta of every tools/call, merged over the client-level or per-call meta. A comment there says the mcp 2.x dispatcher then overwrites traceparent with its own span. TypeScript differs: when a span is active it adds a _meta key inside the tool's arguments object, unless disableMcpInstrumentation is set.
 - **bonusFeatures.mcpRouterTool** — An opt-in vended tool, make_mcp_router, lets the model connect to servers on a developer-set allowlist at run time and list and call their tools, up to 10 connections per agent. It builds each connection with MCPClient.load_servers. Both bindings have it.
-- **bonusFeatures.deferredToolLoading** — TypeScript binding only, and opt-in there. The context manager's deferredToolLoading preset, in typescript/v1.28.0 and v1.29.0, defers tools' input schemas once a model call has 20 tools, until the model loads them. Most models get each deferred tool as its name and description. The SDK's own tools and tools without parameters are sent in full. The count covers every tool in the call, so MCP tools are deferred with the rest. From typescript/v1.30.0 the preset searches with the provider's tool search where the model has one and with a search_tools tool for models that take stubs. Models marked deferredToolLoading unsupported get every tool spec. No equivalent was found in the Python binding.
+- **bonusFeatures.deferredToolLoading** — In the TypeScript and Rust bindings, and opt-in in both. The context manager's deferredToolLoading preset, in typescript/v1.28.0 and v1.29.0 and in rust/v0.1.0, defers tools' input schemas once a model call has 20 tools, until the model loads them. Most models get each deferred tool as its name and description. The SDK's own tools and tools without parameters are sent in full. The count covers every tool in the call, so MCP tools are deferred with the rest. From typescript/v1.30.0 the preset searches with the provider's tool search where the model has one and with a search_tools tool for models that take stubs. Models marked deferredToolLoading unsupported get every tool spec. The Python binding has no such preset. Its opt-in mcp_router tool, recorded under mcpRouterTool, also keeps MCP tools out of the tool list.
 
 ## Verified by the probe
 

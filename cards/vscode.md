@@ -73,10 +73,22 @@ Microsoft's editor. Its MCP client is hand-written in the workbench, with no MCP
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2025-11-25` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ traceContextInMeta | ● full | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | tool names |
+| Starts | always |
+| Search run by | client |
+| Found tool called | as an ordinary tool |
 
 ## What the table flattens
 
@@ -116,6 +128,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/skills** — On by default in Copilot harness sessions, the default harness. chat.agentHost.mcpSkills.enabled defaults to true from VS Code 1.147 (a preview in 1.146), and the agent host passes it to the Copilot runtime it launches as the MCP_SKILLS experiment flag. The runtime calls the server; VS Code applies the skills it reports to the session and caches them. The first time a server provides skills, the user is asked to allow them, and the decision is kept per server identity in mcpSkillsServerApprovals. Server skills appear under "Skills from <server>" on the Skills tab of the Agent Customizations editor. Local harness sessions, which are deprecated with removal planned for February 2027 and use VS Code's own MCP client, do not load skills: that client declares only io.modelcontextprotocol/ui and sends no skills/* requests. The Copilot runtime's own MCP code is not in this repository, so what it sends on the wire is not recorded here.
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. The initialize capabilities list only io.modelcontextprotocol/ui under extensions, the client sends no events/list, events/poll, events/stream or events/subscribe, and the server notification switch has no notifications/events/* case.
 - **bonusFeatures.traceContextInMeta** — tools/call _meta carries traceparent and tracestate (SEP-414) when a trace is active, plus vscode.conversationId and vscode.requestId.
+- **bonusFeatures.deferredToolLoading** — In Copilot Chat's agent, on Copilot's Claude models from 4.5, gpt-5.4, gpt-5.5 and the GPT-5.6 and GPT-6 families. Every tool outside a fixed core set is deferred, MCP tools included. The prompt lists the deferred tool names, and the model calls tool_search, which ranks tools by embedding similarity and returns 5 by default. Claude requests carry the deferred schemas marked defer_loading, and OpenAI requests leave them out. VS Code runs the search and returns the matches in each API's own format. It is off in subagents, for users not signed in to Copilot, when tool_search is turned off in the tool picker, and for models from other providers (bring your own key). There every tool is sent.
 
 ## Observed in traffic
 

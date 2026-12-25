@@ -42,16 +42,29 @@ Anthropic's coding agent for the terminal and IDEs. Closed source, so nothing he
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ◐ partial | observed, declared | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | ◐ partial | declared |  |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/events | · untested |  |  |
-| Beyond the spec | — not recorded | | |
+| **Beyond the spec** |  |  |  |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | verified, declared | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
 
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | tool names |
+| Starts | always, past a size |
+| Search run by | client |
+| Found tool called | as an ordinary tool |
+
 ## What the table flattens
 
 - **tools** — Hugging Face traffic includes tool calls from this client.
 - **elicitation** — The tiers disagree. Apify's record has no elicitation key at 2025-06-18. Hugging Face traffic declares elicitation, with no revision recorded, and URL elicitation at 2026-07-28. Neither tier exercised it, and the source cannot be read.
+- **bonusFeatures.deferredToolLoading** — On by default for Claude Opus 4, Sonnet 4, Haiku 4.5 and later (4.5 and later on Google Cloud's Agent Platform). It is off on Microsoft Foundry deployments hosted on Azure and with CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS. The model gets every MCP tool's name in a system message and loads schemas with the ToolSearch tool. ENABLE_TOOL_SEARCH=false loads every tool up front, and auto or auto:N defers only once the definitions reach 10% or N% of the context window. alwaysLoad keeps a server's or a tool's schemas loaded. When 2.1.358 loads the tools up front under auto, the system message still says to fetch them with ToolSearch, which is not offered.
 - **extensions.io.modelcontextprotocol/ui** — Not declared in traffic: the HF telemetry (claude-code) sees io.modelcontextprotocol/ui in at most half of this client's 2026-07-28 tool calls.
 - **extensions.io.modelcontextprotocol/tasks** — Depends on the plan. Anthropic's announcement of 2026-11-24 says Tasks is generally available in Claude and Claude Code on Pro, Max and Ultra plans and is rolling out to Team and Enterprise organizations. It names no setting. The MCP docs extension matrix has a check for Claude Code under Tasks. The HF telemetry (claude-code) sees the tasks extension declared in at most half of this client's 2026-07-28 tool calls, and the report does not give the share. No source to read, and no probe has run it.
 - **extensions.io.modelcontextprotocol/skills** — Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude Code under Skills. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.

@@ -68,6 +68,7 @@ Open-source terminal coding agent, TypeScript on the official MCP TypeScript SDK
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ sessionRecovery | ● full | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read, verified | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -89,6 +90,17 @@ When a server's newest revision is `2025-11-25`, opencode negotiates it and thes
 - **elicitation** — The server sends elicitation/create as its own request.
 - **elicitation.url** — notifications/elicitation/complete settles the form, matched by elicitationId.
 - **tools.listChanged** — The server sends the notification unprompted. The SDK registers the handler only when the server declared tools.listChanged.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers |
+| Starts | always |
+| Search run by | client |
+| Found tool called | from a script |
 
 ## What the table flattens
 
@@ -118,6 +130,7 @@ When a server's newest revision is `2025-11-25`, opencode negotiates it and thes
 - **icons** — No icon handling. The tool type opencode keeps from tools/list drops icons.
 - **bonusFeatures.modelInitiatedResourceRead** — Two tools, list_mcp_resources and read_mcp_resource, registered in the opencode namespace, so the effective names are opencode_list_mcp_resources and opencode_read_mcp_resource. The list tool returns resources and templates together, for one server or all. Each call is permission-gated. Image and PDF blobs are passed to the model as files. The list tool leaves out resources and templates whose URI starts with ui:// (#69443, in the v2.5.0 release commit; the changelog lists it under v2.5.1). Since v2.6.0 read_mcp_resource returns text parts alongside image and PDF parts (#69561) and refuses a skill://<id>/<file> address of an MCP-served skill, pointing the model at the read tool (#69577). read_mcp_resource removes _meta from each content part of its output.
 - **bonusFeatures.sessionRecovery** — A 404, a 400 with body "Bad Request: Server not initialized" or a 400 with "No valid session ID provided", on a connection that holds an Mcp-Session-Id, is mapped to SessionExpiredError, unless the 404 body is a JSON-RPC method-not-found error, which some servers send for a method they do not implement. opencode then reconnects. A request that got the expiry itself is run once more, tool calls included. Prompt gets, resource reads and listing, and skill reads that the reconnect cut off are sent again. A tool call the reconnect cut off is not resent: it fails with a ToolCallError that says it may already have run. A request whose response stream ended before its reply fails with ReplyLostError. This is opencode's own code; the SDK patch no longer contains it. At 7cde8329 the recovery was a patch to SDK 1.29.0, recorded here as patchedSdkSessionRecovery. It applies to the handshake era only: a 2026-07-28 connection carries no session id. The current behaviour shipped in v2.4.4 (#67852) and v2.4.5 (#67897, #68053, #68068).
+- **bonusFeatures.deferredToolLoading** — On by default through Code Mode, at any size. The model gets the execute tool and one catalog line per MCP server, with no tool names. A script calls search() to get tool paths and signatures, then calls the tools. With codemode: false on a server, its tools are declared in full.
 - **extensions.io.modelcontextprotocol/events** — Declared on every connection in both eras; the mcp_events flag is gone. Event methods are used only after negotiating 2026-07-28 with a server that advertises the extension. An automation can take an MCP event as its trigger, and the model gets opencode_list_mcp_events to find one. Both are registered unconditionally.
 - **extensions.io.modelcontextprotocol/events.push** — events/stream with a resumable cursor. Event types are validated per type, x-mcp-header values are sent as Mcp-Param-* headers, and a heartbeat watchdog fails the stream after three missed heartbeats. The event list is kept current over subscriptions/listen.
 - **extensions.io.modelcontextprotocol/events.poll** — Unsupported through v2.6.7: no events/poll call, an event type that does not offer push is rejected, and the list tool leaves such types out. On the default branch (#75813, c16e89ba4d) opencode sends events/poll for an event type that offers poll and not push. It waits the server's nextPollMs, at least 3 s, between polls, and polls again at once while the server reports hasMore and the last poll made progress.

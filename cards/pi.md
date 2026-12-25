@@ -71,7 +71,7 @@ TypeScript coding agent CLI from Earendil Works, formerly badlogic/pi-mono. Its 
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ codeModeToolExposure | ● full | read | `2025-11-25` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read, verified | `2025-11-25` |
 | &nbsp;&nbsp;↳ protocolEraForcing | ◐ partial | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ standardRequestHeaders | ● full | read | `2026-07-28` |
 | &nbsp;&nbsp;↳ projectConfigTrustGate | ● full | read | `2025-11-25` |
@@ -100,6 +100,17 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 - **tools.listChanged** — A listener added after connect calls tools/list again. New tools are registered. Tools the server dropped are re-registered as hidden, because pi cannot unregister a tool. The listener is added whether or not the server declared tools.listChanged.
 - **bonusFeatures.sessionRecovery** — A 404 on a request that carried a session id raises McpSessionExpiredError. The connection opens a new session and retries the request once, tool calls included, on the reasoning that the server did not run it. Listing and reading resources are also retried once after a 408, 429 or 5xx other than 501; tool calls are not.
 - **bonusFeatures.standardRequestHeaders** — After initialize the transport sends MCP-Protocol-Version and Mcp-Session-Id, and no Mcp-Method, Mcp-Name or Mcp-Param-* header.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers |
+| Starts | always |
+| Search run by | client |
+| Found tool called | from a script, as an ordinary tool |
 
 ## What the table flattens
 
@@ -140,7 +151,7 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. No events/* request is sent and no notifications/events/* listener is registered.
 - **bonusFeatures.modelInitiatedResourceRead** — The same three tool names as Codex and opencode, on purpose: the source says models trained on those tools use them unchanged. The tools take the widest exposure among the servers with resources, so on a default install a codemode script calls them and the model has no declaration for them. A resource_link block in a tool result names read_mcp_resource and the server.
 - **bonusFeatures.codeModeToolExposure** — The default exposure. An MCP tool is callable as tools.mcp__<server>__<tool>() from JavaScript the model writes for the codemode tool. Scripts find tools with searchTools(), describeTool(), describeNamespace() and ALL_TOOLS, and since 1.9.0 with api(). Since 1.9.0 a script that writes a tool name in another case or punctuation calls the one tool the name matches. The codemode tool is activated when an enabled server has codemode tools, unless autoEnableCodemode is false. Other exposures are deferred, direct and hidden, set per server or per tool. Since 1.9.0 a direct tool whose input schema has a parameter name providers reject is not declared to the model and is callable from scripts only. Since 1.10.0 a script may call a tool of a server that is still connecting, and the call waits up to 60 s for it. Since 1.11.0, while the codemode tool is active, the model's direct call of a tool that only scripts reach fails with a message that says to call it from a codemode script.
-- **bonusFeatures.deferredToolLoading** — Opt-in with exposure deferred on a server or a tool. The tools are not declared until the tool_search tool, a BM25 ranker over tool and namespace text, loads matches for the next model call. Loaded tools are then called directly. Since 1.9.0 tool_search does not load a tool whose input schema has a parameter name providers reject. The default route is codemode, not this one.
+- **bonusFeatures.deferredToolLoading** — MCP tools stay out of the tool list by default. The default exposure, codemode, lets scripts look them up and call them. With exposure deferred on a server or a tool, the tools are not declared until the tool_search tool, a BM25 ranker over tool and namespace text, loads matches for the next model call. Loaded tools are then called directly. Since 1.9.0 tool_search does not load a tool whose input schema has a parameter name providers reject.
 - **bonusFeatures.protocolEraForcing** — protocol on a server entry takes 2026-07-28, which skips initialize and speaks only that revision, or auto, the default, which sends initialize first and turns to server/discover only when the server rejects it. Nothing restricts a connection to the handshake revisions.
 - **bonusFeatures.standardRequestHeaders** — On 2026-07-28 over HTTP: Mcp-Method on every request, Mcp-Name on a request that names a tool, prompt or resource, and Mcp-Param-* headers from a tool's x-mcp-header annotations, with a value sent in the =?base64?...?= form when it is not plain printable ASCII, has leading or trailing whitespace, or already looks like that form. A tool with an invalid annotation is left out of the list. A server that answers initialize with a handshake revision gets none of them. The initialize request itself never carries Mcp-Method, which is the one check the conformance http-standard-headers scenario fails.
 - **bonusFeatures.projectConfigTrustGate** — The project file .pi/mcp.json is read only after the project is trusted. A project entry without command, url or type may override enabled, exposure and toolExposure of a global server and nothing else. A project entry cannot use auth.provider.

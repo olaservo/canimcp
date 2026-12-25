@@ -68,7 +68,7 @@ Python agent CLI, desktop app and gateway from Nous Research. The second client 
 | &nbsp;&nbsp;↳ healthPing | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ toolDescriptionScrubbing | ◐ partial | read | `2025-11-25` |
-| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read, verified | `2025-11-25`, `2026-07-28` |
 | &nbsp;&nbsp;↳ resultSpillover | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ sessionRecovery | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ nonMcpEndpointDetection | ● full | read | `2025-11-25` |
@@ -79,6 +79,17 @@ Python agent CLI, desktop app and gateway from Nous Research. The second client 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers, tool names, names and descriptions |
+| Starts | always |
+| Search run by | client |
+| Found tool called | through a call tool |
 
 ## What the table flattens
 
@@ -110,7 +121,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **bonusFeatures.healthPing** — A server configured with a url is probed every 180 seconds by default, and keepalive_interval sets the cadence with a floor of 5 seconds. A stdio server is probed only when keepalive_interval is set. The probe is ping. A -32601 answer switches the session to tools/list as its probe when the server advertised tools. Since v1.0.1 a ping that fails another way is followed by one tools/list, unless the failure was a 401 or 403, an auth error or an expired session, and when that tools/list succeeds it stays the probe. A failed probe marks the connection suspect and starts a reconnect. The code does not check the protocol era, so ping is also sent on a 2026-07-28 session.
 - **bonusFeatures.modelInitiatedResourceRead** — The model can read a resource with no user in the loop, through the per-server read_resource tool, provided the server advertised resources.
 - **bonusFeatures.toolDescriptionScrubbing** — Ten regexes check every MCP tool description for prompt-injection patterns and log a warning; the text reaches the model unchanged. What is removed is Unicode tag characters and bidi embedding, override and isolate controls. The August entry called the regex pass scrubbing; it was warn-only then too.
-- **bonusFeatures.deferredToolLoading** — MCP tools are removed from the model-visible tool array by default and replaced with a tool_search, tool_describe and tool_call bridge, with a catalog listing embedded in the bridge's description under a token budget that degrades through five fixed forms rather than truncating. Core Hermes tools are deferred only when named in a curated list.
+- **bonusFeatures.deferredToolLoading** — MCP tools are removed from the model-visible tool array by default and replaced with a tool_search, tool_describe and tool_call bridge, with a catalog listing embedded in the bridge's description under a token budget that degrades through five fixed forms rather than truncating. tools.tool_search.enabled: off sends every schema. Core Hermes tools are deferred only when named in a curated list.
 - **bonusFeatures.resultSpillover** — An MCP result past 50,000 characters, configurable through tool_budget.mcp_result_size_chars and tighter than the 100,000 generic default, is written to a spillover file and replaced in context by a block naming its size, path and a read_file recovery line. A single result is hard-capped at 2,000,000 characters with a head and tail split around an omission notice.
 - **bonusFeatures.sessionRecovery** — Expired HTTP sessions are detected and the transport reconnected. The call is retried once only for tools annotated readOnlyHint: true on a trust: full server; any other tool gets the transport healed and an outcome_uncertain error instead of a replay. A connect-failure cooldown keeps a dead server from being retried in a tight loop, and a parked server first probes after 300 seconds, doubling after each failed revival up to 3600. A stdio server marked single_instance that fails its initial connect attempts parks with no timed probe until an explicit reconnect. Since v1.0.0 a url server that answers with the TypeScript SDK's session-gate error, code -32000 with the message "Bad Request: No valid session ID provided" or "Bad Request: Server not initialized", is reconnected the same way.
 - **bonusFeatures.nonMcpEndpointDetection** — A URL that answers HEAD or GET with a content type outside the MCP media types is POSTed a hand-written minimal initialize frame at 2025-03-26, naming itself hermes-probe, before Hermes raises NonMcpEndpointError. The check is skipped for SSE, OAuth servers and any server that has connected before.

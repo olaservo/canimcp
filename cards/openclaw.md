@@ -53,7 +53,8 @@ Multi-channel AI gateway that runs agents across chat surfaces and remote nodes.
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | read | `2026-07-28` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | read | `2026-07-28` |
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ◇ opt-in | read | `2026-07-28` |
-| Beyond the spec | — not recorded | | |
+| **Beyond the spec** |  |  |  |
+| &nbsp;&nbsp;↳ deferredToolLoading | ● full | read, verified | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -72,6 +73,17 @@ When a server's newest revision is `2025-11-25`, OpenClaw negotiates it and thes
 - **elicitation** — A default install declares elicitation: { url: {} } on the agent bundle and routes every elicitation/create to a Gateway question for the one active tool call; a request with no single active tool call is rejected. Since v2026.12.9 a resources_read or prompts_get call counts as the active call, so a server can elicit during a resource read or a prompt get. Since v2026.12.15 the question is also sent as a reply on the channel that started the run, when that channel is deliverable. With mcp.apps.enabled, which defaults to false, the bundle declares form and url, adds the openai/elicitation extension, and the node host declares elicitation and forwards it to the Gateway. Without the flag the node host declares nothing.
 - **elicitation.form** — Declared only with mcp.apps.enabled.
 - **elicitation.url** — Declared by default on the agent bundle, and on the node host only with mcp.apps.enabled. Needs exactly one active tool call.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers, tool names, some schemas |
+| Starts | always, past a size |
+| Search run by | client |
+| Found tool called | through a call tool, from a script |
 
 ## What the table flattens
 
@@ -96,6 +108,7 @@ When a server's newest revision is `2025-11-25`, OpenClaw negotiates it and thes
 - **extensions.io.modelcontextprotocol/events.poll** — No events/poll call. The profile excludes polling.
 - **extensions.io.modelcontextprotocol/events.push** — No events/stream call and no notifications/events/* handler. The profile excludes push streams.
 - **extensions.io.modelcontextprotocol/events.webhook** — Turned on with the mcp-events plugin and callbackOrigin. events/subscribe sends delivery mode webhook with a per-binding callback URL under /plugins/mcp-events/callback/ and a per-binding signing secret, and the subscription is refreshed before refreshBefore. The callback verifies a Standard Webhooks HMAC signature, answers the verification challenge, validates the event against payloadSchema and stores it in a durable queue before returning 2xx. Control notifications other than verification, such as gap and terminated, are rejected with 400. Subscriptions are removed with events/unsubscribe.
+- **bonusFeatures.deferredToolLoading** — On by default in one of two forms on OpenClaw's own runner. Models marked compat.codeMode: "preferred", which covers most current ones in the bundled catalogs, get Code Mode, where the model sees the server names, and MCP tools are called from scripts and are not declared at any size. Other models get Tool Search. There a run's MCP tools are sent with full schemas when they total at most 8,192 bytes, and deferred when they total more. Tools of a server with instructions are deferred at any size unless pinned. Deferred tools are reached through tool_search, tool_describe and dispatch_action, with a directory of names and some input signatures, up to 4,096 bytes, in the system prompt. tools.toolSearch: false sends every schema. The Codex, Claude CLI and ACP runners use other paths.
 
 ## Verified by the probe
 

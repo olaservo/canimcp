@@ -64,10 +64,22 @@ Open-source coding agent for VS Code, JetBrains and the terminal. Now built on o
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ patchedSdkSessionRecovery | ● full | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, verified | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers, some schemas |
+| Starts | past a size |
+| Search run by | client |
+| Found tool called | from a script |
 
 ## What the table flattens
 
@@ -100,6 +112,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/events** — Not declared and not implemented. The client capabilities declare roots only, nothing sends events/list, events/poll, events/stream or events/subscribe, and the patched @modelcontextprotocol/sdk 1.32.1 has no events client.
 - **bonusFeatures.modelInitiatedResourceRead** — The same three tool names as opencode and Codex, each permission-gated. From v7.10.0 an organization permission policy can allow, ask or deny MCP tool and resource calls by tool name and server URL. A rule that names a server URL never matches a stdio server, which has no URL bound to it.
 - **bonusFeatures.patchedSdkSessionRecovery** — opencode's session-recovery patch carried forward onto SDK 1.32.1: a 404 on a request carrying a session id re-initializes and retries once. The patch also adds offline_access scope selection and keeps output validators across paginated tools/list pages.
+- **bonusFeatures.deferredToolLoading** — Off by default, where every MCP tool is declared. With Code Mode on (KILO_EXPERIMENTAL_CODE_MODE or experimental.code_mode), MCP tools are left out of the tool list. The execute tool's description lists every server with its tool count, and call signatures up to a token budget. A script finds the rest with tools.$codemode.search.
 
 ## Verified by the probe
 

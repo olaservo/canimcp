@@ -6,6 +6,7 @@
 import { evidenceUrl } from './data-sources.js';
 import { KIND_MEANING } from './kinds.js';
 import { DEFINITION_KINDS } from './capability-index.js';
+import { TOOL_LOADING_FIELDS, toolLoadingCells } from './tool-loading.js';
 
 const STATUS_MARK = { full: '●', partial: '◐', 'opt-in': '◇', unsupported: '○', untested: '·' };
 const TIER_LETTER = { read: 'R', verified: 'V', observed: 'O', declared: 'D' };
@@ -126,6 +127,15 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
       if (unsplit.length) L.push(`${unsplit.map((s) => subjectLink(s.subject)).join(', ')} ${unsplit.length === 1 ? 'has' : 'have'} one set of rows for every revision ${unsplit.length === 1 ? 'it speaks' : 'they speak'}, not yet split by revision.`, '');
       L.push(`The [matrix on ${code(rev)}](${matrixUrl(rev, views)}) shows every capability on that revision.`, '');
     }
+  }
+
+  const loading = recorded.map((s) => [s, toolLoadingCells(s.fields)]).filter(([, row]) => row);
+  if (loading.length) {
+    L.push('## How deferral works', '');
+    L.push('What each client does while deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog, and the notes above say which.', '');
+    L.push(`| Client | Status | ${TOOL_LOADING_FIELDS.map(([, label]) => label).join(' | ')} |`, `|---|---|${'---|'.repeat(TOOL_LOADING_FIELDS.length)}`);
+    for (const [s, row] of loading) L.push(`| ${subjectLink(s.subject)} | ${STATUS_MARK[s.status] ?? ''} ${s.status} | ${row.join(' | ')} |`);
+    L.push('');
   }
 
   const disagreeing = cells.filter((s) => s.disagreements.length);

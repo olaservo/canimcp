@@ -66,6 +66,7 @@ Open-source agent that is part of the Agentic AI Foundation at the Linux Foundat
 | &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | read ⇧ | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ modelInitiatedResourceRead | ◐ partial | read | `2026-07-28` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, verified | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
@@ -81,6 +82,17 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 | &nbsp;&nbsp;↳ listChanged | ● full | verified | `2025-11-25` |
 
 - **tools.listChanged** — In the default 1.62.0 CLI on stdio, a tools/list_changed notification triggered a second tools/list. The next model request offered the new tool. Only tool addition was exercised.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | tool names |
+| Starts | always |
+| Search run by | no search |
+| Found tool called | as an ordinary tool |
 
 ## What the table flattens
 
@@ -112,6 +124,7 @@ When a server's newest revision is `2025-11-25`, goose negotiates it and these r
 - **resources.listChanged** — Not handled; resources are listed afresh when asked.
 - **resources.subscribe** — Nothing sends resources/subscribe or handles notifications/resources/updated.
 - **bonusFeatures.modelInitiatedResourceRead** — Two tools, list_resources and read_resource, offered only when some extension has resources. The list is one page per extension in goose 1.64.0 and earlier, and every page on main, which is not yet in a release. The read returns text contents only.
+- **bonusFeatures.deferredToolLoading** — Off by default, where every MCP tool is declared. With GOOSE_TOOL_DEFERRAL=lookup, the system prompt lists the MCP tool names and the model calls enable_tools with exact names to load their schemas for its next response. There is no search. GOOSE_TOOL_DEFERRAL_ALWAYS_LOAD names tools to keep loaded. The setting has no effect while the code_execution extension is on. That extension also keeps MCP tools out of the tool list.
 
 ## Verified by the probe
 

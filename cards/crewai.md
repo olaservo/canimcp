@@ -78,10 +78,22 @@ Python framework for crews of role-playing agents and for flows. An agent takes 
 | &nbsp;&nbsp;↳ platformManagedServers | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ stdioEnvFilterHook | ● full | read | `2025-11-25` |
 | &nbsp;&nbsp;↳ lifecycleEvents | ● full | read | `2025-11-25` |
+| &nbsp;&nbsp;↳ deferredToolLoading | ◇ opt-in | read, declared | `2025-11-25` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
+
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | nothing, names and descriptions |
+| Starts | from a number of tools |
+| Search run by | model provider |
+| Found tool called | as an ordinary tool |
 
 ## What the table flattens
 
@@ -133,6 +145,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **bonusFeatures.platformManagedServers** — A bare slug in mcps, such as notion or notion#search, is looked up through the CrewAI+ API with a platform integration token and resolved to an HTTP or SSE config with headers. It needs crewai-tools installed for the token helper.
 - **bonusFeatures.stdioEnvFilterHook** — A module-level _env_filter_hook can rewrite the merged environment before a stdio server is spawned. It is None by default and is meant for an enterprise policy layer.
 - **bonusFeatures.lifecycleEvents** — MCPClient emits connection started, completed and failed events and tool execution started, completed and failed events on crewAI's event bus, with the server name, transport type and, for a refused connection, the HTTP status.
+- **bonusFeatures.deferredToolLoading** — Set tool_search on an Anthropic or OpenAI LLM. crewAI then marks function tools for deferred loading and adds the provider's own search tool. MCP tools reach the LLM as ordinary function tools, so they are deferred with the rest. crewAI still sends every schema to the provider, which keeps it out of the model's context until found. On OpenAI the model still sees each deferred tool's name and description. It needs at least two tools, unless one is marked defer_loading itself on OpenAI, and on OpenAI it works only through the Responses API.
 
 ## Verified by the probe
 

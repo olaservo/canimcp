@@ -94,6 +94,17 @@ When a server's newest revision is `2025-11-25`, eve negotiates it and these row
 
 - **transports.streamableHttp** — Reached when server/discover is answered with a JSON-RPC error other than -32020 and -32021 or with an HTTP error status other than 401, or when the connection sets protocolVersionDiscovery: false. A -32022 qualifies only when it lists a handshake version the client supports. initialize proposes 2025-11-25, or the newest handshake version a -32022 error listed, and any of the five supported revisions is accepted in the reply. The session id is kept, one GET stream is opened, and close sends a DELETE with a 5 second deadline. Since eve 1.10.0 (#7072) clients are pooled per connection, agent, definitions revision, session and auth, with no turn in the key, so on a warm process the turns of one session share an MCP session. 60 idle seconds, a transport failure or an expired session (a 404 on a request with a session id) starts a new one.
 
+## How tool deferral works
+
+While deferral is on. More than one value means it changes with the model, a setting, the product or the size of the catalog.
+
+| | |
+|---|---|
+| Model sees first | servers |
+| Starts | always |
+| Search run by | client |
+| Found tool called | through a call tool |
+
 ## What the table flattens
 
 - **speaksMcpVia** — The AI SDK's MCP client, used directly through createMCPClient and wrapped by McpConnectionClient. It is not a reference SDK and carries its own protocol constants. eve bundles it at build time and patches three snippets.
