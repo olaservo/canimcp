@@ -2589,6 +2589,555 @@
         }
       ]
     },
+    "tools": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "7.10.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/kilocode@7.10.0/code-mode/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; tool definitions has 23 names, 23 descriptions, 23 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "agent_manager_models",
+                  "apply_patch",
+                  "background_process",
+                  "bash",
+                  "board_post",
+                  "board_read",
+                  "cancel_wakeup",
+                  "cron_create",
+                  "cron_delete",
+                  "cron_list",
+                  "execute",
+                  "glob",
+                  "goal",
+                  "goal_report",
+                  "grep",
+                  "kilo_local_recall",
+                  "link_pr",
+                  "read",
+                  "schedule_wakeup",
+                  "skill",
+                  "task",
+                  "todowrite",
+                  "webfetch",
+                  "write"
+                ],
+                "bodyChars": 76170,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 23,
+                    "descriptions": 23,
+                    "schemas": 23
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "agent_manager_models",
+                  "apply_patch",
+                  "background_process",
+                  "bash",
+                  "board_post",
+                  "board_read",
+                  "cancel_wakeup",
+                  "cron_create",
+                  "cron_delete",
+                  "cron_list",
+                  "execute",
+                  "glob",
+                  "goal",
+                  "goal_report",
+                  "grep",
+                  "kilo_local_recall",
+                  "link_pr",
+                  "read",
+                  "schedule_wakeup",
+                  "skill",
+                  "task",
+                  "todowrite",
+                  "webfetch",
+                  "write"
+                ],
+                "bodyChars": 76822,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 23,
+                    "descriptions": 23,
+                    "schemas": 23
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 27581,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "7.10.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/kilocode@7.10.0/default/both-stdio/tools.discovery.large",
+          "note": "request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 100,
+                "otherTools": [
+                  "agent_manager_models",
+                  "apply_patch",
+                  "background_process",
+                  "bash",
+                  "board_post",
+                  "board_read",
+                  "cancel_wakeup",
+                  "cron_create",
+                  "cron_delete",
+                  "cron_list",
+                  "glob",
+                  "goal",
+                  "goal_report",
+                  "grep",
+                  "kilo_local_recall",
+                  "link_pr",
+                  "probe_probe_summary_and_data",
+                  "read",
+                  "schedule_wakeup",
+                  "skill",
+                  "task",
+                  "todowrite",
+                  "webfetch",
+                  "write"
+                ],
+                "bodyChars": 118024,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 100,
+                "otherTools": [
+                  "agent_manager_models",
+                  "apply_patch",
+                  "background_process",
+                  "bash",
+                  "board_post",
+                  "board_read",
+                  "cancel_wakeup",
+                  "cron_create",
+                  "cron_delete",
+                  "cron_list",
+                  "glob",
+                  "goal",
+                  "goal_report",
+                  "grep",
+                  "kilo_local_recall",
+                  "link_pr",
+                  "probe_probe_summary_and_data",
+                  "read",
+                  "schedule_wakeup",
+                  "skill",
+                  "task",
+                  "todowrite",
+                  "webfetch",
+                  "write"
+                ],
+                "bodyChars": 118295,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 33911,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "7.10.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/kilocode@7.10.0/code-mode/both-stdio/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "agent_manager_models",
+                  "apply_patch",
+                  "background_process",
+                  "bash",
+                  "board_post",
+                  "board_read",
+                  "cancel_wakeup",
+                  "cron_create",
+                  "cron_delete",
+                  "cron_list",
+                  "execute",
+                  "glob",
+                  "goal",
+                  "goal_report",
+                  "grep",
+                  "kilo_local_recall",
+                  "link_pr",
+                  "read",
+                  "schedule_wakeup",
+                  "skill",
+                  "task",
+                  "todowrite",
+                  "webfetch",
+                  "write"
+                ],
+                "bodyChars": 70810,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "agent_manager_models",
+                  "apply_patch",
+                  "background_process",
+                  "bash",
+                  "board_post",
+                  "board_read",
+                  "cancel_wakeup",
+                  "cron_create",
+                  "cron_delete",
+                  "cron_list",
+                  "execute",
+                  "glob",
+                  "goal",
+                  "goal_report",
+                  "grep",
+                  "kilo_local_recall",
+                  "link_pr",
+                  "read",
+                  "schedule_wakeup",
+                  "skill",
+                  "task",
+                  "todowrite",
+                  "webfetch",
+                  "write"
+                ],
+                "bodyChars": 71462,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 25948,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "7.10.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/kilocode@7.10.0/default/both-stdio/tools.discovery.small",
+          "note": "request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 8,
+                "otherTools": [
+                  "agent_manager_models",
+                  "apply_patch",
+                  "background_process",
+                  "bash",
+                  "board_post",
+                  "board_read",
+                  "cancel_wakeup",
+                  "cron_create",
+                  "cron_delete",
+                  "cron_list",
+                  "glob",
+                  "goal",
+                  "goal_report",
+                  "grep",
+                  "kilo_local_recall",
+                  "link_pr",
+                  "probe_probe_summary_and_data",
+                  "read",
+                  "schedule_wakeup",
+                  "skill",
+                  "task",
+                  "todowrite",
+                  "webfetch",
+                  "write"
+                ],
+                "bodyChars": 69816,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "otherTools": [
+                  "agent_manager_models",
+                  "apply_patch",
+                  "background_process",
+                  "bash",
+                  "board_post",
+                  "board_read",
+                  "cancel_wakeup",
+                  "cron_create",
+                  "cron_delete",
+                  "cron_list",
+                  "glob",
+                  "goal",
+                  "goal_report",
+                  "grep",
+                  "kilo_local_recall",
+                  "link_pr",
+                  "probe_probe_summary_and_data",
+                  "read",
+                  "schedule_wakeup",
+                  "skill",
+                  "task",
+                  "todowrite",
+                  "webfetch",
+                  "write"
+                ],
+                "bodyChars": 70087,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 27315,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "7.10.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/kilocode@7.10.0.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs kilocode (profile config default; npm @kilocode/cli 7.10.0), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 13849,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "7.10.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/kilocode@7.10.0.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs kilocode (profile config default; npm @kilocode/cli 7.10.0), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 13672,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-22",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "7.10.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/kilocode@7.10.0.json",
+          "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs kilocode (profile config default; npm @kilocode/cli 7.10.0), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
+            "platform": "linux node v24.24.0",
+            "transport": "http",
+            "cliExit": 1,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 13205,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "FAILURE"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "apps.visibility": {
       "evidence": [
         {
@@ -8323,111 +8872,6 @@
               {
                 "id": "client-sse-last-event-id",
                 "status": "SUCCESS"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "tools": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "7.10.0",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/kilocode@7.10.0.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs kilocode (profile config default; npm @kilocode/cli 7.10.0), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 13849,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "7.10.0",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/kilocode@7.10.0.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs kilocode (profile config default; npm @kilocode/cli 7.10.0), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 13672,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-22",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "7.10.0",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/kilocode@7.10.0.json",
-          "note": "conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs kilocode (profile config default; npm @kilocode/cli 7.10.0), mock model bridge/call-every-tool.mjs; no-auth scenarios; Docker image probe/docker (compose service releases)",
-            "platform": "linux node v24.24.0",
-            "transport": "http",
-            "cliExit": 1,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 13205,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "FAILURE"
               }
             ]
           }

@@ -1,0 +1,102 @@
+{
+  "client": "goose",
+  "capability": "tools",
+  "scenario": "tools.discovery.small",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.small",
+    "clientVersion": "1.64.0",
+    "config": "tool-deferral",
+    "configKind": "setting",
+    "build": {
+      "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+      "channel": "release"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/goose@1.64.0/tool-deferral/both-stdio/tools.discovery.small",
+    "note": "request 1: 0 of 8 extra tools declared; no trace of the others | request 2: 0 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "small",
+      "extraTools": 8,
+      "listedChars": 4094,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [],
+          "bodyChars": 1992,
+          "places": []
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "enable_tools",
+            "load_skill"
+          ],
+          "bodyChars": 4042,
+          "places": [
+            {
+              "where": "system",
+              "names": 8,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 3,
+          "declared": 0,
+          "otherTools": [
+            "enable_tools",
+            "load_skill",
+            "probe__probe_summary_and_data"
+          ],
+          "bodyChars": 4612,
+          "places": [
+            {
+              "where": "system",
+              "names": 8,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 4,
+          "declared": 0,
+          "otherTools": [
+            "enable_tools",
+            "load_skill",
+            "probe__probe_summary_and_data"
+          ],
+          "bodyChars": 5169,
+          "places": [
+            {
+              "where": "system",
+              "names": 8,
+              "descriptions": 0,
+              "schemas": 0
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 2410,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

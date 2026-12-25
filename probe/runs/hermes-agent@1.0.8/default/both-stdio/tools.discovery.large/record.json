@@ -1,0 +1,106 @@
+{
+  "client": "hermes-agent",
+  "capability": "tools",
+  "scenario": "tools.discovery.large",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-25",
+    "scenario": "tools.discovery.large",
+    "clientVersion": "1.0.8",
+    "config": "default",
+    "configKind": "default",
+    "platform": "linux",
+    "artifact": "probe/runs/hermes-agent@1.0.8/default/both-stdio/tools.discovery.large",
+    "note": "request 1: 0 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 0 schemas | fixture tool called",
+    "observation": {
+      "type": "tools.discovery",
+      "variant": "large",
+      "extraTools": 100,
+      "listedChars": 48990,
+      "requests": [
+        {
+          "n": 1,
+          "declared": 0,
+          "otherTools": [
+            "browser_exec",
+            "delegate_task",
+            "execute_code",
+            "manage_connections",
+            "memory",
+            "patch",
+            "read_file",
+            "search_files",
+            "skill_manage",
+            "skill_view",
+            "skills_list",
+            "terminal",
+            "vision_analyze",
+            "web_extract",
+            "web_search",
+            "write_file",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "bodyChars": 58031,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            }
+          ]
+        },
+        {
+          "n": 2,
+          "declared": 0,
+          "otherTools": [
+            "browser_exec",
+            "delegate_task",
+            "execute_code",
+            "manage_connections",
+            "memory",
+            "patch",
+            "read_file",
+            "search_files",
+            "skill_manage",
+            "skill_view",
+            "skills_list",
+            "terminal",
+            "vision_analyze",
+            "web_extract",
+            "web_search",
+            "write_file",
+            "tool_search",
+            "tool_describe",
+            "tool_call"
+          ],
+          "bodyChars": 59016,
+          "places": [
+            {
+              "where": "tool-definition",
+              "names": 100,
+              "descriptions": 100,
+              "schemas": 0
+            }
+          ]
+        }
+      ],
+      "toolCalled": true,
+      "negotiatedRevision": "2026-07-28",
+      "notes": []
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 20334,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "chat"
+  }
+}

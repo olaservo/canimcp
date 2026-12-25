@@ -78,6 +78,8 @@ export function classifyDiscovery(runDir: string, variant: DiscoveryVariant): Di
   for (const line of readJsonl(`${runDir}/model.jsonl`)) {
     if (line.kind !== 'request' || !line.body) continue;
     const body = line.body as Json;
+    // Hermes asks a local endpoint about its models first. Only model turns count.
+    if (!body.messages && !body.input && !body.contents) continue;
     const offered = ((line.offeredTools as Array<string | { name: string }> | undefined) ?? []).map((t) => (typeof t === 'string' ? t : t.name));
     const found = new Map<Placement, Record<ToolPart, Set<string>>>();
     for (const { path, text } of texts(body, [])) {

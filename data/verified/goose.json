@@ -2139,6 +2139,764 @@
         }
       ]
     },
+    "tools": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.64.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/code-mode/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 3: 0 of 100 extra tools declared; a tool result has 100 names, 100 descriptions, 0 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [],
+                "bodyChars": 1992,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "execute_javascript",
+                  "get_function_details",
+                  "list_functions",
+                  "load_skill"
+                ],
+                "bodyChars": 6073,
+                "places": []
+              },
+              {
+                "n": 3,
+                "declared": 0,
+                "otherTools": [
+                  "execute_javascript",
+                  "get_function_details",
+                  "list_functions",
+                  "load_skill"
+                ],
+                "bodyChars": 26215,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 0
+                  }
+                ]
+              },
+              {
+                "n": 4,
+                "declared": 0,
+                "otherTools": [
+                  "execute_javascript",
+                  "get_function_details",
+                  "list_functions",
+                  "load_skill"
+                ],
+                "bodyChars": 27547,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 0
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1927,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.64.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/default/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [],
+                "bodyChars": 1992,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 100,
+                "otherTools": [
+                  "load_skill",
+                  "probe__probe_summary_and_data"
+                ],
+                "bodyChars": 57511,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "declared": 100,
+                "otherTools": [
+                  "load_skill",
+                  "probe__probe_summary_and_data"
+                ],
+                "bodyChars": 57767,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 100,
+                    "descriptions": 100,
+                    "schemas": 100
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2307,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.64.0",
+          "config": "tool-deferral",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/tool-deferral/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 0 of 100 extra tools declared; the system prompt has 100 names, 0 descriptions, 0 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [],
+                "bodyChars": 1992,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "enable_tools",
+                  "load_skill"
+                ],
+                "bodyChars": 6158,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 100,
+                    "descriptions": 0,
+                    "schemas": 0
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "declared": 0,
+                "otherTools": [
+                  "enable_tools",
+                  "load_skill",
+                  "probe__probe_summary_and_data"
+                ],
+                "bodyChars": 6728,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 100,
+                    "descriptions": 0,
+                    "schemas": 0
+                  }
+                ]
+              },
+              {
+                "n": 4,
+                "declared": 0,
+                "otherTools": [
+                  "enable_tools",
+                  "load_skill",
+                  "probe__probe_summary_and_data"
+                ],
+                "bodyChars": 7285,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 100,
+                    "descriptions": 0,
+                    "schemas": 0
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2725,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.64.0",
+          "config": "code-mode",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/code-mode/both-stdio/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; no trace of the others | request 3: 0 of 8 extra tools declared; a tool result has 8 names, 8 descriptions, 0 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [],
+                "bodyChars": 1992,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "execute_javascript",
+                  "get_function_details",
+                  "list_functions",
+                  "load_skill"
+                ],
+                "bodyChars": 6073,
+                "places": []
+              },
+              {
+                "n": 3,
+                "declared": 0,
+                "otherTools": [
+                  "execute_javascript",
+                  "get_function_details",
+                  "list_functions",
+                  "load_skill"
+                ],
+                "bodyChars": 7999,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 0
+                  }
+                ]
+              },
+              {
+                "n": 4,
+                "declared": 0,
+                "otherTools": [
+                  "execute_javascript",
+                  "get_function_details",
+                  "list_functions",
+                  "load_skill"
+                ],
+                "bodyChars": 9331,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 0
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2249,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.64.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/default/both-stdio/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; no trace of the others | request 2: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [],
+                "bodyChars": 1992,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 8,
+                "otherTools": [
+                  "load_skill",
+                  "probe__probe_summary_and_data"
+                ],
+                "bodyChars": 7831,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "declared": 8,
+                "otherTools": [
+                  "load_skill",
+                  "probe__probe_summary_and_data"
+                ],
+                "bodyChars": 8087,
+                "places": [
+                  {
+                    "where": "tool-definition",
+                    "names": 8,
+                    "descriptions": 8,
+                    "schemas": 8
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2515,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2026-07-28",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.64.0",
+          "config": "tool-deferral",
+          "configKind": "setting",
+          "build": {
+            "commit": "360f14ee4502bc815f57a632632dd516c983e816",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/runs/goose@1.64.0/tool-deferral/both-stdio/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; no trace of the others | request 2: 0 of 8 extra tools declared; the system prompt has 8 names, 0 descriptions, 0 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [],
+                "bodyChars": 1992,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "enable_tools",
+                  "load_skill"
+                ],
+                "bodyChars": 4042,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 8,
+                    "descriptions": 0,
+                    "schemas": 0
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "declared": 0,
+                "otherTools": [
+                  "enable_tools",
+                  "load_skill",
+                  "probe__probe_summary_and_data"
+                ],
+                "bodyChars": 4612,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 8,
+                    "descriptions": 0,
+                    "schemas": 0
+                  }
+                ]
+              },
+              {
+                "n": 4,
+                "declared": 0,
+                "otherTools": [
+                  "enable_tools",
+                  "load_skill",
+                  "probe__probe_summary_and_data"
+                ],
+                "bodyChars": 5169,
+                "places": [
+                  {
+                    "where": "system",
+                    "names": 8,
+                    "descriptions": 0,
+                    "schemas": 0
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2026-07-28",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2410,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.61.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/goose.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs goose (built from source at d1438fd), mock model bridge/call-every-tool.mjs, MCP tools matched by ^localhost_<port>; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.22.3",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4484,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.61.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/goose.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs goose (built from source at d1438fd), mock model bridge/call-every-tool.mjs, MCP tools matched by ^localhost_<port>; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.22.3",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4410,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-11-27",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.61.0",
+          "config": "default",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/goose.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs goose (built from source at d1438fd), mock model bridge/call-every-tool.mjs, MCP tools matched by ^localhost_<port>; no-auth scenarios; Docker image probe/docker (compose service conformance)",
+            "platform": "linux node v24.22.3",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 4192,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-10",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.62.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/goose@1.62.0.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs goose; no-auth scenarios; Goose v1.62.0 official Linux x86_64 release in Docker",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1069,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-10",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.62.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/goose@1.62.0.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs goose; no-auth scenarios; Goose v1.62.0 official Linux x86_64 release in Docker",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1103,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-10",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.62.0",
+          "config": "default",
+          "configKind": "default",
+          "build": {
+            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
+            "channel": "release"
+          },
+          "platform": "linux",
+          "artifact": "probe/conformance/summary/goose@1.62.0.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs goose; no-auth scenarios; Goose v1.62.0 official Linux x86_64 release in Docker",
+            "platform": "linux node v24.23.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 1069,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "apps.visibility": {
       "evidence": [
         {
@@ -14928,226 +15686,6 @@
                 "id": "client-sse-graceful-reconnect",
                 "status": "FAILURE",
                 "errorMessage": "Client did not attempt GET reconnection after stream closure. Client should treat graceful stream close as reconnectable."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "tools": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.61.0",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/goose.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs goose (built from source at d1438fd), mock model bridge/call-every-tool.mjs, MCP tools matched by ^localhost_<port>; no-auth scenarios; Docker image probe/docker (compose service conformance)",
-            "platform": "linux node v24.22.3",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 4484,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.61.0",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/goose.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs goose (built from source at d1438fd), mock model bridge/call-every-tool.mjs, MCP tools matched by ^localhost_<port>; no-auth scenarios; Docker image probe/docker (compose service conformance)",
-            "platform": "linux node v24.22.3",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 4410,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-11-27",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.61.0",
-          "config": "default",
-          "configKind": "default",
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/goose.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs goose (built from source at d1438fd), mock model bridge/call-every-tool.mjs, MCP tools matched by ^localhost_<port>; no-auth scenarios; Docker image probe/docker (compose service conformance)",
-            "platform": "linux node v24.22.3",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 4192,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-10",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.62.0",
-          "config": "default",
-          "configKind": "default",
-          "build": {
-            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
-            "channel": "release"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/goose@1.62.0.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs goose; no-auth scenarios; Goose v1.62.0 official Linux x86_64 release in Docker",
-            "platform": "linux node v24.23.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 1069,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-10",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.62.0",
-          "config": "default",
-          "configKind": "default",
-          "build": {
-            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
-            "channel": "release"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/goose@1.62.0.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs goose; no-auth scenarios; Goose v1.62.0 official Linux x86_64 release in Docker",
-            "platform": "linux node v24.23.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 1103,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-10",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.62.0",
-          "config": "default",
-          "configKind": "default",
-          "build": {
-            "commit": "12226d47d49606fae384e3e212c68f08ef862454",
-            "channel": "release"
-          },
-          "platform": "linux",
-          "artifact": "probe/conformance/summary/goose@1.62.0.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs goose; no-auth scenarios; Goose v1.62.0 official Linux x86_64 release in Docker",
-            "platform": "linux node v24.23.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 1069,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
               }
             ]
           }

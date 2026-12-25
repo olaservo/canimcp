@@ -22,7 +22,7 @@ Open-source coding agent shipping as a VS Code extension and a CLI from one mono
 | Rows describe | `2025-11-25`, the newest revision it speaks |
 | Source last updated | 2026-12-01 |
 | Last read | 2026-12-06 |
-| Probed | `3.0.74` (see below) |
+| Probed | `3.0.74`, `3.0.77` (see below) |
 
 ## Capabilities
 
@@ -110,7 +110,7 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Verified by the probe
 
-48 records from the live probe (`probe/`), client version `3.0.74`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/cline.json`.
+50 records from the live probe (`probe/`), client versions `3.0.74`, `3.0.77`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/cline.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -140,6 +140,8 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 | [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2025-06-18` | 3.0.74 | Windows | conformance tools_call at 2025-06-18: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2025-11-25` | 3.0.74 | Windows | conformance tools_call at 2025-11-25: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/cline.json) | default | http | `2026-07-28` | 3.0.74 | Windows | conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers |
+| [tools.discovery.large](../probe/runs/cline@3.0.77/default/both-stdio/tools.discovery.large/record.json) | default | stdio | `2024-11-05` | 3.0.77 | Linux | request 1: 100 of 100 extra tools declared; tool definitions has 100 names, 100 descriptions, 100 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/cline@3.0.77/default/both-stdio/tools.discovery.small/record.json) | default | stdio | `2024-11-05` | 3.0.77 | Linux | request 1: 8 of 8 extra tools declared; tool definitions has 8 names, 8 descriptions, 8 schemas \| fixture tool called |
 | **tools.result._meta** | | | | | | |
 | [meta_only](../probe/runs/cline@3.0.74/default/both-http/tools.result.meta_only/record.json) | default | http | `2025-11-25` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta reached the model) |
 | [meta_only](../probe/runs/cline@3.0.74/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2024-11-05` | 3.0.74 | Windows | ⟨…⟩ envelope (content 1x, structuredContent 0x, _meta reached the model) |

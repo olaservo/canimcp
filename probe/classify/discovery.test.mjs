@@ -45,6 +45,12 @@ test('a listing inside another tool\'s description is in the tool definitions an
   assert.deepEqual(o.requests[0].places, [{ where: 'tool-definition', names: 8, descriptions: 0, schemas: 0 }]);
 });
 
+test('a request that is not a model turn is not counted', () => {
+  const o = run('small', [{}, { model: 'gpt-probe' }, { messages: [], tools: chat(extraTools('small')) }]);
+  assert.equal(o.requests.length, 1);
+  assert.equal(o.requests[0].declared, 8);
+});
+
 test('small is under 8,192 bytes of definitions and large is over', () => {
   assert.ok(JSON.stringify([...extraTools('small'), fixture]).length < 8192);
   assert.ok(JSON.stringify(extraTools('large')).length > 8192);

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # Linux image for clients the probe installs from a published release, with nothing compiled:
-# Codex, Kilo Code, OpenClaw and opencode from npm, fast-agent from PyPI, and Hermes Agent from its
+# Codex, pi, Cline, Kilo Code, OpenClaw and opencode from npm, goose from its GitHub release, fast-agent from PyPI, and Hermes Agent from its
 # release tag with its own lockfile. Build context is probe/ (compose service `releases`).
 # Each client is its own stage, so BuildKit installs them side by side.
 
@@ -17,6 +17,30 @@ ARG CODEX_VERSION=0.180.0
 WORKDIR /canimcp/probe/hosts/codex
 COPY hosts/codex/package.json hosts/codex/package-lock.json ./
 RUN npm ci && npm install --no-save "@openai/codex@$CODEX_VERSION"
+
+FROM ${NODE_IMAGE} AS pi
+ARG PI_VERSION=1.11.0
+WORKDIR /canimcp/probe/hosts/pi
+COPY hosts/pi/package.json hosts/pi/package-lock.json ./
+RUN npm ci && npm install --no-save "@earendil-works/pi-coding-agent@$PI_VERSION"
+
+FROM ${NODE_IMAGE} AS cline
+ARG CLINE_VERSION=3.0.77
+WORKDIR /canimcp/probe/hosts/cline
+COPY hosts/cline/package.json hosts/cline/package-lock.json ./
+RUN npm ci && npm install --no-save "cline@$CLINE_VERSION"
+
+# goose v1.64.0. The digest is the one GitHub lists for the asset.
+FROM ${NODE_IMAGE} AS goose
+ARG GOOSE_VERSION=1.64.0
+ARG GOOSE_COMMIT=360f14ee4502bc815f57a632632dd516c983e816
+ADD --checksum=sha256:a0a1f491f9adf74ed78ba81c0b75465aac3d7ff41dade4ff38c818336ad36b00 \
+    https://github.com/aaif-goose/goose/releases/download/v${GOOSE_VERSION}/goose-x86_64-unknown-linux-gnu.tar.gz /tmp/goose.tar.gz
+RUN mkdir -p /canimcp/probe/hosts/goose/bin \
+    && tar -xzf /tmp/goose.tar.gz -C /tmp \
+    && cp "$(find /tmp -name goose -type f | head -1)" /canimcp/probe/hosts/goose/bin/goose \
+    && chmod 755 /canimcp/probe/hosts/goose/bin/goose \
+    && printf '{"commit":"%s","channel":"release"}\n' "$GOOSE_COMMIT" > /canimcp/probe/hosts/goose/bin/build.json
 
 FROM ${NODE_IMAGE} AS openclaw
 WORKDIR /canimcp/probe/hosts/openclaw
@@ -47,8 +71,10 @@ ARG FAST_AGENT_VERSION=0.11.0
 RUN uv venv --python 3.14 /canimcp/probe/hosts/fast-agent/.venv \
     && uv pip install --python /canimcp/probe/hosts/fast-agent/.venv/bin/python "fast-agent-mcp==$FAST_AGENT_VERSION"
 
+# The four libraries are goose's.
 FROM ${NODE_IMAGE}
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates git \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates git libdbus-1-3 libgomp1 libssl3t64 libxcb1 \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /canimcp/probe
 RUN chown node:node /canimcp/probe
@@ -58,6 +84,9 @@ RUN npm ci
 COPY --chown=node conformance/package.json conformance/package-lock.json conformance/
 RUN cd conformance && npm ci
 COPY --chown=node --from=codex /canimcp/probe/hosts/codex hosts/codex
+COPY --chown=node --from=pi /canimcp/probe/hosts/pi hosts/pi
+COPY --chown=node --from=cline /canimcp/probe/hosts/cline hosts/cline
+COPY --chown=node --from=goose /canimcp/probe/hosts/goose hosts/goose
 COPY --chown=node --from=kilocode /canimcp/probe/hosts/kilocode hosts/kilocode
 COPY --chown=node --from=openclaw /canimcp/probe/hosts/openclaw hosts/openclaw
 COPY --chown=node --from=opencode /canimcp/probe/hosts/opencode hosts/opencode

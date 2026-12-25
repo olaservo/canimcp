@@ -4,6 +4,7 @@
   "registryId": "pi",
   "title": "pi",
   "versions": [
+    "1.11.0",
     "1.5.0",
     "1.8.0"
   ],
@@ -970,6 +971,464 @@
             "checks": [
               {
                 "id": "sep-2575-client-retry-supported-version",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "tools": {
+      "evidence": [
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.11.0",
+          "config": "codemode",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/pi@1.11.0/codemode/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; no trace of the others | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "codemode"
+                ],
+                "bodyChars": 7866,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "codemode"
+                ],
+                "bodyChars": 8583,
+                "places": []
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2468,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.large",
+          "clientVersion": "1.11.0",
+          "config": "deferred",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/pi@1.11.0/deferred/both-stdio/tools.discovery.large",
+          "note": "request 1: 0 of 100 extra tools declared; no trace of the others | request 2: 7 of 100 extra tools declared; a tool result has 7 names, 7 descriptions, 0 schemas; tool definitions has 7 names, 7 descriptions, 7 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "large",
+            "extraTools": 100,
+            "listedChars": 48990,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "tool_search"
+                ],
+                "bodyChars": 6523,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 7,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "tool_search",
+                  "mcp__probe__probe_summary_and_data"
+                ],
+                "bodyChars": 12075,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 7,
+                    "descriptions": 7,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 7,
+                    "descriptions": 7,
+                    "schemas": 7
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "declared": 7,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "tool_search",
+                  "mcp__probe__probe_summary_and_data"
+                ],
+                "bodyChars": 12352,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 7,
+                    "descriptions": 7,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 7,
+                    "descriptions": 7,
+                    "schemas": 7
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2762,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.11.0",
+          "config": "codemode",
+          "configKind": "default",
+          "platform": "linux",
+          "artifact": "probe/runs/pi@1.11.0/codemode/both-stdio/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; no trace of the others | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "codemode"
+                ],
+                "bodyChars": 7866,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 0,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "codemode"
+                ],
+                "bodyChars": 8583,
+                "places": []
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2675,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-25",
+          "scenario": "tools.discovery.small",
+          "clientVersion": "1.11.0",
+          "config": "deferred",
+          "configKind": "setting",
+          "platform": "linux",
+          "artifact": "probe/runs/pi@1.11.0/deferred/both-stdio/tools.discovery.small",
+          "note": "request 1: 0 of 8 extra tools declared; no trace of the others | request 2: 7 of 8 extra tools declared; a tool result has 7 names, 7 descriptions, 0 schemas; tool definitions has 7 names, 7 descriptions, 7 schemas | fixture tool called",
+          "observation": {
+            "type": "tools.discovery",
+            "variant": "small",
+            "extraTools": 8,
+            "listedChars": 4094,
+            "requests": [
+              {
+                "n": 1,
+                "declared": 0,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "tool_search"
+                ],
+                "bodyChars": 6523,
+                "places": []
+              },
+              {
+                "n": 2,
+                "declared": 7,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "tool_search",
+                  "mcp__probe__probe_summary_and_data"
+                ],
+                "bodyChars": 12075,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 7,
+                    "descriptions": 7,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 7,
+                    "descriptions": 7,
+                    "schemas": 7
+                  }
+                ]
+              },
+              {
+                "n": 3,
+                "declared": 7,
+                "otherTools": [
+                  "read",
+                  "bash",
+                  "edit",
+                  "write",
+                  "tool_search",
+                  "mcp__probe__probe_summary_and_data"
+                ],
+                "bodyChars": 12352,
+                "places": [
+                  {
+                    "where": "tool-result",
+                    "names": 7,
+                    "descriptions": 7,
+                    "schemas": 0
+                  },
+                  {
+                    "where": "tool-definition",
+                    "names": 7,
+                    "descriptions": 7,
+                    "schemas": 7
+                  }
+                ]
+              }
+            ],
+            "toolCalled": true,
+            "negotiatedRevision": "2025-11-25",
+            "notes": []
+          },
+          "run": {
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 2893,
+            "transport": "stdio",
+            "serverMode": "raw",
+            "eraPolicy": "both",
+            "modelApi": "chat"
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.8.0",
+          "config": "mcp-2026-07-28",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3498,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-06-18",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-06-18",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3602,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2025-11-25",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2025-11-25",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3636,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
+                "status": "SUCCESS"
+              }
+            ]
+          }
+        },
+        {
+          "tier": "verified",
+          "status": "full",
+          "at": "2026-07-28",
+          "source": "modelcontextprotocol/conformance",
+          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
+          "date": "2026-12-06",
+          "scenario": "conformance/tools_call",
+          "clientVersion": "1.8.0",
+          "config": "default",
+          "configKind": "setting",
+          "platform": "windows",
+          "artifact": "probe/conformance/summary/pi.json",
+          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
+          "run": {
+            "suite": "@modelcontextprotocol/conformance",
+            "suiteVersion": "0.2.0-alpha.12",
+            "specVersion": "2026-07-28",
+            "forced": false,
+            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
+            "platform": "win32 node v24.19.0",
+            "transport": "http",
+            "cliExit": 0,
+            "exitCode": 0,
+            "timedOut": false,
+            "durationMs": 3442,
+            "checks": [
+              {
+                "id": "tool-add-numbers",
                 "status": "SUCCESS"
               }
             ]
@@ -8315,146 +8774,6 @@
             "checks": [
               {
                 "id": "sep-2322-default-result-type-complete",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "tools": {
-      "evidence": [
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-06",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.8.0",
-          "config": "mcp-2026-07-28",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/pi-mcp-2026-07-28.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 3498,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-06-18",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-06",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.8.0",
-          "config": "default",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance tools_call at 2025-06-18: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-06-18",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 3602,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2025-11-25",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-06",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.8.0",
-          "config": "default",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance tools_call at 2025-11-25: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2025-11-25",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 3636,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
-                "status": "SUCCESS"
-              }
-            ]
-          }
-        },
-        {
-          "tier": "verified",
-          "status": "full",
-          "at": "2026-07-28",
-          "source": "modelcontextprotocol/conformance",
-          "url": "https://github.com/modelcontextprotocol/conformance/tree/f44482ba17df816d3176962a11cdf36aec9bda00",
-          "date": "2026-12-06",
-          "scenario": "conformance/tools_call",
-          "clientVersion": "1.8.0",
-          "config": "default",
-          "configKind": "setting",
-          "platform": "windows",
-          "artifact": "probe/conformance/summary/pi.json",
-          "note": "conformance tools_call at 2026-07-28: 1/1 checks pass",
-          "run": {
-            "suite": "@modelcontextprotocol/conformance",
-            "suiteVersion": "0.2.0-alpha.12",
-            "specVersion": "2026-07-28",
-            "forced": false,
-            "harness": "bridge/host-bridge.mjs, mock model bridge/call-every-tool.mjs; no-auth scenarios",
-            "platform": "win32 node v24.19.0",
-            "transport": "http",
-            "cliExit": 0,
-            "exitCode": 0,
-            "timedOut": false,
-            "durationMs": 3442,
-            "checks": [
-              {
-                "id": "tool-add-numbers",
                 "status": "SUCCESS"
               }
             ]

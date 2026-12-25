@@ -21,7 +21,7 @@ TypeScript coding agent CLI from Earendil Works, formerly badlogic/pi-mono. Its 
 | Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 | Source last updated | 2026-12-18 |
 | Last read | 2026-12-18 |
-| Probed | `1.5.0`, `1.8.0` (see below) |
+| Probed | `1.11.0`, `1.5.0`, `1.8.0` (see below) |
 
 ## Capabilities
 
@@ -149,7 +149,7 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 
 ## Verified by the probe
 
-135 records from the live probe (`probe/`), client versions `1.5.0`, `1.8.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/pi.json`.
+139 records from the live probe (`probe/`), client versions `1.11.0`, `1.5.0`, `1.8.0`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/pi.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -206,6 +206,10 @@ When a server's newest revision is `2025-11-25`, pi negotiates it and these rows
 | [conformance/tools_call](../probe/conformance/summary/pi.json) | default (setting) | http | `2025-11-25` | 1.8.0 | Windows | conformance tools_call at 2025-11-25: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/pi.json) | default (setting) | http | `2026-07-28` | 1.8.0 | Windows | conformance tools_call at 2026-07-28: 1/1 checks pass |
 | [conformance/tools_call](../probe/conformance/summary/pi-mcp-2026-07-28.json) | mcp-2026-07-28 (setting) | http | `2026-07-28` | 1.8.0 | Windows | conformance tools_call at 2026-07-28: 1/1 checks pass |
+| [tools.discovery.large](../probe/runs/pi@1.11.0/codemode/both-stdio/tools.discovery.large/record.json) | codemode (default) | stdio | `2025-11-25` | 1.11.0 | Linux | request 1: 0 of 100 extra tools declared; no trace of the others \| fixture tool called |
+| [tools.discovery.large](../probe/runs/pi@1.11.0/deferred/both-stdio/tools.discovery.large/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.11.0 | Linux | request 1: 0 of 100 extra tools declared; no trace of the others \| request 2: 7 of 100 extra tools declared; a tool result has 7 names, 7 descriptions, 0 schemas; tool definitions has 7 names, 7 descriptions, 7 schemas \| fixture tool called |
+| [tools.discovery.small](../probe/runs/pi@1.11.0/codemode/both-stdio/tools.discovery.small/record.json) | codemode (default) | stdio | `2025-11-25` | 1.11.0 | Linux | request 1: 0 of 8 extra tools declared; no trace of the others \| fixture tool called |
+| [tools.discovery.small](../probe/runs/pi@1.11.0/deferred/both-stdio/tools.discovery.small/record.json) | deferred (setting) | stdio | `2025-11-25` | 1.11.0 | Linux | request 1: 0 of 8 extra tools declared; no trace of the others \| request 2: 7 of 8 extra tools declared; a tool result has 7 names, 7 descriptions, 0 schemas; tool definitions has 7 names, 7 descriptions, 7 schemas \| fixture tool called |
 | **tools.result._meta** | | | | | | |
 | [meta_only](../probe/runs/pi@1.5.0/default/both-http/tools.result.meta_only/record.json) | default (setting) | http | `2025-11-25` | 1.5.0 | Windows | […] content only (1x, as text, _meta did not reach the model) |
 | [meta_only](../probe/runs/pi@1.5.0/default/both-stdio/tools.result.meta_only/record.json) | default (setting) | stdio | `2025-11-25` | 1.5.0 | Windows | […] content only (1x, as text, _meta did not reach the model) |

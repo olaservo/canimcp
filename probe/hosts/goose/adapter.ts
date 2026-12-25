@@ -17,6 +17,7 @@ const adapter: HostAdapter = {
     { name: 'default', kind: 'default', description: 'openai provider, Chat Completions, stock settings.', modelApi: 'chat' },
     { name: 'anthropic', kind: 'setting', description: 'anthropic provider: the Messages API formatter.', modelApi: 'anthropic' },
     { name: 'code-mode', kind: 'setting', description: 'The code_execution builtin on: MCP tools reached through the sandbox. The mock calls list_functions, then execute_javascript with a program that awaits tools.call on the name goose listed and returns the value.', modelApi: 'chat' },
+    { name: 'tool-deferral', kind: 'setting', description: 'GOOSE_TOOL_DEFERRAL=lookup: MCP tool names in the system prompt, schemas loaded with enable_tools.', modelApi: 'chat' },
   ],
   async version() {
     if (!existsSync(bin)) return { missing: `${bin} not found; build goose-cli at the pin and copy the binary to probe/hosts/goose/bin` };
@@ -52,6 +53,7 @@ const adapter: HostAdapter = {
       env.OPENAI_API_KEY = 'probe';
       env.OPENAI_BASE_URL = `${ctx.mockUrl}/v1`;
     }
+    if (ctx.config.name === 'tool-deferral') env.GOOSE_TOOL_DEFERRAL = 'lookup';
     const args = ['run', '--no-session', '--no-profile', '--max-turns', '4', '-t', ctx.prompt];
     if (ctx.transport === 'http') {
       args.push('--with-streamable-http-extension', ctx.serverUrl as string);

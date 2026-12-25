@@ -16,6 +16,8 @@ function yamlString(s: string): string {
 const adapter: HostAdapter = {
   id: 'fast-agent',
   title: 'fast-agent',
+  mockScript: 'mock-script.js',
+  bridgeTools: ['exec_sandbox'],
   configs: [
     { name: 'default', kind: 'default', description: 'generic provider (Chat Completions), protocol_mode auto: server/discover first, then initialize.', modelApi: 'chat' },
     { name: 'legacy', kind: 'setting', description: 'mcp.defaults.protocol_mode: legacy, the initialize handshake only.', modelApi: 'chat' },

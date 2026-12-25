@@ -365,7 +365,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### Cline
 
-34 records, version `3.0.74`, registry entry [cline](cline.md). Overlay `data/verified/cline.json`.
+34 records, versions `3.0.74`, `3.0.77`, registry entry [cline](cline.md). Overlay `data/verified/cline.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
@@ -1677,7 +1677,7 @@ The full verdict line per run, with a link to the record and its captures.
 
 ### pi
 
-97 records, versions `1.5.0`, `1.8.0`, registry entry [pi](pi.md). Overlay `data/verified/pi.json`.
+97 records, versions `1.11.0`, `1.5.0`, `1.8.0`, registry entry [pi](pi.md). Overlay `data/verified/pi.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
