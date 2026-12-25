@@ -24,6 +24,7 @@ import { StdioServerTransport, serveStdio } from '@modelcontextprotocol/server/s
 import type { Transport, JSONRPCMessage, CallToolResult } from '@modelcontextprotocol/server';
 import { Capture, arg, flag } from '../lib/capture.js';
 import { fixtureById, APP_RESOURCE, type Fixture } from '../fixtures/tool-results.js';
+import type { InstructionsVariant } from '../fixtures/instructions.js';
 import { RawServer, fixtureCapabilities, fixtureToolDefinition, type EraPolicy } from './raw-jsonrpc.js';
 import type { ExtensionMode } from './extensions.js';
 
@@ -41,8 +42,10 @@ const initReply = arg('init-reply', '') || undefined;
 const discoverNotFound = flag('discover-not-found');
 // Serve an extension beside the fixture tool, for the extension scenarios. Raw mode only.
 const extension = (arg('extension', '') || undefined) as ExtensionMode | undefined;
-if ((initReply || discoverNotFound || extension) && mode !== 'raw') {
-  process.stderr.write('--init-reply, --discover-not-found and --extension need --mode raw\n');
+// Send instructions in the initialize and server/discover results. Raw mode only.
+const instructions = (arg('instructions', '') || undefined) as InstructionsVariant | undefined;
+if ((initReply || discoverNotFound || extension || instructions) && mode !== 'raw') {
+  process.stderr.write('--init-reply, --discover-not-found, --extension and --instructions need --mode raw\n');
   process.exit(2);
 }
 const captureDir = arg('capture');
@@ -183,7 +186,7 @@ function parseSseOrJson(text: string, contentType: string): unknown {
 }
 
 async function serveHttp(port: number): Promise<void> {
-  const raw = mode === 'raw' ? new RawServer({ fixture, era, serverInfo: SERVER_INFO, initReply, discoverNotFound, extension }) : undefined;
+  const raw = mode === 'raw' ? new RawServer({ fixture, era, serverInfo: SERVER_INFO, initReply, discoverNotFound, extension, instructions }) : undefined;
   const handler = raw
     ? undefined
     : createMcpHandler(sdkFactory(fixture), { legacy: era === 'modern' ? 'reject' : 'stateless', onerror: (e) => log({ dir: 'error', error: String(e) }) });
@@ -296,7 +299,7 @@ async function serveHttp(port: number): Promise<void> {
 // -------------------------------------------------------------- stdio side
 
 function serveStdioRaw(): void {
-  const raw = new RawServer({ fixture, era, serverInfo: SERVER_INFO, initReply, discoverNotFound, extension });
+  const raw = new RawServer({ fixture, era, serverInfo: SERVER_INFO, initReply, discoverNotFound, extension, instructions });
   // Open notification streams by request id. The client ends one with notifications/cancelled.
   const streams = new Map<string, () => void>();
   const rl = createInterface({ input: process.stdin, crlfDelay: Infinity });

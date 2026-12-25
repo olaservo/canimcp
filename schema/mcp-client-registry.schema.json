@@ -224,8 +224,46 @@
       "oneOf": [
         { "$ref": "#/$defs/ToolResultObservation" },
         { "$ref": "#/$defs/NegotiationObservation" },
-        { "$ref": "#/$defs/ExtensionObservation" }
+        { "$ref": "#/$defs/ExtensionObservation" },
+        { "$ref": "#/$defs/InstructionsObservation" }
       ]
+    },
+    "InstructionsObservation": {
+      "type": "object",
+      "description": "Whether the server's instructions reached the model, where in the request, and where they were cut. Produced by probe/classify/instructions.ts from the wire and model captures.",
+      "required": ["type", "variant", "sentIn", "reachedModel", "placements", "modelRequests", "requestsWithText", "toolCalled", "notes"],
+      "properties": {
+        "type": { "const": "instructions" },
+        "variant": { "type": "string", "enum": ["short", "long"], "description": "The text the server sent, from probe/fixtures/instructions.ts." },
+        "sentIn": { "type": "array", "items": { "type": "string", "enum": ["initialize", "server/discover"] }, "description": "Results on the wire that carried instructions. Empty: the client asked for neither." },
+        "sentChars": { "type": "integer", "description": "Length of the text the server sent." },
+        "reachedModel": { "type": "boolean", "description": "Any of the text was in a model request." },
+        "placements": {
+          "type": "array",
+          "description": "Each distinct place in a model request that held the text, by first appearance.",
+          "items": {
+            "type": "object",
+            "required": ["where", "path", "source", "lastMarkerAt", "complete", "firstRequest", "before", "after"],
+            "properties": {
+              "where": { "type": "string", "enum": ["system", "developer", "user", "assistant", "tool-definition", "tool-result", "other"], "description": "The message role, the API's system field, the tool list, or a tool's output." },
+              "path": { "type": "string", "description": "Path of the string in the first request body that held it." },
+              "source": { "type": "string", "enum": ["initialize", "server/discover"], "description": "Which result's copy of the text this is." },
+              "lastMarkerAt": { "type": "integer", "description": "Offset of the last marker present. Markers are 100 characters apart." },
+              "complete": { "type": "boolean", "description": "Every marker is present, the end marker included." },
+              "firstRequest": { "type": "integer", "minimum": 1 },
+              "before": { "type": "string", "description": "Up to 300 characters before the text." },
+              "after": { "type": "string", "description": "Up to 200 characters after it." }
+            },
+            "additionalProperties": false
+          }
+        },
+        "modelRequests": { "type": "integer" },
+        "requestsWithText": { "type": "integer", "description": "Model requests that held any of the text." },
+        "toolCalled": { "type": "boolean", "description": "tools/call was seen on the wire." },
+        "negotiatedRevision": { "type": "string", "description": "The revision the client used after the handshake, as in NegotiationObservation." },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
     },
     "ExtensionObservation": {
       "type": "object",

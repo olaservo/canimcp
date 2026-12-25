@@ -18,6 +18,12 @@
       "observation": "extension",
       "description": "Whether the client declares an extension, which of its methods it sends, and whether what only the extension delivers reaches the model. Runs on the raw server path; `server.extension` is what the server advertises and serves on 2026-07-28, `target` is what the classifier reads for, and `holdMs` holds the model's first tool call so an event can arrive before the next request.",
       "classifier": "classify/extension.ts"
+    },
+    "instructions": {
+      "capture": ["wire", "model"],
+      "observation": "instructions",
+      "description": "Whether the server's instructions reach the model, where in the request, and where they are cut. Runs on the raw server path; `server.instructions` is the text the server sends in the initialize and server/discover results, each copy with its own markers.",
+      "classifier": "classify/instructions.ts"
     }
   },
   "scenarios": [
@@ -46,12 +52,15 @@
     { "id": "tasks.working_then_completed", "family": "extension", "capability": "tasks", "fixture": "summary_and_data", "server": { "extension": "tasks" }, "target": "tasks", "appliesTo": ["2026-07-28"], "question": "tools/call answers with a task that is working on the first tasks/get and completed on the second: does the client poll to the end, and does the result reach the model?" },
     { "id": "events.push.one_event", "family": "extension", "capability": "events.push", "fixture": "summary_and_data", "server": { "extension": "events-push" }, "target": "events-push", "holdMs": 3000, "appliesTo": ["2026-07-28"], "question": "One event type that offers push alone: does the client open events/stream, and does the event reach the model?" },
     { "id": "events.poll.one_event", "family": "extension", "capability": "events.poll", "fixture": "summary_and_data", "server": { "extension": "events-poll" }, "target": "events-poll", "holdMs": 4000, "appliesTo": ["2026-07-28"], "question": "One event type that offers poll alone: does the client call events/poll again from its cursor, and does the event reach the model?" },
-    { "id": "apps.view_tool", "family": "extension", "capability": "apps", "fixture": "app_view", "target": "apps", "appliesTo": ["2025-11-25", "2026-07-28"], "question": "A tool with a ui:// view, visible to model and app: does the client declare MCP Apps, and does it read the view?" }
+    { "id": "apps.view_tool", "family": "extension", "capability": "apps", "fixture": "app_view", "target": "apps", "appliesTo": ["2025-11-25", "2026-07-28"], "question": "A tool with a ui:// view, visible to model and app: does the client declare MCP Apps, and does it read the view?" },
+    { "id": "instructions.short", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "short" }, "appliesTo": ["2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server sends instructions of about 220 characters: do they reach the model, and where?" },
+    { "id": "instructions.long", "family": "instructions", "capability": "instructions", "fixture": "summary_and_data", "server": { "instructions": "long" }, "appliesTo": ["2025-06-18", "2025-11-25", "2026-07-28"], "question": "The server sends instructions of about 10,000 characters: how much of them reaches the model?" }
   ],
   "sets": {
     "core": ["tools.result.summary_and_data", "tools.result.mirror", "tools.result.structured_only"],
     "tool-results": ["tools.result.summary_and_data", "tools.result.mirror", "tools.result.structured_only", "tools.result.sc_empty", "tools.result.with_image", "tools.result.audience_user", "tools.result.is_error", "tools.result.schema_match", "tools.result.schema_mismatch", "tools.result.app_only", "tools.result.large", "tools.result.no_content_key", "tools.result.empty_object", "tools.result.sc_string", "tools.result.sc_null", "tools.result.with_meta", "tools.result.meta_only"],
     "negotiation": ["protocol.initializeHandshake.echo", "protocol.initializeHandshake.reply_2024_11_05", "protocol.initializeHandshake.reply_2025_11_25", "protocol.initializeHandshake.reply_2026_07_28", "protocol.serverDiscover.method_not_found"],
-    "extensions": ["tasks.working_then_completed", "events.push.one_event", "events.poll.one_event", "apps.view_tool"]
+    "extensions": ["tasks.working_then_completed", "events.push.one_event", "events.poll.one_event", "apps.view_tool"],
+    "instructions": ["instructions.short", "instructions.long"]
   }
 }

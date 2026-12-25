@@ -3,6 +3,7 @@
 // envelope. tools/call returns the fixture's result value byte for byte.
 import type { Fixture } from '../fixtures/tool-results.js';
 import { APP_RESOURCE } from '../fixtures/tool-results.js';
+import { serverInstructions, type InstructionsSource, type InstructionsVariant } from '../fixtures/instructions.js';
 import { ExtensionServer, type ExtensionMode, type Stream } from './extensions.js';
 
 export const LEGACY_VERSIONS = ['2024-11-05', '2025-03-26', '2025-06-18', '2025-11-25'];
@@ -23,6 +24,8 @@ export interface RawServerOptions {
   discoverNotFound?: boolean;
   /** Advertise and serve an extension on 2026-07-28 requests. */
   extension?: ExtensionMode;
+  /** Send instructions in the initialize and server/discover results. */
+  instructions?: InstructionsVariant;
 }
 
 type Json = Record<string, unknown>;
@@ -62,6 +65,10 @@ export class RawServer {
     if (opts.extension) this.extension = new ExtensionServer(opts.extension, opts.fixture.result);
   }
 
+  private instructions(source: InstructionsSource): Json {
+    return this.opts.instructions ? { instructions: serverInstructions(this.opts.instructions, source) } : {};
+  }
+
   /** Handle one JSON-RPC message. `headerVersion` is the MCP-Protocol-Version header on HTTP. */
   handle(message: Json, headerVersion?: string): RawReply {
     const id = message.id as string | number | undefined;
@@ -99,7 +106,7 @@ export class RawServer {
       };
       switch (method) {
         case 'server/discover':
-          return ok(stamp({ supportedVersions: MODERN_VERSIONS, capabilities: { ...fixtureCapabilities(this.opts.fixture), ...(this.extension ? { extensions: this.extension.capabilities() } : {}) } }, true), claimed);
+          return ok(stamp({ supportedVersions: MODERN_VERSIONS, capabilities: { ...fixtureCapabilities(this.opts.fixture), ...(this.extension ? { extensions: this.extension.capabilities() } : {}) }, ...this.instructions('server/discover') }, true), claimed);
         case 'tools/list':
           return ok(stamp({ tools: [fixtureToolDefinition(this.opts.fixture)] }, true), claimed);
         case 'tools/call': {
@@ -136,11 +143,12 @@ export class RawServer {
           ttlMs: 0,
           cacheScope: 'private',
           _meta: { [META_SERVER_INFO]: this.opts.serverInfo },
+          ...this.instructions('server/discover'),
         });
       case 'initialize': {
         const requested = params.protocolVersion as string | undefined;
         const version = this.opts.initReply ?? (requested && LEGACY_VERSIONS.includes(requested) ? requested : '2025-11-25');
-        return ok({ protocolVersion: version, capabilities: fixtureCapabilities(this.opts.fixture), serverInfo: this.opts.serverInfo }, version);
+        return ok({ protocolVersion: version, capabilities: fixtureCapabilities(this.opts.fixture), serverInfo: this.opts.serverInfo, ...this.instructions('initialize') }, version);
       }
       case 'notifications/initialized':
         return { status: 202 };

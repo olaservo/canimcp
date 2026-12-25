@@ -19,6 +19,8 @@ import { fixtureById } from './fixtures/tool-results.js';
 import { classify, verdict, type ToolResultObservation } from './classify/classify.js';
 import { classifyNegotiation, negotiationVerdict, type NegotiationObservation } from './classify/negotiation.js';
 import { classifyExtension, extensionVerdict, type ExtensionObservation, type ExtensionTarget } from './classify/extension.js';
+import { classifyInstructions, instructionsVerdict, type InstructionsObservation } from './classify/instructions.js';
+import type { InstructionsVariant } from './fixtures/instructions.js';
 import { captureGaps } from './classify/guard.js';
 import { freePort, probePrompt, startService, killTree, ensureDir, slash, type HostAdapter, type Era, type ServerMode, type RunContext } from './lib/hosts.js';
 import { arg, flag } from './lib/capture.js';
@@ -36,7 +38,7 @@ interface Scenario {
   appliesTo: string[];
   question: string;
   /** Fixture server behaviour the scenario needs beyond the fixture. */
-  server?: { initReply?: string; discoverNotFound?: boolean; extension?: 'tasks' | 'events-push' | 'events-poll' };
+  server?: { initReply?: string; discoverNotFound?: boolean; extension?: 'tasks' | 'events-push' | 'events-poll'; instructions?: InstructionsVariant };
   /** extension family: what the classifier reads the captures for. */
   target?: ExtensionTarget;
   /** Milliseconds the mock model holds its first tool call. */
@@ -146,7 +148,8 @@ for (const config of configs) {
     const negotiation = scenario.family === 'protocol.negotiation';
     const initReply = scenario.server?.initReply;
     const target = scenario.family === 'extension' ? (scenario.target as ExtensionTarget) : undefined;
-    const mode = negotiation || target ? 'raw' : pickMode(fixture.id);
+    const instructions = scenario.family === 'instructions' ? (scenario.server?.instructions as InstructionsVariant) : undefined;
+    const mode = negotiation || target || instructions ? 'raw' : pickMode(fixture.id);
     const runDir = ensureDir(resolve(outRoot, captureDirectory, config.name, `${era}-${transport}`, scenario.id));
     // Outside the operator's home, so a client searching upward for skills or instructions cannot reach theirs.
     const tmpDir = ensureDir(resolve(scratch, captureDirectory, config.name, `${era}-${transport}`, scenario.id));
@@ -163,7 +166,7 @@ for (const config of configs) {
     const mock = await startService(process.execPath, mockArgs, /mock-model listening/, { logPath: resolve(runDir, 'mock-model.log') });
 
     const serverScript = resolve(probeRoot, 'dist/server/fixture-server.js');
-    const serverArgsBase = ['--fixture', fixture.id, '--mode', mode, '--era', era, '--capture', slash(runDir), ...(initReply ? ['--init-reply', initReply] : []), ...(scenario.server?.discoverNotFound ? ['--discover-not-found'] : []), ...(scenario.server?.extension ? ['--extension', scenario.server.extension] : [])];
+    const serverArgsBase = ['--fixture', fixture.id, '--mode', mode, '--era', era, '--capture', slash(runDir), ...(initReply ? ['--init-reply', initReply] : []), ...(scenario.server?.discoverNotFound ? ['--discover-not-found'] : []), ...(scenario.server?.extension ? ['--extension', scenario.server.extension] : []), ...(instructions ? ['--instructions', instructions] : [])];
     let httpServer: Awaited<ReturnType<typeof startService>> | undefined;
     let serverUrl: string | undefined;
     if (transport === 'http') {
@@ -211,8 +214,8 @@ for (const config of configs) {
       continue;
     }
 
-    const observation: ToolResultObservation | NegotiationObservation | ExtensionObservation = target ? classifyExtension(runDir, target) : negotiation ? classifyNegotiation(runDir, initReply) : classify(runDir, fixture.id, mode, result.finalText, adapter.bridgeTools);
-    const summary = observation.type === 'extension' ? extensionVerdict(observation) : observation.type === 'protocol.negotiation' ? negotiationVerdict(observation) : verdict(observation);
+    const observation: ToolResultObservation | NegotiationObservation | ExtensionObservation | InstructionsObservation = instructions ? classifyInstructions(runDir, instructions) : target ? classifyExtension(runDir, target) : negotiation ? classifyNegotiation(runDir, initReply) : classify(runDir, fixture.id, mode, result.finalText, adapter.bridgeTools);
+    const summary = observation.type === 'instructions' ? instructionsVerdict(observation) : observation.type === 'extension' ? extensionVerdict(observation) : observation.type === 'protocol.negotiation' ? negotiationVerdict(observation) : verdict(observation);
     const at = observation.negotiatedRevision && !observation.negotiatedRevision.startsWith('requested:') ? observation.negotiatedRevision : undefined;
     const record = {
       client: adapter.id,
