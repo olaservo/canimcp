@@ -33833,5 +33833,218 @@
         ]
       }
     }
+  },
+  "ibm-bob-ide": {
+    "title": "IBM Bob IDE",
+    "url": "https://bob.ibm.com/docs/ide/configuration/mcp/understanding-mcp",
+    "description": "IBM’s coding environment lets users turn individual MCP tools on or off in the server settings. IBM lists support through 2025-11-25 and explicitly excludes 2026-07-28. These claims come from IBM’s documentation.",
+    "category": "ide",
+    "kind": "host",
+    "protocolVersions": [
+      "2024-10-07",
+      "2024-11-05",
+      "2025-03-26",
+      "2025-06-18",
+      "2025-11-25"
+    ],
+    "transports": {
+      "stdio": {
+        "status": "full",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob IDE documentation",
+            "url": "https://bob.ibm.com/docs/ide/configuration/mcp/server-transports",
+            "date": "2026-12-26"
+          }
+        ]
+      },
+      "sse": {
+        "status": "unsupported",
+        "notes": "IBM removed the standalone HTTP+SSE transport. Use Streamable HTTP for remote servers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob IDE documentation",
+            "url": "https://bob.ibm.com/docs/ide/configuration/mcp/server-transports",
+            "date": "2026-12-26"
+          }
+        ]
+      },
+      "streamableHttp": {
+        "status": "full",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob IDE documentation",
+            "url": "https://bob.ibm.com/docs/ide/configuration/mcp/server-transports",
+            "date": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "tools": {
+      "status": "full",
+      "notes": "Bob discovers server tools automatically. Users can disable individual tools to keep their definitions out of context.",
+      "evidence": [
+        {
+          "tier": "declared",
+          "at": "2025-11-25",
+          "source": "IBM Bob IDE documentation",
+          "url": "https://bob.ibm.com/docs/ide/configuration/mcp/mcp-in-bob",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    "authentication": {
+      "oauth": {
+        "status": "full",
+        "notes": "Bob manages sign-in and token refresh for remote servers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob IDE documentation",
+            "url": "https://bob.ibm.com/docs/ide/configuration/mcp/mcp-oauth",
+            "date": "2026-12-26"
+          }
+        ],
+        "version": "2.1",
+        "pkce": true
+      },
+      "header": {
+        "status": "full",
+        "notes": "Remote servers can use custom HTTP headers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob IDE documentation",
+            "url": "https://bob.ibm.com/docs/ide/configuration/mcp/mcp-in-bob",
+            "date": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "vendor": "IBM",
+      "openSource": false
+    }
+  },
+  "ibm-bob-shell": {
+    "title": "IBM Bob Shell",
+    "url": "https://bob.ibm.com/docs/shell/configuration/mcp/mcp-bobshell",
+    "description": "IBM’s command-line coding agent reads global and project MCP settings. Project settings take precedence for servers with the same name. IBM lists support through 2025-11-25 and explicitly excludes 2026-07-28. These claims come from IBM’s documentation.",
+    "category": "cli",
+    "kind": "host",
+    "protocolVersions": [
+      "2024-10-07",
+      "2024-11-05",
+      "2025-03-26",
+      "2025-06-18",
+      "2025-11-25"
+    ],
+    "transports": {
+      "stdio": {
+        "status": "full",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob Shell documentation",
+            "url": "https://bob.ibm.com/docs/shell/configuration/mcp/mcp-bobshell",
+            "date": "2026-12-26"
+          }
+        ]
+      },
+      "sse": {
+        "status": "unsupported",
+        "notes": "IBM removed the standalone HTTP+SSE transport. Use Streamable HTTP for remote servers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob Shell documentation",
+            "url": "https://bob.ibm.com/docs/shell/configuration/mcp/mcp-bobshell",
+            "date": "2026-12-26"
+          }
+        ]
+      },
+      "streamableHttp": {
+        "status": "full",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob Shell documentation",
+            "url": "https://bob.ibm.com/docs/shell/configuration/mcp/mcp-bobshell",
+            "date": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "tools": {
+      "status": "full",
+      "notes": "Bob Shell discovers tools and invokes them with arguments.",
+      "evidence": [
+        {
+          "tier": "declared",
+          "at": "2025-11-25",
+          "source": "IBM Bob Shell documentation",
+          "url": "https://bob.ibm.com/docs/shell/configuration/mcp/mcp-bobshell",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    "resources": {
+      "status": "full",
+      "notes": "IBM documents reading individual resources.",
+      "evidence": [
+        {
+          "tier": "declared",
+          "at": "2025-11-25",
+          "source": "IBM Bob Shell documentation",
+          "url": "https://bob.ibm.com/docs/shell/configuration/mcp/mcp-bobshell",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    "authentication": {
+      "oauth": {
+        "status": "full",
+        "notes": "Bob manages sign-in and token refresh for remote servers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob Shell documentation",
+            "url": "https://bob.ibm.com/docs/shell/configuration/mcp/mcp-oauth",
+            "date": "2026-12-26"
+          }
+        ],
+        "version": "2.1",
+        "pkce": true
+      },
+      "header": {
+        "status": "full",
+        "notes": "Remote servers can use custom HTTP headers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "at": "2025-11-25",
+            "source": "IBM Bob Shell documentation",
+            "url": "https://bob.ibm.com/docs/shell/configuration/mcp/mcp-bobshell",
+            "date": "2026-12-26"
+          }
+        ]
+      }
+    },
+    "metadata": {
+      "vendor": "IBM",
+      "openSource": false
+    }
   }
 }
