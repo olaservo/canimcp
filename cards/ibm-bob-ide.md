@@ -1,6 +1,6 @@
 # IBM Bob IDE
 
-IBM’s coding environment lets users turn individual MCP tools on or off in the server settings. IBM lists support through 2025-11-25 and explicitly excludes 2026-07-28. These claims come from IBM’s documentation.
+IBM’s coding environment lets users turn individual MCP tools on or off in the server settings. In 2.4.0 the default handshake starts at 2025-11-25. Streamable HTTP also reached 2026-07-28, despite IBM’s version table. The client identified itself as mcp-use 2.4.5.
 
 ## At a glance
 
@@ -13,17 +13,18 @@ IBM’s coding environment lets users turn individual MCP tools on or off in the
 | Licence | closed source |
 | Home | <https://bob.ibm.com/docs/ide/configuration/mcp/understanding-mcp> |
 | Wire names | not recorded |
-| Speaks | `2024-10-07`, `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25` |
-| Rows describe | `2025-11-25`, the newest revision it speaks |
+| Prefers | `2025-11-25` |
+| Speaks | `2024-10-07`, `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
+| Rows describe | `2026-07-28`. What differs on `2025-11-25` is listed under "On 2025-11-25" below |
 
 ## Capabilities
 
 | Capability | Status | Known by | At |
 |---|---|---|---|
 | **Transports** |  |  |  |
-| &nbsp;&nbsp;↳ stdio | ● full | declared | `2025-11-25` |
+| &nbsp;&nbsp;↳ stdio | · untested | verified | `2026-07-28` |
 | &nbsp;&nbsp;↳ sse | ○ unsupported | declared | `2025-11-25` |
-| &nbsp;&nbsp;↳ streamableHttp | ● full | declared | `2025-11-25` |
+| &nbsp;&nbsp;↳ streamableHttp | ● full | verified | `2026-07-28` |
 | **Authentication** |  |  |  |
 | &nbsp;&nbsp;↳ oauth | ● full | declared | `2025-11-25` |
 | &nbsp;&nbsp;↳ header | ● full | declared | `2025-11-25` |
@@ -49,9 +50,23 @@ IBM’s coding environment lets users turn individual MCP tools on or off in the
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
 
+## On 2025-11-25
+
+When a server's newest revision is `2025-11-25`, IBM Bob IDE negotiates it and these rows differ from the table above. Every other row holds on `2025-11-25` too.
+
+| Capability | Status | Known by | At |
+|---|---|---|---|
+| **Transports** |  |  |  |
+| &nbsp;&nbsp;↳ stdio | ● full | verified, declared | `2025-11-25` |
+| &nbsp;&nbsp;↳ streamableHttp | ● full | verified, declared | `2025-11-25` |
+
+- **transports.streamableHttp** — The default initialized at 2025-11-25. With protocolNegotiation set to auto, error -32601 on discovery led to the same handshake.
+
 ## What the table flattens
 
+- **transports.stdio** — With default settings the client retried initialize at 2025-11-25 after a modern-only server rejected it. No tools/list followed during startup. Other configurations remain untested.
 - **transports.sse** — IBM removed the standalone HTTP+SSE transport. Use Streamable HTTP for remote servers.
+- **transports.streamableHttp** — The default tried 2025-11-25 first. After error -32022 advertised 2026-07-28, the client retried with server/discover and listed tools. Set protocolNegotiation to auto to use discovery first.
 - **tools** — Bob discovers server tools automatically. Users can disable individual tools to keep their definitions out of context.
 - **authentication.oauth** — Bob manages sign-in and token refresh for remote servers.
 - **authentication.header** — Remote servers can use custom HTTP headers.
