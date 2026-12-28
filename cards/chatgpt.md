@@ -39,7 +39,10 @@ OpenAI's chat product. Closed source, so nothing here is a read. The entry joins
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/ui | ● full | observed |  |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ○ unsupported | observed | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | · untested |  |  |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | · untested |  |  |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ◐ partial | declared |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | declared |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | declared |  |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ◐ partial | declared |  |
 | Beyond the spec | — not recorded | | |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
@@ -53,7 +56,10 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 - **extensions.io.modelcontextprotocol/ui** — Declared in traffic: the HF telemetry (openai) sees io.modelcontextprotocol/ui in the client capabilities. The telemetry shows the declaration, not how the view is rendered.
 - **extensions.io.modelcontextprotocol/tasks** — Not declared in traffic: the HF telemetry (openai) sees the tasks extension in at most half of this client's 2026-07-28 tool calls. No source to read.
 - **extensions.io.modelcontextprotocol/skills** — No source to read. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it.
-- **extensions.io.modelcontextprotocol/events** — No source to read, and the HF telemetry does not report events.
+- **extensions.io.modelcontextprotocol/events** — Webhook delivery for eligible cloud tasks in ChatGPT web and desktop conversations and for dots. Workspace controls apply. The guide excludes polling, streaming and the gap and terminated control notifications. It does not specify what the client advertises. No live subscription was tested.
+- **extensions.io.modelcontextprotocol/events.poll** — The ChatGPT plugin integration excludes polling.
+- **extensions.io.modelcontextprotocol/events.push** — The ChatGPT plugin integration excludes streaming.
+- **extensions.io.modelcontextprotocol/events.webhook** — ChatGPT supplies the HTTPS callback with events/subscribe, echoes the server’s verification challenge and accepts signed deliveries.
 
 ## Observed in traffic
 
