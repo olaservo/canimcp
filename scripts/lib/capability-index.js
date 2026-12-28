@@ -61,6 +61,7 @@ export function configRows(runs) {
 export const DEFINITION_KINDS = {
   protocol: 'MCP protocol',
   extension: 'Official MCP extension',
+  'experimental-extension': 'Experimental MCP extension',
   historical: 'Earlier MCP revision',
   'client-behavior': 'Client behavior tracked by CanIMCP',
   vendor: 'Vendor extension',

@@ -88,6 +88,10 @@
       "title": "MCP extensions",
       "url": "https://modelcontextprotocol.io/extensions/overview"
     },
+    "fileTransfers": {
+      "title": "Experimental MCP file transfer draft (de5d3fb)",
+      "url": "https://github.com/modelcontextprotocol/experimental-ext-file-uploads/blob/de5d3fb0e82cbc6ed3c5f2644704f6d81897106b/specification/draft/file-uploads.md"
+    },
     "handshake": {
       "title": "Initialization and shutdown (2025-11-25)",
       "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle"
@@ -650,6 +654,11 @@
         "appSpec"
       ]
     },
+    "apps.resourceUri": {
+      "definition": "Can the client load the UI resource named by a tool and deliver its result to the view?",
+      "kind": "extension",
+      "sources": ["apps", "appSpec"]
+    },
     "events": {
       "definition": "Can the client discover events a server offers and receive occurrences, such as a change in an external service?",
       "kind": "extension",
@@ -691,6 +700,11 @@
       "sources": [
         "oauthCC"
       ]
+    },
+    "files": {
+      "definition": "Can the client transfer files with a tool outside the conversation using the experimental io.modelcontextprotocol/files extension?",
+      "kind": "experimental-extension",
+      "sources": ["fileTransfers"]
     },
     "skills": {
       "definition": "Can the client discover skills offered by a server and retrieve their instructions and supporting files for use on a task?",

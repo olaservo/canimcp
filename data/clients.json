@@ -23547,7 +23547,7 @@
       "claude-ai"
     ],
     "url": "https://claude.ai",
-    "description": "Anthropic's chat product. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. 99.0% of its tool calls in the feed are at 2026-07-28.",
+    "description": "Claude on the web uses remote connectors. Availability varies by plan, model, organization and chat type. Desktop extensions, Claude Code and the Messages API are separate clients. The scope here is the web client. Vendor guides count as declared evidence. Older lists and traffic are retained for comparison. A missing flag or a low declaration rate cannot establish lack of support.",
     "category": "chat",
     "kind": "host",
     "protocolVersions": [
@@ -23555,11 +23555,24 @@
       "2025-11-25",
       "2026-07-28"
     ],
-    "preferredProtocolVersion": "2026-07-28",
     "tools": {
       "status": "full",
-      "notes": "Hugging Face traffic includes tool calls from this client.",
+      "notes": "Claude discovers and calls connector tools. The hosted guide lists a 240-second tool timeout and an approximate result limit of 150,000 characters.",
       "evidence": [
+        {
+          "tier": "declared",
+          "source": "claude.com",
+          "url": "https://claude.com/docs/connectors/building",
+          "date": "2026-12-28",
+          "status": "full"
+        },
+        {
+          "tier": "declared",
+          "source": "support.claude.com",
+          "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+          "date": "2026-12-28",
+          "status": "full"
+        },
         {
           "tier": "declared",
           "at": "2025-06-18",
@@ -23568,52 +23581,250 @@
           "date": "2026-11-15",
           "commit": "2b28e97"
         }
-      ]
+      ],
+      "listChanged": {
+        "status": "untested",
+        "notes": "Views can signal changes to their own tools. The guide does not establish remote server list-change handling.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/mcp-apps/app-tools",
+            "date": "2026-12-28"
+          }
+        ]
+      },
+      "result": {
+        "status": "partial",
+        "_meta": {
+          "status": "untested"
+        },
+        "audience": {
+          "status": "untested"
+        },
+        "content": {
+          "status": "partial",
+          "notes": "Text results and error messages are documented. The handling of empty lists and mixed blocks is unconfirmed.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building",
+              "date": "2026-12-28",
+              "status": "partial"
+            },
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/lazy-authentication",
+              "date": "2026-12-28",
+              "status": "partial"
+            }
+          ]
+        },
+        "isError": {
+          "status": "partial",
+          "notes": "With HTTP 200 and isError set, Claude passes the error text to the model. The guide does not say whether the model receives the flag separately.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/lazy-authentication",
+              "date": "2026-12-28",
+              "status": "partial"
+            }
+          ]
+        },
+        "media": {
+          "status": "partial",
+          "notes": "Image results are documented. Audio and the precise representation passed to the model are unconfirmed.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building",
+              "date": "2026-12-28",
+              "status": "partial"
+            }
+          ]
+        },
+        "outputSchema": {
+          "status": "untested",
+          "notes": "The documentation does not establish client-side validation or what the model receives on a mismatch."
+        },
+        "structuredContent": {
+          "status": "untested",
+          "notes": "A loaded app view can use structured data. For tools registered by the view, the model gets JSON only in the absence of text. Ordinary server tool results remain unconfirmed.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/mcp-apps/quickstart",
+              "date": "2026-12-28"
+            },
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/mcp-apps/app-tools",
+              "date": "2026-12-28"
+            }
+          ]
+        },
+        "notes": "Claude supports text and image results and returns application errors to the model. The exact handling of combined fields is unconfirmed.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building",
+            "date": "2026-12-28",
+            "status": "partial"
+          },
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/lazy-authentication",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ]
+      }
     },
     "resources": {
       "status": "full",
       "evidence": [
         {
           "tier": "declared",
+          "source": "claude.com",
+          "url": "https://claude.com/docs/connectors/building",
+          "date": "2026-12-28",
+          "status": "full"
+        },
+        {
+          "tier": "declared",
+          "source": "claude.com",
+          "url": "https://claude.com/docs/connectors/building/mcp-apps/quickstart",
+          "date": "2026-12-28",
+          "status": "full"
+        },
+        {
+          "tier": "declared",
           "at": "2025-06-18",
           "source": "apify/mcp-client-capabilities",
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97"
         }
-      ]
+      ],
+      "listChanged": {
+        "status": "untested"
+      },
+      "subscribe": {
+        "status": "unsupported",
+        "notes": "Anthropic explicitly excludes resource subscriptions.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "notes": "Claude supports text and binary resources. MCP Apps load their UI from a resource URI."
     },
     "prompts": {
       "status": "full",
       "evidence": [
         {
           "tier": "declared",
+          "source": "claude.com",
+          "url": "https://claude.com/docs/connectors/building",
+          "date": "2026-12-28",
+          "status": "full"
+        },
+        {
+          "tier": "declared",
           "at": "2025-06-18",
           "source": "apify/mcp-client-capabilities",
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97"
         }
-      ]
+      ],
+      "listChanged": {
+        "status": "untested"
+      },
+      "notes": "Remote servers can offer MCP prompts to Claude."
     },
     "sampling": {
       "status": "unsupported",
       "evidence": [
         {
           "tier": "declared",
+          "source": "claude.com",
+          "url": "https://claude.com/docs/connectors/building",
+          "date": "2026-12-28",
+          "status": "unsupported"
+        },
+        {
+          "tier": "declared",
           "at": "2025-06-18",
           "source": "apify/mcp-client-capabilities",
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97",
-          "note": "No sampling key on the claude-ai record."
+          "note": "The 2025 curated record omits this key. Its absence does not settle current web behavior."
         }
-      ]
+      ],
+      "context": {
+        "status": "unsupported",
+        "notes": "Unavailable because Claude does not support sampling.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "tools": {
+        "status": "unsupported",
+        "notes": "Unavailable because Claude does not support sampling.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "notes": "Anthropic explicitly excludes sampling on hosted connectors."
     },
     "elicitation": {
-      "status": "unsupported",
-      "notes": "Both tiers agree: Apify's record has no elicitation key, and the traffic does not declare it.",
+      "status": "partial",
+      "notes": "On 2026-07-28, an eligible chat can collect input during a tool call. Check each call for the capability. The older traffic sample predates the current web guidance.",
       "evidence": [
+        {
+          "tier": "declared",
+          "source": "claude.com",
+          "url": "https://claude.com/docs/connectors/building/elicitation",
+          "date": "2026-12-28",
+          "at": "2026-07-28",
+          "status": "partial"
+        },
+        {
+          "tier": "declared",
+          "source": "claude.com",
+          "url": "https://claude.com/changelog/mcp-elicitation",
+          "date": "2026-12-28",
+          "at": "2026-07-28",
+          "status": "partial"
+        },
         {
           "tier": "declared",
           "at": "2025-06-18",
@@ -23621,13 +23832,47 @@
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97",
-          "note": "No elicitation key on the claude-ai record."
+          "note": "The 2025 curated record omits this key. Its absence does not settle current web behavior."
         }
-      ]
+      ],
+      "form": {
+        "status": "partial",
+        "notes": "Chat can validate and return a flat form. Field, size and time limits apply.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/elicitation",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "url": {
+        "status": "partial",
+        "notes": "Chat previews HTTPS destinations and can refuse links to restricted hosts.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/elicitation",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          }
+        ]
+      }
     },
     "roots": {
-      "status": "unsupported",
+      "status": "untested",
       "evidence": [
+        {
+          "tier": "declared",
+          "source": "code.claude.com",
+          "url": "https://code.claude.com/docs/en/mcp#mcp-tasks-in-cloud-sessions-and-claudeai-chats",
+          "date": "2026-12-28"
+        },
         {
           "tier": "declared",
           "at": "2025-06-18",
@@ -23635,9 +23880,13 @@
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97",
-          "note": "No roots key on the claude-ai record."
+          "note": "The 2025 curated record omits this key. Its absence does not settle current web behavior."
         }
-      ]
+      ],
+      "listChanged": {
+        "status": "untested"
+      },
+      "notes": "The cloud guidance cautions against relying on roots/list in chat. No general web verdict is documented."
     },
     "metadata": {
       "vendor": "Anthropic",
@@ -23646,8 +23895,22 @@
     "extensions": {
       "io.modelcontextprotocol/ui": {
         "status": "full",
-        "notes": "Declared in traffic: the HF telemetry (claude-ai) sees io.modelcontextprotocol/ui in the client capabilities. The telemetry shows the declaration, not how the view is rendered.",
+        "notes": "MCP Apps can render interactive views in conversations. Some additional view features depend on organization access.",
         "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/mcp-apps/getting-started",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/mcp-apps/quickstart",
+            "date": "2026-12-28",
+            "status": "full"
+          },
           {
             "tier": "observed",
             "source": "evalstate/mcp-clients",
@@ -23657,12 +23920,45 @@
             "status": "full",
             "note": "Set because the initialize-era backfill (2026-06-07/2026-07-26) has it, or because more than 50% of 2026-07-28 tool calls declared it; the report does not say which, so no revision is recorded."
           }
-        ]
+        ],
+        "visibility": {
+          "status": "untested",
+          "notes": "Registering tools inside a view does not establish enforcement of server tool visibility.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/mcp-apps/app-tools",
+              "date": "2026-12-28"
+            }
+          ]
+        },
+        "resourceUri": {
+          "status": "full",
+          "notes": "The tool links to its UI resource through ui.resourceUri. Claude loads it and the view can read the structured result.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/mcp-apps/quickstart",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        }
       },
       "io.modelcontextprotocol/tasks": {
         "status": "partial",
-        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Tasks is generally available in Claude and Claude Code on Pro, Max and Ultra plans and is rolling out to Team and Enterprise organizations. It names no setting. The MCP docs extension matrix has a check for Claude (web) under Tasks. The announcement says Claude and does not name claude.ai, the desktop app or the mobile apps. The matrix row is Claude (web), and its Claude Desktop row has no check. The HF telemetry (claude-ai) sees the tasks extension declared in at most half of this client's 2026-07-28 tool calls, and the report does not give the share. No source to read, and no probe has run it.",
+        "notes": "Requires a compatible connector on 2026-07-28. New unified chats on Pro, Max, Ultra, Team and Enterprise qualify, as do some Free accounts. Existing chats, some incognito sessions and organizations with HIPAA or zero data retention have limits.",
         "evidence": [
+          {
+            "tier": "declared",
+            "source": "code.claude.com",
+            "url": "https://code.claude.com/docs/en/mcp#mcp-tasks-in-cloud-sessions-and-claudeai-chats",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          },
           {
             "tier": "observed",
             "source": "evalstate/mcp-clients",
@@ -23675,14 +23971,6 @@
           },
           {
             "tier": "declared",
-            "status": "partial",
-            "source": "claude.com",
-            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
-            "date": "2026-12-18",
-            "note": "Announcement dated 2026-11-24: Tasks is generally available in Claude and Claude Code for Pro, Max and Ultra plans and rolling out to Team and Enterprise organizations. It names no extension identifier or protocol revision, and links to the Tasks extension overview."
-          },
-          {
-            "tier": "declared",
             "status": "full",
             "source": "modelcontextprotocol/modelcontextprotocol",
             "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f6120005/docs/extensions/client-matrix.mdx",
@@ -23690,12 +23978,46 @@
             "commit": "f6120005",
             "note": "The extension client matrix has a check for Claude (web) under Tasks, with no plan condition."
           }
-        ]
+        ],
+        "list": {
+          "status": "untested",
+          "notes": "The 2026 extension does not establish support for the older experimental tasks/list method."
+        },
+        "cancel": {
+          "status": "partial",
+          "notes": "Users can ask Claude to stop a running task or use Stop when available. The server may still finish the work.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "code.claude.com",
+              "url": "https://code.claude.com/docs/en/mcp#mcp-tasks-in-cloud-sessions-and-claudeai-chats",
+              "date": "2026-12-28",
+              "at": "2026-07-28",
+              "status": "partial"
+            },
+            {
+              "tier": "declared",
+              "source": "code.claude.com",
+              "url": "https://code.claude.com/docs/en/mcp#report-status-results-and-questions",
+              "date": "2026-12-28",
+              "at": "2026-07-28",
+              "status": "partial"
+            }
+          ]
+        }
       },
       "io.modelcontextprotocol/skills": {
         "status": "partial",
-        "notes": "Generally available since December 18, 2026. On by default for Pro, Max and Ultra. Team and Enterprise admins can enable it. Anthropic plans to turn it on for eligible members on January 21, 2027 unless admins keep it off. The extension matrix names Claude on the web. The announcement does not distinguish desktop and mobile. No live Claude web probe.",
+        "notes": "Unified web chats on eligible models load connector skills by default on Pro, Max and Ultra. Most Auto chats and some connectors are excluded. Team and Enterprise require admin enablement until the planned January 21, 2027 default change for eligible members.",
         "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/skills",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          },
           {
             "tier": "declared",
             "status": "partial",
@@ -23717,7 +24039,829 @@
       },
       "io.modelcontextprotocol/events": {
         "status": "untested",
-        "notes": "No source to read, and the HF telemetry does not report events."
+        "notes": "The announced beta covers local Claude Code terminals. Web chat delivery remains unconfirmed.",
+        "poll": {
+          "status": "untested"
+        },
+        "push": {
+          "status": "untested"
+        },
+        "webhook": {
+          "status": "untested"
+        },
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+            "date": "2026-12-28"
+          }
+        ]
+      },
+      "io.modelcontextprotocol/enterprise-managed-authorization": {
+        "status": "partial",
+        "notes": "Team and Enterprise administrators can set up auto-connect for compatible connectors and providers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/15537633-auto-connect-your-organization-s-apps-to-claude",
+            "date": "2026-12-28",
+            "status": "partial"
+          },
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/enterprise-managed-auth",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "io.modelcontextprotocol/oauth-client-credentials": {
+        "status": "unsupported",
+        "notes": "Anthropic excludes machine-to-machine client_credentials grants for these connectors.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/authentication",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "io.modelcontextprotocol/files": {
+        "status": "partial",
+        "notes": "Eligible unified web chats can upload and download through directory connectors with approved file hosts. Manually added servers and incognito chats are excluded. Team and Enterprise require an owner to enable transfers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/files",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          },
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "openai/elicitation": {
+        "status": "untested"
+      },
+      "openai/form": {
+        "status": "untested"
+      },
+      "openai/standard-form-input": {
+        "status": "untested"
+      }
+    },
+    "platforms": [
+      "web"
+    ],
+    "completions": {
+      "status": "untested"
+    },
+    "logging": {
+      "status": "untested"
+    },
+    "instructions": {
+      "status": "untested"
+    },
+    "icons": {
+      "status": "untested"
+    },
+    "transports": {
+      "stdio": {
+        "status": "unsupported",
+        "notes": "Web connections originate in Anthropic infrastructure. Local processes belong to desktop or terminal clients.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          },
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "streamableHttp": {
+        "status": "full",
+        "notes": "Streamable HTTP is the recommended transport for remote connectors.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "websocket": {
+        "status": "untested"
+      },
+      "sse": {
+        "status": "full",
+        "notes": "Claude still accepts the legacy HTTP plus SSE transport.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      }
+    },
+    "authentication": {
+      "oauth": {
+        "status": "full",
+        "clientIdMetadataDocument": {
+          "status": "full",
+          "notes": "Claude can use a published metadata document when the provider advertises the compatible authentication method.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/authentication",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "dynamicRegistration": {
+          "status": "full",
+          "notes": "Claude can register a client dynamically when the authorization server offers DCR.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/authentication",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "issuerIdentification": {
+          "status": "untested"
+        },
+        "openIdConnectDiscovery": {
+          "status": "full",
+          "notes": "Claude accepts OpenID Connect discovery as an alternative to OAuth server metadata.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/authentication",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "protectedResourceMetadata": {
+          "status": "full",
+          "notes": "Claude reads the protected resource metadata and uses its first authorization server.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/authentication",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "resourceIndicators": {
+          "status": "full",
+          "notes": "Claude sends the MCP server URL, including its path, as the resource on both authorization and token requests.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/troubleshooting",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "notes": "Claude uses authorization code with S256 PKCE. It supports registration, metadata documents and preconfigured clients.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/authentication",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ],
+        "version": "2.0",
+        "pkce": true,
+        "grantTypes": [
+          "authorization_code",
+          "refresh_token"
+        ]
+      },
+      "header": {
+        "status": "partial",
+        "notes": "Custom connectors can send fixed credentials and extra headers. Some header names require approval.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+            "date": "2026-12-28",
+            "status": "partial"
+          },
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/authentication",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "headers": {
+        "status": "partial",
+        "notes": "Custom connectors can send fixed credentials and extra headers. Some header names require approval.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+            "date": "2026-12-28",
+            "status": "partial"
+          },
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/authentication",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "none": {
+        "status": "full",
+        "notes": "The custom connector setup offers a no-sign-in option.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/authentication",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      }
+    },
+    "protocol": {
+      "mrtr": {
+        "status": "partial",
+        "notes": "An eligible call can return input_required and receive another tool call after the user answers. Chat limits the number and size of rounds.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/elicitation",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "protocolVersionHeader": {
+        "status": "untested"
+      },
+      "resultType": {
+        "status": "partial",
+        "notes": "Input requests and task results are documented for eligible calls. Handling of other result types is unconfirmed.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/elicitation",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          },
+          {
+            "tier": "declared",
+            "source": "code.claude.com",
+            "url": "https://code.claude.com/docs/en/mcp#mcp-tasks-in-cloud-sessions-and-claudeai-chats",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "serverDiscover": {
+        "status": "full",
+        "notes": "Claude requests supported versions before selecting 2026-07-28 and can fall back to initialize.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/elicitation",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "full"
+          }
+        ]
+      },
+      "standardRequestHeaders": {
+        "status": "untested"
+      },
+      "initializeHandshake": {
+        "status": "untested",
+        "notes": "The initialize exchange belongs to handshake-era connections. See the older revision rows."
+      },
+      "sseResumability": {
+        "status": "untested"
+      }
+    },
+    "bonusFeatures": {
+      "bundledServers": {
+        "status": "untested"
+      },
+      "cacheableResult": {
+        "status": "untested"
+      },
+      "cachedToolDefinitions": {
+        "status": "untested"
+      },
+      "callCancellation": {
+        "status": "untested"
+      },
+      "codeModeToolExposure": {
+        "status": "untested"
+      },
+      "conformanceSuiteInCi": {
+        "status": "untested"
+      },
+      "declaredToolCosts": {
+        "status": "untested"
+      },
+      "deferredToolLoading": {
+        "status": "partial",
+        "notes": "For tools registered by an open remote app view, Claude sees names and up to 200 characters of the first description line before lookup. General server tool deferral remains unconfirmed.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/mcp-apps/app-tools",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ],
+        "upfront": [
+          "tool-descriptions"
+        ]
+      },
+      "devReachabilityProbe": {
+        "status": "untested"
+      },
+      "gracefulToolErrors": {
+        "status": "untested"
+      },
+      "healthPing": {
+        "status": "untested"
+      },
+      "hostAllowlist": {
+        "status": "untested"
+      },
+      "importsOtherClientConfigs": {
+        "status": "untested"
+      },
+      "lazyServerStart": {
+        "status": "untested"
+      },
+      "lifecycleEvents": {
+        "status": "untested"
+      },
+      "mcpRemoteProxyRewrite": {
+        "status": "untested"
+      },
+      "mcpRouterTool": {
+        "status": "untested"
+      },
+      "modelInitiatedResourceRead": {
+        "status": "untested"
+      },
+      "nonMcpEndpointDetection": {
+        "status": "untested"
+      },
+      "openTelemetryTraceContext": {
+        "status": "untested"
+      },
+      "patchedSdkSessionRecovery": {
+        "status": "untested"
+      },
+      "pinnedToolContracts": {
+        "status": "untested"
+      },
+      "platformManagedServers": {
+        "status": "full",
+        "notes": "An organization can provide connectors to its members.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "pooledSessions": {
+        "status": "untested"
+      },
+      "progressNotifications": {
+        "status": "untested"
+      },
+      "projectConfigTrustGate": {
+        "status": "untested"
+      },
+      "projectServerApproval": {
+        "status": "untested"
+      },
+      "protocolEraForcing": {
+        "status": "untested"
+      },
+      "providerManagedMcp": {
+        "status": "untested"
+      },
+      "remoteFileUriSanitization": {
+        "status": "untested"
+      },
+      "replaceableBuiltInClient": {
+        "status": "untested"
+      },
+      "requestCorrelationMeta": {
+        "status": "untested"
+      },
+      "resultSpillover": {
+        "status": "untested"
+      },
+      "serverInstallLink": {
+        "status": "untested"
+      },
+      "sessionPerToolCall": {
+        "status": "untested"
+      },
+      "sessionRecovery": {
+        "status": "untested"
+      },
+      "sessionReusePerExecution": {
+        "status": "untested"
+      },
+      "sharedSettingsFile": {
+        "status": "untested"
+      },
+      "shellToolCalls": {
+        "status": "untested"
+      },
+      "standardRequestHeaders": {
+        "status": "untested"
+      },
+      "stdioEnvFilterHook": {
+        "status": "untested"
+      },
+      "toolAnnotationPolicies": {
+        "status": "full",
+        "notes": "Claude can consider read-only and destructive hints when asking for confirmation.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/review-criteria",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "toolCallCancellation": {
+        "status": "untested"
+      },
+      "toolCallRetry": {
+        "status": "partial",
+        "notes": "With lazy authentication Claude can repeat the protected call after sign-in.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/lazy-authentication",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "toolCallTracing": {
+        "status": "untested"
+      },
+      "toolDescriptionFencing": {
+        "status": "untested"
+      },
+      "toolDescriptionScrubbing": {
+        "status": "untested"
+      },
+      "toolFiltering": {
+        "status": "full",
+        "notes": "Members can disable tools. Organization policy can further restrict access.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "support.claude.com",
+            "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "toolResultAuthChallenge": {
+        "status": "unsupported",
+        "notes": "An application error in a successful HTTP response does not trigger sign-in. Claude uses HTTP 401 for sign-in and can request additional scopes after an insufficient_scope challenge on HTTP 403.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "claude.com",
+            "url": "https://claude.com/docs/connectors/building/lazy-authentication",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "traceContextInMeta": {
+        "status": "untested"
+      },
+      "traceContextInRequestMeta": {
+        "status": "untested"
+      },
+      "traceContextPropagation": {
+        "status": "untested"
+      },
+      "transportDiagnostics": {
+        "status": "untested"
+      },
+      "trustTiers": {
+        "status": "untested"
+      }
+    },
+    "jsonSchema": {
+      "notes": "Untested. The web documentation does not establish which JSON Schema dialects the client validates."
+    },
+    "byProtocolVersion": {
+      "2025-06-18": {
+        "protocol": {
+          "initializeHandshake": {
+            "status": "partial",
+            "notes": "Claude uses initialize on older connections. The guide identifies the handshake without specifying the full notification sequence.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "claude.com",
+                "url": "https://claude.com/docs/connectors/building/testing",
+                "date": "2026-12-28",
+                "status": "partial"
+              },
+              {
+                "tier": "declared",
+                "source": "claude.com",
+                "url": "https://claude.com/docs/connectors/building/elicitation",
+                "date": "2026-12-28",
+                "status": "partial"
+              }
+            ]
+          },
+          "serverDiscover": {
+            "status": "untested",
+            "notes": "The published discovery example targets 2026-07-28."
+          },
+          "mrtr": {
+            "status": "untested"
+          },
+          "resultType": {
+            "status": "untested"
+          }
+        },
+        "authentication": {
+          "oauth": {
+            "clientIdMetadataDocument": {
+              "status": "untested"
+            },
+            "protectedResourceMetadata": {
+              "status": "untested"
+            },
+            "openIdConnectDiscovery": {
+              "status": "untested"
+            }
+          }
+        },
+        "extensions": {
+          "io.modelcontextprotocol/ui": {
+            "status": "untested",
+            "resourceUri": {
+              "status": "untested"
+            },
+            "visibility": {
+              "status": "untested"
+            }
+          },
+          "io.modelcontextprotocol/tasks": {
+            "status": "untested",
+            "notes": "The web documentation describes this path on 2026-07-28. Earlier support is unconfirmed.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "code.claude.com",
+                "url": "https://code.claude.com/docs/en/mcp#mcp-tasks-in-cloud-sessions-and-claudeai-chats",
+                "date": "2026-12-28"
+              }
+            ],
+            "cancel": {
+              "status": "untested"
+            }
+          },
+          "io.modelcontextprotocol/skills": {
+            "status": "untested",
+            "notes": "The web documentation describes this path on 2026-07-28. Earlier support is unconfirmed.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "claude.com",
+                "url": "https://claude.com/docs/connectors/building/skills",
+                "date": "2026-12-28"
+              }
+            ]
+          },
+          "io.modelcontextprotocol/files": {
+            "status": "untested",
+            "notes": "The web documentation describes this path on 2026-07-28. Earlier support is unconfirmed.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "claude.com",
+                "url": "https://claude.com/docs/connectors/building/files",
+                "date": "2026-12-28"
+              }
+            ]
+          }
+        },
+        "elicitation": {
+          "status": "untested",
+          "notes": "The web documentation describes this path on 2026-07-28. Earlier support is unconfirmed.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/elicitation",
+              "date": "2026-12-28"
+            }
+          ],
+          "form": {
+            "status": "untested"
+          },
+          "url": {
+            "status": "untested"
+          }
+        }
+      },
+      "2025-11-25": {
+        "protocol": {
+          "initializeHandshake": {
+            "status": "partial",
+            "notes": "Claude uses initialize on older connections. The guide identifies the handshake without specifying the full notification sequence.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "claude.com",
+                "url": "https://claude.com/docs/connectors/building/testing",
+                "date": "2026-12-28",
+                "status": "partial"
+              },
+              {
+                "tier": "declared",
+                "source": "claude.com",
+                "url": "https://claude.com/docs/connectors/building/elicitation",
+                "date": "2026-12-28",
+                "status": "partial"
+              }
+            ]
+          },
+          "serverDiscover": {
+            "status": "untested",
+            "notes": "The published discovery example targets 2026-07-28."
+          },
+          "mrtr": {
+            "status": "untested"
+          },
+          "resultType": {
+            "status": "untested"
+          }
+        },
+        "extensions": {
+          "io.modelcontextprotocol/tasks": {
+            "status": "untested",
+            "notes": "The web documentation describes this path on 2026-07-28. Earlier support is unconfirmed.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "code.claude.com",
+                "url": "https://code.claude.com/docs/en/mcp#mcp-tasks-in-cloud-sessions-and-claudeai-chats",
+                "date": "2026-12-28"
+              }
+            ],
+            "cancel": {
+              "status": "untested"
+            }
+          },
+          "io.modelcontextprotocol/skills": {
+            "status": "untested",
+            "notes": "The web documentation describes this path on 2026-07-28. Earlier support is unconfirmed.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "claude.com",
+                "url": "https://claude.com/docs/connectors/building/skills",
+                "date": "2026-12-28"
+              }
+            ]
+          },
+          "io.modelcontextprotocol/files": {
+            "status": "untested",
+            "notes": "The web documentation describes this path on 2026-07-28. Earlier support is unconfirmed.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "claude.com",
+                "url": "https://claude.com/docs/connectors/building/files",
+                "date": "2026-12-28"
+              }
+            ]
+          }
+        },
+        "elicitation": {
+          "status": "untested",
+          "notes": "The web documentation describes this path on 2026-07-28. Earlier support is unconfirmed.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "claude.com",
+              "url": "https://claude.com/docs/connectors/building/elicitation",
+              "date": "2026-12-28"
+            }
+          ],
+          "form": {
+            "status": "untested"
+          },
+          "url": {
+            "status": "untested"
+          }
+        }
       }
     }
   },
@@ -23728,7 +24872,7 @@
       "ChatGPT"
     ],
     "url": "https://chatgpt.com",
-    "description": "OpenAI's chat product. Closed source, so nothing here is a read. The entry joins Apify's curated record, written at 2025-06-18, to Hugging Face MCP traffic. Its tool calls in the feed are split: 83.9% at 2026-07-28, 16.1% at 2025-11-25. Apify's record is under the wire name ChatGPT. The traffic is under openai-mcp, which the feed labels OpenAI ChatGPT, and that label is what joins the two.",
+    "description": "ChatGPT on the web uses remote MCP servers through plugins. Access depends on the plan, workspace and installed plugin. Desktop and Codex configuration options have separate documentation. The scope here is the web client. Vendor guides count as declared evidence. Older lists and traffic are retained for comparison. A missing flag or a low declaration rate cannot establish lack of support.",
     "category": "chat",
     "kind": "host",
     "protocolVersions": [
@@ -23738,8 +24882,22 @@
     ],
     "tools": {
       "status": "full",
-      "notes": "Hugging Face traffic includes tool calls from this client.",
+      "notes": "ChatGPT discovers and calls read and write tools. New workspace plugins default to discovery per member. Administrators can choose a shared catalog.",
       "evidence": [
+        {
+          "tier": "declared",
+          "source": "developers.openai.com",
+          "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+          "date": "2026-12-28",
+          "status": "full"
+        },
+        {
+          "tier": "declared",
+          "source": "help.openai.com",
+          "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+          "date": "2026-12-28",
+          "status": "full"
+        },
         {
           "tier": "declared",
           "at": "2025-06-18",
@@ -23748,11 +24906,109 @@
           "date": "2026-11-15",
           "commit": "2b28e97"
         }
-      ]
+      ],
+      "listChanged": {
+        "status": "untested",
+        "notes": "Per-member discovery and manual refresh are documented. Automatic handling of server list-change notifications remains unconfirmed.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "learn.chatgpt.com",
+            "url": "https://learn.chatgpt.com/docs/enterprise/apps-and-connectors",
+            "date": "2026-12-28"
+          }
+        ]
+      },
+      "result": {
+        "status": "full",
+        "_meta": {
+          "status": "unsupported",
+          "notes": "Tool result metadata goes to the component and stays hidden from the model.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/reference",
+              "date": "2026-12-28",
+              "status": "unsupported"
+            }
+          ]
+        },
+        "audience": {
+          "status": "untested"
+        },
+        "content": {
+          "status": "full",
+          "notes": "The model and component receive the content blocks alongside structuredContent.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/reference",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "isError": {
+          "status": "untested"
+        },
+        "media": {
+          "status": "untested"
+        },
+        "outputSchema": {
+          "status": "untested",
+          "notes": "The documentation does not establish client-side validation or what the model receives on a mismatch."
+        },
+        "structuredContent": {
+          "status": "full",
+          "notes": "Both the model and the component receive the structured object alongside content.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/reference",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "notes": "ChatGPT gives the model content and structuredContent. A component also receives private metadata.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/reference",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/mcp-server",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      }
     },
     "resources": {
-      "status": "unsupported",
+      "status": "partial",
       "evidence": [
+        {
+          "tier": "declared",
+          "source": "developers.openai.com",
+          "url": "https://developers.openai.com/plugins/build/chatgpt-ui",
+          "date": "2026-12-28",
+          "status": "partial"
+        },
+        {
+          "tier": "declared",
+          "source": "developers.openai.com",
+          "url": "https://developers.openai.com/plugins/deploy/troubleshooting",
+          "date": "2026-12-28",
+          "status": "partial"
+        },
         {
           "tier": "declared",
           "at": "2025-06-18",
@@ -23760,12 +25016,19 @@
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97",
-          "note": "No resources key on the ChatGPT record."
+          "note": "The 2025 curated record omits this key. Its absence does not settle current web behavior."
         }
-      ]
+      ],
+      "listChanged": {
+        "status": "untested"
+      },
+      "subscribe": {
+        "status": "untested"
+      },
+      "notes": "ChatGPT loads UI resources referenced by MCP Apps. General resource browsing and arbitrary URI reads are unconfirmed."
     },
     "prompts": {
-      "status": "unsupported",
+      "status": "untested",
       "evidence": [
         {
           "tier": "declared",
@@ -23774,12 +25037,16 @@
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97",
-          "note": "No prompts key on the ChatGPT record."
+          "note": "The 2025 curated record omits this key. Its absence does not settle current web behavior."
         }
-      ]
+      ],
+      "listChanged": {
+        "status": "untested"
+      },
+      "notes": "Plugin conversation starters do not establish prompts/list or prompts/get."
     },
     "sampling": {
-      "status": "unsupported",
+      "status": "untested",
       "evidence": [
         {
           "tier": "declared",
@@ -23788,14 +25055,27 @@
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97",
-          "note": "No sampling key on the ChatGPT record."
+          "note": "The 2025 curated record omits this key. Its absence does not settle current web behavior."
         }
-      ]
+      ],
+      "context": {
+        "status": "untested"
+      },
+      "tools": {
+        "status": "untested"
+      },
+      "notes": "No current confirmation of server-initiated model calls in ChatGPT web."
     },
     "elicitation": {
-      "status": "unsupported",
-      "notes": "Both tiers agree: Apify's record has no elicitation key, and the traffic does not declare it.",
+      "status": "untested",
+      "notes": "Write confirmations and app forms do not establish MCP elicitation. The historical traffic sample cannot rule it out.",
       "evidence": [
+        {
+          "tier": "declared",
+          "source": "help.openai.com",
+          "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+          "date": "2026-12-28"
+        },
         {
           "tier": "declared",
           "at": "2025-06-18",
@@ -23803,12 +25083,18 @@
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97",
-          "note": "No elicitation key on the ChatGPT record."
+          "note": "The 2025 curated record omits this key. Its absence does not settle current web behavior."
         }
-      ]
+      ],
+      "form": {
+        "status": "untested"
+      },
+      "url": {
+        "status": "untested"
+      }
     },
     "roots": {
-      "status": "unsupported",
+      "status": "untested",
       "evidence": [
         {
           "tier": "declared",
@@ -23817,9 +25103,13 @@
           "url": "https://github.com/apify/mcp-client-capabilities/blob/2b28e97/src/mcp_client_capabilities/mcp-clients.json",
           "date": "2026-11-15",
           "commit": "2b28e97",
-          "note": "No roots key on the ChatGPT record."
+          "note": "The 2025 curated record omits this key. Its absence does not settle current web behavior."
         }
-      ]
+      ],
+      "listChanged": {
+        "status": "untested"
+      },
+      "notes": "No current confirmation of roots/list for hosted plugins."
     },
     "metadata": {
       "vendor": "OpenAI",
@@ -23828,8 +25118,22 @@
     "extensions": {
       "io.modelcontextprotocol/ui": {
         "status": "full",
-        "notes": "Declared in traffic: the HF telemetry (openai) sees io.modelcontextprotocol/ui in the client capabilities. The telemetry shows the declaration, not how the view is rendered.",
+        "notes": "ChatGPT renders an MCP App in an iframe alongside the chat and communicates through the MCP Apps bridge.",
         "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/chatgpt-ui",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "help.openai.com",
+            "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+            "date": "2026-12-28",
+            "status": "full"
+          },
           {
             "tier": "observed",
             "source": "evalstate/mcp-clients",
@@ -23839,12 +25143,58 @@
             "status": "full",
             "note": "Set because the initialize-era backfill (2026-06-07/2026-07-26) has it, or because more than 50% of 2026-07-28 tool calls declared it; the report does not say which, so no revision is recorded."
           }
-        ]
+        ],
+        "visibility": {
+          "status": "full",
+          "notes": "The ui.visibility field selects model access, app access or both.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/reference",
+              "date": "2026-12-28",
+              "status": "full"
+            },
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/changelog",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "resourceUri": {
+          "status": "full",
+          "notes": "ChatGPT uses the UI resource URI on a tool to load its component and sends the result through the Apps bridge.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/chatgpt-ui",
+              "date": "2026-12-28",
+              "status": "full"
+            },
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/reference",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        }
       },
       "io.modelcontextprotocol/tasks": {
-        "status": "unsupported",
-        "notes": "Not declared in traffic: the HF telemetry (openai) sees the tasks extension in at most half of this client's 2026-07-28 tool calls. No source to read.",
+        "status": "untested",
+        "notes": "An event-triggered ChatGPT task does not establish MCP Tasks. The telemetry threshold does not distinguish zero declarations from occasional use.",
         "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/mcp-events",
+            "date": "2026-12-28"
+          },
           {
             "tier": "observed",
             "source": "evalstate/mcp-clients",
@@ -23855,11 +25205,25 @@
             "at": "2026-07-28",
             "note": "At most 50% of this client's 2026-07-28 tool calls in the window declared it."
           }
-        ]
+        ],
+        "list": {
+          "status": "untested"
+        },
+        "cancel": {
+          "status": "untested"
+        }
       },
       "io.modelcontextprotocol/skills": {
         "status": "untested",
-        "notes": "No source to read. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it."
+        "notes": "OpenAI documents skills bundled in plugins. That packaging does not establish skills/list or skills/get from a remote server.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/skills",
+            "date": "2026-12-28"
+          }
+        ]
       },
       "io.modelcontextprotocol/events": {
         "status": "partial",
@@ -23915,6 +25279,647 @@
               "note": "The plugin guide describes events/list, events/subscribe, HTTPS callback verification and signed deliveries. It supports Streamable HTTP with initialize and MCP 2.0 HTTP with server/discover."
             }
           ]
+        }
+      },
+      "io.modelcontextprotocol/enterprise-managed-authorization": {
+        "status": "partial",
+        "notes": "Beta for selected plugins in eligible Business and Enterprise workspaces. The identity assertion can come from OpenAI or Okta.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/managed-authorization",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "io.modelcontextprotocol/oauth-client-credentials": {
+        "status": "untested"
+      },
+      "io.modelcontextprotocol/files": {
+        "status": "untested",
+        "notes": "OpenAI documents component file APIs. Support for the experimental MCP files extension is unconfirmed.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/reference",
+            "date": "2026-12-28"
+          }
+        ]
+      },
+      "openai/elicitation": {
+        "status": "untested"
+      },
+      "openai/form": {
+        "status": "untested"
+      },
+      "openai/standard-form-input": {
+        "status": "untested"
+      }
+    },
+    "platforms": [
+      "web"
+    ],
+    "completions": {
+      "status": "untested"
+    },
+    "logging": {
+      "status": "untested"
+    },
+    "instructions": {
+      "status": "full",
+      "notes": "ChatGPT uses server instructions with tool metadata. OpenAI advises putting essential guidance in the first 512 characters.",
+      "evidence": [
+        {
+          "tier": "declared",
+          "source": "developers.openai.com",
+          "url": "https://developers.openai.com/plugins/build/mcp-server",
+          "date": "2026-12-28",
+          "status": "full"
+        },
+        {
+          "tier": "declared",
+          "source": "developers.openai.com",
+          "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+          "date": "2026-12-28",
+          "status": "full"
+        }
+      ]
+    },
+    "icons": {
+      "status": "untested"
+    },
+    "transports": {
+      "stdio": {
+        "status": "unsupported",
+        "notes": "ChatGPT web connects to remote servers. A tunnel can bridge a local process, but the web client does not launch it.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "help.openai.com",
+            "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          },
+          {
+            "tier": "declared",
+            "source": "learn.chatgpt.com",
+            "url": "https://learn.chatgpt.com/docs/extend/mcp",
+            "date": "2026-12-28",
+            "status": "unsupported"
+          }
+        ]
+      },
+      "streamableHttp": {
+        "status": "full",
+        "notes": "Public plugin endpoints use HTTPS. A secure tunnel can reach private MCP servers.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/deploy/connect-chatgpt",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "websocket": {
+        "status": "untested"
+      },
+      "sse": {
+        "status": "full",
+        "notes": "The custom MCP server guide also lists SSE as a transport.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      }
+    },
+    "authentication": {
+      "oauth": {
+        "status": "full",
+        "clientIdMetadataDocument": {
+          "status": "full",
+          "notes": "ChatGPT can use its published client document when the provider advertises support.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/auth",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "dynamicRegistration": {
+          "status": "full",
+          "notes": "ChatGPT can register and reuse an OAuth client through the registration endpoint.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/auth",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "issuerIdentification": {
+          "status": "full",
+          "notes": "When issuer identification is advertised, a missing or mismatched iss value causes rejection.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/auth",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "openIdConnectDiscovery": {
+          "status": "full",
+          "notes": "ChatGPT accepts OpenID Connect discovery or OAuth authorization server metadata.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/auth",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "protectedResourceMetadata": {
+          "status": "full",
+          "notes": "The MCP server publishes its protected resource metadata for ChatGPT to find the authorization server.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/auth",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "resourceIndicators": {
+          "status": "full",
+          "notes": "ChatGPT sends the resource identifier on authorization and token requests.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/auth",
+              "date": "2026-12-28",
+              "status": "full"
+            }
+          ]
+        },
+        "notes": "ChatGPT supports authorization code with PKCE, metadata-based clients, dynamic registration and predefined clients.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/auth",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ],
+        "version": "2.1",
+        "pkce": true,
+        "grantTypes": [
+          "authorization_code",
+          "refresh_token"
+        ]
+      },
+      "header": {
+        "status": "untested",
+        "notes": "Public remote submissions exclude fixed credentials. The manifest format alone does not confirm custom headers on ChatGPT web.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/plugins",
+            "date": "2026-12-28"
+          }
+        ]
+      },
+      "headers": {
+        "status": "untested",
+        "notes": "Public remote submissions exclude fixed credentials. The manifest format alone does not confirm custom headers on ChatGPT web.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/plugins",
+            "date": "2026-12-28"
+          }
+        ]
+      },
+      "none": {
+        "status": "full",
+        "notes": "Servers may be anonymous or mix public tools with OAuth-protected tools.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      }
+    },
+    "protocol": {
+      "mrtr": {
+        "status": "untested"
+      },
+      "protocolVersionHeader": {
+        "status": "untested"
+      },
+      "resultType": {
+        "status": "untested"
+      },
+      "serverDiscover": {
+        "status": "partial",
+        "notes": "The Events guide documents server/discover for 2026-07-28 HTTP. The scope of discovery on other plugin connections is unconfirmed.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/mcp-events",
+            "date": "2026-12-28",
+            "at": "2026-07-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "standardRequestHeaders": {
+        "status": "untested"
+      },
+      "initializeHandshake": {
+        "status": "untested",
+        "notes": "The initialize exchange belongs to handshake-era connections. See the older revision rows."
+      },
+      "sseResumability": {
+        "status": "untested"
+      }
+    },
+    "bonusFeatures": {
+      "bundledServers": {
+        "status": "untested"
+      },
+      "cacheableResult": {
+        "status": "untested"
+      },
+      "cachedToolDefinitions": {
+        "status": "untested"
+      },
+      "callCancellation": {
+        "status": "untested"
+      },
+      "codeModeToolExposure": {
+        "status": "untested"
+      },
+      "conformanceSuiteInCi": {
+        "status": "untested"
+      },
+      "declaredToolCosts": {
+        "status": "untested"
+      },
+      "deferredToolLoading": {
+        "status": "untested",
+        "notes": "No web-specific confirmation of how the model discovers deferred tools."
+      },
+      "devReachabilityProbe": {
+        "status": "untested"
+      },
+      "gracefulToolErrors": {
+        "status": "untested"
+      },
+      "healthPing": {
+        "status": "untested"
+      },
+      "hostAllowlist": {
+        "status": "untested"
+      },
+      "importsOtherClientConfigs": {
+        "status": "untested"
+      },
+      "lazyServerStart": {
+        "status": "untested"
+      },
+      "lifecycleEvents": {
+        "status": "untested"
+      },
+      "mcpRemoteProxyRewrite": {
+        "status": "untested"
+      },
+      "mcpRouterTool": {
+        "status": "untested"
+      },
+      "modelInitiatedResourceRead": {
+        "status": "untested"
+      },
+      "nonMcpEndpointDetection": {
+        "status": "untested"
+      },
+      "openTelemetryTraceContext": {
+        "status": "untested"
+      },
+      "patchedSdkSessionRecovery": {
+        "status": "untested"
+      },
+      "pinnedToolContracts": {
+        "status": "partial",
+        "notes": "OpenAI periodically compares published definitions with live schemas. Changes await review and removals take effect on detection. Workspace plugins may use a shared snapshot or discover tools per connection.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/deploy/app-review",
+            "date": "2026-12-28",
+            "status": "partial"
+          },
+          {
+            "tier": "declared",
+            "source": "help.openai.com",
+            "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "platformManagedServers": {
+        "status": "full",
+        "notes": "Workspace administrators can publish custom connections and control access.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "help.openai.com",
+            "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "pooledSessions": {
+        "status": "untested"
+      },
+      "progressNotifications": {
+        "status": "untested"
+      },
+      "projectConfigTrustGate": {
+        "status": "untested"
+      },
+      "projectServerApproval": {
+        "status": "untested"
+      },
+      "protocolEraForcing": {
+        "status": "untested"
+      },
+      "providerManagedMcp": {
+        "status": "untested"
+      },
+      "remoteFileUriSanitization": {
+        "status": "untested"
+      },
+      "replaceableBuiltInClient": {
+        "status": "untested"
+      },
+      "requestCorrelationMeta": {
+        "status": "partial",
+        "notes": "The openai/session metadata value groups calls by conversation. It is not a unique request identifier.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/reference",
+            "date": "2026-12-28",
+            "status": "partial"
+          }
+        ]
+      },
+      "resultSpillover": {
+        "status": "untested"
+      },
+      "serverInstallLink": {
+        "status": "untested"
+      },
+      "sessionPerToolCall": {
+        "status": "untested"
+      },
+      "sessionRecovery": {
+        "status": "untested"
+      },
+      "sessionReusePerExecution": {
+        "status": "untested"
+      },
+      "sharedSettingsFile": {
+        "status": "untested"
+      },
+      "shellToolCalls": {
+        "status": "untested"
+      },
+      "standardRequestHeaders": {
+        "status": "untested"
+      },
+      "stdioEnvFilterHook": {
+        "status": "untested"
+      },
+      "toolAnnotationPolicies": {
+        "status": "full",
+        "notes": "Tool annotations inform safety and confirmation decisions.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/mcp-server",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "toolCallCancellation": {
+        "status": "untested"
+      },
+      "toolCallRetry": {
+        "status": "untested"
+      },
+      "toolCallTracing": {
+        "status": "untested"
+      },
+      "toolDescriptionFencing": {
+        "status": "untested"
+      },
+      "toolDescriptionScrubbing": {
+        "status": "untested"
+      },
+      "toolFiltering": {
+        "status": "full",
+        "notes": "Workspace administrators can restrict individual tools.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "help.openai.com",
+            "url": "https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "toolResultAuthChallenge": {
+        "status": "full",
+        "notes": "With the required security and resource metadata, a tool error carrying mcp/www_authenticate can trigger account linking.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/auth",
+            "date": "2026-12-28",
+            "status": "full"
+          },
+          {
+            "tier": "declared",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/reference",
+            "date": "2026-12-28",
+            "status": "full"
+          }
+        ]
+      },
+      "traceContextInMeta": {
+        "status": "untested"
+      },
+      "traceContextInRequestMeta": {
+        "status": "untested"
+      },
+      "traceContextPropagation": {
+        "status": "untested"
+      },
+      "transportDiagnostics": {
+        "status": "untested"
+      },
+      "trustTiers": {
+        "status": "untested"
+      }
+    },
+    "jsonSchema": {
+      "notes": "Untested. The web documentation does not establish which JSON Schema dialects the client validates."
+    },
+    "byProtocolVersion": {
+      "2025-06-18": {
+        "protocol": {
+          "initializeHandshake": {
+            "status": "partial",
+            "notes": "OpenAI documents initialize for handshake-era HTTP connections, including mixed authentication. The complete notification sequence is unconfirmed.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "developers.openai.com",
+                "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+                "date": "2026-12-28",
+                "status": "partial"
+              },
+              {
+                "tier": "declared",
+                "source": "developers.openai.com",
+                "url": "https://developers.openai.com/plugins/build/mcp-events",
+                "date": "2026-12-28",
+                "status": "partial"
+              }
+            ]
+          },
+          "serverDiscover": {
+            "status": "untested",
+            "notes": "The published discovery example targets 2026-07-28."
+          }
+        },
+        "authentication": {
+          "oauth": {
+            "issuerIdentification": {
+              "status": "untested",
+              "notes": "No separate confirmation on this revision."
+            },
+            "clientIdMetadataDocument": {
+              "status": "untested"
+            },
+            "protectedResourceMetadata": {
+              "status": "untested"
+            },
+            "openIdConnectDiscovery": {
+              "status": "untested"
+            }
+          }
+        },
+        "extensions": {
+          "io.modelcontextprotocol/ui": {
+            "status": "untested",
+            "resourceUri": {
+              "status": "untested"
+            },
+            "visibility": {
+              "status": "untested"
+            }
+          }
+        }
+      },
+      "2025-11-25": {
+        "protocol": {
+          "initializeHandshake": {
+            "status": "partial",
+            "notes": "OpenAI documents initialize for handshake-era HTTP connections, including mixed authentication. The complete notification sequence is unconfirmed.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "source": "developers.openai.com",
+                "url": "https://developers.openai.com/api/docs/guides/custom-mcp-server",
+                "date": "2026-12-28",
+                "status": "partial"
+              },
+              {
+                "tier": "declared",
+                "source": "developers.openai.com",
+                "url": "https://developers.openai.com/plugins/build/mcp-events",
+                "date": "2026-12-28",
+                "status": "partial"
+              }
+            ]
+          },
+          "serverDiscover": {
+            "status": "untested",
+            "notes": "The published discovery example targets 2026-07-28."
+          }
+        },
+        "authentication": {
+          "oauth": {
+            "issuerIdentification": {
+              "status": "untested",
+              "notes": "No separate confirmation on this revision."
+            }
+          }
         }
       }
     }

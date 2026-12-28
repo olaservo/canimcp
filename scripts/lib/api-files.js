@@ -7,6 +7,7 @@
 
 import { SUPPORTED_PROTOCOL_VERSIONS } from '@modelcontextprotocol/server';
 import { SERVER, TOOLS } from '../../worker/mcp-tools.js';
+import { DEFINITION_KINDS } from './capability-index.js';
 
 export const OPENAPI_TYPE = 'application/vnd.oai.openapi+json;version=3.1';
 export const API_CATALOG_TYPE = 'application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"';
@@ -28,7 +29,7 @@ export function buildApiFiles({ origin, repo, version, tagline, clients, verifie
   const object = { type: 'object', additionalProperties: true };
   const definitionFields = {
     definition: { ...str, description: 'The plain-language question this matrix row answers.' },
-    definitionKind: { type: 'string', enum: ['protocol', 'extension', 'historical', 'client-behavior', 'vendor'] },
+    definitionKind: { type: 'string', enum: Object.keys(DEFINITION_KINDS) },
   };
   const strings = { type: 'array', items: str };
   const count = { type: 'integer', minimum: 0 };
