@@ -1,0 +1,49 @@
+{
+  "client": "codex",
+  "capability": "tools.result.content",
+  "scenario": "tools.result.empty_object",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-06-18",
+    "source": "canimcp-probe",
+    "date": "2026-12-28",
+    "scenario": "tools.result.empty_object",
+    "clientVersion": "0.180.0",
+    "config": "stdio-opt-in-no-flag",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/stdio-opt-in-no-flag/both-http/tools.result.empty_object",
+    "note": "\"…\" no marker reached the model; payload: \"[{\\\"type\\\":\\\"input_text\\\",\\\"text\\\":\\\"Wall time: 0.0048 seconds\\\\nOutput:\\\"}]\"",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "empty_object",
+      "api": "responses",
+      "toolOffered": true,
+      "offeredAs": "mcp__probe/probe_empty_object",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[{\"type\":\"input_text\",\"text\":\"Wall time: 0.0048 seconds\\nOutput:\"}]",
+      "payloadBytes": 67,
+      "form": "text",
+      "markers": [],
+      "placeholder": "[{\"type\":\"input_text\",\"text\":\"Wall time: 0.0048 seconds\\nOutput:\"}]",
+      "negotiatedRevision": "2025-06-18",
+      "serverMode": "raw",
+      "sentResult": {},
+      "sentUnchanged": true,
+      "notes": [
+        "1 text block(s) joined for classification"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 10439,
+    "transport": "http",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

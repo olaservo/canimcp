@@ -1,0 +1,41 @@
+{
+  "client": "codex",
+  "capability": "apps.visibility",
+  "scenario": "tools.result.app_only",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-06-18",
+    "source": "canimcp-probe",
+    "date": "2026-12-28",
+    "scenario": "tools.result.app_only",
+    "clientVersion": "0.180.0",
+    "config": "model-gpt-6.3-astra",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.app_only",
+    "note": "tool not offered to the model",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "app_only",
+      "api": "responses",
+      "toolOffered": false,
+      "toolCalled": false,
+      "resultSentToModel": false,
+      "form": "unknown",
+      "markers": [],
+      "negotiatedRevision": "2025-06-18",
+      "serverMode": "sdk",
+      "notes": [],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 20385,
+    "transport": "http",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

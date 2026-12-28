@@ -1,0 +1,72 @@
+{
+  "client": "codex",
+  "capability": "tools.result.outputSchema",
+  "scenario": "tools.result.schema_mismatch",
+  "evidence": {
+    "tier": "verified",
+    "at": "2025-06-18",
+    "source": "canimcp-probe",
+    "date": "2026-12-28",
+    "scenario": "tools.result.schema_mismatch",
+    "clientVersion": "0.180.0",
+    "config": "mixed-output",
+    "configKind": "setting",
+    "build": {
+      "flags": "mcp_direct_call_mixed_output"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/mixed-output/both-http/tools.result.schema_mismatch",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as text)",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "schema_mismatch",
+      "api": "responses",
+      "toolOffered": true,
+      "offeredAs": "mcp__probe/probe_schema_mismatch",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[{\"type\":\"input_text\",\"text\":\"Wall time: 0.0048 seconds\\nOutput:\"},{\"type\":\"input_text\",\"text\":\"{\\\"wrong\\\":\\\"not issues MARK_SC_91be\\\"}\"},{\"type\":\"input_text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}]",
+      "payloadBytes": 207,
+      "form": "text",
+      "markers": [
+        {
+          "marker": "sc",
+          "count": 1,
+          "firstIndex": 120
+        },
+        {
+          "marker": "content",
+          "count": 1,
+          "firstIndex": 187
+        }
+      ],
+      "negotiatedRevision": "2025-06-18",
+      "serverMode": "sdk",
+      "sentResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 3 open issues MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": {
+          "wrong": "not issues MARK_SC_91be"
+        }
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "3 text block(s) joined for classification"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 10391,
+    "transport": "http",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

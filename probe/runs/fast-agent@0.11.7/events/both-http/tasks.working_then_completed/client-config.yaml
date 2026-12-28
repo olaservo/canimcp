@@ -1,0 +1,25 @@
+default_model: "generic.gpt-probe"
+generic:
+  api_key: probe
+  base_url: "http://127.0.0.1:41971/v1"
+anthropic:
+  api_key: probe
+  base_url: "http://127.0.0.1:41971"
+logger:
+  type: file
+  path: "/tmp/canimcp-five.yR5C2Ski/f1/probe/runs/fast-agent@0.11.7/events/both-http/tasks.working_then_completed/client-log.jsonl"
+  level: info
+  progress_display: false
+  show_chat: false
+  show_tools: false
+  enable_markup: false
+mcp:
+  defaults:
+    protocol_mode: auto
+  servers:
+    probe:
+      transport: http
+      url: "http://127.0.0.1:33883/mcp"
+      read_timeout_seconds: 60
+      events:
+        - name: probe.issue_opened

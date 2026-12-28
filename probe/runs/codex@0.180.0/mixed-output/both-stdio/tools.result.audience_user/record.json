@@ -1,0 +1,109 @@
+{
+  "client": "codex",
+  "capability": "tools.result.audience",
+  "scenario": "tools.result.audience_user",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-28",
+    "scenario": "tools.result.audience_user",
+    "clientVersion": "0.180.0",
+    "config": "mixed-output",
+    "configKind": "setting",
+    "build": {
+      "flags": "mcp_direct_call_mixed_output"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/mixed-output/both-stdio/tools.result.audience_user",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as text); user-only block reached the model",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "audience_user",
+      "api": "responses",
+      "toolOffered": true,
+      "offeredAs": "mcp__probe/probe_audience_user",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[{\"type\":\"input_text\",\"text\":\"Wall time: 0.0057 seconds\\nOutput:\"},{\"type\":\"input_text\",\"text\":\"{\\\"issues\\\":[{\\\"id\\\":101,\\\"title\\\":\\\"Login button unresponsive MARK_SC_91be\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":102,\\\"title\\\":\\\"Dark mode flickers on load\\\",\\\"state\\\":\\\"open\\\"},{\\\"id\\\":103,\\\"title\\\":\\\"Export CSV drops header row\\\",\\\"state\\\":\\\"open\\\"}]}\"},{\"type\":\"input_text\",\"text\":\"Shown to the user only MARK_USER_5a1d\"},{\"type\":\"input_text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}]",
+      "payloadBytes": 483,
+      "form": "text",
+      "markers": [
+        {
+          "marker": "sc",
+          "count": 1,
+          "firstIndex": 159
+        },
+        {
+          "marker": "user",
+          "count": 1,
+          "firstIndex": 397
+        },
+        {
+          "marker": "content",
+          "count": 1,
+          "firstIndex": 463
+        }
+      ],
+      "negotiatedRevision": "2026-07-28",
+      "serverMode": "sdk",
+      "sentResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Shown to the user only MARK_USER_5a1d",
+            "annotations": {
+              "audience": [
+                "user"
+              ]
+            }
+          },
+          {
+            "type": "text",
+            "text": "Found 3 open issues MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": {
+          "issues": [
+            {
+              "id": 101,
+              "title": "Login button unresponsive MARK_SC_91be",
+              "state": "open"
+            },
+            {
+              "id": 102,
+              "title": "Dark mode flickers on load",
+              "state": "open"
+            },
+            {
+              "id": 103,
+              "title": "Export CSV drops header row",
+              "state": "open"
+            }
+          ]
+        },
+        "resultType": "complete",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "canimcp-probe-fixture",
+            "version": "0.1.0"
+          }
+        }
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "4 text block(s) joined for classification"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 10520,
+    "transport": "stdio",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

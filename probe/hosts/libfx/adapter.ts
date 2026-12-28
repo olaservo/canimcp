@@ -1,6 +1,6 @@
 // libfx's createMcpAdapter over the official TypeScript client, driven by
 // createFxAgent on a custom Chat Completions provider. Needs the libfx package
-// built from the pin and installed in this directory; Linux and macOS only.
+// installed in this directory; Linux and macOS only.
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, readFileSync } from 'node:fs';
@@ -16,9 +16,10 @@ const adapter: HostAdapter = {
   configs: [{ name: 'default', kind: 'default', description: 'createMcpAdapter(client) tools on createFxAgent with a custom provider.', modelApi: 'chat' }],
   async version() {
     const p = resolve(hostDir, 'node_modules/libfx/package.json');
-    if (!existsSync(p)) return { missing: 'build libfx from the pin (see hosts/libfx/README.md) and npm install it here' };
-    const pkg = JSON.parse(readFileSync(p, 'utf8')) as { version: string; gitHead?: string };
-    return { version: `${pkg.version}${pkg.gitHead ? '+' + pkg.gitHead.slice(0, 7) : ''}`, detail: 'built from source at eab1401' };
+    if (!existsSync(p)) return { missing: 'run npm install in probe/hosts/libfx' };
+    const pkg = JSON.parse(readFileSync(p, 'utf8')) as { version: string };
+    const sdk = JSON.parse(readFileSync(resolve(hostDir, 'node_modules/@modelcontextprotocol/client/package.json'), 'utf8')) as { version: string };
+    return { version: pkg.version, detail: `npm libfx with @modelcontextprotocol/client ${sdk.version}` };
   },
   async run(ctx: RunContext): Promise<RunResult> {
     const cwd = ensureDir(resolve(ctx.tmpDir, 'workspace'));

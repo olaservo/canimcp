@@ -1098,7 +1098,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "structuredContent replaces content. Every payload is prefixed with a Wall time header.",
+        "notes": "Direct calls normally send structuredContent in place of content. Codex CLI 0.180.0 did this both with the tool listed directly and after tool_search. In code mode, exec received the result object. When the script printed it, the next model request contained both fields. The experimental mcp_direct_call_mixed_output setting also sent both fields on a direct call, with structuredContent first. A result with neither field produced just the Wall time and Output header on the default path.",
         "evidence": [
           {
             "tier": "read",
@@ -1118,15 +1118,65 @@
             "commit": "f8cc658d",
             "path": "codex-rs/protocol/src/models.rs:as_function_call_output_payload",
             "note": "McpOutputMode::PreserveBoth, selected by Feature::McpDirectCallMixedOutput (features/src/lib.rs, key mcp_direct_call_mixed_output, Stage::UnderDevelopment, default_enabled: false), puts the serialized structuredContent first and then the content items; on a successful result a bare text block equal as JSON to structuredContent is skipped (is_json_fallback in protocol/src/models/mcp_content.rs). Added in #68392 (cdb45df)."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/tree/27306abb11c182b38ee9e70df1e7e4d2fbb5c4cb/probe/runs/codex@0.180.0/default/both-stdio/tools.result.summary_and_data",
+            "clientVersion": "0.180.0",
+            "config": "default",
+            "note": "The direct call sent the structured issues alone after the timing header."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/tree/27306abb11c182b38ee9e70df1e7e4d2fbb5c4cb/probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/tools.result.summary_and_data",
+            "clientVersion": "0.180.0",
+            "config": "model-gpt-5.5",
+            "note": "After tool_search, the direct call sent the structured issues alone."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/tree/27306abb11c182b38ee9e70df1e7e4d2fbb5c4cb/probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.summary_and_data",
+            "clientVersion": "0.180.0",
+            "config": "model-gpt-6.3-astra",
+            "note": "The exec script printed the tool result. Both the text summary and the structured issues appeared in the next model request."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/tree/27306abb11c182b38ee9e70df1e7e4d2fbb5c4cb/probe/runs/codex@0.180.0/mixed-output/both-stdio/tools.result.summary_and_data",
+            "clientVersion": "0.180.0",
+            "config": "mixed-output",
+            "note": "With mcp_direct_call_mixed_output enabled, the direct call sent the structured issues followed by the text summary."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/tree/27306abb11c182b38ee9e70df1e7e4d2fbb5c4cb/probe/runs/codex@0.180.0/default/both-stdio/tools.result.empty_object",
+            "clientVersion": "0.180.0",
+            "config": "default",
+            "note": "With neither content nor structuredContent the next model request contained only the timing and Output header."
           }
         ],
         "structuredContent": {
           "status": "full",
-          "notes": "Serialized compact JSON of structuredContent is the whole tool output whenever it is non-null, including {}."
+          "notes": "By default a direct call sends the compact JSON of non-null structuredContent, including {}. In code mode the script can read structuredContent from the result object and choose what to print."
         },
         "content": {
           "status": "partial",
-          "notes": "Dropped whenever structuredContent is non-null. Reaches the model only when structuredContent is absent or null, or when a block carries the private _meta key codex/encryptedContent. Under the off-by-default, under-development feature mcp_direct_call_mixed_output (#68392, in stable from 0.180.0), the model gets the serialized structuredContent first and then the content blocks, with a successful result's bare text copy of the same JSON skipped."
+          "notes": "On a direct call, non-null structuredContent normally displaces content. Exceptions include the private codex/encryptedContent block key and the experimental mcp_direct_call_mixed_output setting (off by default in 0.180.0). With that setting a successful result's bare text copy of the same JSON is skipped. In code mode the script can print content alongside structuredContent."
         },
         "audience": {
           "status": "unsupported",
@@ -5523,26 +5573,28 @@
         "name": "mcp",
         "language": "python",
         "official": true,
-        "declared": "==2.4.0",
-        "resolved": "2.4.0",
+        "declared": "==2.4.1",
+        "resolved": "2.4.1",
         "patched": false,
-        "notes": "The first Python-SDK read in the registry, and the first client on an SDK that speaks 2026-07-28. Both mcp and its split-out mcp-types are pinned to exactly 2.4.0 in pyproject.toml (since v0.11.0) and resolve there in uv.lock; there is no [tool.uv] override and no vendored fork. src/fast_agent/patch/ is a Python port of codex apply_patch, not an SDK patch. The version range is entirely the SDK's — fast-agent names no revision of its own and picks an era instead, so pinsProtocolVersion would misstate what is happening: the SDK pins both ends of the range, and fast-agent chooses which end to try first.",
+        "notes": "Release 0.11.7 pins mcp[skills] and mcp-types to 2.4.1 in pyproject.toml and uv.lock. The Linux probe installed those versions. The earlier 0.11.0 release used 2.4.0. The patch package in src/fast_agent/patch/ implements apply_patch. The SDK supplies the protocol version range and fast-agent chooses which era to try first.",
         "evidence": [
           {
             "tier": "read",
             "at": "2026-07-28",
             "source": "evalstate/fast-agent",
-            "date": "2026-12-25",
-            "commit": "3bdf493b",
-            "path": "pyproject.toml"
+            "date": "2026-12-28",
+            "commit": "621d4e976",
+            "path": "pyproject.toml",
+            "note": "Release v0.11.7."
           },
           {
             "tier": "read",
             "at": "2026-07-28",
             "source": "evalstate/fast-agent",
-            "date": "2026-12-25",
-            "commit": "3bdf493b",
-            "path": "uv.lock"
+            "date": "2026-12-28",
+            "commit": "621d4e976",
+            "path": "uv.lock",
+            "note": "Release v0.11.7."
           },
           {
             "tier": "read",

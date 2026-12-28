@@ -73,7 +73,7 @@ ENV UV_PROJECT_ENVIRONMENT=/canimcp/probe/hosts/hermes-agent/.venv
 RUN cd /opt/hermes-agent && uv sync --frozen --no-dev --extra mcp
 
 FROM python AS fast-agent
-ARG FAST_AGENT_VERSION=0.11.0
+ARG FAST_AGENT_VERSION=0.11.7
 RUN uv venv --python 3.14 /canimcp/probe/hosts/fast-agent/.venv \
     && uv pip install --python /canimcp/probe/hosts/fast-agent/.venv/bin/python "fast-agent-mcp==$FAST_AGENT_VERSION"
 
