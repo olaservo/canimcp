@@ -499,6 +499,18 @@
           }
         }
       },
+      "io.modelcontextprotocol/files": {
+        "stage": "experimental",
+        "tracked": false,
+        "repo": "https://github.com/modelcontextprotocol/experimental-ext-file-uploads",
+        "notes": "The file transfer working group draft covers uploads and downloads outside the tool payload. Implementations can change while the draft evolves.",
+        "alias": "files",
+        "features": {
+          "files": {
+            "notes": "Record which transfer directions and connector types the client supports."
+          }
+        }
+      },
       "io.modelcontextprotocol/skills": {
         "stage": "beta",
         "tracked": true,

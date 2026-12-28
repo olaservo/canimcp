@@ -17,7 +17,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync } from 
 import { join } from 'path';
 import { evidenceUrl, observedSourceLabel } from './lib/data-sources.js';
 import { KIND_MEANING, kindOf } from './lib/kinds.js';
-import { capabilityNodes, newestRevision, recordedPerRevision } from './lib/capabilities.js';
+import { capabilityNodes, extensionAliases, newestRevision, recordedPerRevision } from './lib/capabilities.js';
 import { splitSuperseded } from './lib/superseded.js';
 import { TOOL_LOADING_FIELDS, toolLoadingCells } from './lib/tool-loading.js';
 
@@ -38,6 +38,7 @@ const TRACKED_EXTENSIONS = Object.entries(SPEC.extensions.known).filter(([, e]) 
 // registry schema. A capability missing from an entry is reported as not
 // recorded, which is not the same claim as unsupported.
 const CAPABILITY_ORDER = [
+  ['protocol', 'Protocol'],
   ['transports', 'Transports'],
   ['authentication', 'Authentication'],
   ['tools', 'Tools'],
@@ -542,8 +543,11 @@ function renderCard(id, entry, notes, verified, observed) {
   row('Speaks', (entry.protocolVersions ?? []).map((v) => `\`${v}\``).join(', '));
   const newest = newestRevision(entry);
   const older = Object.keys(entry.byProtocolVersion ?? {}).sort().reverse();
+  const webOnly = entry.platforms?.length === 1 && entry.platforms[0] === 'web';
   row('Rows describe', newest < BASELINE
     ? `\`${newest}\`, the newest revision it speaks`
+    : webOnly && older.length > 1
+      ? `Web support on \`${BASELINE}\`. See the sections below for ${older.map((v) => `\`${v}\``).join(', ')}.`
     : recordedPerRevision(entry, BASELINE)
       ? `\`${BASELINE}\`. What differs on ${older.map((v) => `\`${v}\``).join(', ')} is listed under "On ${older[0]}" below`
       : `\`${BASELINE}\` and every older revision it speaks, not yet split by revision`);
@@ -559,6 +563,7 @@ function renderCard(id, entry, notes, verified, observed) {
   L.push('|---|---|---|---|');
   for (const [key, label] of CAPABILITY_ORDER) {
     const value = entry[key];
+    if (key === 'protocol' && value === undefined) continue;
     if (key === 'extensions') {
       L.push(`| **${label}** | | | |`);
       const names = [...TRACKED_EXTENSIONS, ...Object.keys(value ?? {}).filter((n) => !TRACKED_EXTENSIONS.includes(n))];
@@ -570,6 +575,11 @@ function renderCard(id, entry, notes, verified, observed) {
     }
     if (value === undefined) {
       L.push(`| ${label} | — not recorded | | |`);
+      continue;
+    }
+    if (key === 'jsonSchema' && value.notes && Object.keys(value).length === 1) {
+      // A note can record the review even when the schema dialect is unknown.
+      capabilityTableRows(L, capabilityRows(key, label, { status: 'untested' }));
       continue;
     }
     capabilityTableRows(L, capabilityRows(key, label, value));
@@ -612,6 +622,27 @@ function renderCard(id, entry, notes, verified, observed) {
     L.push('|---|---|');
     TOOL_LOADING_FIELDS.forEach(([, label], i) => L.push(`| ${label} | ${loading[i]} |`));
     L.push('');
+  }
+
+  // Web-only entries rely on vendor documentation. Link each page once across its rows.
+  if (webOnly) {
+    const docs = new Map();
+    const aliases = extensionAliases(SPEC);
+    const sections = [entry, ...Object.values(entry.byProtocolVersion ?? {})];
+    for (const { id: capability, node } of sections.flatMap(section => capabilityNodes(section, aliases))) {
+      for (const e of node.evidence ?? []) {
+        if (e.tier !== 'declared' || e.commit || !e.url) continue;
+        if (!docs.has(e.url)) docs.set(e.url, { source: e.source, rows: new Set() });
+        docs.get(e.url).rows.add(capability);
+      }
+    }
+    if (docs.size) {
+      L.push('## Web documentation', '', 'Links include guidance on related features where the specific web capability remains untested.', '');
+      for (const [url, { source, rows }] of docs) {
+        L.push(`- [${escapeCell([...rows].join(', '))}](${url}) (${escapeCell(source)})`);
+      }
+      L.push('');
+    }
   }
 
   const notesRows = collectNotes(entry);

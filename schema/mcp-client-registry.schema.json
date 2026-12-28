@@ -121,6 +121,20 @@
       "description": "The full set of capability fields, shared by ClientEntry (top-level) and byProtocolVersion overrides. All optional so overrides may be partial.",
       "type": "object",
       "properties": {
+        "protocol": {
+          "description": "Protocol behavior with evidence specific to the client or negotiated revision.",
+          "type": "object",
+          "properties": {
+            "mrtr": { "$ref": "#/$defs/CapabilityStatus" },
+            "protocolVersionHeader": { "$ref": "#/$defs/CapabilityStatus" },
+            "resultType": { "$ref": "#/$defs/CapabilityStatus" },
+            "serverDiscover": { "$ref": "#/$defs/CapabilityStatus" },
+            "standardRequestHeaders": { "$ref": "#/$defs/CapabilityStatus" },
+            "initializeHandshake": { "$ref": "#/$defs/CapabilityStatus" },
+            "sseResumability": { "$ref": "#/$defs/CapabilityStatus" }
+          },
+          "additionalProperties": false
+        },
         "transports": {
           "$ref": "#/$defs/TransportCapabilities",
           "description": "Transport protocols the client supports."
@@ -180,6 +194,9 @@
             "io.modelcontextprotocol/tasks": {
               "$ref": "#/$defs/TasksCapability",
               "description": "Async/durable task support. An extension from 2026-07-28 (SEP-2663) and core experimental in 2025-11-25 (SEP-1686). Recorded here for every revision, with a byProtocolVersion[\"2025-11-25\"] row for the core form."
+            },
+            "io.modelcontextprotocol/ui": {
+              "$ref": "#/$defs/AppsExtension"
             },
             "io.modelcontextprotocol/events": {
               "$ref": "#/$defs/EventsExtension"
@@ -824,6 +841,21 @@
         }
       ]
     },
+    "AppsExtension": {
+      "oneOf": [
+        { "$ref": "#/$defs/Status" },
+        {
+          "type": "object",
+          "allOf": [{ "$ref": "#/$defs/CapabilityCore" }],
+          "required": ["status"],
+          "properties": {
+            "visibility": { "$ref": "#/$defs/CapabilityStatus" },
+            "resourceUri": { "$ref": "#/$defs/CapabilityStatus" }
+          },
+          "unevaluatedProperties": false
+        }
+      ]
+    },
     "EventsExtension": {
       "description": "MCP Events (SEP-3415). The parent row covers listing and subscribing. Each delivery mode has its own row.",
       "oneOf": [
@@ -950,6 +982,18 @@
         "$ref": "#/$defs/CapabilityStatus"
       }
     },
+    "OAuthFeature": {
+      "description": "A legacy boolean flag or a separate verdict with evidence for this OAuth feature.",
+      "oneOf": [
+        { "type": "boolean" },
+        {
+          "type": "object",
+          "allOf": [{ "$ref": "#/$defs/CapabilityCore" }],
+          "required": ["status"],
+          "unevaluatedProperties": false
+        }
+      ]
+    },
     "OAuthCapability": {
       "oneOf": [
         {
@@ -977,27 +1021,27 @@
               "description": "Supports PKCE (RFC 7636)."
             },
             "dynamicRegistration": {
-              "type": "boolean",
+              "$ref": "#/$defs/OAuthFeature",
               "description": "Supports Dynamic Client Registration (RFC 7591)."
             },
             "clientIdMetadataDocument": {
-              "type": "boolean",
+              "$ref": "#/$defs/OAuthFeature",
               "description": "Supports Client ID Metadata Documents / CIMD (SEP-991, 2025-11-25+)."
             },
             "resourceIndicators": {
-              "type": "boolean",
+              "$ref": "#/$defs/OAuthFeature",
               "description": "Implements RFC 8707 Resource Indicators (2025-06-18+)."
             },
             "protectedResourceMetadata": {
-              "type": "boolean",
+              "$ref": "#/$defs/OAuthFeature",
               "description": "Supports RFC 9728 Protected Resource Metadata for AS discovery (SEP-985, 2025-11-25+)."
             },
             "openIdConnectDiscovery": {
-              "type": "boolean",
+              "$ref": "#/$defs/OAuthFeature",
               "description": "Supports OpenID Connect Discovery 1.0 for AS metadata (2025-11-25+)."
             },
             "issuerIdentification": {
-              "type": "boolean",
+              "$ref": "#/$defs/OAuthFeature",
               "description": "Validates the RFC 9207 issuer (iss) parameter in auth responses (SEP-2468)."
             },
             "grantTypes": {
