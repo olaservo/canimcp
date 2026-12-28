@@ -84,6 +84,8 @@ export function buildCapabilityIndex({ clients, spec, glossary, verified, observ
   const baseline = spec.protocolVersions.find((v) => v.status === 'current').version;
   const aliases = extensionAliases(spec);
   const subjects = new Map();
+  // An overlay must not restore a registry client that cannot negotiate this revision.
+  const excluded = new Set();
   const capabilities = new Map();
 
   // A protocol.<key> id is a key of spec.protocol, which holds the lifecycle of protocol-wide features.
@@ -110,7 +112,10 @@ export function buildCapabilityIndex({ clients, spec, glossary, verified, observ
 
   for (const [id, raw] of clients) {
     const at = revision ? entryAt(raw, revision) : { entry: raw, revision: newestRevision(raw), override: null };
-    if (!at) continue;
+    if (!at) {
+      excluded.add(id);
+      continue;
+    }
     const { entry } = at;
     // Capabilities whose row comes from the entry's byProtocolVersion record for the negotiated revision.
     const fromRecord = new Set(at.override ? capabilityNodes(at.override, aliases).map((n) => n.id) : []);
@@ -139,6 +144,7 @@ export function buildCapabilityIndex({ clients, spec, glossary, verified, observ
 
   for (const overlay of verified) {
     const id = overlay.registryId ?? overlay.client;
+    if (excluded.has(id)) continue;
     if (!subjects.has(id)) {
       if (clients.some(([k]) => k === id)) throw new Error(`data/verified/${overlay.client}.json: probe id collides with a registry id`);
       // An SDK's own client is probed too. It is the floor every client on that SDK starts from.
@@ -185,6 +191,7 @@ export function buildCapabilityIndex({ clients, spec, glossary, verified, observ
   for (const overlay of observed) {
     for (const c of overlay.clients) {
       const id = c.registryId ?? c.id;
+      if (excluded.has(id)) continue;
       if (!subjects.has(id)) subjects.set(id, { id, title: c.label ?? c.id, kind: 'host', registry: false, page: `${origin}/observed` });
       for (const [capId, cap] of Object.entries(c.capabilities ?? {})) {
         if (cap.evidence?.length) cell(capId, id).observed = cap.evidence;
