@@ -1,0 +1,80 @@
+{
+  "client": "codex",
+  "capability": "tools.result.isError",
+  "scenario": "tools.result.is_error",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-28",
+    "scenario": "tools.result.is_error",
+    "clientVersion": "0.180.0",
+    "config": "mixed-output",
+    "configKind": "setting",
+    "build": {
+      "flags": "mcp_direct_call_mixed_output"
+    },
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/mixed-output/both-stdio/tools.result.is_error",
+    "note": "[…] and {…} (content 1x, structuredContent 1x, as text)",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "is_error",
+      "api": "responses",
+      "toolOffered": true,
+      "offeredAs": "mcp__probe/probe_is_error",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[{\"type\":\"input_text\",\"text\":\"Wall time: 0.0049 seconds\\nOutput:\"},{\"type\":\"input_text\",\"text\":\"{\\\"error\\\":\\\"rate limited MARK_SC_91be\\\"}\"},{\"type\":\"input_text\",\"text\":\"Lookup failed MARK_CONTENT_7f3a\"}]",
+      "payloadBytes": 203,
+      "form": "text",
+      "markers": [
+        {
+          "marker": "sc",
+          "count": 1,
+          "firstIndex": 122
+        },
+        {
+          "marker": "content",
+          "count": 1,
+          "firstIndex": 183
+        }
+      ],
+      "negotiatedRevision": "2026-07-28",
+      "serverMode": "sdk",
+      "sentResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Lookup failed MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": {
+          "error": "rate limited MARK_SC_91be"
+        },
+        "isError": true,
+        "resultType": "complete",
+        "_meta": {
+          "io.modelcontextprotocol/serverInfo": {
+            "name": "canimcp-probe-fixture",
+            "version": "0.1.0"
+          }
+        }
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "3 text block(s) joined for classification"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 10527,
+    "transport": "stdio",
+    "serverMode": "sdk",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

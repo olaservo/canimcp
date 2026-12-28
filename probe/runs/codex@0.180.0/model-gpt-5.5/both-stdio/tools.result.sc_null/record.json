@@ -1,0 +1,65 @@
+{
+  "client": "codex",
+  "capability": "tools.result.structuredContent",
+  "scenario": "tools.result.sc_null",
+  "evidence": {
+    "tier": "verified",
+    "at": "2026-07-28",
+    "source": "canimcp-probe",
+    "date": "2026-12-28",
+    "scenario": "tools.result.sc_null",
+    "clientVersion": "0.180.0",
+    "config": "model-gpt-5.5",
+    "configKind": "setting",
+    "platform": "linux",
+    "artifact": "probe/runs/codex@0.180.0/model-gpt-5.5/both-stdio/tools.result.sc_null",
+    "note": "[…] content only (1x, as text); called through probe_sc_null, the client named the tool to the model outside the tool list",
+    "observation": {
+      "type": "tools.result",
+      "fixture": "sc_null",
+      "api": "responses",
+      "toolOffered": true,
+      "offeredAs": "probe_sc_null (renamed)",
+      "toolNamedBy": "client",
+      "toolCalled": true,
+      "resultSentToModel": true,
+      "payloadExcerpt": "[{\"type\":\"input_text\",\"text\":\"Wall time: 0.0015 seconds\\nOutput:\"},{\"type\":\"input_text\",\"text\":\"Found 3 open issues MARK_CONTENT_7f3a\"}]",
+      "payloadBytes": 136,
+      "form": "text",
+      "markers": [
+        {
+          "marker": "content",
+          "count": 1,
+          "firstIndex": 116
+        }
+      ],
+      "negotiatedRevision": "2026-07-28",
+      "serverMode": "raw",
+      "sentResult": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Found 3 open issues MARK_CONTENT_7f3a"
+          }
+        ],
+        "structuredContent": null,
+        "resultType": "complete"
+      },
+      "sentUnchanged": true,
+      "notes": [
+        "tool offered under a name the matcher did not recognise; the mock called it and a result came back",
+        "2 text block(s) joined for classification"
+      ],
+      "finalText": "PROBE_DONE: the tool has been called and its result has been read."
+    }
+  },
+  "run": {
+    "exitCode": 0,
+    "timedOut": false,
+    "durationMs": 10624,
+    "transport": "stdio",
+    "serverMode": "raw",
+    "eraPolicy": "both",
+    "modelApi": "responses"
+  }
+}

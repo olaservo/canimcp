@@ -22,7 +22,7 @@ const adapter: HostAdapter = {
     const r = await runCommand(python, ['-c', 'import importlib.metadata as m; print(m.version("google-adk"), m.version("mcp"), m.version("anthropic"), m.version("google-genai"))'], { timeoutMs: 60000 });
     const [adk, mcp, anthropic, genai] = r.stdout.trim().split(/\s+/);
     if (!adk) return { missing: `could not read google-adk version: ${r.stderr.trim()}` };
-    return { version: adk, detail: `PyPI google-adk ${adk} = tag v2.14.0 (93814c34), 54 commits below pin dd7161f; mcp ${mcp}, anthropic ${anthropic}, google-genai ${genai}` };
+    return { version: adk, detail: `PyPI google-adk ${adk}; mcp ${mcp}, anthropic ${anthropic}, google-genai ${genai}` };
   },
   async run(ctx: RunContext): Promise<RunResult> {
     const cwd = ensureDir(resolve(ctx.tmpDir, 'workspace'));

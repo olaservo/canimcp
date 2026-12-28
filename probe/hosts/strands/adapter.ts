@@ -22,7 +22,7 @@ const adapter: HostAdapter = {
     const r = await runCommand(python, ['-c', code], { timeoutMs: 30000 });
     const version = r.stdout.trim();
     if (!version) return { missing: `could not read the installed version: ${r.stderr.trim()}` };
-    return { version, detail: 'strands-agents from PyPI; python/v1.64.0 is the last release tag below the research pin 3d32c22' };
+    return { version, detail: 'strands-agents from PyPI' };
   },
   async run(ctx: RunContext): Promise<RunResult> {
     const cwd = ensureDir(resolve(ctx.tmpDir, 'workspace'));

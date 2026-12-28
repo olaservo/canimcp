@@ -80,6 +80,28 @@ codex, goose and opencode run in the probe's Docker image (`probe/docker/`), whi
 
 On Windows, run SDK clients from WSL: `wsl -d Ubuntu -e bash -lc 'cd /mnt/c/.../probe/conformance && export PATH=$HOME/node/current/bin:$PATH && node run.mjs ...'`. Node 24.19.0 on Windows aborts at `process.exit` with `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c` (exit code 3221226505) after every 2026-07-28 run of the everything-client, after all checks have passed. The same bundle exits 0 under WSL. The suite counts the exit code, so on Windows those runs read as failures.
 
+## Linux release checks, 2026-12-28 UTC
+
+The [client scenarios](run.mjs) used the same conformance suite (0.2.0-alpha.12) and the local mock model. Codex ran in Docker. The Python clients used Python 3.13. libfx received a connected TypeScript MCP client 2.6.0. Each link names the build and configuration tested. Both ADK modern configurations ran only at 2026-07-28.
+
+| Release | Configuration and summary | Suite passes / runs | Runs without a signal |
+| --- | --- | --- | --- |
+| adk-python 2.17.1 | [answer](summary/adk-python-answer@2.17.1.json) | 15/23 | 8 |
+| adk-python 2.17.1 | [answer-modern](summary/adk-python-modern-answer@2.17.1.json) | 11/12 | 4 |
+| adk-python 2.17.1 | [modern](summary/adk-python-modern@2.17.1.json) | 11/12 | 4 |
+| adk-python 2.17.1 | [default](summary/adk-python@2.17.1.json) | 15/23 | 8 |
+| codex 0.180.0 | [mcp-2026-07-28](summary/codex-mcp-2026-07-28@0.180.0.json) | 19/23 | 10 |
+| codex 0.180.0 | [default](summary/codex@0.180.0.json) | 16/23 | 8 |
+| fast-agent 0.11.7 | [answer](summary/fast-agent-answer@0.11.7.json) | 16/23 | 6 |
+| fast-agent 0.11.7 | [default](summary/fast-agent@0.11.7.json) | 16/23 | 6 |
+| libfx 0.0.21 | [default](summary/libfx@0.0.21.json) | 15/23 | 8 |
+| strands 1.71.0+mcp-2.3.0 | [answer](summary/strands-answer@1.71.0+mcp-2.3.0.json) | 22/23 | 8 |
+| strands 1.71.0+mcp-2.3.0 | [default](summary/strands@1.71.0+mcp-2.3.0.json) | 21/23 | 8 |
+
+The suite can report a pass with no checks, so its pass total alone cannot establish support. On the shared non-authentication scenarios, the only pass/fail change was the default fast-agent request-state case at 2026-07-28. It passed five of five checks on Linux with 0.11.7, up from two on Windows with 0.10.53. The version and platform both changed.
+
+The summaries exclude authentication. Separate fast-agent runs of `auth/metadata-default` at both revisions timed out after the authentication challenge, including a serial retry. Those attempts are inconclusive.
+
 ## The patch
 
 `everything-client/canimcp.patch` changes four lines. The handlers for `auth/pre-registration`, `auth/client-credentials-jwt`, `auth/client-credentials-basic` and `auth/enterprise-managed-authorization` construct `Client` without `versionNegotiation`, so at 2026-07-28 the client completes the OAuth flow, then sends `initialize` and the stateless mock rejects it with `-32020 Missing MCP-Protocol-Version header`. The checks the suite has recorded by then all pass, and the client exits 1. The patch adds `versionNegotiation: { mode: 'auto' }` under `isModernConformanceRun()`, as the file's other 2026-capable handlers do. With it the four pass at 2026-07-28 and emit one or two more checks each (pre-registration 10 to 12). The SDK's own 2026 leg (`--suite all --spec-version 2026-07-28 --expected-failures`, empty baseline) scores suite runs by check status, so the unpatched exit does not show there.

@@ -1,0 +1,24 @@
+default_model: "anthropic.claude-sonnet-4-5"
+generic:
+  api_key: probe
+  base_url: "http://127.0.0.1:45479/v1"
+anthropic:
+  api_key: probe
+  base_url: "http://127.0.0.1:45479"
+logger:
+  type: file
+  path: "/tmp/canimcp-five.yR5C2Ski/f0/probe/runs/fast-agent@0.11.7/anthropic/both-stdio/tools.result.summary_and_data/client-log.jsonl"
+  level: info
+  progress_display: false
+  show_chat: false
+  show_tools: false
+  enable_markup: false
+mcp:
+  defaults:
+    protocol_mode: auto
+  servers:
+    probe:
+      transport: stdio
+      command: "/tmp/canimcp-five.yR5C2Ski/node"
+      args: ["/tmp/canimcp-five.yR5C2Ski/f0/probe/dist/server/fixture-server.js", "--fixture", "summary_and_data", "--mode", "sdk", "--era", "both", "--capture", "/tmp/canimcp-five.yR5C2Ski/f0/probe/runs/fast-agent@0.11.7/anthropic/both-stdio/tools.result.summary_and_data", "--transport", "stdio"]
+      read_timeout_seconds: 60

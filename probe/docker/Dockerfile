@@ -3,8 +3,7 @@
 # user profile through the OS and list the operator's skills whatever HOME says, so their
 # captures are made here instead. Build context is probe/ (see compose.yaml).
 #
-# Defaults: goose built at v1.62.0 and codex 0.174.0-alpha.7 from npm over the 0.169.0-alpha.3
-# manifest, and opencode built at the v2.4.5 tag as a release build.
+# Defaults: goose built at v1.62.0 and codex 0.180.0 from npm, and opencode built at the v2.4.5 tag as a release build.
 
 ARG NODE_IMAGE=node:24-trixie-slim
 
@@ -57,7 +56,7 @@ RUN npm ci
 COPY --chown=node hosts/codex/package.json hosts/codex/package-lock.json hosts/codex/
 COPY --chown=node hosts/opencode/package.json hosts/opencode/package-lock.json hosts/opencode/
 # CODEX_VERSION installs another release over the pinned one, for the discover-first runs.
-ARG CODEX_VERSION=0.174.0-alpha.7
+ARG CODEX_VERSION=0.180.0
 RUN cd hosts/codex && npm ci && if [ -n "$CODEX_VERSION" ]; then npm install --no-save "@openai/codex@$CODEX_VERSION"; fi
 RUN cd hosts/opencode && npm ci
 

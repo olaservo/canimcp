@@ -127,6 +127,34 @@ test('an indirect route says whether the client named the tool or only the mock 
   assert.equal(classify(run([...init, ...call()], [req(1, []), dec(1), req(2, [result('call_probe_1', fx.result.content[0].text)])]), fx.id, 'sdk').toolNamedBy, undefined);
 });
 
+const customExec = (seq, callId) => ({
+  kind: 'decision', seq,
+  decision: { type: 'item', callId, item: { type: 'custom_tool_call', name: 'exec', input: fx.tool } },
+});
+
+test('Responses exec matches the fixture id without counting its earlier search result', () => {
+  const search = result('call_probe_search_1', MARK.content);
+  const dir = run([...init, ...call()], [
+    req(1, [], ['exec']), customExec(1, search.callId),
+    req(2, [search], ['exec'], { found: fx.tool }), customExec(2, 'call_probe_fixture_2'),
+    req(3, [search, result('call_probe_fixture_2', MARK.sc)], ['exec']),
+  ]);
+  const o = classify(dir, fx.id, 'sdk', undefined, ['exec']);
+  assert.equal(o.resultSentToModel, true);
+  assert.equal(o.toolNamedBy, 'client');
+  assert.equal(o.payloadExcerpt, MARK.sc);
+  assert.equal(classify(dir, fx.id, 'sdk').resultSentToModel, false);
+});
+
+test('a search or a failed custom call with no wire call cannot supply a fixture result', () => {
+  for (const [wire, id] of [[init, 'call_probe_fixture_2'], [[...init, ...call()], 'call_probe_search_1']]) {
+    const dir = run(wire, [req(1, [], ['exec']), customExec(1, id), req(2, [result(id, MARK.sc)], ['exec'])]);
+    const o = classify(dir, fx.id, 'sdk', undefined, ['exec']);
+    assert.equal(o.resultSentToModel, false);
+    assert.equal(o.toolOffered, false);
+  }
+});
+
 test('a bridge that searches first: the call the script marks is the fixture call', () => {
   const model = [
     req(1, [], ['toolbox']),
@@ -231,6 +259,7 @@ test('captures with no client message or no model request are refused', () => {
 // Saved captures, direct and through a bridge tool: the classifier must give the record that is committed.
 const runs = fileURLToPath(new URL('../runs/', import.meta.url));
 const saved = [
+  ['codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.summary_and_data', ['exec']],
   'strands@1.64.0+mcp-2.3.0/default/both-stdio/tools.result.summary_and_data',
   'agent-framework@1.25.0/default/both-http/tools.result.mirror',
   'codex@0.174.0-alpha.7/default/both-stdio/tools.result.with_image',

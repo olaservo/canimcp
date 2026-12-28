@@ -20,6 +20,7 @@ const adapter: HostAdapter = {
   id: 'codex',
   title: 'Codex CLI',
   mockScript: 'mock-script.js',
+  bridgeTools: ['exec'],
   configs: [
     { name: 'default', kind: 'default', description: 'Stock settings. In the 0.174.0-alpha.7 captures a stdio server gets server/discover at 2026-07-28 first, then initialize at 2025-06-18 if it answers method not found, and a Streamable HTTP server gets initialize at 2025-06-18.', modelApi: 'responses' },
     {
@@ -36,6 +37,11 @@ const adapter: HostAdapter = {
     {
       name: 'stdio-opt-in-no-flag', kind: 'setting',
       description: 'CODEX_MCP_PROTOCOL_VERSION = "2026-07-28" in the stdio server\'s env table with the feature flag off. Stdio only; over HTTP it is the same as default. In the 0.174.0-alpha.7 captures its stdio handshake is the same as under default.',
+      modelApi: 'responses',
+    },
+    {
+      name: 'mixed-output', kind: 'setting', flags: 'mcp_direct_call_mixed_output',
+      description: 'Codex CLI 0.180.0 exposes mcp_direct_call_mixed_output in codex features list as under development and off by default. Enable it for direct calls with the probe model.',
       modelApi: 'responses',
     },
     // gpt-probe is not in Codex's model catalog, so the configs above get its fallback metadata, which lists MCP tools directly.
@@ -69,6 +75,7 @@ const adapter: HostAdapter = {
         ? `url = ${tomlString(ctx.serverUrl as string)}`
         : `command = ${tomlString(ctx.serverCommand.command)}\nargs = [${ctx.serverCommand.args.map(tomlString).join(', ')}]`;
     const flagOn = ctx.config.name === 'mcp-2026-07-28' || ctx.config.name === 'mcp-2026-07-28-stdio-opt-in';
+    const feature = flagOn ? 'mcp_2026_07_28' : ctx.config.name === 'mixed-output' ? 'mcp_direct_call_mixed_output' : undefined;
     const stdioOptIn = ctx.transport === 'stdio' && (ctx.config.name === 'mcp-2026-07-28-stdio-opt-in' || ctx.config.name === 'stdio-opt-in-no-flag');
     const config = [
       `model = ${tomlString(ctx.config.name.startsWith('model-') ? ctx.config.name.slice('model-'.length) : 'gpt-probe')}`,
@@ -88,13 +95,13 @@ const adapter: HostAdapter = {
       'tool_timeout_sec = 60',
       '',
       ...(stdioOptIn ? ['[mcp_servers.probe.env]', 'CODEX_MCP_PROTOCOL_VERSION = "2026-07-28"', ''] : []),
-      ...(flagOn ? ['[features]', 'mcp_2026_07_28 = true'] : []),
+      ...(feature ? ['[features]', `${feature} = true`] : []),
       '',
     ].join('\n');
     writeFileSync(resolve(home, 'config.toml'), config);
     writeFileSync(resolve(ctx.runDir, 'client-config.toml'), config);
 
-    const enable = flagOn ? ['--enable', 'mcp_2026_07_28'] : [];
+    const enable = feature ? ['--enable', feature] : [];
     const cmd = invoke(['exec', ...enable, '--skip-git-repo-check', '--ephemeral', '--json', '--dangerously-bypass-approvals-and-sandbox', '-C', slash(cwd), ctx.prompt]);
     const r = await runCommand(cmd.command, cmd.args, {
       cwd,

@@ -80,7 +80,13 @@ interface ModelLine {
   offeredTools?: string[];
   toolResults?: Array<{ callId?: string; payload: unknown; path: string }>;
   body?: Record<string, unknown>;
-  decision?: { type: 'call' | 'text'; tool?: string; callId?: string; args?: Record<string, unknown> };
+  decision?: {
+    type: 'call' | 'text' | 'item';
+    tool?: string;
+    callId?: string;
+    args?: Record<string, unknown>;
+    item?: { type: string; name?: string };
+  };
 }
 
 /** Error prefixes a client or SDK puts in front of a rejected result. Only consulted on the fixtures the SDK may reject. */
@@ -238,7 +244,7 @@ function imageMention(text: string): string | undefined {
 export function classify(runDir: string, fixtureId: string, serverMode: ToolResultObservation['serverMode'], finalText?: string, bridgeTools: string[] = []): ToolResultObservation {
   const fixture = fixtureById(fixtureId);
   const wire = readJsonl<WireLine>(`${runDir}/wire.jsonl`);
-  const model = readJsonl<ModelLine>(`${runDir}/model.jsonl`);
+  const rawModel = readJsonl<ModelLine>(`${runDir}/model.jsonl`);
   const notes: string[] = [];
 
   // Wire side: was the tool called, what revision, what did the server send.
@@ -287,6 +293,16 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
     sentUnchanged = deepEqual(stripped, fixture.result);
     if (!sentUnchanged) notes.push('server sent a reshaped result; compare sentResult with the fixture');
   }
+
+  // Codex uses Responses custom tools for both discovery and execution. Only
+  // normalize the marked fixture call, and only if it reached the MCP server.
+  // An exec that just looks up the name or tries a hidden tool is not a call.
+  const model = rawModel.map((line): ModelLine => {
+    const d = line.decision;
+    if (!toolCalled || line.kind !== 'decision' || d?.type !== 'item' || d.item?.type !== 'custom_tool_call'
+        || !d.item.name || !bridgeTools.includes(d.item.name) || !/^call_probe_fixture_\d+$/.test(d.callId ?? '')) return line;
+    return { ...line, decision: { type: 'call', tool: d.item.name, callId: d.callId } };
+  });
 
   // Model side.
   const requests = model.filter((l) => l.kind === 'request' && (l.api === 'chat' || l.api === 'responses' || l.api === 'anthropic' || l.api === 'gemini'));
