@@ -23,7 +23,7 @@ if (!serverUrl) {
   process.exit(1);
 }
 
-const discovery = config === 'no-discovery' ? 'false' : 'true';
+const discovery = ['no-discovery', 'skills-no-discovery'].includes(config) ? 'false' : 'true';
 
 mkdirSync(resolve(appDir, 'agent/connections'), { recursive: true });
 writeFileSync(
@@ -57,6 +57,7 @@ writeFileSync(
     `  url: ${JSON.stringify(serverUrl)},`,
     '  description: "probe: the canimcp fixture server.",',
     `  protocolVersionDiscovery: ${discovery},`,
+    ...(['skills', 'skills-no-discovery'].includes(config) ? ['  skills: true,'] : []),
     '});',
     '',
   ].join('\n')

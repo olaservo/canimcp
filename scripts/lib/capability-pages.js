@@ -114,7 +114,7 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
       const cells = records[rev] ?? [];
       const unsplit = recorded.filter((s) => !subject[s.subject].recordedPerRevision && subject[s.subject].protocolVersions.includes(rev));
       if (cells.length) {
-        L.push(`On ${code(rev)} these clients record a different row. The other clients' rows above hold on ${code(rev)} as well.`, '');
+        L.push(`On ${code(rev)} these clients record a different row. The other clients that can negotiate this revision or earlier keep their baseline rows.`, '');
         L.push(`| Client | On ${code(index.revision)} | On ${code(rev)} | Notes on ${code(rev)} |`, '|---|---|---|---|');
         for (const s of cells) {
           const base = cap.subjects[s.subject]?.status;
@@ -122,7 +122,7 @@ export function capabilityPage(cap, index, { origin, noteTitles, views = [index.
         }
         L.push('');
       } else {
-        L.push(`No client records a different row on ${code(rev)}, so the rows above hold there too.`, '');
+        L.push(`For ${code(rev)}, clients that can negotiate this revision or earlier keep their baseline rows.`, '');
       }
       if (unsplit.length) L.push(`${unsplit.map((s) => subjectLink(s.subject)).join(', ')} ${unsplit.length === 1 ? 'has' : 'have'} one set of rows for every revision ${unsplit.length === 1 ? 'it speaks' : 'they speak'}, not yet split by revision.`, '');
       L.push(`The [matrix on ${code(rev)}](${matrixUrl(rev, views)}) shows every capability on that revision.`, '');

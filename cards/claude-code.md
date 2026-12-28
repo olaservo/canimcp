@@ -16,7 +16,7 @@ Anthropic's coding agent for the terminal and IDEs. Closed source, so nothing he
 | Wire names | `claude-code` |
 | Prefers | `2026-07-28` |
 | Speaks | `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` |
-| Rows describe | `2026-07-28` and every older revision it speaks, not yet split by revision |
+| Rows describe | `2026-07-28`. What differs on `2025-11-25`, `2025-06-18`, `2025-03-26` is listed under "On 2025-11-25" below |
 | Probed | `2.1.358` (see below) |
 | In traffic | evalstate/mcp-clients, window ending 2026-12-09 (see below) |
 
@@ -40,14 +40,59 @@ Anthropic's coding agent for the terminal and IDEs. Closed source, so nothing he
 | **Extensions** | | | |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/ui | ○ unsupported | observed | `2026-07-28` |
 | &nbsp;&nbsp;↳ io.modelcontextprotocol/tasks | ◐ partial | observed, declared | `2026-07-28` |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | ◐ partial | declared |  |
-| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | · untested |  |  |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/skills | ◐ partial | verified, declared | `2026-07-28` |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ◇ opt-in | verified, declared | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ◇ opt-in | verified | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ◇ opt-in | verified | `2026-07-28` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | · untested | verified, declared ⇧ | `2026-07-28` |
 | **Beyond the spec** |  |  |  |
 | &nbsp;&nbsp;↳ deferredToolLoading | ● full | verified, declared | `2026-07-28` |
 
 `●` full  `◐` partial  `◇` opt-in  `○` unsupported  `·` untested  `—` not recorded  `⇧` rests on the parent capability's evidence
 
 Not recorded means nobody has looked, which is not the same claim as unsupported. Under tools.result, full means the field reaches the model on the default conversational path, partial means it does under a condition the notes name, and unsupported means it never does.
+
+## On 2025-11-25
+
+When a server's newest revision is `2025-11-25`, Claude Code negotiates it and these rows differ from the table above. Every other row holds on `2025-11-25` too.
+
+| Capability | Status | Known by | At |
+|---|---|---|---|
+| **Extensions** | | | |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ○ unsupported | declared | `2025-11-25` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | declared ⇧ | `2025-11-25` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | declared ⇧ | `2025-11-25` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | declared ⇧ | `2025-11-25` |
+
+- **extensions.io.modelcontextprotocol/events** — Claude Code requires a 2026-07-28 server for event subscriptions.
+
+## On 2025-06-18
+
+When a server's newest revision is `2025-06-18`, Claude Code negotiates it and these rows differ from the table above. Every other row holds on `2025-06-18` too.
+
+| Capability | Status | Known by | At |
+|---|---|---|---|
+| **Extensions** | | | |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ○ unsupported | declared | `2025-06-18` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | declared ⇧ | `2025-06-18` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | declared ⇧ | `2025-06-18` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | declared ⇧ | `2025-06-18` |
+
+- **extensions.io.modelcontextprotocol/events** — Claude Code requires a 2026-07-28 server for event subscriptions.
+
+## On 2025-03-26
+
+When a server's newest revision is `2025-03-26`, Claude Code negotiates it and these rows differ from the table above. Every other row holds on `2025-03-26` too.
+
+| Capability | Status | Known by | At |
+|---|---|---|---|
+| **Extensions** | | | |
+| &nbsp;&nbsp;↳ io.modelcontextprotocol/events | ○ unsupported | declared | `2025-03-26` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ poll | ○ unsupported | declared ⇧ | `2025-03-26` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ push | ○ unsupported | declared ⇧ | `2025-03-26` |
+| &nbsp;&nbsp;&nbsp;&nbsp;↳ webhook | ○ unsupported | declared ⇧ | `2025-03-26` |
+
+- **extensions.io.modelcontextprotocol/events** — Claude Code requires a 2026-07-28 server for event subscriptions.
 
 ## How tool deferral works
 
@@ -67,8 +112,11 @@ While deferral is on. More than one value means it changes with the model, a set
 - **bonusFeatures.deferredToolLoading** — On by default for Claude Opus 4, Sonnet 4, Haiku 4.5 and later (4.5 and later on Google Cloud's Agent Platform). It is off on Microsoft Foundry deployments hosted on Azure and with CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS. The model gets every MCP tool's name in a system message and loads schemas with the ToolSearch tool. ENABLE_TOOL_SEARCH=false loads every tool up front, and auto or auto:N defers only once the definitions reach 10% or N% of the context window. alwaysLoad keeps a server's or a tool's schemas loaded. When 2.1.358 loads the tools up front under auto, the system message still says to fetch them with ToolSearch, which is not offered.
 - **extensions.io.modelcontextprotocol/ui** — Not declared in traffic: the HF telemetry (claude-code) sees io.modelcontextprotocol/ui in at most half of this client's 2026-07-28 tool calls.
 - **extensions.io.modelcontextprotocol/tasks** — Depends on the plan. Anthropic's announcement of 2026-11-24 says Tasks is generally available in Claude and Claude Code on Pro, Max and Ultra plans and is rolling out to Team and Enterprise organizations. It names no setting. The MCP docs extension matrix has a check for Claude Code under Tasks. The HF telemetry (claude-code) sees the tasks extension declared in at most half of this client's 2026-07-28 tool calls, and the report does not give the share. No source to read, and no probe has run it.
-- **extensions.io.modelcontextprotocol/skills** — Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude Code under Skills. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.
-- **extensions.io.modelcontextprotocol/events** — No source to read, and the HF telemetry does not report events.
+- **extensions.io.modelcontextprotocol/skills** — Generally available since December 18, 2026. On by default for Pro, Max and Ultra. Team and Enterprise admins can enable it. Anthropic plans to turn it on for eligible members on January 21, 2027 unless admins keep it off. Interactive Claude Code 2.1.353 declared Skills on skills/list. It read SKILL.md and a linked file with resources/read without calling skills/get. The model used the resource reader for the second file.
+- **extensions.io.modelcontextprotocol/events** — Beta since 2.1.345. Set CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 in an eligible local interactive session with Code Mode off. Use a configured HTTP or stdio server on 2026-07-28. Claude.ai connectors are excluded. In 2.1.353 the client advertised Events on stream and poll requests. Only the push session advertised it on server/discover.
+- **extensions.io.modelcontextprotocol/events.poll** — With only polling offered, Claude Code called events/poll and followed the cursor to the next issue.
+- **extensions.io.modelcontextprotocol/events.push** — With push offered, Claude Code opened events/stream and reported the issue title from notifications/events/event.
+- **extensions.io.modelcontextprotocol/events.webhook** — The local probe offered push and poll separately. It did not offer webhooks.
 
 ## Verified by the probe
 

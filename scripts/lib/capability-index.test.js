@@ -27,6 +27,19 @@ test('a probe row counts the runs where only the mock named the tool', () => {
   assert.equal(configRows([probe('b')])[0].mockNamed, undefined);
 });
 
+test('overlays respect the negotiated revision and retain clients outside the registry', () => {
+  const options = {
+    clients: [['newer', { title: 'Newer', protocolVersions: [revision] }]],
+    verified: [{ client: 'newer', capabilities: {} }, { client: 'extra', title: 'Extra', capabilities: {} }],
+    observed: [{ clients: [{ id: 'alias', registryId: 'newer' }] }],
+    notes: [], probeClients: {}, origin,
+    spec: { protocolVersions: [{ version: revision, status: 'current' }], capabilities: {} },
+  };
+  const ids = (v) => buildCapabilityIndex({ ...options, revision: v }).subjects.map(s => s.id);
+  assert.deepEqual(ids('2025-06-18'), ['extra']);
+  assert.deepEqual(ids(revision), ['newer', 'extra']);
+});
+
 const definition = { definition: 'What it is.', kind: 'protocol', sources: ['spec'] };
 const index = buildCapabilityIndex({
   clients: [], observed: [], notes: [], probeClients: {}, origin,

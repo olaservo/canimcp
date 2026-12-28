@@ -4,7 +4,7 @@ Notes from reading the eve source (`clones/eve`, checked out at commit 4075e9180
 
 This note describes 4075e91. Checked again at 979f6252 on 2026-12-25: which field reaches the model has not changed. What has changed since:
 
-- Since eve 1.26.0 the default harness limits the text of a tool result to 48,000 UTF-8 bytes, keeping the head and tail (100,000 on main, unreleased). A JSON value over the limit reaches the model as truncated text (`boundToolModelOutput` in `execution/tool-port/output-budget.ts`).
+- In eve 1.26.0 and 1.27.0 the default harness limits the text of a tool result to 48,000 UTF-8 bytes, keeping the head and tail. The default rose to 100,000 bytes in [1.28.0](https://github.com/vercel/eve/blob/a58e04139/packages/eve/src/execution/tool-port/output-budget.ts) and stayed there in [1.29.0](https://github.com/vercel/eve/blob/27dacdc1d/packages/eve/src/execution/tool-port/output-budget.ts). [Change #8289](https://github.com/vercel/eve/blob/a58e04139/packages/eve/CHANGELOG.md) exempts `eve__skill` from this budget. A JSON value over the limit reaches the model as truncated text (`boundToolModelOutput` in `execution/tool-port/output-budget.ts`).
 - Since eve 1.22.0 `McpConnectionClient.executeTool` calls the SDK's `client.callTool` with a progress handler. The `execute` of a `toolsFromDefinitions` tool is a fallback for a call with no progress handler.
 - Since eve 1.22.0 the SDK changes are a pnpm patch under `patches/`, and eve's own validator (`tools/json-schema-validator.ts`) replaces `@cfworker/json-schema`.
 - A program's calls are checked in `runCallToolsBatch` in `execution/code-mode/batch.ts`. One batch of results is limited to 16 MiB, and a batch over that fails.

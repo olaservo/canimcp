@@ -12623,7 +12623,7 @@
       },
       "result": {
         "status": "full",
-        "notes": "structuredContent replaces the text blocks whenever it is present. Any image, audio, resource or resource_link block makes the block list the value and drops structuredContent. An isError result is thrown and reaches the model as error text. Since eve 1.26.0 (#8253) the default harness limits the text of a tool result to 48,000 UTF-8 bytes and keeps the head and tail around a truncation notice. A JSON value over the limit reaches the model as truncated text. On main the default is 100,000 bytes (unreleased).",
+        "notes": "structuredContent replaces the text blocks whenever it is present. Any image, audio, resource or resource_link block makes the block list the value and drops structuredContent. An isError result is thrown and reaches the model as error text. In eve 1.26.0 and 1.27.0 (#8253) the default harness limits the text of a tool result to 48,000 UTF-8 bytes and keeps the head and tail around a truncation notice. A JSON value over the limit reaches the model as truncated text. In 1.28.0 and 1.29.0 the default is 100,000 bytes. The eve__skill tool is exempt from this limit.",
         "evidence": [
           {
             "tier": "read",
@@ -12643,6 +12643,33 @@
             "commit": "979f6252",
             "path": "packages/eve/src/execution/code-mode/batch.ts:runCallToolsBatch",
             "note": "Calls from a workflow({ mode: \"execute\", tools: true }) program are checked against the tool's outputSchema, except a result that is an MCP block list and a mismatch fails the call with an error that starts InvalidToolOutput. The model path calls client.callTool and does not check the result."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-28",
+            "commit": "a58e04139",
+            "path": "packages/eve/src/execution/tool-port/output-budget.ts:DEFAULT_TOOL_OUTPUT_MAX_BYTES",
+            "note": "The default output budget in eve 1.28.0 is 100,000 bytes."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-28",
+            "commit": "27dacdc1d",
+            "path": "packages/eve/src/execution/tool-port/output-budget.ts:DEFAULT_TOOL_OUTPUT_MAX_BYTES",
+            "note": "The default output budget in eve 1.29.0 is 100,000 bytes."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-28",
+            "commit": "a58e04139",
+            "path": "packages/eve/CHANGELOG.md",
+            "note": "Change #8289 raises the default budget and exempts eve__skill from truncation."
           }
         ],
         "content": {
@@ -12786,8 +12813,8 @@
       ]
     },
     "resources": {
-      "status": "unsupported",
-      "notes": "eve never calls resources/list, resources/templates/list or resources/read. The SDK has methods for all three. The SDK calls in eve are createMCPClient, listTools, toolsFromDefinitions, callTool (since eve 1.22.0), close and experimental_events.list. On main and not in eve 1.27.0, a connection with skills: true also sends skills/list and skills/get, and resources/read for files listed in a skill's manifest.",
+      "status": "partial",
+      "notes": "Since 1.28.0 a connection with skills: true reads files listed in a skill manifest with resources/read. No general resource listing or template discovery. The skill probes read the entry point and one linked file.",
       "listChanged": {
         "status": "unsupported",
         "notes": "Notifications are dropped, as for tools.",
@@ -12823,28 +12850,39 @@
           "tier": "read",
           "at": "2026-07-28",
           "source": "vercel/eve",
-          "date": "2026-12-25",
-          "commit": "979f6252",
-          "path": "packages/eve/src/connections/runtime/mcp-client.ts:McpConnectionClient.createClient,McpConnectionClient.executeTool,McpConnectionClient.fetchToolsInner,McpConnectionClient.close",
-          "note": "The SDK calls in this file: createMCPClient, listTools, toolsFromDefinitions, callTool and close."
+          "date": "2026-12-28",
+          "commit": "27dacdc1d",
+          "path": "packages/eve/src/connections/runtime/mcp-client.ts:McpConnectionClient.listSkills,McpConnectionClient.readSkill",
+          "note": "The connection exposes listing and reads through the bundled MCP client."
         },
         {
           "tier": "read",
           "at": "2026-07-28",
           "source": "vercel/eve",
-          "date": "2026-12-25",
-          "commit": "979f6252",
-          "path": "packages/eve/src/execution/subscriptions/actions.ts:ConnectionEventActions.withClient",
-          "note": "The only other SDK client in the package. It calls experimental_events.list and closes."
+          "date": "2026-12-28",
+          "commit": "27dacdc1d",
+          "path": "packages/eve/src/connections/runtime/mcp-skills.ts:listMcpSkills,readMcpSkill,readSkillText",
+          "note": "Listing checks for Skills. Reading also checks for resources. A cached manifest can avoid skills/get. Each file must match the size and digest and decode as UTF-8 text within 512 KiB."
         },
         {
-          "tier": "read",
+          "tier": "verified",
           "at": "2026-07-28",
-          "source": "vercel/ai",
-          "date": "2026-12-18",
-          "commit": "73405df9",
-          "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.listResources,DefaultMCPClient.readResource,DefaultMCPClient.listResourceTemplates",
-          "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. listResources, readResource and listResourceTemplates exist on the client."
+          "source": "canimcp-probe",
+          "date": "2026-12-28",
+          "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L42-L51",
+          "clientVersion": "1.29.0",
+          "config": "skills",
+          "note": "With skills enabled, eve__search found the skill and two eve__skill calls returned both files to the mock model."
+        },
+        {
+          "tier": "verified",
+          "at": "2025-11-25",
+          "source": "canimcp-probe",
+          "date": "2026-12-28",
+          "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L52-L61",
+          "clientVersion": "1.29.0",
+          "config": "skills-no-discovery",
+          "note": "With skills enabled and protocolVersionDiscovery disabled, initialize led to the same list, get and read sequence."
         }
       ]
     },
@@ -13347,44 +13385,104 @@
         ]
       },
       "io.modelcontextprotocol/skills": {
-        "status": "unsupported",
-        "notes": "Not declared and not implemented in the client through eve 1.27.0. eve passes no capabilities to createMCPClient, and the SDK's assertCapability throws \"Unsupported method\" for skills/list, skills/get and resources/directory/read. The skills code in the repo is server side: the MCP channel serves the agent's own skills under the extension when its skills option is set. On main (c79943885, unreleased), skills: true on a connection, off by default, finds a server's skills in eve__search and loads them with eve__skill, using skills/list, skills/get and resources/read when the server declares both the extension and resources. Tool filters and connection approvals do not apply to skill reads.",
+        "status": "opt-in",
+        "notes": "Since eve 1.28.0, set skills: true on the MCP connection. Listing requires the server to advertise Skills. Reading also requires resources. The model finds skills with eve__search and loads the entry point or a named file with eve__skill. On 1.28.0 and 1.29.0 the initial client capabilities were empty. With Skills enabled, the 2026-07-28 and 2025-11-25 runs sent skills/list, skills/get and resources/read.",
         "evidence": [
           {
             "tier": "read",
             "at": "2026-07-28",
             "source": "vercel/eve",
-            "date": "2026-12-25",
-            "commit": "979f6252",
-            "path": "packages/eve/src/connections/runtime/mcp-client.ts:McpConnectionClient.createClient",
-            "note": "createMCPClient is called with clientName, version, protocolVersionDiscovery and transport only."
+            "date": "2026-12-28",
+            "commit": "a58e04139",
+            "path": "packages/eve/CHANGELOG.md",
+            "note": "The 1.28.0 release adds opt-in Skills on MCP connections."
           },
           {
             "tier": "read",
             "at": "2026-07-28",
             "source": "vercel/eve",
-            "date": "2026-12-25",
-            "commit": "979f6252",
-            "path": "packages/eve/src/execution/subscriptions/actions.ts:ConnectionEventActions.withClient",
-            "note": "The second SDK client in the package calls experimental_events only."
-          },
-          {
-            "tier": "read",
-            "at": "2026-07-28",
-            "source": "vercel/ai",
-            "date": "2026-12-18",
-            "commit": "73405df9",
-            "path": "packages/mcp/src/tool/mcp-client.ts:DefaultMCPClient.assertCapability",
-            "note": "@ai-sdk/mcp 2.0.114 (tag @ai-sdk/mcp@2.0.114), the source before eve bundles and patches it. assertCapability lists every request method the client can send, and no skills method is among them."
+            "date": "2026-12-28",
+            "commit": "27dacdc1d",
+            "path": "packages/eve/src/connections/runtime/mcp-client.ts:McpConnectionClient.listSkills,McpConnectionClient.readSkill",
+            "note": "The connection exposes listing and reads through the bundled MCP client."
           },
           {
             "tier": "read",
             "at": "2026-07-28",
             "source": "vercel/eve",
-            "date": "2026-12-25",
-            "commit": "979f6252",
-            "path": "packages/eve/src/channels/mcp/skills.ts:createMcpSkillsFeature,registerSkillHandlers",
-            "note": "Server-side handlers for skills/list, skills/get and resources/directory/read, registered by the MCP channel in packages/eve/src/channels/mcp/index.ts:handleMcpRequest."
+            "date": "2026-12-28",
+            "commit": "27dacdc1d",
+            "path": "packages/eve/src/connections/runtime/mcp-skills.ts:listMcpSkills,readMcpSkill,readSkillText",
+            "note": "Listing checks for Skills. Reading also checks for resources. A cached manifest can avoid skills/get. Each file must match the size and digest and decode as UTF-8 text within 512 KiB."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-28",
+            "commit": "27dacdc1d",
+            "path": "patches/@ai-sdk__mcp@2.0.122.patch",
+            "note": "The bundled client adds skills/list and skills/get."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L2-L11",
+            "clientVersion": "1.28.0",
+            "config": "default",
+            "note": "HTTP control with skills omitted. Only server/discover reached the fixture. The model had no eve__skill tool."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L12-L21",
+            "clientVersion": "1.28.0",
+            "config": "skills",
+            "note": "With skills enabled, eve__search found the skill and two eve__skill calls returned both files to the mock model."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L22-L31",
+            "clientVersion": "1.28.0",
+            "config": "skills-no-discovery",
+            "note": "With skills enabled and protocolVersionDiscovery disabled, initialize led to the same list, get and read sequence."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L32-L41",
+            "clientVersion": "1.29.0",
+            "config": "default",
+            "note": "HTTP control with skills omitted. Only server/discover reached the fixture. The model had no eve__skill tool."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L42-L51",
+            "clientVersion": "1.29.0",
+            "config": "skills",
+            "note": "With skills enabled, eve__search found the skill and two eve__skill calls returned both files to the mock model."
+          },
+          {
+            "tier": "verified",
+            "at": "2025-11-25",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L52-L61",
+            "clientVersion": "1.29.0",
+            "config": "skills-no-discovery",
+            "note": "With skills enabled and protocolVersionDiscovery disabled, initialize led to the same list, get and read sequence."
           }
         ]
       }
@@ -13392,16 +13490,25 @@
     "bonusFeatures": {
       "modelInitiatedResourceRead": {
         "status": "unsupported",
-        "notes": "eve has no general resource read. On main and not in eve 1.27.0, a connection with skills: true lets the model read files listed in a skill's manifest.",
+        "notes": "The model cannot request an arbitrary resource URI. With skills: true since 1.28.0 it can select a manifest file by skill name and relative path.",
         "evidence": [
           {
             "tier": "read",
             "at": "2026-07-28",
             "source": "vercel/eve",
-            "date": "2026-12-25",
-            "commit": "979f6252",
-            "path": "packages/eve/src/connections/runtime/mcp-client.ts:McpConnectionClient.createClient,McpConnectionClient.executeTool,McpConnectionClient.fetchToolsInner,McpConnectionClient.close",
-            "note": "The SDK calls in this file: createMCPClient, listTools, toolsFromDefinitions, callTool and close."
+            "date": "2026-12-28",
+            "commit": "27dacdc1d",
+            "path": "packages/eve/src/connections/runtime/mcp-client.ts:McpConnectionClient.listSkills,McpConnectionClient.readSkill",
+            "note": "The connection exposes listing and reads through the bundled MCP client."
+          },
+          {
+            "tier": "read",
+            "at": "2026-07-28",
+            "source": "vercel/eve",
+            "date": "2026-12-28",
+            "commit": "27dacdc1d",
+            "path": "packages/eve/src/connections/runtime/mcp-skills.ts:listMcpSkills,readMcpSkill,readSkillText",
+            "note": "Listing checks for Skills. Reading also checks for resources. A cached manifest can avoid skills/get. Each file must match the size and digest and decode as UTF-8 text within 512 KiB."
           }
         ]
       },
@@ -13615,16 +13722,16 @@
         "transports": {
           "streamableHttp": {
             "status": "full",
-            "notes": "Reached when server/discover is answered with a JSON-RPC error other than -32020 and -32021 or with an HTTP error status other than 401, or when the connection sets protocolVersionDiscovery: false. A -32022 qualifies only when it lists a handshake version the client supports. initialize proposes 2025-11-25, or the newest handshake version a -32022 error listed, and any of the five supported revisions is accepted in the reply. The session id is kept, one GET stream is opened, and close sends a DELETE with a 5 second deadline. Since eve 1.10.0 (#7072) clients are pooled per connection, agent, definitions revision, session and auth, with no turn in the key, so on a warm process the turns of one session share an MCP session. 60 idle seconds, a transport failure or an expired session (a 404 on a request with a session id) starts a new one.",
+            "notes": "Reached when server/discover is answered with a JSON-RPC error other than -32020 and -32021 or with an HTTP error status other than 401, or when the connection sets protocolVersionDiscovery: false. A -32022 qualifies only when it lists a handshake version the client supports. initialize proposes 2025-11-25, or the newest handshake version a -32022 error listed, and any of the five supported revisions is accepted in the reply. The session id is kept, the client avoids concurrent GET streams, and close sends DELETE with a five-second deadline unless the caller supplies a signal. Since eve 1.10.0 (#7072) clients are pooled per connection, agent, definitions revision, session and auth, with no turn in the key, so on a warm process the turns of one session share an MCP session. 60 idle seconds, a transport failure or an expired session (a 404 on a request with a session id) starts a new one.",
             "evidence": [
               {
                 "tier": "read",
                 "at": "2025-11-25",
                 "source": "vercel/eve",
-                "date": "2026-12-25",
-                "commit": "979f6252",
+                "date": "2026-12-28",
+                "commit": "27dacdc1d",
                 "path": "patches/@ai-sdk__mcp@2.0.122.patch",
-                "note": "A pnpm patch of the SDK's dist. The -32022 fallback, the single GET stream and the DELETE deadline are on this path. On main the same file also adds skills/list and skills/get."
+                "note": "The bundled patch implements the -32022 fallback, guards against concurrent GET streams and sets a default DELETE deadline. It also adds skills/list and skills/get."
               },
               {
                 "tier": "read",
@@ -13710,7 +13817,7 @@
         "resolved": "2.0.122",
         "patched": true,
         "pinsProtocolVersion": "2026-07-28",
-        "notes": "The AI SDK's MCP client from vercel/ai, not a reference SDK. It is a devDependency of packages/eve, declared as catalog: and set in pnpm-workspace.yaml to ^2.0.122 on main (unreleased) and to ^2.0.114 in eve 1.13.0 to 1.27.0. The build bundles it into the published eve package, which has no dependency on it. A pnpm patch changes three parts of the SDK's dist: a -32022 answer to server/discover that lists a handshake version falls back to initialize at that version, a handshake-era session gets one GET stream, and the session DELETE gets a 5 second deadline. The patch is patches/@ai-sdk__mcp@2.0.114.patch in eve 1.22.0 to 1.27.0. Before that the changes were rolldown plugins in the vendor build. The patch for 2.0.122 on main also adds skills/list and skills/get. The SDK sets LATEST_PROTOCOL_VERSION to 2026-07-28, accepts five revisions back to 2024-11-05, and defaults protocolVersionDiscovery to true, so leading with server/discover is the SDK's choice. The lockfile also holds @modelcontextprotocol/server (2.6.0 on main, 2.4.0 in eve 1.27.0), which eve uses for its own MCP server channel, and no @modelcontextprotocol/sdk: pnpm-workspace.yaml overrides @modelcontextprotocol/sdk@<1.32.0 to 1.32.2, and it is only an optional peer of @vercel/connect, which is not on the client path. The SDK statements in this entry were read at the @ai-sdk/mcp@2.0.114 tag of vercel/ai, as source and not as the bundled dist. The probe ran eve 1.0.0-rc.6, which bundles 2.0.73 with the same three patches.",
+        "notes": "The AI SDK's MCP client from vercel/ai, not a reference SDK. It is a devDependency of packages/eve, declared as catalog: and set in pnpm-workspace.yaml to ^2.0.122 since eve 1.28.0 and to ^2.0.114 in eve 1.13.0 to 1.27.0. The build bundles it into the published eve package, which has no dependency on it. A pnpm patch changes three parts of the SDK's dist: a -32022 answer to server/discover that lists a handshake version falls back to initialize at that version, a handshake-era session avoids concurrent GET streams, and the session DELETE gets a five-second deadline unless the caller supplies a signal. The patch is patches/@ai-sdk__mcp@2.0.114.patch in eve 1.22.0 to 1.27.0. Before that the changes were rolldown plugins in the vendor build. The patch for 2.0.122 also adds skills/list and skills/get. The SDK sets LATEST_PROTOCOL_VERSION to 2026-07-28, accepts five revisions back to 2024-11-05, and defaults protocolVersionDiscovery to true, so leading with server/discover is the SDK's choice. The lockfile also holds @modelcontextprotocol/server (2.6.0 on main, 2.4.0 in eve 1.27.0), which eve uses for its own MCP server channel, and no @modelcontextprotocol/sdk: pnpm-workspace.yaml overrides @modelcontextprotocol/sdk@<1.32.0 to 1.32.2, and it is only an optional peer of @vercel/connect, which is not on the client path. The SDK statements in this entry were read at the @ai-sdk/mcp@2.0.114 tag of vercel/ai, as source and not as the bundled dist. The original probe ran eve 1.0.0-rc.6, which bundles 2.0.73 with the same three patches.",
         "evidence": [
           {
             "tier": "read",
@@ -23228,15 +23335,15 @@
       },
       "io.modelcontextprotocol/skills": {
         "status": "partial",
-        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude Code under Skills. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.",
+        "notes": "Generally available since December 18, 2026. On by default for Pro, Max and Ultra. Team and Enterprise admins can enable it. Anthropic plans to turn it on for eligible members on January 21, 2027 unless admins keep it off. Interactive Claude Code 2.1.353 declared Skills on skills/list. It read SKILL.md and a linked file with resources/read without calling skills/get. The model used the resource reader for the second file.",
         "evidence": [
           {
             "tier": "declared",
             "status": "partial",
             "source": "claude.com",
-            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
-            "date": "2026-12-18",
-            "note": "Announcement dated 2026-11-24: Skills over MCP is in public beta in Claude and Claude Code, on by default for Pro, Max and Ultra plans, available to Team plans once an admin enables it, and coming soon to Enterprise. It names no extension identifier or protocol revision, and links to the Skills extension overview."
+            "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+            "date": "2026-12-28",
+            "note": "Anthropic announced general availability for Claude and Claude Code. Plan and organization settings still apply."
           },
           {
             "tier": "declared",
@@ -23246,12 +23353,190 @@
             "date": "2026-12-18",
             "commit": "f6120005",
             "note": "The extension client matrix has a check for Claude Code under Skills, with no plan condition."
+          },
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "code.claude.com",
+            "url": "https://code.claude.com/docs/en/mcp#mcp-skill-availability",
+            "date": "2026-12-28",
+            "note": "Requires 2.1.331 or later, or 2.1.347 for claude.ai connectors, and an eligible model. Print mode and the Agent SDK are excluded. Outside cloud providers it needs a direct connection to Anthropic with feature flag fetching enabled."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L62-L75",
+            "clientVersion": "2.1.353",
+            "config": "events-push",
+            "note": "Interactive stdio with a two-file skill. Both reference codes appeared in the answer. The poll session only listed skills."
           }
         ]
       },
       "io.modelcontextprotocol/events": {
-        "status": "untested",
-        "notes": "No source to read, and the HF telemetry does not report events."
+        "status": "opt-in",
+        "notes": "Beta since 2.1.345. Set CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 in an eligible local interactive session with Code Mode off. Use a configured HTTP or stdio server on 2026-07-28. Claude.ai connectors are excluded. In 2.1.353 the client advertised Events on stream and poll requests. Only the push session advertised it on server/discover.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "status": "opt-in",
+            "source": "claude.com",
+            "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+            "date": "2026-12-28",
+            "note": "Anthropic announced the opt-in beta on December 15, 2026."
+          },
+          {
+            "tier": "declared",
+            "status": "opt-in",
+            "source": "code.claude.com",
+            "url": "https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server",
+            "date": "2026-12-28",
+            "note": "Claude Code 2.1.345 or later. Requires a Pro, Max or Ultra sign-in, a local interactive terminal with Code Mode off, a model that supports auto mode, feature flag fetching and no gateway. Some permission modes exclude subscriptions."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L62-L75",
+            "clientVersion": "2.1.353",
+            "config": "events-push",
+            "note": "Interactive stdio. After confirmation, events/stream received one issue notification. The final answer included its exact title."
+          },
+          {
+            "tier": "verified",
+            "at": "2026-07-28",
+            "source": "canimcp-probe",
+            "date": "2026-12-28",
+            "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L76-L89",
+            "clientVersion": "2.1.353",
+            "config": "events-poll",
+            "note": "Interactive stdio. After confirmation the second events/poll used cursor c0 and received the issue. The final answer included its exact title."
+          }
+        ],
+        "poll": {
+          "status": "opt-in",
+          "notes": "With only polling offered, Claude Code called events/poll and followed the cursor to the next issue.",
+          "evidence": [
+            {
+              "tier": "verified",
+              "at": "2026-07-28",
+              "source": "canimcp-probe",
+              "date": "2026-12-28",
+              "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L76-L89",
+              "clientVersion": "2.1.353",
+              "config": "events-poll",
+              "note": "Interactive stdio. After confirmation the second events/poll used cursor c0 and received the issue. The final answer included its exact title."
+            }
+          ]
+        },
+        "push": {
+          "status": "opt-in",
+          "notes": "With push offered, Claude Code opened events/stream and reported the issue title from notifications/events/event.",
+          "evidence": [
+            {
+              "tier": "verified",
+              "at": "2026-07-28",
+              "source": "canimcp-probe",
+              "date": "2026-12-28",
+              "url": "https://github.com/olaservo/canimcp/blob/927235297975b415517defe671376e052783d635/probe/observations/skills-events-2026-12-28/results.json#L62-L75",
+              "clientVersion": "2.1.353",
+              "config": "events-push",
+              "note": "Interactive stdio. After confirmation, events/stream received one issue notification. The final answer included its exact title."
+            }
+          ]
+        },
+        "webhook": {
+          "status": "untested",
+          "notes": "The local probe offered push and poll separately. It did not offer webhooks."
+        }
+      }
+    },
+    "byProtocolVersion": {
+      "2025-03-26": {
+        "extensions": {
+          "io.modelcontextprotocol/events": {
+            "status": "unsupported",
+            "notes": "Claude Code requires a 2026-07-28 server for event subscriptions.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "status": "unsupported",
+                "source": "code.claude.com",
+                "url": "https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server",
+                "date": "2026-12-28",
+                "note": "Claude Code requires a 2026-07-28 server for event subscriptions.",
+                "at": "2025-03-26"
+              }
+            ],
+            "poll": {
+              "status": "unsupported"
+            },
+            "push": {
+              "status": "unsupported"
+            },
+            "webhook": {
+              "status": "unsupported"
+            }
+          }
+        }
+      },
+      "2025-06-18": {
+        "extensions": {
+          "io.modelcontextprotocol/events": {
+            "status": "unsupported",
+            "notes": "Claude Code requires a 2026-07-28 server for event subscriptions.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "status": "unsupported",
+                "source": "code.claude.com",
+                "url": "https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server",
+                "date": "2026-12-28",
+                "note": "Claude Code requires a 2026-07-28 server for event subscriptions.",
+                "at": "2025-06-18"
+              }
+            ],
+            "poll": {
+              "status": "unsupported"
+            },
+            "push": {
+              "status": "unsupported"
+            },
+            "webhook": {
+              "status": "unsupported"
+            }
+          }
+        }
+      },
+      "2025-11-25": {
+        "extensions": {
+          "io.modelcontextprotocol/events": {
+            "status": "unsupported",
+            "notes": "Claude Code requires a 2026-07-28 server for event subscriptions.",
+            "evidence": [
+              {
+                "tier": "declared",
+                "status": "unsupported",
+                "source": "code.claude.com",
+                "url": "https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server",
+                "date": "2026-12-28",
+                "note": "Claude Code requires a 2026-07-28 server for event subscriptions.",
+                "at": "2025-11-25"
+              }
+            ],
+            "poll": {
+              "status": "unsupported"
+            },
+            "push": {
+              "status": "unsupported"
+            },
+            "webhook": {
+              "status": "unsupported"
+            }
+          }
+        }
       }
     }
   },
@@ -23409,15 +23694,15 @@
       },
       "io.modelcontextprotocol/skills": {
         "status": "partial",
-        "notes": "Depends on the plan. Anthropic's announcement of 2026-11-24 says Skills over MCP is in public beta in Claude and Claude Code, on by default on Pro, Max and Ultra plans, available on Team plans once an admin enables it, and coming soon to Enterprise. The MCP docs extension matrix has a check for Claude (web) under Skills. The announcement says Claude and does not name claude.ai, the desktop app or the mobile apps. The matrix row is Claude (web), and its Claude Desktop row has no check. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it. No source to read, and no probe has run it.",
+        "notes": "Generally available since December 18, 2026. On by default for Pro, Max and Ultra. Team and Enterprise admins can enable it. Anthropic plans to turn it on for eligible members on January 21, 2027 unless admins keep it off. The extension matrix names Claude on the web. The announcement does not distinguish desktop and mobile. No live Claude web probe.",
         "evidence": [
           {
             "tier": "declared",
             "status": "partial",
             "source": "claude.com",
-            "url": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
-            "date": "2026-12-18",
-            "note": "Announcement dated 2026-11-24: Skills over MCP is in public beta in Claude and Claude Code, on by default for Pro, Max and Ultra plans, available to Team plans once an admin enables it, and coming soon to Enterprise. It names no extension identifier or protocol revision, and links to the Skills extension overview."
+            "url": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available",
+            "date": "2026-12-28",
+            "note": "Anthropic announced general availability for Claude and Claude Code. Plan and organization settings still apply."
           },
           {
             "tier": "declared",
@@ -23577,8 +23862,60 @@
         "notes": "No source to read. The HF telemetry records skills only from a successful skills/list call, and it has seen none from this client, which does not show the client lacks it."
       },
       "io.modelcontextprotocol/events": {
-        "status": "untested",
-        "notes": "No source to read, and the HF telemetry does not report events."
+        "status": "partial",
+        "notes": "Webhook delivery for eligible cloud tasks in ChatGPT web and desktop conversations and for dots. Workspace controls apply. The guide excludes polling, streaming and the gap and terminated control notifications. It does not specify what the client advertises. No live subscription was tested.",
+        "evidence": [
+          {
+            "tier": "declared",
+            "status": "partial",
+            "source": "developers.openai.com",
+            "url": "https://developers.openai.com/plugins/build/mcp-events",
+            "date": "2026-12-28",
+            "note": "The plugin guide describes events/list, events/subscribe, HTTPS callback verification and signed deliveries. It supports Streamable HTTP with initialize and MCP 2.0 HTTP with server/discover."
+          }
+        ],
+        "poll": {
+          "status": "unsupported",
+          "notes": "The ChatGPT plugin integration excludes polling.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "status": "unsupported",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/mcp-events",
+              "date": "2026-12-28",
+              "note": "OpenAI explicitly excludes polling and streaming."
+            }
+          ]
+        },
+        "push": {
+          "status": "unsupported",
+          "notes": "The ChatGPT plugin integration excludes streaming.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "status": "unsupported",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/mcp-events",
+              "date": "2026-12-28",
+              "note": "OpenAI explicitly excludes polling and streaming."
+            }
+          ]
+        },
+        "webhook": {
+          "status": "partial",
+          "notes": "ChatGPT supplies the HTTPS callback with events/subscribe, echoes the server’s verification challenge and accepts signed deliveries.",
+          "evidence": [
+            {
+              "tier": "declared",
+              "status": "partial",
+              "source": "developers.openai.com",
+              "url": "https://developers.openai.com/plugins/build/mcp-events",
+              "date": "2026-12-28",
+              "note": "The plugin guide describes events/list, events/subscribe, HTTPS callback verification and signed deliveries. It supports Streamable HTTP with initialize and MCP 2.0 HTTP with server/discover."
+            }
+          ]
+        }
       }
     }
   },
