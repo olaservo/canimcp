@@ -22,7 +22,7 @@ The fx agent core as a JavaScript library, a native Node.js addon and a WebAssem
 | Rows describe | `2025-11-25`, the newest revision it speaks |
 | Source last updated | 2026-12-25 |
 | Last read | 2026-12-25 |
-| Probed | `0.0.0-eab1401` (see below) |
+| Probed | `0.0.0-eab1401`, `0.0.21` (see below) |
 
 ## Capabilities
 
@@ -121,58 +121,60 @@ Not recorded means nobody has looked, which is not the same claim as unsupported
 
 ## Verified by the probe
 
-31 records from the live probe (`probe/`), client version `0.0.0-eab1401`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/libfx.json`.
+31 records from the live probe (`probe/`), client version `0.0.21`. Each row is one run against the instrumented fixture server with the model mocked; a tool-result verdict says which fixture fields reached the model. Glyphs: `[…]` content, `{…}` structuredContent, `⟨…⟩` the whole envelope, `"…"` a placeholder. Rows whose scenario starts with `conformance/` come from the MCP conformance suite, run through the same adapter; their verdict counts the checks. A config name is followed by its kind when the two differ: `setting` is a switch the client documents, `harness` is probe-written code that uses an API the client leaves to the application. A config that turns on the client's experimental flags names them, and what it shows is experimental behaviour of the build. OS is the system the client ran on, with runs in Docker or WSL counted as Linux. The scenario link opens the record; the raw captures sit next to a probe record, and a conformance link opens the run summary. Overlay: `data/verified/libfx.json`.
 
 | Scenario | Config | Run | At | Version | OS | Verdict |
 |---|---|---|---|---|---|---|
 | **apps.visibility** | | | | | | |
-| [app_only](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
+| [app_only](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.app_only/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
 | **elicitation.form** | | | | | | |
-| [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/libfx.json) | default | http | `2025-11-25` | 0.0.0-eab1401 | Linux | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
+| [conformance/elicitation-sep1034-client-defaults](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2025-11-25` | 0.0.21 | Linux | conformance elicitation-sep1034-client-defaults at 2025-11-25: 0/6 checks pass; failed client-elicitation-sep1034-general, client-elicitation-sep1034-string-default, client-elicitation-sep1034-integer-default, client-elicitation-sep1034-number-default, client-elicitation-sep1034-enum-default, client-elicitation-sep1034-boolean-default |
 | **protocol.initializeHandshake** | | | | | | |
-| [conformance/initialize](../probe/conformance/summary/libfx.json) | default | http | `2025-06-18` | 0.0.0-eab1401 | Linux | conformance initialize at 2025-06-18: 1/1 checks pass |
-| [conformance/initialize](../probe/conformance/summary/libfx.json) | default | http | `2025-11-25` | 0.0.0-eab1401 | Linux | conformance initialize at 2025-11-25: 1/1 checks pass |
+| [conformance/initialize](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2025-06-18` | 0.0.21 | Linux | conformance initialize at 2025-06-18: 1/1 checks pass |
+| [conformance/initialize](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2025-11-25` | 0.0.21 | Linux | conformance initialize at 2025-11-25: 1/1 checks pass |
 | **protocol.mrtr** | | | | | | |
-| [conformance/sep-2322-client-request-state](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation; client exited 1 |
+| [conformance/sep-2322-client-request-state](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2026-07-28` | 0.0.21 | Linux | conformance sep-2322-client-request-state at 2026-07-28: 0/4 checks pass; failed sep-2322-client-request-state-echoed, sep-2322-client-jsonrpc-id-different, sep-2322-client-no-state-omitted, sep-2322-client-parallel-isolation; client exited 1 |
 | **protocol.protocolVersionHeader** | | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header; client exited 1 |
+| [conformance/request-metadata](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2026-07-28` | 0.0.21 | Linux | conformance request-metadata at 2026-07-28: 0/1 checks pass; failed sep-2575-http-client-sends-version-header; client exited 1 |
 | **protocol.resultType** | | | | | | |
-| [conformance/sep-2322-client-request-state](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete; client exited 1 |
+| [conformance/sep-2322-client-request-state](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2026-07-28` | 0.0.21 | Linux | conformance sep-2322-client-request-state at 2026-07-28: 0/1 checks pass; failed sep-2322-default-result-type-complete; client exited 1 |
 | **protocol.serverDiscover** | | | | | | |
-| [conformance/request-metadata](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version; client exited 1 |
+| [conformance/request-metadata](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2026-07-28` | 0.0.21 | Linux | conformance request-metadata at 2026-07-28: 0/1 checks pass; warned sep-2575-client-retry-supported-version; client exited 1 |
 | **protocol.sseResumability** | | | | | | |
-| [conformance/sse-retry](../probe/conformance/summary/libfx.json) | default | http | `2025-11-25` | 0.0.0-eab1401 | Linux | conformance sse-retry at 2025-11-25: 3/3 checks pass |
+| [conformance/sse-retry](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2025-11-25` | 0.0.21 | Linux | conformance sse-retry at 2025-11-25: 3/3 checks pass |
 | **protocol.standardRequestHeaders** | | | | | | |
-| [conformance/http-custom-headers](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance http-custom-headers at 2026-07-28: 0/5 checks pass; failed sep-2243-client-supports-custom-headers, sep-2243-client-mirrors-designated-params, sep-2243-client-encode-values, sep-2243-client-base64-unsafe, sep-2243-client-omit-null; client exited 1 |
-| [conformance/http-invalid-tool-headers](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance http-invalid-tool-headers at 2026-07-28: 11/13 checks pass; failed sep-2243-invalid-tool-tools-list-gate, sep-2243-client-reject-invalid-tool; only absence checks passed, which a client that ignores the feature also passes; client exited 1 |
-| [conformance/http-standard-headers](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance http-standard-headers at 2026-07-28: 0/1 checks pass; failed sep-2243-client-includes-standard-headers; client exited 1 |
+| [conformance/http-custom-headers](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2026-07-28` | 0.0.21 | Linux | conformance http-custom-headers at 2026-07-28: 0/5 checks pass; failed sep-2243-client-supports-custom-headers, sep-2243-client-mirrors-designated-params, sep-2243-client-encode-values, sep-2243-client-base64-unsafe, sep-2243-client-omit-null; client exited 1 |
+| [conformance/http-invalid-tool-headers](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2026-07-28` | 0.0.21 | Linux | conformance http-invalid-tool-headers at 2026-07-28: 11/13 checks pass; failed sep-2243-invalid-tool-tools-list-gate, sep-2243-client-reject-invalid-tool; only absence checks passed, which a client that ignores the feature also passes; client exited 1 |
+| [conformance/http-standard-headers](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2026-07-28` | 0.0.21 | Linux | conformance http-standard-headers at 2026-07-28: 0/1 checks pass; failed sep-2243-client-includes-standard-headers; client exited 1 |
 | **tools** | | | | | | |
-| [conformance/tools_call](../probe/conformance/summary/libfx.json) | default | http | `2025-06-18` | 0.0.0-eab1401 | Linux | conformance tools_call at 2025-06-18: 1/1 checks pass |
-| [conformance/tools_call](../probe/conformance/summary/libfx.json) | default | http | `2025-11-25` | 0.0.0-eab1401 | Linux | conformance tools_call at 2025-11-25: 1/1 checks pass |
-| [conformance/tools_call](../probe/conformance/summary/libfx.json) | default | http | `2026-07-28` | 0.0.0-eab1401 | Linux | conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers; client exited 1 |
+| [conformance/tools_call](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2025-06-18` | 0.0.21 | Linux | conformance tools_call at 2025-06-18: 1/1 checks pass |
+| [conformance/tools_call](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2025-11-25` | 0.0.21 | Linux | conformance tools_call at 2025-11-25: 1/1 checks pass |
+| [conformance/tools_call](../probe/conformance/summary/libfx@0.0.21.json) | default | http | `2026-07-28` | 0.0.21 | Linux | conformance tools_call at 2026-07-28: 0/1 checks pass; failed tool-add-numbers; client exited 1 |
 | **tools.result._meta** | | | | | | |
-| [meta_only](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] content only (1x, as text, _meta did not reach the model) |
-| [with_meta](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json, _meta did not reach the model) |
+| [meta_only](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.meta_only/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] content only (1x, as text, _meta did not reach the model) |
+| [with_meta](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.with_meta/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] and {…} (content 1x, structuredContent 1x, as json, _meta did not reach the model) |
 | **tools.result.audience** | | | | | | |
-| [audience_user](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json); user-only block reached the model |
+| [audience_user](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.audience_user/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] and {…} (content 1x, structuredContent 1x, as json); user-only block reached the model |
 | **tools.result.content** | | | | | | |
-| [empty_object](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | "…" no marker reached the model; payload: "" |
-| [large](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.large/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | "…" no marker reached the model; payload: "Host tool result exceeded the configured limit" |
-| [no_content_key](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | {…} structuredContent only (1x, as json) |
+| [empty_object](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.empty_object/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | "…" no marker reached the model; payload: "" |
+| [large](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.large/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | "…" no marker reached the model; payload: "Host tool result exceeded the configured limit" |
+| [no_content_key](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.no_content_key/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | {…} structuredContent only (1x, as json) |
 | **tools.result.isError** | | | | | | |
-| [is_error](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
+| [is_error](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.is_error/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
 | **tools.result.media** | | | | | | |
-| [with_image](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json); image replaced by a notice |
+| [with_image](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.with_image/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] and {…} (content 1x, structuredContent 1x, as json); image replaced by a notice |
 | **tools.result.outputSchema** | | | | | | |
-| [schema_match](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
-| [schema_mismatch](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | "…" client error text, no fixture field: "Structured content does not match the tool's output schema: data must have requi" |
+| [schema_match](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.schema_match/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
+| [schema_mismatch](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.schema_mismatch/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | "…" client error text, no fixture field: "Structured content does not match the tool's output schema: data must have requi" |
 | **tools.result.structuredContent** | | | | | | |
-| [mirror](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.mirror/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | payload once (as json) |
-| [sc_empty](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.sc_empty/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] content only (1x, as json) |
-| [sc_null](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.sc_null/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | "…" client error text, no fixture field: "Invalid result for tools/call: [\n  {\n    \"expected\": \"record\",\n    \"code\": \"inva" |
-| [sc_string](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.sc_string/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | "…" client error text, no fixture field: "Invalid result for tools/call: [\n  {\n    \"expected\": \"record\",\n    \"code\": \"inva" |
-| [structured_only](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.structured_only/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | {…} structuredContent only (1x, as json) |
-| [summary_and_data](../probe/runs/libfx@0.0.0-eab1401/default/both-stdio/tools.result.summary_and_data/record.json) | default | stdio | `2025-11-25` | 0.0.0-eab1401 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
+| [mirror](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.mirror/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | payload once (as json) |
+| [sc_empty](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.sc_empty/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] content only (1x, as json) |
+| [sc_null](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.sc_null/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | "…" client error text, no fixture field: "Invalid result for tools/call: [\n  {\n    \"expected\": \"record\",\n    \"code\": \"inva" |
+| [sc_string](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.sc_string/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | "…" client error text, no fixture field: "Invalid result for tools/call: [\n  {\n    \"expected\": \"record\",\n    \"code\": \"inva" |
+| [structured_only](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.structured_only/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | {…} structuredContent only (1x, as json) |
+| [summary_and_data](../probe/runs/libfx@0.0.21/default/both-stdio/tools.result.summary_and_data/record.json) | default | stdio | `2025-11-25` | 0.0.21 | Linux | […] and {…} (content 1x, structuredContent 1x, as json) |
+
+A run repeated on a newer version is listed at the newer version only. The earlier records, from `0.0.0-eab1401`, are in [the overlay](../data/verified/libfx.json), and the tool-result ones are also in [the matrix](tool-results.md).
 
 ## Research notes
 

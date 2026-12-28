@@ -2544,7 +2544,7 @@
           "clientVersion": "1.5.0",
           "config": "codemode",
           "artifact": "probe/runs/pi@1.5.0/codemode/both-stdio/tools.result.large",
-          "note": "[…] content only (1x, as text); large result cut in the middle: 40250 bytes reached the model (the fixture's content text is 40996 bytes); called through codemode, the client did not name the tool to the model and the mock supplied the name",
+          "note": "[…] and {…} (start of content and end of structuredContent); large result cut in the middle: 40250 bytes reached the model; called through codemode, the client did not name the tool to the model and the mock supplied the name",
           "observation": {
             "type": "tools.result",
             "fixture": "large",
@@ -2574,6 +2574,7 @@
                 "firstIndex": 40127
               }
             ],
+            "largeFragments": true,
             "negotiatedRevision": "2025-11-25",
             "serverMode": "sdk",
             "sentResult": "<large; see wire.jsonl>",
