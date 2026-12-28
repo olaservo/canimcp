@@ -387,6 +387,9 @@
         "uncorrelated": { "type": "boolean", "description": "Tool results reached the model but none carries the id of the fixture call, so no payload was classified." },
         "payloadExcerpt": { "type": "string", "description": "The tool result payload as the client put it in the model request, serialized, truncated past 4000 chars." },
         "payloadBytes": { "type": "integer" },
+        "emptyContent": { "const": true, "description": "The result envelope explicitly contained an empty content array." },
+        "emptyStructuredContent": { "enum": ["{}", "null"], "description": "The literal empty object or null observed in structuredContent, which has no fixture marker." },
+        "largeFragments": { "const": true, "description": "The large payload retained the start of content and the final structured issue across a cut." },
         "form": { "type": "string", "enum": ["text", "json", "envelope", "blocks", "empty", "unknown"], "description": "text: a plain string; json: the structuredContent value or its JSON text; envelope: the whole CallToolResult (or a wrapper around it) serialized; blocks: a provider block array that is not all text; empty: nothing." },
         "markers": {
           "type": "array",

@@ -155,6 +155,14 @@ test('a search or a failed custom call with no wire call cannot supply a fixture
   }
 });
 
+test('a custom fixture id cannot turn an unrelated wire call into a result', () => {
+  const dir = run([...init, ...call(fixtureById('mirror'))], [
+    req(1, [], ['exec']), customExec(1, 'call_probe_fixture_1'),
+    req(2, [result('call_probe_fixture_1', MARK.sc)], ['exec']),
+  ]);
+  assert.equal(classify(dir, fx.id, 'sdk', undefined, ['exec']).resultSentToModel, false);
+});
+
 test('a bridge that searches first: the call the script marks is the fixture call', () => {
   const model = [
     req(1, [], ['toolbox']),
@@ -202,6 +210,27 @@ test('the large verdict says whether the payload arrived whole and where it was 
   assert.match(verdict(reached(large, JSON.stringify(large.result))), /large result intact: 99599 bytes reached the model \(the fixture's content text is 40996 bytes, structuredContent is 58543 bytes\)$/);
   assert.match(verdict(reached(large, JSON.stringify({ result: { content: large.result.content }, truncated: true }))), /large result intact: /);
   assert.equal(verdict(reached(large, 'Host tool result exceeded the configured limit')), '"…" no marker reached the model; payload: "Host tool result exceeded the configured limit"');
+});
+
+test('a content prefix and the last structured issue do not make an intact field', () => {
+  const large = fixtureById('large');
+  const clipped = large.result.content[0].text.slice(0, -40) + ' ... ' + JSON.stringify(large.result.structuredContent).slice(-160);
+  assert.match(verdict(reached(large, clipped)), /start of content and end of structuredContent.*cut in the middle/);
+});
+
+test('Responses output distinguishes empty fields from missing fields', () => {
+  function read(id, ...texts) {
+    const fixture = fixtureById(id);
+    const blocks = texts.map((text) => ({ type: 'input_text', text }));
+    const request = (seq, results) => ({ ...req(seq, results, [fixture.tool]), api: 'responses' });
+    const model = [request(1, []), dec(1, fixture.tool), request(2, [result('call_probe_1', blocks)])];
+    return verdict(classify(run([...init, ...call(fixture)], model), id, 'sdk'));
+  }
+  assert.match(read('sc_empty', 'Output:', '{}', MARK.content), /content 1x, structuredContent \{\}/);
+  assert.match(read('sc_empty', 'Output:', 'text with {} inside ' + MARK.content), /content only/);
+  assert.match(read('sc_empty', 'Output:', JSON.stringify(fixtureById('sc_empty').result)), /structuredContent \{\}/);
+  assert.match(read('sc_null', 'Output:', JSON.stringify(fixtureById('sc_null').result)), /structuredContent null/);
+  assert.match(read('empty_object', 'Output:', '{"content":[]}'), /content \[\]/);
 });
 
 test('the audience verdict says whether the user-only block reached the model', () => {
@@ -259,6 +288,10 @@ test('captures with no client message or no model request are refused', () => {
 // Saved captures, direct and through a bridge tool: the classifier must give the record that is committed.
 const runs = fileURLToPath(new URL('../runs/', import.meta.url));
 const saved = [
+  ['pi@1.5.0/codemode/both-stdio/tools.result.large', ['codemode']],
+  ['codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.large', ['exec']],
+  ['codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.sc_empty', ['exec']],
+  'codex@0.180.0/mixed-output/both-stdio/tools.result.sc_empty',
   ['codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.summary_and_data', ['exec']],
   'strands@1.64.0+mcp-2.3.0/default/both-stdio/tools.result.summary_and_data',
   'agent-framework@1.25.0/default/both-http/tools.result.mirror',

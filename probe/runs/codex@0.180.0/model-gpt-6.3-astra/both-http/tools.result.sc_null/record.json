@@ -13,7 +13,7 @@
     "configKind": "setting",
     "platform": "linux",
     "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.sc_null",
-    "note": "⟨…⟩ envelope (content 1x, structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
+    "note": "⟨…⟩ envelope (content 1x, structuredContent null); called through exec, the client named the tool to the model outside the tool list",
     "observation": {
       "type": "tools.result",
       "fixture": "sc_null",
@@ -33,6 +33,7 @@
           "firstIndex": 176
         }
       ],
+      "emptyStructuredContent": "null",
       "negotiatedRevision": "2025-06-18",
       "serverMode": "raw",
       "sentResult": {

@@ -13,7 +13,7 @@
     "configKind": "setting",
     "platform": "linux",
     "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.empty_object",
-    "note": "⟨…⟩ envelope (content 0x, structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
+    "note": "⟨…⟩ envelope (content [], structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
     "observation": {
       "type": "tools.result",
       "fixture": "empty_object",
@@ -27,6 +27,7 @@
       "payloadBytes": 131,
       "form": "envelope",
       "markers": [],
+      "emptyContent": true,
       "placeholder": "[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.0 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"content\\\":[]}\"}]",
       "negotiatedRevision": "2026-07-28",
       "serverMode": "raw",

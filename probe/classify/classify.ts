@@ -43,6 +43,11 @@ export interface ToolResultObservation {
   form: PayloadForm;
   /** Markers found in the payload, in order of first appearance. */
   markers: MarkerHit[];
+  /** Explicit values that have no fixture marker in Responses output blocks. */
+  emptyContent?: boolean;
+  emptyStructuredContent?: '{}' | 'null';
+  /** The start and end markers belong to different fields across a truncation. */
+  largeFragments?: boolean;
   /** The payload text when no marker reached the model, which is where placeholders show up. */
   placeholder?: string;
   /** Image data reached the model as an image part of the provider API, as text, or not at all. */
@@ -185,6 +190,27 @@ function formOf(payload: unknown, fixture: Fixture): PayloadForm {
   return typeof payload === 'string' ? 'text' : 'json';
 }
 
+// Responses can carry a printed result object or one input_text block per
+// field. An empty object, array or null has no fixture marker to count.
+function emptyResponseFields(payload: unknown, fixtureId: string, form: PayloadForm, markers: MarkerHit[]) {
+  const fields: Pick<ToolResultObservation, 'emptyContent' | 'emptyStructuredContent'> = {};
+  if (!Array.isArray(payload)) return fields;
+  for (const part of payload) {
+    if (part?.type !== 'input_text' || typeof part.text !== 'string') continue;
+    if (fixtureId === 'sc_empty' && part.text.trim() === '{}' && markers.some((m) => m.marker === 'content')) {
+      fields.emptyStructuredContent = '{}';
+    }
+    if (form !== 'envelope') continue;
+    let obj: Record<string, unknown>;
+    try { obj = JSON.parse(part.text); } catch { continue; }
+    if (!obj || typeof obj !== 'object') continue;
+    if (Array.isArray(obj.content) && obj.content.length === 0) fields.emptyContent = true;
+    if (obj.structuredContent === null) fields.emptyStructuredContent = 'null';
+    if (deepEqual(obj.structuredContent, {})) fields.emptyStructuredContent = '{}';
+  }
+  return fields;
+}
+
 function countMarkers(text: string): MarkerHit[] {
   const hits: MarkerHit[] = [];
   for (const key of Object.keys(MARK) as MarkerKey[]) {
@@ -249,6 +275,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
 
   // Wire side: was the tool called, what revision, what did the server send.
   let toolCalled = false;
+  let fixtureCalled = false;
   let negotiatedRevision: string | undefined;
   let sentResult: unknown;
   // Requests awaiting a reply, by JSON-RPC id. A later session reuses ids, so the latest request owns the id.
@@ -259,7 +286,10 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
     for (const msg of messages) {
       const m = msg as Record<string, unknown> | undefined;
       if (!m || typeof m !== 'object') continue;
-      if (line.dir === 'in' && m.method === 'tools/call') toolCalled = true;
+      if (line.dir === 'in' && m.method === 'tools/call') {
+        toolCalled = true;
+        if ((m.params as { name?: string } | undefined)?.name === fixture.tool) fixtureCalled = true;
+      }
       if (line.dir === 'in' && typeof m.method === 'string' && m.id !== undefined) pending.set(String(m.id), m.method);
       // The result the server sent for the fixture tool: the reply to a tools/call.
       if (line.dir === 'out' && m.method === undefined && m.id !== undefined && pending.has(String(m.id))) {
@@ -299,7 +329,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
   // An exec that just looks up the name or tries a hidden tool is not a call.
   const model = rawModel.map((line): ModelLine => {
     const d = line.decision;
-    if (!toolCalled || line.kind !== 'decision' || d?.type !== 'item' || d.item?.type !== 'custom_tool_call'
+    if (!fixtureCalled || line.kind !== 'decision' || d?.type !== 'item' || d.item?.type !== 'custom_tool_call'
         || !d.item.name || !bridgeTools.includes(d.item.name) || !/^call_probe_fixture_\d+$/.test(d.callId ?? '')) return line;
     return { ...line, decision: { type: 'call', tool: d.item.name, callId: d.callId } };
   });
@@ -393,6 +423,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
   let clientError: boolean | undefined;
   let image: ToolResultObservation['image'];
   let imageNotice: string | undefined;
+  const details: Pick<ToolResultObservation, 'emptyContent' | 'emptyStructuredContent' | 'largeFragments'> = {};
   if (last) {
     // The host-level result has no call id; every model request here was picked for holding the fixture call's results.
     const results = ofFixture(last).length > 0 ? ofFixture(last) : (last.toolResults ?? []);
@@ -417,6 +448,17 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
       }
     }
     markers = countMarkers(serialized);
+    if (api === 'responses' && joined !== undefined) {
+      Object.assign(details, emptyResponseFields(payload, fixture.id, form, markers));
+    }
+    // The large fixture repeats both boundary markers in each field. A cut
+    // can leave content's start and the final issue's end far apart.
+    if (fixture.id === 'large' && asText?.includes(MARK.content) && !asText.includes(MARK.sc)) {
+      const issues = (fixture.result.structuredContent as { issues: unknown[] }).issues;
+      const tail = asText.indexOf(JSON.stringify(issues.at(-1)));
+      if (tail > asText.indexOf(MARK.content) && asText.includes(MARK.largeStart)
+          && markers.find((m) => m.marker === 'largeEnd')?.count === 1) details.largeFragments = true;
+    }
     if (SDK_REJECTABLE.has(fixture.id) && CLIENT_ERROR.test(serialized.slice(0, 600))) {
       clientError = true;
       placeholder = serialized.slice(0, 500);
@@ -445,6 +487,7 @@ export function classify(runDir: string, fixtureId: string, serverMode: ToolResu
     payloadBytes,
     form,
     markers,
+    ...details,
     placeholder,
     clientError,
     image,
@@ -463,6 +506,7 @@ function largeFact(o: ToolResultObservation, to: string): string {
   const at = (k: MarkerKey) => o.markers.find((m) => m.marker === k);
   const start = at('largeStart');
   const end = at('largeEnd');
+  if (o.largeFragments) return `; large result cut in the middle: ${o.payloadBytes} bytes ${to}`;
   if (!start && !end) return '';
   const result = fixtureById('large').result as { content: Array<{ text: string }>; structuredContent: unknown };
   const sent = { content: result.content[0].text, sc: JSON.stringify(result.structuredContent) };
@@ -523,7 +567,13 @@ function reading(o: ToolResultObservation): string {
     return `payload ${n === 1 ? 'once' : n + 'x'} (as ${o.form})`;
   }
   const metaNote = o.fixture.includes('meta') ? (has('meta') ? ', _meta reached the model' : ', _meta did not reach the model') : '';
-  if (o.form === 'envelope') return `⟨…⟩ envelope (content ${count('content')}x, structuredContent ${count('sc')}x${metaNote})`;
+  if (o.largeFragments) return '[…] and {…} (start of content and end of structuredContent)';
+  if (o.form === 'envelope') {
+    const content = o.emptyContent ? '[]' : `${count('content')}x`;
+    const structured = o.emptyStructuredContent ?? `${count('sc')}x`;
+    return `⟨…⟩ envelope (content ${content}, structuredContent ${structured}${metaNote})`;
+  }
+  if (o.emptyStructuredContent && has('content')) return `[…] and {…} (content ${count('content')}x, structuredContent ${o.emptyStructuredContent}, as ${o.form})`;
   if (has('content') && has('sc')) return `[…] and {…} (content ${count('content')}x, structuredContent ${count('sc')}x, as ${o.form}${metaNote})`;
   if (has('sc')) return `{…} structuredContent only (${count('sc')}x, as ${o.form}${metaNote})`;
   if (has('content')) return `[…] content only (${count('content')}x, as ${o.form}${metaNote})`;

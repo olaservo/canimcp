@@ -16,7 +16,7 @@
     },
     "platform": "linux",
     "artifact": "probe/runs/codex@0.180.0/mixed-output/both-stdio/tools.result.sc_empty",
-    "note": "[…] content only (1x, as text)",
+    "note": "[…] and {…} (content 1x, structuredContent {}, as text)",
     "observation": {
       "type": "tools.result",
       "fixture": "sc_empty",
@@ -35,6 +35,7 @@
           "firstIndex": 150
         }
       ],
+      "emptyStructuredContent": "{}",
       "negotiatedRevision": "2026-07-28",
       "serverMode": "sdk",
       "sentResult": {

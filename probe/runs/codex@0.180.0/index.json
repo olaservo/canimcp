@@ -5293,7 +5293,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.empty_object",
-      "note": "⟨…⟩ envelope (content 0x, structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content [], structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "empty_object",
@@ -5307,6 +5307,7 @@
         "payloadBytes": 131,
         "form": "envelope",
         "markers": [],
+        "emptyContent": true,
         "placeholder": "[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.0 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"content\\\":[]}\"}]",
         "negotiatedRevision": "2025-06-18",
         "serverMode": "raw",
@@ -5418,7 +5419,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.large",
-      "note": "[…] content only (1x, as text); large result intact: 42561 bytes reached the model (the fixture's content text is 40996 bytes); called through exec, the client named the tool to the model outside the tool list",
+      "note": "[…] and {…} (start of content and end of structuredContent); large result cut in the middle: 42561 bytes reached the model; called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -5448,6 +5449,7 @@
             "firstIndex": 42529
           }
         ],
+        "largeFragments": true,
         "negotiatedRevision": "2025-06-18",
         "serverMode": "sdk",
         "sentResult": "<large; see wire.jsonl>",
@@ -5635,7 +5637,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.no_content_key",
-      "note": "⟨…⟩ envelope (content 0x, structuredContent 1x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content [], structuredContent 1x); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "no_content_key",
@@ -5655,6 +5657,7 @@
             "firstIndex": 213
           }
         ],
+        "emptyContent": true,
         "negotiatedRevision": "2025-06-18",
         "serverMode": "raw",
         "sentResult": {
@@ -5712,7 +5715,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.sc_empty",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent {}); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "sc_empty",
@@ -5732,6 +5735,7 @@
             "firstIndex": 176
           }
         ],
+        "emptyStructuredContent": "{}",
         "negotiatedRevision": "2025-06-18",
         "serverMode": "sdk",
         "sentResult": {
@@ -5777,7 +5781,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.sc_null",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent null); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "sc_null",
@@ -5797,6 +5801,7 @@
             "firstIndex": 176
           }
         ],
+        "emptyStructuredContent": "null",
         "negotiatedRevision": "2025-06-18",
         "serverMode": "raw",
         "sentResult": {
@@ -6072,7 +6077,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-http/tools.result.structured_only",
-      "note": "⟨…⟩ envelope (content 0x, structuredContent 1x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content [], structuredContent 1x); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "structured_only",
@@ -6092,6 +6097,7 @@
             "firstIndex": 213
           }
         ],
+        "emptyContent": true,
         "negotiatedRevision": "2025-06-18",
         "serverMode": "sdk",
         "sentResult": {
@@ -9492,7 +9498,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.empty_object",
-      "note": "⟨…⟩ envelope (content 0x, structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content [], structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "empty_object",
@@ -9506,6 +9512,7 @@
         "payloadBytes": 131,
         "form": "envelope",
         "markers": [],
+        "emptyContent": true,
         "placeholder": "[{\"type\":\"input_text\",\"text\":\"Script completed\\nWall time 0.0 seconds\\nOutput:\\n\"},{\"type\":\"input_text\",\"text\":\"{\\\"content\\\":[]}\"}]",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "raw",
@@ -9626,7 +9633,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.large",
-      "note": "[…] content only (1x, as text); large result intact: 42561 bytes reached the model (the fixture's content text is 40996 bytes); called through exec, the client named the tool to the model outside the tool list",
+      "note": "[…] and {…} (start of content and end of structuredContent); large result cut in the middle: 42561 bytes reached the model; called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "large",
@@ -9656,6 +9663,7 @@
             "firstIndex": 42529
           }
         ],
+        "largeFragments": true,
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
         "sentResult": "<large; see wire.jsonl>",
@@ -9855,7 +9863,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.no_content_key",
-      "note": "⟨…⟩ envelope (content 0x, structuredContent 1x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content [], structuredContent 1x); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "no_content_key",
@@ -9875,6 +9883,7 @@
             "firstIndex": 213
           }
         ],
+        "emptyContent": true,
         "negotiatedRevision": "2026-07-28",
         "serverMode": "raw",
         "sentResult": {
@@ -9933,7 +9942,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.sc_empty",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent {}); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "sc_empty",
@@ -9953,6 +9962,7 @@
             "firstIndex": 176
           }
         ],
+        "emptyStructuredContent": "{}",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
         "sentResult": {
@@ -10005,7 +10015,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.sc_null",
-      "note": "⟨…⟩ envelope (content 1x, structuredContent 0x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content 1x, structuredContent null); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "sc_null",
@@ -10025,6 +10035,7 @@
             "firstIndex": 176
           }
         ],
+        "emptyStructuredContent": "null",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "raw",
         "sentResult": {
@@ -10316,7 +10327,7 @@
       "configKind": "setting",
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/model-gpt-6.3-astra/both-stdio/tools.result.structured_only",
-      "note": "⟨…⟩ envelope (content 0x, structuredContent 1x); called through exec, the client named the tool to the model outside the tool list",
+      "note": "⟨…⟩ envelope (content [], structuredContent 1x); called through exec, the client named the tool to the model outside the tool list",
       "observation": {
         "type": "tools.result",
         "fixture": "structured_only",
@@ -10336,6 +10347,7 @@
             "firstIndex": 213
           }
         ],
+        "emptyContent": true,
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
         "sentResult": {
@@ -19388,7 +19400,7 @@
       },
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/mixed-output/both-stdio/tools.result.sc_empty",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] and {…} (content 1x, structuredContent {}, as text)",
       "observation": {
         "type": "tools.result",
         "fixture": "sc_empty",
@@ -19407,6 +19419,7 @@
             "firstIndex": 150
           }
         ],
+        "emptyStructuredContent": "{}",
         "negotiatedRevision": "2026-07-28",
         "serverMode": "sdk",
         "sentResult": {
@@ -20999,7 +21012,7 @@
       },
       "platform": "linux",
       "artifact": "probe/runs/codex@0.180.0/mixed-output/both-http/tools.result.sc_empty",
-      "note": "[…] content only (1x, as text)",
+      "note": "[…] and {…} (content 1x, structuredContent {}, as text)",
       "observation": {
         "type": "tools.result",
         "fixture": "sc_empty",
@@ -21018,6 +21031,7 @@
             "firstIndex": 150
           }
         ],
+        "emptyStructuredContent": "{}",
         "negotiatedRevision": "2025-06-18",
         "serverMode": "sdk",
         "sentResult": {
