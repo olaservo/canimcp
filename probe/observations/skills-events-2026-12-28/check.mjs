@@ -42,6 +42,8 @@ for (const version of ['1.28.0', '1.29.0']) {
     const enabled = config !== 'default';
     const protocol = legacy ? '2025-11-25' : '2026-07-28';
     const { sent, summary } = wire(dir, version, protocol);
+    const first = sent[0].params;
+    assert(Object.keys(first.capabilities ?? first._meta[prefix + 'clientCapabilities']).length === 0);
     const expected = legacy ? ['initialize', 'notifications/initialized'] : ['server/discover'];
     if (enabled) expected.push('skills/list', 'skills/get', 'resources/read', 'skills/get', 'resources/read');
     assert(sent.map(m => m.method).join() === expected.join());
@@ -63,6 +65,11 @@ for (const [dir, config] of [['cc1', 'events-push'], ['cc2', 'events-poll']]) {
   const protocol = '2026-07-28';
   const { received, count, calls, summary } = wire(dir, version, protocol);
   const push = config === 'events-push';
+  const declared = (method, extension) => calls(method).some(m =>
+    Object.hasOwn(m.params._meta[prefix + 'clientCapabilities'].extensions, prefix + extension));
+  assert(declared('server/discover', 'events') === push);
+  assert(declared(push ? 'events/stream' : 'events/poll', 'events'));
+  assert(declared('skills/list', 'skills'));
   const delivery = received.filter(m => has(m, title));
   assert(count('events/list') > 0 && delivery.length === 1);
   if (push) {
