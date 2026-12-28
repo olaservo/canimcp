@@ -1,0 +1,90 @@
+[
+  {
+    "client": "eve",
+    "version": "1.28.0",
+    "config": "default",
+    "protocol": "2026-07-28",
+    "skills/list": 0,
+    "skills/get": 0,
+    "resources/read": 0,
+    "bothMarkersInModelResults": false
+  },
+  {
+    "client": "eve",
+    "version": "1.28.0",
+    "config": "skills",
+    "protocol": "2026-07-28",
+    "skills/list": 1,
+    "skills/get": 2,
+    "resources/read": 2,
+    "bothMarkersInModelResults": true
+  },
+  {
+    "client": "eve",
+    "version": "1.28.0",
+    "config": "skills-no-discovery",
+    "protocol": "2025-11-25",
+    "skills/list": 1,
+    "skills/get": 2,
+    "resources/read": 2,
+    "bothMarkersInModelResults": true
+  },
+  {
+    "client": "eve",
+    "version": "1.29.0",
+    "config": "default",
+    "protocol": "2026-07-28",
+    "skills/list": 0,
+    "skills/get": 0,
+    "resources/read": 0,
+    "bothMarkersInModelResults": false
+  },
+  {
+    "client": "eve",
+    "version": "1.29.0",
+    "config": "skills",
+    "protocol": "2026-07-28",
+    "skills/list": 1,
+    "skills/get": 2,
+    "resources/read": 2,
+    "bothMarkersInModelResults": true
+  },
+  {
+    "client": "eve",
+    "version": "1.29.0",
+    "config": "skills-no-discovery",
+    "protocol": "2025-11-25",
+    "skills/list": 1,
+    "skills/get": 2,
+    "resources/read": 2,
+    "bothMarkersInModelResults": true
+  },
+  {
+    "client": "claude-code",
+    "version": "2.1.353",
+    "config": "events-push",
+    "protocol": "2026-07-28",
+    "skills/list": 1,
+    "skills/get": 0,
+    "resources/read": 2,
+    "events/list": 2,
+    "events/stream": 1,
+    "events/poll": 0,
+    "titleInAnswer": true,
+    "bothMarkersInAnswer": true
+  },
+  {
+    "client": "claude-code",
+    "version": "2.1.353",
+    "config": "events-poll",
+    "protocol": "2026-07-28",
+    "skills/list": 1,
+    "skills/get": 0,
+    "resources/read": 0,
+    "events/list": 2,
+    "events/stream": 0,
+    "events/poll": 56,
+    "titleInAnswer": true,
+    "bothMarkersInAnswer": false
+  }
+]
