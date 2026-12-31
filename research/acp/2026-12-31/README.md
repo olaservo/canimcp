@@ -1,6 +1,6 @@
 # What four ACP agents returned at initialization
 
-31 December 2026 · Windows x64 · stdio · [CBC survey source](https://github.com/olaservo/mcp-experiments/blob/8deb33296a438ce309007cfdea0935d5a4405583/client-surveys/docs/surveys/2026-12-31-acp-version-negotiation.md)
+31 December 2026 · Windows x64 · stdio · [CBC survey source](https://github.com/olaservo/mcp-experiments/blob/main/client-surveys/docs/surveys/2026-12-31-acp-version-negotiation.md)
 
 A voice bridge can ask for ACP v2 Preview while retaining a v1 path. Which response parser can it use? This snapshot records the server side of ACP. It makes no change to the MCP client registry.
 
@@ -35,10 +35,11 @@ For new captures install the named releases with goose, fast-agent and Node on P
 $env:ACP_NPM_ROOT = npm root -g
 Copy-Item pilot.py $kit
 uv run --project $kit --frozen python "$kit/pilot.py"
-uv run --project $kit --frozen acp-tck --protocol-version 2 --agent-cwd $kit --timeout 45 --startup-timeout 45 --report-json "$kit/report.json" -k test_info_is_required_and_well_formed -- fast-agent acp --model passthrough
+$empty = New-Item -ItemType Directory -Path (Join-Path $kit "empty")
+uv run --project $kit --frozen acp-tck --protocol-version 2 --agent-cwd $empty.FullName --timeout 45 --startup-timeout 45 --report-json "$kit/report.json" -k test_info_is_required_and_well_formed -- fast-agent acp --model passthrough
 ```
 
-For the 0.11.10 retest, put an isolated fast-agent-mcp 0.11.10 installation first on PATH (Python 3.13.13, agent-client-protocol 1.1.0 here). Run `uv run --project $kit --frozen python "$kit/pilot.py" --fast-retest`. The agent version is checked against the v1 response.
+For the 0.11.10 retest, put an isolated fast-agent-mcp 0.11.10 installation first on PATH (Python 3.13.13, agent-client-protocol 1.1.0 here). Run `uv run --project $kit --frozen python "$kit/pilot.py" --fast-retest`. The probe checks both replies against each pinned agent name and version before writing a capture or accepting a replay. Run without Python optimization so assertions remain active.
 
 Each endpoint file has the decoded request and reply in offer order, plus the selected version and schema findings. The separate retest extract keeps the test id, status and assertion and omits the local traceback and untested requirements. Inspect new captures for private data before sharing.
 

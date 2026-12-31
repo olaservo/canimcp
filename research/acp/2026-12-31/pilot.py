@@ -14,6 +14,13 @@ from tck.v2 import validation as schema2
 SPECS = {1: v1.SPEC, 2: v2.SPEC}
 SCHEMAS = {1: schema1, 2: schema2}
 HERE = Path(__file__).resolve().parent
+IDENTITIES = {
+    "fast-agent": ("fast-agent-acp", "0.11.5"),
+    "fast-agent-0.11.10": ("fast-agent-acp", "0.11.10"),
+    "goose": ("goose", "1.64.0"),
+    "claude-agent-acp": ("@agentclientprotocol/claude-agent-acp", "0.120.1"),
+    "codex-acp": ("@agentclientprotocol/codex-acp", "2.18.0"),
+}
 
 
 def commands():
@@ -66,6 +73,8 @@ async def observe(command, offer):
 
 
 async def main():
+    if not __debug__:
+        raise SystemExit("Validation requires Python without -O or PYTHONOPTIMIZE")
     if not sys.argv[1:] and "ACP_NPM_ROOT" not in os.environ:
         raise SystemExit("Set ACP_NPM_ROOT to npm root -g")
     endpoints = commands()
@@ -87,10 +96,15 @@ async def main():
             if path.exists():
                 raise SystemExit("Capture in an empty output directory or use --check")
             rows = [await observe(cmd, n) for n in (1, 2)]
+        for row in rows:
+            result = row["response"].get("result", {})
+            # The fast-agent v2 reply still uses the v1 identity field.
+            info = result.get("info", result.get("agentInfo", {}))
+            actual = (info.get("name"), info.get("version"))
+            if actual != IDENTITIES[name]:
+                raise SystemExit(f"{name}: expected {IDENTITIES[name]}, got {actual}")
+        if sys.argv[1:] != ["--check"]:
             path.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
-        if name.startswith("fast-agent"):
-            expected = "0.11.5" if name == "fast-agent" else "0.11.10"
-            assert rows[0]["response"]["result"]["agentInfo"]["version"] == expected
         print(name, [r["check"] for r in rows], flush=True)
 
 
