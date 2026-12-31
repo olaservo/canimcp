@@ -1,6 +1,6 @@
 # What four ACP agents returned at initialization
 
-31 December 2026 · Windows x64 · stdio · [CBC survey](https://carbonbasedcontent.com/experiments/#/index/client-surveys/2026-12-31-acp-version-negotiation)
+31 December 2026 · Windows x64 · stdio · [CBC survey source](https://github.com/olaservo/mcp-experiments/blob/8deb33296a438ce309007cfdea0935d5a4405583/client-surveys/docs/surveys/2026-12-31-acp-version-negotiation.md)
 
 A voice bridge can ask for ACP v2 Preview while retaining a v1 path. Which response parser can it use? This snapshot records the server side of ACP. It makes no change to the MCP client registry.
 
