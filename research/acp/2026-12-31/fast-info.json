@@ -1,0 +1,17 @@
+{
+  "tck_version": "0.6.0",
+  "protocol_version": 2,
+  "schema_revision": "6cfd016aa671d049c7ae35a0354f09b68168050c",
+  "agent_command": [
+    "fast-agent",
+    "acp",
+    "--model",
+    "passthrough"
+  ],
+  "started_at": "2026-12-31T11:37:03.936337-07:00",
+  "finished_at": "2026-12-31T11:37:22.055007-07:00",
+  "requirement": "ACP-INIT-004",
+  "test": "test_initialize.py::test_info_is_required_and_well_formed",
+  "status": "FAIL",
+  "assertion": "AssertionError: info is required in v2 but missing/not an object: None"
+}
