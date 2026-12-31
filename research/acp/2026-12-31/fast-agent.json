@@ -1,0 +1,117 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": 1,
+        "clientCapabilities": {}
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": 1,
+        "agentCapabilities": {
+          "loadSession": true,
+          "promptCapabilities": {
+            "image": true,
+            "audio": false,
+            "embeddedContext": true
+          },
+          "mcpCapabilities": {
+            "http": true,
+            "sse": true
+          },
+          "sessionCapabilities": {
+            "list": {},
+            "resume": {}
+          },
+          "_meta": {
+            "co.huggingface": {
+              "structuredOutput": true
+            }
+          }
+        },
+        "authMethods": [
+          {
+            "id": "fast-agent-ai-secrets",
+            "name": "Configure fast-agent",
+            "description": "Set provider keys in fast-agent.secrets.yaml or env vars. See docs: [Configuration Reference](https://fast-agent.ai/ref/config_file/)"
+          }
+        ],
+        "agentInfo": {
+          "name": "fast-agent-acp",
+          "version": "0.11.5"
+        }
+      }
+    },
+    "check": {
+      "selected": 1,
+      "schemaIssues": []
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": 2,
+        "info": {
+          "name": "acp-tck",
+          "version": "0.6.0"
+        },
+        "capabilities": {}
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "protocolVersion": 2,
+        "agentCapabilities": {
+          "loadSession": true,
+          "promptCapabilities": {
+            "image": true,
+            "audio": false,
+            "embeddedContext": true
+          },
+          "mcpCapabilities": {
+            "http": true,
+            "sse": true
+          },
+          "sessionCapabilities": {
+            "list": {},
+            "resume": {}
+          },
+          "_meta": {
+            "co.huggingface": {
+              "structuredOutput": true
+            }
+          }
+        },
+        "authMethods": [
+          {
+            "id": "fast-agent-ai-secrets",
+            "name": "Configure fast-agent",
+            "description": "Set provider keys in fast-agent.secrets.yaml or env vars. See docs: [Configuration Reference](https://fast-agent.ai/ref/config_file/)"
+          }
+        ],
+        "agentInfo": {
+          "name": "fast-agent-acp",
+          "version": "0.11.5"
+        }
+      }
+    },
+    "check": {
+      "selected": 2,
+      "schemaIssues": [
+        "ValidationIssue(path='/authMethods/0', message=\"{'id': 'fast-agent-ai-secrets', 'name': 'Configure fast-agent', 'description': 'Set provider keys in fast-agent.secrets.yaml or env vars. See docs: [Configuration Reference](https://fast-agent.ai/ref/config_file/)'} is not valid under any of the given schemas\", schema_path='/properties/authMethods/items/anyOf')",
+        "ValidationIssue(path='', message=\"'info' is a required property\", schema_path='/required')"
+      ]
+    }
+  }
+]

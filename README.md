@@ -41,6 +41,8 @@ A note in `research/` records behaviour a status cannot hold. Each is one of two
 
 [`research/tool-results/`](research/tool-results/README.md) has a separate set of notes on how each client's code handles tool results.
 
+The [ACP version pilot](research/acp/2026-12-31/README.md) records how agent servers answer ACP initialization. Its evidence is separate from the MCP client registry.
+
 ## Usage
 
 ```bash
